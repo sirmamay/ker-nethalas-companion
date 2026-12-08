@@ -24,10 +24,14 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.sirmamay.kernethalas.BuildConfig
 import com.sirmamay.kernethalas.R
+import com.sirmamay.kernethalas.data.ReleaseUpdateInfo
+import com.sirmamay.kernethalas.data.UpdateChecker
 import com.sirmamay.kernethalas.model.CampPlan
 import com.sirmamay.kernethalas.model.CharacterState
 import com.sirmamay.kernethalas.ui.theme.*
+import kotlinx.coroutines.launch
 
 private enum class SectionTab { STATUS, COMBAT, GEAR, PROGRESSION, MASTERIES, MAP, TABLES, SKILLS, CAMP }
 
@@ -37,6 +41,7 @@ fun MainScreen(viewModel: KerNethalasViewModel) {
     val state by viewModel.state.collectAsState()
     val campPlan by viewModel.campPlan.collectAsState()
     val context = LocalContext.current
+    val scope = rememberCoroutineScope()
 
     var selectedTab by remember { mutableStateOf(SectionTab.STATUS) }
     var rightPaneTab by remember { mutableStateOf(SectionTab.COMBAT) }
@@ -47,6 +52,17 @@ fun MainScreen(viewModel: KerNethalasViewModel) {
     var showEndFightDialog by remember { mutableStateOf(false) }
     var showBreatherDialog by remember { mutableStateOf(false) }
     var showEditCharDialog by remember { mutableStateOf(false) }
+
+    var pendingUpdate by remember { mutableStateOf<ReleaseUpdateInfo?>(null) }
+    var isDownloadingUpdate by remember { mutableStateOf(false) }
+    var updateStatusMessage by remember { mutableStateOf<String?>(null) }
+
+    LaunchedEffect(Unit) {
+        val info = UpdateChecker.checkForUpdate(BuildConfig.VERSION_NAME)
+        if (info != null) {
+            pendingUpdate = info
+        }
+    }
 
     BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
         val isFoldOpen = maxWidth >= 600.dp
@@ -304,6 +320,82 @@ fun MainScreen(viewModel: KerNethalasViewModel) {
                 }
             }
         }
+    }
+
+    val updateInfo = pendingUpdate
+    if (updateInfo != null) {
+        AlertDialog(
+            onDismissRequest = {
+                if (!isDownloadingUpdate) {
+                    pendingUpdate = null
+                    updateStatusMessage = null
+                }
+            },
+            title = { Text("Actualización disponible (${updateInfo.tagName})") },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(
+                        text = "Versión actual: ${BuildConfig.VERSION_NAME}",
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.secondary
+                    )
+                    if (updateInfo.notes.isNotBlank()) {
+                        Text(
+                            text = updateInfo.notes,
+                            style = MaterialTheme.typography.bodySmall,
+                            maxLines = 8,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    }
+                    if (isDownloadingUpdate) {
+                        LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
+                    }
+                    updateStatusMessage?.let { msg ->
+                        Text(
+                            text = msg,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.error
+                        )
+                    }
+                }
+            },
+            confirmButton = {
+                Button(
+                    enabled = !isDownloadingUpdate,
+                    onClick = {
+                        isDownloadingUpdate = true
+                        updateStatusMessage = null
+                        scope.launch {
+                            val file = UpdateChecker.downloadApk(context, updateInfo.apkUrl)
+                            isDownloadingUpdate = false
+                            if (file != null && file.exists()) {
+                                val launched = UpdateChecker.installApk(context, file)
+                                if (!launched) {
+                                    updateStatusMessage = "Activa el permiso para instalar apps desconocidas y vuelve a intentar."
+                                } else {
+                                    pendingUpdate = null
+                                }
+                            } else {
+                                updateStatusMessage = "No se pudo descargar el APK. Revisa tu conexión."
+                            }
+                        }
+                    }
+                ) {
+                    Text(if (isDownloadingUpdate) "Descargando..." else "Actualizar")
+                }
+            },
+            dismissButton = {
+                TextButton(
+                    enabled = !isDownloadingUpdate,
+                    onClick = {
+                        pendingUpdate = null
+                        updateStatusMessage = null
+                    }
+                ) {
+                    Text("Después")
+                }
+            }
+        )
     }
 
     if (showEndFightDialog) {
