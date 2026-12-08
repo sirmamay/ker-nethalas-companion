@@ -28,12 +28,8 @@ import com.sirmamay.kernethalas.R
 import com.sirmamay.kernethalas.model.CampPlan
 import com.sirmamay.kernethalas.model.CharacterState
 import com.sirmamay.kernethalas.ui.theme.*
-import com.sirmamay.kernethalas.BuildConfig
-import com.sirmamay.kernethalas.data.ReleaseUpdateInfo
-import com.sirmamay.kernethalas.data.UpdateChecker
-import kotlinx.coroutines.launch
 
-private enum class SectionTab { STATUS, COMBAT, MAP, TABLES, SKILLS, CAMP }
+private enum class SectionTab { STATUS, COMBAT, GEAR, MAP, TABLES, SKILLS, CAMP }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -52,70 +48,26 @@ fun MainScreen(viewModel: KerNethalasViewModel) {
     var showBreatherDialog by remember { mutableStateOf(false) }
     var showEditCharDialog by remember { mutableStateOf(false) }
 
-    val scope = rememberCoroutineScope()
-    var availableUpdate by remember { mutableStateOf<ReleaseUpdateInfo?>(null) }
-    var isDownloadingUpdate by remember { mutableStateOf(false) }
-    var updateError by remember { mutableStateOf<String?>(null) }
-
-    LaunchedEffect(Unit) {
-        availableUpdate = UpdateChecker.checkForUpdate(BuildConfig.VERSION_NAME)
-    }
-
-    availableUpdate?.let { release ->
-        AlertDialog(
-            onDismissRequest = { if (!isDownloadingUpdate) availableUpdate = null },
-            title = { Text("Actualización ${release.tagName}") },
-            text = {
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text("Hay una nueva versión disponible (actual: v${BuildConfig.VERSION_NAME}).")
-                    if (release.notes.isNotBlank()) {
-                        Text(release.notes, style = MaterialTheme.typography.bodySmall)
-                    }
-                    if (isDownloadingUpdate) {
-                        LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
-                        Text("Descargando APK...", style = MaterialTheme.typography.labelSmall)
-                    }
-                    updateError?.let { err ->
-                        Text(err, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.labelSmall)
-                    }
-                }
-            },
-            confirmButton = {
-                Button(
-                    enabled = !isDownloadingUpdate,
-                    onClick = {
-                        isDownloadingUpdate = true
-                        updateError = null
-                        scope.launch {
-                            val file = UpdateChecker.downloadApk(context, release.apkUrl)
-                            isDownloadingUpdate = false
-                            if (file != null) {
-                                UpdateChecker.installApk(context, file)
-                            } else {
-                                updateError = "No se pudo descargar el APK."
-                            }
-                        }
-                    }
-                ) {
-                    Text(if (isDownloadingUpdate) "Descargando..." else "Actualizar")
-                }
-            },
-            dismissButton = {
-                TextButton(
-                    enabled = !isDownloadingUpdate,
-                    onClick = { availableUpdate = null }
-                ) {
-                    Text("Después")
-                }
-            }
-        )
-    }
-
     BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
         val isFoldOpen = maxWidth >= 600.dp
 
+        val openPotionAgingTable = {
+            selectedTableId = "potion_aging"
+            if (isFoldOpen) rightPaneTab = SectionTab.TABLES else selectedTab = SectionTab.TABLES
+        }
+
         val openGrowingDarknessTable = {
             selectedTableId = "growing_darkness"
+            if (isFoldOpen) rightPaneTab = SectionTab.TABLES else selectedTab = SectionTab.TABLES
+        }
+
+        val openSpoilsTable = {
+            selectedTableId = "spoils"
+            if (isFoldOpen) rightPaneTab = SectionTab.TABLES else selectedTab = SectionTab.TABLES
+        }
+
+        val openPotionsTable = {
+            selectedTableId = "potion_aging"
             if (isFoldOpen) rightPaneTab = SectionTab.TABLES else selectedTab = SectionTab.TABLES
         }
 
@@ -162,6 +114,12 @@ fun MainScreen(viewModel: KerNethalasViewModel) {
                             onClick = { selectedTab = SectionTab.COMBAT },
                             icon = { Icon(Icons.Default.Shield, null) },
                             label = { Text(stringResource(R.string.tab_combat), maxLines = 1, overflow = TextOverflow.Ellipsis) }
+                        )
+                        NavigationBarItem(
+                            selected = selectedTab == SectionTab.GEAR,
+                            onClick = { selectedTab = SectionTab.GEAR },
+                            icon = { Icon(Icons.Default.Backpack, null) },
+                            label = { Text("Equipo", maxLines = 1, overflow = TextOverflow.Ellipsis) }
                         )
                         NavigationBarItem(
                             selected = selectedTab == SectionTab.MAP,
@@ -212,6 +170,7 @@ fun MainScreen(viewModel: KerNethalasViewModel) {
                     Column(modifier = Modifier.weight(0.56f)) {
                         val rightTabs = listOf(
                             SectionTab.COMBAT,
+                            SectionTab.GEAR,
                             SectionTab.MAP,
                             SectionTab.TABLES,
                             SectionTab.SKILLS,
@@ -226,6 +185,11 @@ fun MainScreen(viewModel: KerNethalasViewModel) {
                                 selected = rightPaneTab == SectionTab.COMBAT,
                                 onClick = { rightPaneTab = SectionTab.COMBAT },
                                 text = { Text(stringResource(R.string.tab_combat), maxLines = 1) }
+                            )
+                            Tab(
+                                selected = rightPaneTab == SectionTab.GEAR,
+                                onClick = { rightPaneTab = SectionTab.GEAR },
+                                text = { Text("Equipo", maxLines = 1) }
                             )
                             Tab(
                                 selected = rightPaneTab == SectionTab.MAP,
@@ -254,10 +218,12 @@ fun MainScreen(viewModel: KerNethalasViewModel) {
                                 heroLevelExternal = state.level,
                                 traitsReference = viewModel.referenceDb.creatureTraits,
                                 onOpenEndFight = { showEndFightDialog = true },
-                                onOpenSpoilsTable = {
-                                    selectedTableId = "spoils"
-                                    if (isFoldOpen) rightPaneTab = SectionTab.TABLES else selectedTab = SectionTab.TABLES
-                                }
+                                onOpenSpoilsTable = openSpoilsTable
+                            )
+                            SectionTab.GEAR -> GearPane(
+                                state = state,
+                                vm = viewModel,
+                                onOpenPotionAging = openPotionsTable
                             )
                             SectionTab.MAP -> DungeonMapPane(map = state.dungeonMap, vm = viewModel)
                             SectionTab.TABLES -> TablesPane(
@@ -290,10 +256,12 @@ fun MainScreen(viewModel: KerNethalasViewModel) {
                             heroLevelExternal = state.level,
                             traitsReference = viewModel.referenceDb.creatureTraits,
                             onOpenEndFight = { showEndFightDialog = true },
-                            onOpenSpoilsTable = {
-                                selectedTableId = "spoils"
-                                if (isFoldOpen) rightPaneTab = SectionTab.TABLES else selectedTab = SectionTab.TABLES
-                            }
+                            onOpenSpoilsTable = openSpoilsTable
+                        )
+                        SectionTab.GEAR -> GearPane(
+                            state = state,
+                            vm = viewModel,
+                            onOpenPotionAging = openPotionsTable
                         )
                         SectionTab.MAP -> DungeonMapPane(map = state.dungeonMap, vm = viewModel)
                         SectionTab.TABLES -> TablesPane(
@@ -592,6 +560,18 @@ private fun CampPane(state: CharacterState, plan: CampPlan, vm: KerNethalasViewM
                     SupplyRow("Crafting Supplies", state.supplies.craftingSupplies, { vm.adjustSupplies(crafting = -1) }, { vm.adjustSupplies(crafting = 1) })
                     SupplyRow("Cooking Ingredients", state.supplies.cookingIngredients, { vm.adjustSupplies(cooking = -1) }, { vm.adjustSupplies(cooking = 1) })
                     SupplyRow("Bandages", state.supplies.bandages, { vm.adjustSupplies(bandages = -1) }, { vm.adjustSupplies(bandages = 1) })
+                    SupplyRow("Torches", state.supplies.torches,
+                        { vm.updateCampPlan { _ -> plan } },
+                        { vm.updateCampPlan { _ -> plan } }
+                    )
+                    SupplyRow("Lamp Oil", state.supplies.lampOil,
+                        { vm.updateCampPlan { _ -> plan } },
+                        { vm.updateCampPlan { _ -> plan } }
+                    )
+                    SupplyRow("Ritual Ingredients", state.supplies.ritualIngredients,
+                        { vm.updateCampPlan { _ -> plan } },
+                        { vm.updateCampPlan { _ -> plan } }
+                    )
                 }
             }
         }
@@ -619,15 +599,24 @@ private fun CampPane(state: CharacterState, plan: CampPlan, vm: KerNethalasViewM
                         SupplyRow("Craft Bandages (-1 Check, +1 Exh)", plan.craftBandagesCount,
                             { vm.updateCampPlan { it.copy(craftBandagesCount = (it.craftBandagesCount - 1).coerceAtLeast(0)) } },
                             { vm.updateCampPlan { it.copy(craftBandagesCount = it.craftBandagesCount + 1) } })
+                        SupplyRow("Craft Lamp Oil (-2 Check, +1 Exh, 2 Sup)", plan.craftLampOilCount,
+                            { vm.updateCampPlan { it.copy(craftLampOilCount = (it.craftLampOilCount - 1).coerceAtLeast(0)) } },
+                            { vm.updateCampPlan { it.copy(craftLampOilCount = it.craftLampOilCount + 1) } })
                         SupplyRow("Craft Torches (-2 Check, +1 Exh)", plan.craftTorchesCount,
                             { vm.updateCampPlan { it.copy(craftTorchesCount = (it.craftTorchesCount - 1).coerceAtLeast(0)) } },
                             { vm.updateCampPlan { it.copy(craftTorchesCount = it.craftTorchesCount + 1) } })
+                        SupplyRow("Craft Ritual (-2 Check, +1 Exh, 5 Sup)", plan.craftRitualCount,
+                            { vm.updateCampPlan { it.copy(craftRitualCount = (it.craftRitualCount - 1).coerceAtLeast(0)) } },
+                            { vm.updateCampPlan { it.copy(craftRitualCount = it.craftRitualCount + 1) } })
                         SupplyRow("Repair Gear (-2 Check, +2 Exh, 2 Sup)", plan.repairCount,
                             { vm.updateCampPlan { it.copy(repairCount = (it.repairCount - 1).coerceAtLeast(0)) } },
                             { vm.updateCampPlan { it.copy(repairCount = it.repairCount + 1) } })
                         SupplyRow("Heal Condition (+1 Exh, 1 Bandage)", plan.healConditionsCount,
                             { vm.updateCampPlan { it.copy(healConditionsCount = (it.healConditionsCount - 1).coerceAtLeast(0)) } },
                             { vm.updateCampPlan { it.copy(healConditionsCount = it.healConditionsCount + 1) } })
+                        SupplyRow("Attune (+1 Exh)", plan.attuneCount,
+                            { vm.updateCampPlan { it.copy(attuneCount = (it.attuneCount - 1).coerceAtLeast(0)) } },
+                            { vm.updateCampPlan { it.copy(attuneCount = it.attuneCount + 1) } })
                     }
                 }
             }

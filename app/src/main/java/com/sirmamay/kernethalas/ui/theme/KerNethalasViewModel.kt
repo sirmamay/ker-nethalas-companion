@@ -306,4 +306,162 @@ class KerNethalasViewModel(application: Application) : AndroidViewModel(applicat
         }
         _campPlan.value = CampPlan()
     }
+    fun adjustGold(delta: Int) = updateAndSave { current ->
+        current.copy(gear = current.gear.copy(gold = (current.gear.gold + delta).coerceAtLeast(0)))
+    }
+
+    fun toggleBackpack(enabled: Boolean) = updateAndSave { current ->
+        current.copy(gear = current.gear.copy(hasBackpack = enabled))
+    }
+
+    fun adjustPouches(delta: Int) = updateAndSave { current ->
+        val next = (current.gear.pouchesCount + delta).coerceIn(0, 3)
+        current.copy(gear = current.gear.copy(pouchesCount = next))
+    }
+
+    fun toggleBelt(enabled: Boolean) = updateAndSave { current ->
+        current.copy(
+            gear = current.gear.copy(
+                hasBelt = enabled,
+                beltQuickslots = if (enabled) current.gear.beltQuickslots.take(4) else emptyList()
+            )
+        )
+    }
+
+    fun addBeltQuickslot(label: String) = updateAndSave { current ->
+        val clean = label.trim()
+        if (clean.isEmpty() || !current.gear.hasBelt || current.gear.beltQuickslots.size >= 4) {
+            return@updateAndSave current
+        }
+        current.copy(gear = current.gear.copy(beltQuickslots = current.gear.beltQuickslots + clean))
+    }
+
+    fun removeBeltQuickslotAt(index: Int) = updateAndSave { current ->
+        if (index !in current.gear.beltQuickslots.indices) return@updateAndSave current
+        val next = current.gear.beltQuickslots.filterIndexed { i, _ -> i != index }
+        current.copy(gear = current.gear.copy(beltQuickslots = next))
+    }
+
+    fun equipWeaponFromTemplate(template: com.sirmamay.kernethalas.model.WeaponTemplate) = updateAndSave { current ->
+        val weapon = com.sirmamay.kernethalas.model.EquippedWeapon(
+            name = template.name,
+            damageDie = "D6",
+            damageType = template.damageType,
+            skillName = template.skillName,
+            speed = template.speed,
+            traits = template.notes.split(",").map { it.trim() }.filter { it.isNotBlank() && it != "–" },
+            twoHanded = template.twoHanded,
+            slot = "Main-hand"
+        )
+        current.copy(gear = current.gear.copy(mainHand = weapon))
+    }
+
+    fun clearEquippedWeapon() = updateAndSave { current ->
+        current.copy(gear = current.gear.copy(mainHand = null))
+    }
+
+    fun equipShieldFromTemplate(template: com.sirmamay.kernethalas.model.ShieldTemplate) = updateAndSave { current ->
+        current.copy(
+            gear = current.gear.copy(
+                offHandShieldName = template.name,
+                offHandShieldParry = template.parryBonus,
+                offHandShieldIntegrity = template.maxIntegrity
+            )
+        )
+    }
+
+    fun adjustShieldIntegrity(delta: Int) = updateAndSave { current ->
+        if (current.gear.offHandShieldName == null) return@updateAndSave current
+        val next = (current.gear.offHandShieldIntegrity + delta).coerceAtLeast(0)
+        current.copy(gear = current.gear.copy(offHandShieldIntegrity = next))
+    }
+
+    fun clearShield() = updateAndSave { current ->
+        current.copy(
+            gear = current.gear.copy(
+                offHandShieldName = null,
+                offHandShieldParry = 0,
+                offHandShieldIntegrity = 0
+            )
+        )
+    }
+
+    fun equipArmorTemplate(template: com.sirmamay.kernethalas.model.ArmorTemplate) = updateAndSave { current ->
+        val existingFiltered = if (template.isFullSuit) {
+            current.gear.armorPieces.filterNot { it.zone in template.zones || it.isFullSuit }
+        } else {
+            current.gear.armorPieces.filterNot { it.zone in template.zones || it.isFullSuit }
+        }
+        val newPieces = template.zones.map { zone ->
+            com.sirmamay.kernethalas.model.EquippedArmorPiece(
+                zone = zone,
+                name = template.name,
+                protection = template.protection,
+                integrityDie = template.integrityDie,
+                currentIntegrity = template.maxIntegrity,
+                maxIntegrity = template.maxIntegrity,
+                maneuverabilityPenalty = template.maneuverabilityPenalty,
+                perceptionPenalty = template.perceptionPenalty,
+                isFullSuit = template.isFullSuit
+            )
+        }
+        current.copy(gear = current.gear.copy(armorPieces = existingFiltered + newPieces))
+    }
+
+    fun adjustArmorIntegrity(zone: com.sirmamay.kernethalas.model.ArmorZone, delta: Int) = updateAndSave { current ->
+        val updated = current.gear.armorPieces.map { piece ->
+            if (piece.zone != zone) piece
+            else piece.copy(currentIntegrity = (piece.currentIntegrity + delta).coerceIn(0, piece.maxIntegrity))
+        }
+        current.copy(gear = current.gear.copy(armorPieces = updated))
+    }
+
+    fun removeArmorZone(zone: com.sirmamay.kernethalas.model.ArmorZone) = updateAndSave { current ->
+        val updated = if (current.gear.armorPieces.firstOrNull { it.zone == zone }?.isFullSuit == true) {
+            emptyList()
+        } else {
+            current.gear.armorPieces.filterNot { it.zone == zone }
+        }
+        current.copy(gear = current.gear.copy(armorPieces = updated))
+    }
+
+    fun addBagItem(
+        name: String,
+        quantity: Int,
+        weight: com.sirmamay.kernethalas.model.ItemWeight,
+        isPotion: Boolean = false,
+        notes: String = ""
+    ) = updateAndSave { current ->
+        val clean = name.trim()
+        if (clean.isEmpty()) return@updateAndSave current
+        val qty = quantity.coerceAtLeast(1)
+        val existingIdx = current.gear.bagItems.indexOfFirst {
+            it.name.equals(clean, ignoreCase = true) && it.weight == weight && it.isPotion == isPotion
+        }
+        val nextList = if (existingIdx >= 0) {
+            current.gear.bagItems.mapIndexed { idx, item ->
+                if (idx == existingIdx) item.copy(quantity = item.quantity + qty) else item
+            }
+        } else {
+            current.gear.bagItems + com.sirmamay.kernethalas.model.InventoryItem(
+                name = clean,
+                quantity = qty,
+                weight = weight,
+                isPotion = isPotion,
+                notes = notes.trim()
+            )
+        }
+        current.copy(gear = current.gear.copy(bagItems = nextList))
+    }
+
+    fun adjustBagItemQty(itemId: String, delta: Int) = updateAndSave { current ->
+        val nextList = current.gear.bagItems.mapNotNull { item ->
+            if (item.id != itemId) item
+            else {
+                val nq = item.quantity + delta
+                if (nq <= 0) null else item.copy(quantity = nq)
+            }
+        }
+        current.copy(gear = current.gear.copy(bagItems = nextList))
+    }
 }
