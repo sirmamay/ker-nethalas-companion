@@ -101,7 +101,10 @@ data class CharacterState(
     val supplies: CampSupplies = CampSupplies(),
     val skills: List<SkillEntry> = defaultSkills(),
     val dungeonMap: DungeonMapState = DungeonMapState(),
-    val gear: GearState = GearState()
+    val gear: GearState = GearState(),
+    val masteries: List<CharacterMasteryState> = emptyList(),
+    val abilityPoints: Int = 0,
+    val perks: List<String> = emptyList()
 ) {
     val effectiveMaxAether: Int
         get() = (maxAether - sustainedAether).coerceAtLeast(0)

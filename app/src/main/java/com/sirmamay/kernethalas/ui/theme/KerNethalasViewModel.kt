@@ -5,9 +5,13 @@ import androidx.lifecycle.AndroidViewModel
 import com.sirmamay.kernethalas.data.CharacterStorage
 import com.sirmamay.kernethalas.data.TableRepository
 import com.sirmamay.kernethalas.model.CampPlan
+import com.sirmamay.kernethalas.model.CharacterMasteryState
 import com.sirmamay.kernethalas.model.CharacterState
 import com.sirmamay.kernethalas.model.DungeonMapState
 import com.sirmamay.kernethalas.model.MapCell
+import com.sirmamay.kernethalas.model.MasteriesCatalog
+import com.sirmamay.kernethalas.model.MasteryAbility
+import com.sirmamay.kernethalas.model.MasteryEntry
 import com.sirmamay.kernethalas.model.ReferenceDatabase
 import com.sirmamay.kernethalas.model.TileType
 import com.sirmamay.kernethalas.model.UsageDie
@@ -15,6 +19,8 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
+import kotlinx.serialization.json.Json
+import kotlin.random.Random
 
 class KerNethalasViewModel(application: Application) : AndroidViewModel(application) {
     private val storage = CharacterStorage(application)
@@ -101,6 +107,185 @@ class KerNethalasViewModel(application: Application) : AndroidViewModel(applicat
 
     fun adjustAether(delta: Int) = updateAndSave {
         it.copy(aether = (it.aether + delta).coerceIn(0, it.effectiveMaxAether))
+    }
+
+    fun applyLevelUpBenefit(benefitKey: String, selectedSkillName: String? = null) = updateAndSave { current ->
+        if (current.xp < 1000) return@updateAndSave current
+        val nextXp = current.xp - 1000
+        val nextPoints = current.abilityPoints + 1
+
+        val updated = when (benefitKey) {
+            "health_d4" -> {
+                val inc = Random.nextInt(1, 5)
+                current.copy(maxHealth = current.maxHealth + inc, health = current.health + inc)
+            }
+            "toughness_d6" -> {
+                val inc = Random.nextInt(1, 7)
+                current.copy(maxToughness = current.maxToughness + inc, toughness = current.toughness + inc)
+            }
+            "sanity_d4" -> {
+                val inc = Random.nextInt(1, 5)
+                current.copy(maxSanity = current.maxSanity + inc, sanity = current.sanity + inc)
+            }
+            "aether_d6" -> {
+                val inc = Random.nextInt(1, 7)
+                current.copy(maxAether = current.maxAether + inc, aether = current.aether + inc)
+            }
+            "exhaustion_res" -> {
+                current.copy(exhaustionResistance = current.exhaustionResistance + 1)
+            }
+            "magic_res_10" -> {
+                current.copy(magicResistance = current.magicResistance + 10)
+            }
+            "skill_plus_5" -> {
+                val target = selectedSkillName?.trim().orEmpty()
+                if (target.isBlank()) current
+                else current.copy(
+                    skills = current.skills.map { sk ->
+                        if (sk.name.equals(target, ignoreCase = true)) {
+                            sk.copy(value = (sk.value + 5).coerceAtMost(80))
+                        } else sk
+                    }
+                )
+            }
+            else -> current
+        }
+
+        updated.copy(xp = nextXp, abilityPoints = nextPoints)
+    }
+
+    fun rollSkillImprovement(skillName: String): String {
+        var resultMessage = ""
+        updateAndSave { current ->
+            val target = current.skills.firstOrNull { it.name.equals(skillName, ignoreCase = true) }
+                ?: return@updateAndSave current
+            if (target.value >= 80) {
+                resultMessage = "${target.name} ya está en el máximo de 80."
+                return@updateAndSave current.copy(
+                    skills = current.skills.map {
+                        if (it.name == target.name) it.copy(markedForImprovement = false) else it
+                    }
+                )
+            }
+            val roll = Random.nextInt(1, 101)
+            val gain = if (roll > target.value) {
+                Random.nextInt(1, 5)
+            } else {
+                1
+            }
+            val nextScore = (target.value + gain).coerceAtMost(80)
+            val outcome = if (roll > target.value) "Éxito (> ${target.value}): +$gain" else "Por debajo (<= ${target.value}): +$gain"
+            resultMessage = "${target.name}: D100=$roll · $outcome → $nextScore"
+            current.copy(
+                skills = current.skills.map {
+                    if (it.name == target.name) it.copy(value = nextScore, markedForImprovement = false) else it
+                }
+            )
+        }
+        return resultMessage
+    }
+
+    fun togglePerk(perkName: String) = updateAndSave { current ->
+        val nextPerks = if (perkName in current.perks) current.perks - perkName else current.perks + perkName
+        current.copy(perks = nextPerks)
+    }
+
+    val masteriesCatalog: List<MasteryEntry> by lazy {
+        try {
+            val raw = getApplication<Application>().assets
+                .open("masteries.json")
+                .bufferedReader()
+                .use { it.readText() }
+            Json { ignoreUnknownKeys = true }
+                .decodeFromString<MasteriesCatalog>(raw)
+                .masteries
+        } catch (_: Exception) {
+            emptyList()
+        }
+    }
+
+    fun assignMastery(entry: MasteryEntry) = updateAndSave { current ->
+        if (current.masteries.any { it.masteryId == entry.id }) return@updateAndSave current
+        val next = current.masteries + CharacterMasteryState(
+            masteryId = entry.id,
+            masteryName = entry.name,
+            unlockedRanks = listOf(1),
+            activeSustainedRanks = emptyList()
+        )
+        current.copy(masteries = next)
+    }
+
+    fun removeMastery(masteryId: String) = updateAndSave { current ->
+        val removed = current.masteries.firstOrNull { it.masteryId == masteryId } ?: return@updateAndSave current
+        val freedSustained = removed.activeSustainedRanks.sumOf { rank ->
+            masteriesCatalog.firstOrNull { it.id == masteryId }
+                ?.abilities?.firstOrNull { it.rank == rank && it.sustained }
+                ?.aetherCost ?: 0
+        }
+        val nextSustained = (current.sustainedAether - freedSustained).coerceAtLeast(0)
+        val nextAether = current.aether.coerceAtMost((current.maxAether - nextSustained).coerceAtLeast(0))
+        current.copy(
+            masteries = current.masteries.filterNot { it.masteryId == masteryId },
+            sustainedAether = nextSustained,
+            aether = nextAether
+        )
+    }
+
+    fun toggleAbilityUnlocked(masteryId: String, rank: Int) = updateAndSave { current ->
+        val updated = current.masteries.map { m ->
+            if (m.masteryId != masteryId) m
+            else {
+                val exists = rank in m.unlockedRanks
+                val nextRanks = if (exists) {
+                    if (m.unlockedRanks.size == 1) m.unlockedRanks else m.unlockedRanks - rank
+                } else {
+                    (m.unlockedRanks + rank).sorted()
+                }
+                m.copy(
+                    unlockedRanks = nextRanks,
+                    activeSustainedRanks = if (exists) m.activeSustainedRanks - rank else m.activeSustainedRanks
+                )
+            }
+        }
+        current.copy(masteries = updated)
+    }
+
+    fun useOrToggleAbility(masteryId: String, ability: MasteryAbility) = updateAndSave { current ->
+        val mState = current.masteries.firstOrNull { it.masteryId == masteryId } ?: return@updateAndSave current
+        val cost = ability.aetherCost.coerceAtLeast(0)
+
+        if (ability.sustained) {
+            val isActive = ability.rank in mState.activeSustainedRanks
+            return@updateAndSave if (isActive) {
+                val nextSustained = (current.sustainedAether - cost).coerceAtLeast(0)
+                val nextMaxPool = (current.maxAether - nextSustained).coerceAtLeast(0)
+                val nextMasteries = current.masteries.map {
+                    if (it.masteryId == masteryId) it.copy(activeSustainedRanks = it.activeSustainedRanks - ability.rank) else it
+                }
+                current.copy(
+                    masteries = nextMasteries,
+                    sustainedAether = nextSustained,
+                    aether = current.aether.coerceAtMost(nextMaxPool)
+                )
+            } else {
+                val availablePool = (current.maxAether - current.sustainedAether).coerceAtLeast(0)
+                if (cost > availablePool) return@updateAndSave current
+                val nextSustained = current.sustainedAether + cost
+                val nextMaxPool = (current.maxAether - nextSustained).coerceAtLeast(0)
+                val nextMasteries = current.masteries.map {
+                    if (it.masteryId == masteryId) it.copy(activeSustainedRanks = (it.activeSustainedRanks + ability.rank).distinct()) else it
+                }
+                current.copy(
+                    masteries = nextMasteries,
+                    sustainedAether = nextSustained,
+                    aether = current.aether.coerceAtMost(nextMaxPool)
+                )
+            }
+        } else {
+            if (cost <= 0) return@updateAndSave current
+            val nextAether = (current.aether - cost).coerceAtLeast(0)
+            current.copy(aether = nextAether)
+        }
     }
 
     fun adjustSustainedAether(delta: Int) = updateAndSave {

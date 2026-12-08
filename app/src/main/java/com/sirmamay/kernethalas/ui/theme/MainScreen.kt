@@ -29,7 +29,7 @@ import com.sirmamay.kernethalas.model.CampPlan
 import com.sirmamay.kernethalas.model.CharacterState
 import com.sirmamay.kernethalas.ui.theme.*
 
-private enum class SectionTab { STATUS, COMBAT, GEAR, MAP, TABLES, SKILLS, CAMP }
+private enum class SectionTab { STATUS, COMBAT, GEAR, PROGRESSION, MASTERIES, MAP, TABLES, SKILLS, CAMP }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -122,10 +122,22 @@ fun MainScreen(viewModel: KerNethalasViewModel) {
                             label = { Text("Equipo", maxLines = 1, overflow = TextOverflow.Ellipsis) }
                         )
                         NavigationBarItem(
+                            selected = selectedTab == SectionTab.PROGRESSION,
+                            onClick = { selectedTab = SectionTab.PROGRESSION },
+                            icon = { Icon(Icons.Default.TrendingUp, null) },
+                            label = { Text("Level Up", maxLines = 1, overflow = TextOverflow.Ellipsis) }
+                        )
+                        NavigationBarItem(
                             selected = selectedTab == SectionTab.MAP,
                             onClick = { selectedTab = SectionTab.MAP },
                             icon = { Icon(Icons.Default.Map, null) },
                             label = { Text(stringResource(R.string.tab_map), maxLines = 1, overflow = TextOverflow.Ellipsis) }
+                        )
+                        NavigationBarItem(
+                            selected = selectedTab == SectionTab.MASTERIES,
+                            onClick = { selectedTab = SectionTab.MASTERIES },
+                            icon = { Icon(Icons.Default.AutoAwesome, null) },
+                            label = { Text("Masteries", maxLines = 1, overflow = TextOverflow.Ellipsis) }
                         )
                         NavigationBarItem(
                             selected = selectedTab == SectionTab.TABLES,
@@ -171,6 +183,8 @@ fun MainScreen(viewModel: KerNethalasViewModel) {
                         val rightTabs = listOf(
                             SectionTab.COMBAT,
                             SectionTab.GEAR,
+                            SectionTab.PROGRESSION,
+                            SectionTab.MASTERIES,
                             SectionTab.MAP,
                             SectionTab.TABLES,
                             SectionTab.SKILLS,
@@ -190,6 +204,16 @@ fun MainScreen(viewModel: KerNethalasViewModel) {
                                 selected = rightPaneTab == SectionTab.GEAR,
                                 onClick = { rightPaneTab = SectionTab.GEAR },
                                 text = { Text("Equipo", maxLines = 1) }
+                            )
+                            Tab(
+                                selected = rightPaneTab == SectionTab.PROGRESSION,
+                                onClick = { rightPaneTab = SectionTab.PROGRESSION },
+                                text = { Text("Level Up", maxLines = 1) }
+                            )
+                            Tab(
+                                selected = rightPaneTab == SectionTab.MASTERIES,
+                                onClick = { rightPaneTab = SectionTab.MASTERIES },
+                                text = { Text("Masteries", maxLines = 1) }
                             )
                             Tab(
                                 selected = rightPaneTab == SectionTab.MAP,
@@ -225,7 +249,9 @@ fun MainScreen(viewModel: KerNethalasViewModel) {
                                 vm = viewModel,
                                 onOpenPotionAging = openPotionsTable
                             )
+                            SectionTab.PROGRESSION -> ProgressionPane(state = state, vm = viewModel)
                             SectionTab.MAP -> DungeonMapPane(map = state.dungeonMap, vm = viewModel)
+                            SectionTab.MASTERIES -> MasteriesPane(state = state, vm = viewModel)
                             SectionTab.TABLES -> TablesPane(
                                 db = viewModel.referenceDb,
                                 selectedTableId = selectedTableId,
@@ -263,7 +289,9 @@ fun MainScreen(viewModel: KerNethalasViewModel) {
                             vm = viewModel,
                             onOpenPotionAging = openPotionsTable
                         )
+                        SectionTab.PROGRESSION -> ProgressionPane(state = state, vm = viewModel)
                         SectionTab.MAP -> DungeonMapPane(map = state.dungeonMap, vm = viewModel)
+                        SectionTab.MASTERIES -> MasteriesPane(state = state, vm = viewModel)
                         SectionTab.TABLES -> TablesPane(
                             db = viewModel.referenceDb,
                             selectedTableId = selectedTableId,

@@ -1,0 +1,864 @@
+{
+  "masteries": [
+    {
+      "id": "abyssal_reaver",
+      "name": "Abyssal Reaver",
+      "summary": "Abyssal Reaver You are a fearsome warrior who taps into the dark powers of the abyss, channeling demonic energy into your melee attacks to strike fear into the hearts of your foes. You gain 1 Temporary Toughness for each encounter you defeat. This Temporary Toughness remains until spent or until you take a rest, and can go above your usual maximum.",
+      "pageRef": "PDF p. 20-21",
+      "abilities": [
+        {
+          "rank": 1,
+          "name": "I=N5?=67 F76O5",
+          "aetherCost": 4,
+          "sustained": false,
+          "description": "1 Standard Action. Cost: 4 Aether Your Eist bursts into green-red Elames, as you send a burst of Eire to your target, dealing D6+D4 Infernal damage."
+        },
+        {
+          "rank": 2,
+          "name": "H577@>9 W56I:=",
+          "aetherCost": 5,
+          "sustained": true,
+          "description": "1 Standard Action. Cost: 5 Aether (sustained) Flames from the pits of hell cover your weapon, increasing its damage by D6 Infernal damage."
+        },
+        {
+          "rank": 3,
+          "name": "D5O:=@B P6B8",
+          "aetherCost": 0,
+          "sustained": false,
+          "description": "Passive You’ve made a pact with a demon, reducing your maximum Sanity by 3 but becoming immune to Fear and Poison."
+        },
+        {
+          "rank": 4,
+          "name": "D5O:= S9?:;H",
+          "aetherCost": 5,
+          "sustained": false,
+          "description": "1 Standard Action. Cost: 5 Aether You are covered in Elames, making it impossible for your opponents to attack you without suffering dire consequences. When an opponent damages you after attacking, they suffer D4 Infernal damage."
+        },
+        {
+          "rank": 5,
+          "name": "S:;7 H6?M5>8",
+          "aetherCost": 10,
+          "sustained": false,
+          "description": "1 Standard Action. Cost: 10 Aether You consume the souls of your enemies, dealing 2D6 Infernal damage to all opponents in the room and recovering 1 Sanity for each opponent damaged in this way. D6 WHERE DID YOU TRAIN? The Infernal Bloodline: Those born with the Infernal Bloodline possess a natural affinity for demonic energies. They learn to harness the power of the infernal realms, channeling demonic energy to empower their own attacks and abilities. Through intense training and self-discipline, individuals with this bloodline can tap into the raw, chaotic power of demons, infusing their attacks with dark Elames, shadowy tendrils, and other demonic manifestations. The Order of the Abyssal Pact: The Order of the Abyssal Pact is a secretive organization that seeks to harness and control demonic energies. Members of the order study ancient grimoires, learning to make pacts with demonic entities. They willingly embrace the dark powers bestowed upon them, using demonic energies to enhance their own combat skills and magical abilities. The Hellforge: The Hellforge is a renowned training ground for those who seek to tap into demonic energies. Simply reaching this cursed location is a feat unto itself, and survival is never guaranteed. Undergoing this perilous journey causes the individual to forge a connection with the infernal realm. Once there, they learn to draw upon demonic energies, channeling them into their attacks and abilities, transforming themselves into vessels of dark power. The Soulbrand: The Soulbrand are practitioners who delve into the forbidden arts of summoning and binding demons. Through their rigorous training, they learn to forge a connection with demonic entities, channeling their energies into their own attacks and abilities. These conjurers can manifest ethereal blades, imbue their strikes with demonic Elames, and call upon infernal forces to augment their powers. The Black Gate: The Black Gate is the only known point of access from the physical world into one of the demonic realms. Since most mortals would immediately die if attempting to cross it, aspiring Abyssal Reavers train outside, letting the demonic energies permeate their whole beings while they train and develop new demon-infused techniques and spells. The Demonsong Cult: The Demonsong Cult is a clandestine cult that worships and embraces the powers of the demonic realms. Its members undergo dark rituals and intense training, willingly becoming vessels for demonic energies. Through their connection with demons, they gain heightened strength, speed, and arcane abilities. The Demonsong Cultists blend their own martial skills with the unholy might of demons, using their dark empowerment to unleash devastating attacks and terrifying displays of demonic power."
+        }
+      ]
+    },
+    {
+      "id": "arcanist",
+      "name": "Arcanist",
+      "summary": "You have studied everything there is to know about the aetheric realm and how it manifests in the physical world, granting you superb knowledge and control over the arcane. Each time a creature receives Arcane damage as a result of your Abilities, increase your Arcane damage by +1 against that same creature.",
+      "pageRef": "PDF p. 22-23",
+      "abilities": [
+        {
+          "rank": 1,
+          "name": "A?B6=5 M@>>@75>",
+          "aetherCost": 4,
+          "sustained": false,
+          "description": "1 Standard Action. Cost: 4 Aether A shower of magic darts shoot from your Eingertips, homing into your targets. Up to ⅃/2 enemies receive D4 Arcane damage."
+        },
+        {
+          "rank": 2,
+          "name": "A?B6=5 S9@57H",
+          "aetherCost": 4,
+          "sustained": false,
+          "description": "1 Standard Action. Cost: 4 Aether You create a shell of pure solid Aether around a chosen body part, granting you 1 Armor on that body location."
+        },
+        {
+          "rank": 3,
+          "name": "C?5685 L@<98",
+          "aetherCost": 5,
+          "sustained": true,
+          "description": "1 Standard Action. Cost: 5 Aether (sustained) A ball of pure light Eloats around you. You no longer need a lightsource."
+        },
+        {
+          "rank": 4,
+          "name": "S;OO:= A?B6=5 C:OI6=@:=",
+          "aetherCost": 10,
+          "sustained": false,
+          "description": "2 Standard Actions. Cost: 10 Aether You create a being of pure Aether to serve you. The Arcane Companion will last until destroyed. Arcane Companion Health: 30 Magic Resistance: 40 Combat Skill 60 Damage: D10 Arcane damage Restored by Arcane damage, Immune to all non-magical damage."
+        },
+        {
+          "rank": 5,
+          "name": "A?B6=5 B:78",
+          "aetherCost": 6,
+          "sustained": false,
+          "description": "1 Standard Action. Cost: 6 Aether You cast a ray of aetheric energy at your target, dealing 2D10 Arcane damage. D6 WHERE DID YOU TRAIN? Archmage Alaris: Archmage Alaris is a renowned sorcerer who has spent a lifetime delving into the mysteries of arcane magic. As a master of the arcane arts, he accepts only the most dedicated and talented students into his tutelage. Under his guidance, aspiring mages study ancient tomes, learn intricate spells, and unravel the secrets of arcane power. Through rigorous training, disciples develop their understanding and command of the arcane, unlocking the hidden depths of magic. The Arcane Enclave: The Arcane Enclave is a gathering place for those who seek to unravel the secrets of arcane magic. Within its hallowed halls, mages from various backgrounds converge to share knowledge and refine their craft. Here, students delve into the study of magical theory, practice complex rituals, and experiment with new spellcasting techniques. The Enclave serves as a hub for arcane research, fostering an environment of discovery and innovation. The College of Arcane Lore: Situated in Veldonia’s High district, the College of Arcane Lore is a prestigious institution dedicated to the study and mastery of arcane magic. Students in this esteemed college immerse themselves in the study of ancient texts, honing their spellcasting abilities, and unraveling the mysteries of arcane arts. Under the guidance of experienced professors, mages-in-training explore various schools of magic, from elemental manipulation to divination, seeking to harness the arcane forces that shape the world. The Coven of Secrets: A secretive society of arcane practitioners, the Coven of Secrets operates from hidden sanctuaries scattered throughout the Alderworth Kingdom. Its members, skilled in the arcane arts, study forbidden knowledge and tap into arcane energies beyond the grasp of ordinary mages. Initiates undergo rigorous tests and trials, delving into esoteric texts, mastering complex rituals, and unlocking the hidden potential of their own magical abilities. The Tower of Astral Veils: The Tower of Astral Veils is a revered sanctuary where arcane scholars and practitioners immerse themselves in the study of ancient arcane secrets. Students traverse aetheric realms, harness astral energies, and explore the depths of cosmic knowledge. The tower's library houses a vast collection of arcane texts, grimoires, and artifacts, providing a rich resource for mages seeking to push the boundaries of their magical prowess. The Order of Aether: A mystical order dedicated to the pursuit of arcane enlightenment, the Order of Aether trains mages who seek to tap into the deepest wells of arcane power. Members of this revered order study ancient rituals, master complex spellcasting techniques, and strive to forge a connection with the primordial forces that shape reality. Under the guidance of seasoned masters, they delve into forgotten arcane knowledge, unraveling the secrets of the universe and harnessing the raw power of magic."
+        }
+      ]
+    },
+    {
+      "id": "brawler",
+      "name": "Brawler",
+      "summary": "You revel in face to face combat, just your fists and your bravado against everyone. Countless hours training have turned your body into the ultimate weapon, and not even the horrors of Ker Nethalas can withstand your might. Increase the damage dealt while unarmed to D6, and by +D4 when using Eist weapons.",
+      "pageRef": "PDF p. 24-25",
+      "abilities": [
+        {
+          "rank": 1,
+          "name": "F5@=8",
+          "aetherCost": 0,
+          "sustained": false,
+          "description": "1 Reaction. Requires a Dodge check After being attacked you feint a block, leveraging your position. If your Dodge check is successful. Your next attack receives +20, instead of the standard +10."
+        },
+        {
+          "rank": 2,
+          "name": "UII5?B;8",
+          "aetherCost": 0,
+          "sustained": false,
+          "description": "1 Standard Action. Requires a melee attack check You launch a brutal uppercut against your opponent, dealing 2D10 Bludgeoning damage. Your next defensive check receives -20."
+        },
+        {
+          "rank": 3,
+          "name": "OM5?T957O",
+          "aetherCost": 0,
+          "sustained": false,
+          "description": "1 Standard Action. Requires a melee attack check You launch a savage strike at your opponent, overwhelming their defenses. Your opponent cannot defend from this attack in any way. This Ability can only be used once per combat."
+        },
+        {
+          "rank": 4,
+          "name": "K@H=5A S9:8",
+          "aetherCost": 0,
+          "sustained": false,
+          "description": "1 Standard Action. Requires a melee attack check You launch a calculated punch against one of the target’s vital areas. The target is Stunned for 2 rounds."
+        },
+        {
+          "rank": 5,
+          "name": "P5?N5B8 B7:BU@=< S86=B5",
+          "aetherCost": 0,
+          "sustained": false,
+          "description": "Passive Your Reaction penalty is reduced to -15 per each consecutive one after the Eirst one, instead of the usual -30. D6 WHERE DID YOU TRAIN? Master Remos, the Steel Fist: Master Remos is a legendary martial arts instructor known for his mastery of unarmed combat. Students who seek to excel in hand-to-hand combat train under his expert guidance. Through intense training regimens and disciplined techniques, Master Remos instills in his disciples the power and precision of the Steel Fist style, enabling them to deliver devastating strikes and grapple with exceptional skill. The Whispering Pines Academy: The Whispering Pines Academy is a sanctuary where martial artists dedicate themselves to the mastery of unarmed combat. Within the tranquil setting, students train under the guidance of experienced masters from diverse backgrounds. They learn a wide range of martial arts techniques and principles, developing agility, balance, and the ability to adapt their Eighting style to any situation. Mara, the Resolute Guardian: Mara is a renowned martial arts master who has dedicated her life to the pursuit of excellence in unarmed combat. Students Elock to her training center to learn the Resolute Guardian style, which focuses on precise strikes and efficient defensive maneuvers. Mara’s teachings emphasize discipline, mental fortitude, and the integration of mind, body, and spirit in combat. The Temple of Serene Harmony: Nestled in a tranquil valley in the Havencrest Peninsula, the Temple of Serene Harmony is a revered institution where warriors train in the art of unarmed combat. Students undergo rigorous physical conditioning, practicing a variety of martial arts techniques and forms. The temple's experienced masters guide disciples in cultivating inner peace, mastering self- control, and harnessing their energy to deliver powerful strikes and Elawless defensive maneuvers. The Order of the Silent Wind: The Order of the Silent Wind is a secret society of martial artists dedicated to the pursuit of unarmed combat mastery. Students who join the order undergo intense physical training and mental discipline, honing their skills in striking, grappling, and evasion techniques. Guided by skilled mentors, members of the order develop the ability to move silently, strike swiftly, and neutralize opponents with efficient and precise techniques. The Zenatu Clan: The Zenatu Clan is a close-knit community of warriors who specialize in unarmed combat. Training within the clan emphasizes physical strength, agility, and mastering a unique style that combines powerful strikes with evasive footwork and Eluid movements. Each member of the clan is assigned a personal mentor, an experienced warrior who imparts their knowledge and expertise, ensuring the traditions and techniques of the Mountain Peak style are passed down through generations."
+        }
+      ]
+    },
+    {
+      "id": "bulwark",
+      "name": "Bulwark",
+      "summary": "You march into combat as a walking fortress, impervious to your enemies’ futile attempts at bringing you down. Ignore all penalties from wearing any sort of armor.",
+      "pageRef": "PDF p. 26-27",
+      "abilities": [
+        {
+          "rank": 1,
+          "name": "B?6B5",
+          "aetherCost": 1,
+          "sustained": false,
+          "description": "1 Reaction. Cost: 1 Aether You see the enemy strike coming, and you’re ready for it. Reduce any incoming damage by D6."
+        },
+        {
+          "rank": 2,
+          "name": "S9@57H B6>9",
+          "aetherCost": 0,
+          "sustained": false,
+          "description": "1 Standard Action. Requires a melee attack check and an equipped shield You slam your opponent with your shield, Dazing them for D4 rounds."
+        },
+        {
+          "rank": 3,
+          "name": "ST:?H P B:6?H",
+          "aetherCost": 0,
+          "sustained": false,
+          "description": "1 Standard Action. Requires a melee attack check You overwhelm your opponent, Eirst with your weapon and then your shield. If your weapon strike hits, you can immediately make a free attack that deals D4 damage."
+        },
+        {
+          "rank": 4,
+          "name": "B68875 F:?O",
+          "aetherCost": 0,
+          "sustained": false,
+          "description": "Passive Increase your Toughness by ⅃ permanently. Each time your level is increased you must increase your Toughness accordingly."
+        },
+        {
+          "rank": 5,
+          "name": "B6>8@:=",
+          "aetherCost": 0,
+          "sustained": false,
+          "description": "Passive You are Immune to Bludgeoning damage. D6 WHERE DID YOU TRAIN? The Ironheart Guild: Located in the heart of Veldonia, the Ironheart Guild is a renowned organization of master armorers and warriors. They offer comprehensive training in heavy armor and defensive abilities, focusing on techniques such as shield-bashing, parrying, and advanced weapon techniques suited for heavily armored Eighters. The Eshakon Bastion: A massive fortress perched atop a craggy mountain, the Eshakon Bastion serves as a training ground for knights and defenders. Its ancient walls echo with the clashing of steel as seasoned warriors teach aspiring Eighters the art of heavy armor combat. Trainees learn to maneuver in cumbersome armor, endure punishing blows, and develop impeccable defensive skills. The Temple of the Shielded Path: Hidden deep within the dense forest of Honopeia, the Temple of the Shielded Path is a secluded sanctuary dedicated to the preservation of ancient martial traditions. Here, monks and sages instruct students in the use of heavy armor, emphasizing a harmonious blend of physical and spiritual strength. Techniques include meditation, balance training, and the development of impeccable reflexes. The Blacksteel Citadel: Located in the volcanic regions of northern Breccia, the Blacksteel Citadel is a stronghold carved out of obsidian rock. This ancient order of warriors focuses on the art of forging and enchanting heavy armor, as well as imparting the skills necessary to wield it effectively. Trainees undergo grueling physical conditioning, learn the secrets of metallurgy, and study defensive tactics tailored for heavy armor users. The Valley of the Stalwart: A remote valley nestled between towering mountain ranges, this hidden locale serves as a refuge for warriors seeking to master the art of heavy armor. Inhabitants of the valley train in an environment rich with natural obstacles, perfect for honing defensive skills. Trainees learn to withstand harsh weather conditions, navigate treacherous terrains, and engage in combat against formidable adversaries. The Order of the Bronze Shields: Founded centuries ago by Thelia the Wall, this knightly order is renowned for its unwavering dedication to protecting the realm. Housed within a grand fortress, the Order of the Bronze Shields specializes in teaching defensive strategies and techniques tailored specifically for heavy armor users. Trainees undergo rigorous physical training, engage in mock battles, and learn to coordinate with fellow knights for effective defensive formations."
+        }
+      ]
+    },
+    {
+      "id": "duskblade",
+      "name": "Duskblade",
+      "summary": "You are a master of the art of assassination, coming swiftly and unexpectedly and executing your opponents with superb finesse and terrifying precision. +2D4 Psychic damage to targets unaware of you.",
+      "pageRef": "PDF p. 28-29",
+      "abilities": [
+        {
+          "rank": 1,
+          "name": "P:@>:=5H B76H5",
+          "aetherCost": 3,
+          "sustained": false,
+          "description": "1 Standard Action. Cost: 3 Aether You summon a blade of pure venom and throw it at your opponent. Target becomes Poisoned (1)."
+        },
+        {
+          "rank": 2,
+          "name": "W56U5=",
+          "aetherCost": 5,
+          "sustained": false,
+          "description": "1 Standard Action. Cost: 5 Aether You push your will into the target’s mind, enfeebling them. Reduce the target’s combat skill by -20 when defending for D4+1 rounds."
+        },
+        {
+          "rank": 3,
+          "name": "S6I",
+          "aetherCost": 0,
+          "sustained": false,
+          "description": "1 Standard Action. Requires a melee attack check You strike your target with the blunt side of your weapon, Stunning them for D4 rounds."
+        },
+        {
+          "rank": 4,
+          "name": "R;8975>> S8?@U5",
+          "aetherCost": 0,
+          "sustained": false,
+          "description": "1 Standard Action. Requires a melee attack check You strike your opponent with cold precision, decided to end the Eight. Multiply by 2 all damage dealt by your attack. This Ability may only be used once per room."
+        },
+        {
+          "rank": 5,
+          "name": "I=M@>@E@7@8A",
+          "aetherCost": 6,
+          "sustained": false,
+          "description": "1 Standard Action. Cost: 6 Aether You disappear from sight completely, blending with the shadows. Enemies cannot target you directly. The effect disappears after you exit the current room, or you make an attack. Enemies receive -40 to their Combat Skill when attempting to defend from you while invisible. D6 WHERE DID YOU TRAIN? The Shadowsong Guild: Operating from Veldonia’s slums district, the Shadowsong Guild is a renowned organization that trains individuals in the arts of stealth, subterfuge, and assassination. Aspiring rogues, stalkers, and assassins undergo rigorous training in infiltration, lock-picking, trap detection, and silent takedowns. They learn to blend seamlessly with their surroundings, strike with precision, and vanish without a trace. The Whispering Blades Academy: Located in a secluded mountain retreat at Ashbright Peaks, the Whispering Blades Academy is a prestigious institution dedicated to training elite assassins and stealthy rogues. Students receive comprehensive instruction in a variety of skills, including silent movement, disguise, poison crafting, and the art of surprise attacks. Under the guidance of seasoned mentors, they learn to become shadows, lurking in darkness and striking their targets swiftly and efficiently. The Brotherhood of the Night's Veil: A clandestine order that operates in the depths of the Ravenscroft wilderness, the Brotherhood of the Night's Veil specializes in training rogue operatives skilled in espionage, sabotage, and assassination. Initiates undergo intense training in infiltration, disguise, information gathering, and combat techniques tailored for covert operations. The brotherhood's secretive network and extensive resources make them a formidable force in the realm of espionage and subterfuge. The School of Silent Shadows: The School of Silent Shadows is a secret training ground for rogues and stalkers who specialize in silent takedowns and swift, deadly strikes. Students learn the art of stealthy movement, camouflage, evasion, and the use of a wide range of specialized tools and gadgets. The school's serene environment and natural surroundings provide the perfect backdrop for honing their skills in patience, observation, and precision. The Black Fist: Operating from the dark underbelly of a Wyverngate, the Black Fist is an underground organization renowned for training expert rogues and assassins. Members undergo extensive training in acrobatics, agility, and unconventional combat techniques. They learn to exploit their surroundings, employing poisons, magic and any tool available to dispatch targets swiftly and silently, leaving behind only whispers of their presence. The Temple of the Shrouded Serpent: Hidden within a remote desert canyon in the western Shimmerlands, the Temple of the Shrouded Serpent is a secretive sanctuary where rogue disciples learn the art of deception, subterfuge, and lethal strikes. Under the guidance of enigmatic masters, students acquire skills in disguise, misdirection, lock manipulation, and the use of concealed weapons. The temple's trials and tests push rogues to their limits, fostering the development of their innate cunning and stealth."
+        }
+      ]
+    },
+    {
+      "id": "emissary",
+      "name": "Emissary",
+      "summary": "You are the voice of your deity on the mortal plane, and as such you have the authority to deliver punishment against their enemies and blessings to their children. You gain a new Camp activity: Pray. Heal D4 Sanity. You gain 1 Exhaustion.",
+      "pageRef": "PDF p. 30-31",
+      "abilities": [
+        {
+          "rank": 1,
+          "name": "H567 W:;=H>",
+          "aetherCost": 4,
+          "sustained": false,
+          "description": "1 Standard Action. Cost: 4 Aether, +1 Exhaustion. You channel your deity’s power through your body, restoring it and healing D4 Wounds."
+        },
+        {
+          "rank": 2,
+          "name": "U=E?56U6E75 F6@89",
+          "aetherCost": 4,
+          "sustained": false,
+          "description": "Free Action. Cost: 4 Aether Your certainty on your path allows you to perform combat feats that a normal mortal wouldn’t be able to. Increase your next attack roll by 40."
+        },
+        {
+          "rank": 3,
+          "name": "R5O:M5 C:=H@8@:=",
+          "aetherCost": 4,
+          "sustained": false,
+          "description": "1 Standard Action. Cost: 4 Aether Your deity’s authority restores your body to its original form, removing 1 condition of your choosing."
+        },
+        {
+          "rank": 4,
+          "name": "D@M@=5 J;>8@B5",
+          "aetherCost": 3,
+          "sustained": false,
+          "description": "Free Action. Cost: 3 Aether Your deity has deemed your opponent unworthy, negating their armor for 1 round."
+        },
+        {
+          "rank": 5,
+          "name": "H:7A F76O5>",
+          "aetherCost": 10,
+          "sustained": false,
+          "description": "1 Standard Action. Cost: 10 Aether A bolt of divine Elames strikes your target, dealing 3D10 Holy damage. D6 WHERE DID YOU TRAIN? The Sanctum of Justicar's Grace: The Sanctum of Justicar's Grace is a revered place of training for those aspiring to become priests of Ekoineme, the god of Justice. Here, students immerse themselves in the study of Ekoineme's teachings, honing their understanding of moral principles and the pursuit of fairness. Under the guidance of wise mentors, they learn the art of conflict resolution, advocate for justice, and uphold the divine tenets of Ekoineme. The Flameforge Temple: Located amidst volcanic mountains, the Flameforge Temple serves as a sacred training ground for those seeking to become priests of Sonlios, the God of Fire. Within the temple's Eiery chambers, students study the sacred texts of Sonlios, learning to channel the transformative power of Eire. They undergo rituals of purification, mastering the art of Eire-based ceremonies, and cultivating a deep connection with the divine essence of Sonlios. The Halls of Resolve: Nestled within a sprawling fortress, the Halls of Resolve is a revered institution where individuals train to become priests of Auna, the Goddess of Duty. Here, students dedicate themselves to the study of duty, responsibility, and unwavering commitment. Under the watchful guidance of experienced mentors, they learn to fulfill their obligations with honor, develop a strong sense of discipline, and embrace their divine duty as emissaries of Auna. Temple of Victory: Situated on the grounds once belonging to an ancient battlefield, the Temple of Victory is a renowned training ground for those seeking to become priests of Vuntune, the Goddess of Victory. Within the temple’s storied halls, students immerse themselves in the art of strategic planning, leadership, and the pursuit of triumph. They study Vuntune's teachings on tactics, analyze historic battles, and learn to inspire others towards glorious victories in the name of the goddess. The Shrine of Retribution: Hidden within a solemn temple, the Shrine of Retribution is a sacred place where individuals train to become priests of Hythos, the God of Vengeance. Here, students delve into the mysteries of divine retribution, studying the intricacies of justice and the balance between vengeance and mercy. Under the tutelage of experienced avengers, they learn the art of tracking down wrongdoers, interpreting omens, and invoking the power of Hythos to mete out righteous punishment. The Shadow's Embrace Cloister: Located in a secluded forest shrouded in perpetual darkness, the Shadow's Embrace Cloister is a mystical sanctuary where individuals train to become priests of Kevona, the Goddess of the Night. Within the cloister's hallowed halls, students delve into the depths of the night, embracing its mysteries and studying the balance between light and darkness. They learn to navigate the shadows, commune with nocturnal creatures, and unlock the secrets of Kevona's divine realm."
+        }
+      ]
+    },
+    {
+      "id": "flamecaster",
+      "name": "Flamecaster",
+      "summary": "You are a master of incendiary arts, harnessing the blazing forces of flame to scorch enemies, leaving a trail of smoldering destruction in your wake. You are Immune to Fire damage.",
+      "pageRef": "PDF p. 32-33",
+      "abilities": [
+        {
+          "rank": 1,
+          "name": "F@?5 B:78",
+          "aetherCost": 4,
+          "sustained": false,
+          "description": "1 Standard Action. Cost: 4 Aether You Eire a burst of Elames from your hand at your opponent, dealing D8 Fire damage."
+        },
+        {
+          "rank": 2,
+          "name": "F76O5 SI?6A",
+          "aetherCost": 4,
+          "sustained": false,
+          "description": "1 Standard Action. Cost: 4 Aether A cone of Elames shoots from the palm of your hand, spraying all enemies in front of you. Up to ⅃/2 enemies receive D6 Fire damage."
+        },
+        {
+          "rank": 3,
+          "name": "F@?5 C6<5",
+          "aetherCost": 6,
+          "sustained": false,
+          "description": "1 Standard Action. Cost: 6 Aether Flames rise from the ground, surrounding and trapping one of your opponents. The target becomes Entangled, but can attempt a Magic Resistance check every round to break free. Every failed attempt causes them to suffer 1 Fire damage (no roll on the Damage Dealt table) that cannot be avoided in any way."
+        },
+        {
+          "rank": 4,
+          "name": "S;OO:= F@?5 E75O5=867",
+          "aetherCost": 10,
+          "sustained": false,
+          "description": "2 Standard Actions. Cost: 10 Aether You summon an elemental from the plane of Eire to serve you. The Fire Elemental will last until destroyed. Fire Elemental Health: 20 Magic Resistance: 40 Endurance: 40 Combat Skill: 60 Damage: 2D6 Fire damage Restored by Fire damage, Vulnerable to Water damage."
+        },
+        {
+          "rank": 5,
+          "name": "F@?5E677",
+          "aetherCost": 10,
+          "sustained": false,
+          "description": "1 Standard Action. Cost: 10 Aether A ball of Elames appears above your head, crashing into your enemies. All opponents in the room receive 2D6 Fire damage and are now Burning. D6 WHERE DID YOU TRAIN? Flamecaster Juute: Pyromancer Juute is a renowned master of Eire magic, revered for their ability to command and control the destructive power of Elames. Students who aspire to become Eire mages seek apprenticeship under Juute, learning to manipulate and shape Eire with precision. Under their tutelage, disciples study the intricacies of Eire spells, practice Eire manipulation techniques, and understand the elemental nature of Elames. The Ember Sanctum: Tucked away in a secluded volcanic region too inhospitable for life, the Ember Sanctum is a sacred place where Eire mages gather to refine their skills in Elamecasting. Within the sanctum's scorching halls, students are exposed to intense Eire rituals, honing their control over Elames and mastering the art of Eire- based spellcasting. The Flamebrand Guild: The Flamebrand Guild is an esteemed organization that trains individuals in the art of Eire magic. From adept spellcasters to ambitious Elamecasters, members of the guild receive comprehensive training in controlling and wielding Elames. They learn to conjure Eireballs, create walls of Eire, and unleash devastating infernos. The guild provides a platform for collaboration and knowledge-sharing among Eire mages, fostering growth and innovation in Eire-based spellcasting. The Seventh Circle: Situated amidst the desolate Azari desert, the Seventh Circle is a renowned institution dedicated to the study and mastery of Eire magic. Students learn to conjure and manipulate Eire through focused concentration and visualization. Through practical exercises, they develop proficiency in Eire-based spells, uncover ancient Eire rituals, and understand the essence of heat and combustion. The Order of the Blazing Phoenix: The Order of the Blazing Phoenix is a sacred order that embraces the power of Eire as a force of transformation and purification; as such,they work closely with the cult of Sonlios, God of Fire. Initiated Eire mages undergo rigorous training, attuning themselves to the elemental energies of Eire and harnessing its might. They study ancient Eire magic techniques, learning to summon Eirestorms, breathe streams of Eire, and manipulate Elames to their will. The order emphasizes discipline, control, and the responsible use of Eire magic. The Burning Citadel: The Burning Citadel serves as a training ground for Eire mages seeking to master the art of Elamecasting. Students endure the intense heat and volatile environment of the citadel as they immerse themselves in the study of Eire magic. Guided by experienced Eire mages, they learn to conjure Elames, shape them into devastating projectiles, and forge a deep connection with the element of Eire. The Burning Citadel stands as a testament to the relentless pursuit of Eire magic's raw power."
+        }
+      ]
+    },
+    {
+      "id": "frostweaver",
+      "name": "Frostweaver",
+      "summary": "Your mastery over ice, cold, and all that is frozen grants you a power that few can hope to match. You are a living blizzard, an ice storm that falls upon your enemies with the chill of death. You are Immune to Cold damage.",
+      "pageRef": "PDF p. 34-35",
+      "abilities": [
+        {
+          "rank": 1,
+          "name": "F?:>8 B:78",
+          "aetherCost": 4,
+          "sustained": false,
+          "description": "1 Standard Action. Cost: 4 Aether A shard of ice emerges from your hands and strikes your opponent in a cascade of ice, dealing D8+1 Cold damage."
+        },
+        {
+          "rank": 2,
+          "name": "IB5 S9@57H",
+          "aetherCost": 5,
+          "sustained": false,
+          "description": "Reaction. Cost: 5 Aether You summon a block of ice that covers your arm, shielding you from the incoming attack. +30 Parry against an incoming attack."
+        },
+        {
+          "rank": 3,
+          "name": "IB5 N:M6",
+          "aetherCost": 6,
+          "sustained": false,
+          "description": "1 Standard Action. Cost: 6 Aether A burst of ice emerges from you as the epicenter, blasting away all surrounding enemies. Up to ⅃/2 enemies receive D6+1 Cold damage."
+        },
+        {
+          "rank": 4,
+          "name": "S;OO:= F?:>8 E75O5=867",
+          "aetherCost": 10,
+          "sustained": false,
+          "description": "2 Standard Actions. Cost: 10 Aether You summon a creature of pure elemental ice to serve you. The Frost Elemental will last until destroyed. Frost Elemental Health: 15 Magic Resistance: 40 Endurance: 60 Combat Skill: 60 Damage: 2D6 Cold damage Restored by Cold damage, Vulnerable to Fire damage."
+        },
+        {
+          "rank": 5,
+          "name": "F?:>8 W56I:=",
+          "aetherCost": 5,
+          "sustained": true,
+          "description": "1 Standard Action. Cost: 5 Aether (sustained) You weave a weapon made of pure ice threads that reforms even after breaking, as long as you pay the sustained cost. The weapon can take any shape you want, and deals D6+1 Cold damage. D6 WHERE DID YOU TRAIN? Frostweaver Elara: Frostweaver Elara is a renowned master of frost magic, known for her ability to conjure and control the chilling powers of ice and frost. Students aspiring to become frost mages seek Elara's tutelage, learning to manipulate and shape frost with precision. Under her guidance, disciples study the intricacies of frost spells, practice ice manipulation techniques, and understand the elemental nature of cold. The Frostborne Citadel: Located in the frozen tundra north of the Alderworth Kingdom, the Frostborne Citadel serves as a bastion for those who seek to master the art of frost magic. Within its icy walls, students train under experienced frost mages, honing their control over cold and frost. They study the principles of frost-based spellcasting, delve into the secrets of manipulating ice, and learn to summon blizzards and create icy barriers. The Iceheart Sect: The Iceheart Sect is a prestigious organization dedicated to the study and mastery of frost magic. Students immerse themselves in the study of frost spells, learning to harness the power of freezing temperatures. Under the guidance of experienced mentors, they practice ice manipulation, create frozen projectiles, and understand the art of frost-based enchantments. The Frostfall Coven: The members of this secretive society of frost mages study ancient texts and delve into the mysteries of manipulating cold and ice. Initiates undergo rigorous training, developing their command over frost spells, learning to create frost shields, and summoning icy allies. The Nexus: The Nexus is a revered training ground for frostweavers who seek to channel the raw power of ice and cold. Within its frigid domain, students endure the biting chill as they study frost-based spellcasting, ice manipulation, and the creation of frozen constructs. Guided by seasoned mentors, they learn to command blizzards, freeze opponents in their tracks, and protect themselves with icy barriers. The Icetrap Monastery: Hidden amidst icy caverns, the Icetrap Monastery is a sanctuary where frost mages study and refine their skills in manipulating cold and frost. Students practice intricate frost spells, learning to shape and control ice with precision. They immerse themselves in meditation, seeking harmony with the frozen elements. The Icetrap Monastery offers a serene environment for frost mages to deepen their connection to the essence of frost and embrace the power of icy magic."
+        }
+      ]
+    },
+    {
+      "id": "gravecaller",
+      "name": "Gravecaller",
+      "summary": "Everything dies eventually, and your dominion over death means that, with time, everything will serve you. Spend a Standard Action to sacrifice one of your undead minions, recovering D4 Wounds or 1 Sanity.",
+      "pageRef": "PDF p. 36-37",
+      "abilities": [
+        {
+          "rank": 1,
+          "name": "R6@>5 SU5758:=",
+          "aetherCost": 5,
+          "sustained": false,
+          "description": "2 Standard Actions. Requires a corpse. Cost: 5 Aether You animate the bones of a recently defeated humanoid or beast, raising a skeleton that will Eight for you. The skeleton lasts until destroyed. Raised Skeleton Health: 10 Magic Resistance: 20 Endurance: 30 Combat Skill: 40 Damage: D6 Slashing damage. Restored by Necrotic damage, Resistant to Piercing damage, Vulnerable to Holy damage, Vulnerable to Bludgeoning damage."
+        },
+        {
+          "rank": 2,
+          "name": "C:?I>5 ECI7:>@:=",
+          "aetherCost": 3,
+          "sustained": false,
+          "description": "1 Standard Action. Cost: 3 Aether Causes a nearby corpse to explode, dealing 2D6 Necrotic damage to all opponents in the room."
+        },
+        {
+          "rank": 3,
+          "name": "B7::H S9@57H",
+          "aetherCost": 0,
+          "sustained": false,
+          "description": "1 Standard Action. Cost: 1 Health, 2 Aether Blood pours from your eyes and ears, forming a thin membrane. +1 Armor in the chosen body part until end of combat. Can only be used once per combat."
+        },
+        {
+          "rank": 4,
+          "name": "R6@>5 W@<98",
+          "aetherCost": 10,
+          "sustained": false,
+          "description": "2 Standard Actions. Requires a corpse. Cost: 10 Aether You trap a nearby soul, binding it to your service. The wight will last until destroyed. Raised Wight Health: 20 Magic Resistance: 60 Endurance: 30 Combat Skill: 60 Damage: D10 Psychic damage Restored by Necrotic damage, Vulnerable to Holy damage, Immune to all non-magical damage."
+        },
+        {
+          "rank": 5,
+          "name": "N5B?:7:?H",
+          "aetherCost": 0,
+          "sustained": false,
+          "description": "Passive Each time you receive Necrotic damage from an enemy attack you heal 1 Health. Your undead minions deal +1 damage and increase their Health by 5. D6 WHERE DID YOU TRAIN? The Crypt of the Ekhan Thuul: Hidden beneath a decrepit cemetery, the Crypt of Ekhan Thuul is a forbidden enclave where dark magic and necromancy are practiced. Necromancers-in-training study the intricacies of raising and controlling the dead, delving into forbidden tomes and ancient rituals. The Tower of Shadowed Knowledge: Rising tall amidst the desolate wasteland of Jara, the Tower of Shadowed Knowledge is a renowned institution dedicated to the study of dark magic. Within its ominous halls, aspiring necromancers immerse themselves in extensive studies of necromancy and the manipulation of life force. Under the guidance of experienced mentors, students explore the forbidden arts of raising the dead, conducting experiments, and refining their ability to command and control undead creatures. The Coven of the Whispering Graves: The Coven of the Whispering Graves is a secretive society of necromancers where practitioners of the dark arts convene to share knowledge and delve into the secrets of raising the dead. Apprentices learn to commune with spirits, harness dark energies, and master the art of necromantic spells and rituals. The Silent: The Silent are a strange group of wandering necromancers that travel the land, searching for something they call the Kerazi. For a price, aspiring necromancers can receive comprehensive training in the manipulation of life and death, including the art of raising and controlling the undead, before the group moves on to new lands. The Necropolis of the Fallen: Built upon an ancient battlefield, the Necropolis of the Fallen is a haunting necromantic site where practitioners of dark arts gather to perfect their craft. Amongst the forgotten mass graves and bleached, ancient bones, necromancers refine their abilities to commune with the dead, raise skeletal warriors, and bend death itself to their will. Bahatu Island: Shrouded in perpetual mist, Bahatu Island is a desolate place where necromancers seeking mastery over the undead converge. With its cursed atmosphere and haunted ruins, the isle offers an ideal training ground for the study of necromancy. Students delve into forbidden texts, learn the secrets of soul manipulation, and practice raising and controlling various types of undead creatures under the guidance of the enigmatic mentors who call the place their home."
+        }
+      ]
+    },
+    {
+      "id": "hexmancer",
+      "name": "Hexmancer",
+      "summary": "You harness the dark arts to afflict your enemies with debilitating curses and manipulate their life force, sowing despair and weakening your adversaries with every insidious touch. At the beginning of combat, all opponents must make a Magic Resistance check. If they fail, every time they suffer damage from one of your Hexmancer abilities, they receive +1 damage. You can suppress this ability at will.",
+      "pageRef": "PDF p. 38-39",
+      "abilities": [
+        {
+          "rank": 1,
+          "name": "S6I V@867@8A",
+          "aetherCost": 5,
+          "sustained": false,
+          "description": "1 Standard Action. Cost: 5 Aether You curse your opponent, who loses 5 Combat Skill every round, up to a maximum of 20."
+        },
+        {
+          "rank": 2,
+          "name": "E=N55E75",
+          "aetherCost": 5,
+          "sustained": false,
+          "description": "1 Standard Action. Cost: 5 Aether You curse your opponent with devastating weakness. The target receives +1 damage from all sources until the end of battle."
+        },
+        {
+          "rank": 3,
+          "name": "C;?>5 M@=H",
+          "aetherCost": 5,
+          "sustained": false,
+          "description": "1 Standard Action. Cost: 5 Aether Your curses take a hold of your target’s mind, Stunning them for 1 round if they fail the Magic Resistance check, or Dazing them for 1 round if they pass it."
+        },
+        {
+          "rank": 4,
+          "name": "D?6@= L@N5N:?B5",
+          "aetherCost": 8,
+          "sustained": false,
+          "description": "1 Standard Action. Cost: 8 Aether Your target’s vitality becomes your own, as you steal their lifeforce. Target suffers 3D4 Necrotic damage, and you gain the same amount of Toughness."
+        },
+        {
+          "rank": 5,
+          "name": "P;8?5NA",
+          "aetherCost": 15,
+          "sustained": false,
+          "description": "1 Standard Action. Cost: 15 Aether You unleash your most devastating hex upon your target. Choose a body part from your opponent. That body part loses 1 armor every round, until it reaches 0. Once it reaches 0, the target must make a new Magic Resistance check, or Putrefy will jump to a different body part of your choosing. D6 WHERE DID YOU TRAIN? The Coven of Shadows: The Coven of Shadows is a secretive group of skilled practitioners who specialize in hexes, curses, and dark magic. Members of the coven study ancient texts and rituals, delving into the darker aspects of magic, and learn to weave potent hexes and curses, inflicting misfortune, debilitating effects, and psychological torment upon their targets. The Hexbane: The Hexbane is an organization dedicated to countering and understanding hexes and curses. Members of the society train in the arts of hex detection, curse removal, and the study of dark magic. They develop an intimate knowledge of various hexes and curses, learning to dismantle their effects and protect others from their malevolent influence. The Root & Petal: The Root & Petal is a renowned institution where individuals train in the dark arts of hexes and curses. Initially created by Queen Alesia 300 years ago after the death of her husband as the result of being cursed, students within the school delve into forbidden knowledge, learning to manipulate and unleash hexes with devastating effects. Under the tutelage of experienced sorcerers, they study the intricacies of dark enchantments, understanding the balance between cause and effect, and the consequences of their actions. The Order of the Bitter Hand: The Order of the Bitter Hand is a secret sect of individuals who specialize in hexes, curses, and dark magic. Members learn to weave intricate curses that afflict their targets with pain, misfortune, or even supernatural afflictions. The Order of the Bitter Hand is known for their relentless pursuit of vengeance and their ability to unleash devastating hexes upon their enemies. The Evening Star: The Evening Star is a clandestine gathering of practitioners who specialize in hexes and curses. Within their hidden sanctuaries, members of the enclaves study the dark arts, learning to tap into the dark energies that fuel hexes and curses. They understand the intricate mechanics of affliction, channeling their dark magic to sow chaos and misery. The Withering Circle: The Withering Circle is a revered order of hexmasters who have dedicated their lives to studying and perfecting the art of hexes and curses. Through years of rigorous training, they learn to tap into the darker realms of magic, manipulating the threads of fate to bring suffering and decay to their targets. They are often hired by unscrupulous noblemen searching to swiftly eliminate their opposition, while at the same time making a point."
+        }
+      ]
+    },
+    {
+      "id": "icon_caller",
+      "name": "Icon Caller",
+      "summary": "As an Icon Caller, you channel the potent power of the Icons to unleash a myriad of effects and weave formidable spells. As a Standard Action, you can place one of your Icons. Only 2 Icons can be placed at once; if you already have 2 placed you must destroy one of the existing ones. Icons cannot be targeted directly by enemies, but any enemy Ability that has an area effect will destroy them. Only 1 Icon of each type can be placed at once.",
+      "pageRef": "PDF p. 40-41",
+      "abilities": [
+        {
+          "rank": 1,
+          "name": "R5>8:?@=< IB:=",
+          "aetherCost": 10,
+          "sustained": false,
+          "description": "1 Standard Action. Cost: 10 Aether Place a powerful Icon that heals all friendly characters 2 Toughness/ round."
+        },
+        {
+          "rank": 2,
+          "name": "V@=5 IB:=",
+          "aetherCost": 2,
+          "sustained": false,
+          "description": "1 Standard Action. Cost: 2 Aether Place an Icon that bursts into vines, Entangling a target. Once the target frees themself the Icon is destroyed."
+        },
+        {
+          "rank": 3,
+          "name": "F@?5E:OE IB:=",
+          "aetherCost": 10,
+          "sustained": false,
+          "description": "1 Standard Action. Cost: 10 Aether Place a powerful Icon that explodes at the start of the next round, dealing 2D10 Fire damage to all enemies in the room."
+        },
+        {
+          "rank": 4,
+          "name": "R6Z:?T@=H IB:=",
+          "aetherCost": 10,
+          "sustained": false,
+          "description": "1 Standard Action. Cost: 10 Aether Place an Icon that lashes violently with sharp winds against your enemies, dealing D4-1 Slashing damage every round to all opponents in the room."
+        },
+        {
+          "rank": 5,
+          "name": "A?O:? IB:=",
+          "aetherCost": 10,
+          "sustained": false,
+          "description": "1 Standard Action. Cost: 10 Aether Place a powerful Icon that grants all friendly character 1 Armor in a body part of your choosing. D6 WHERE DID YOU TRAIN? The Wardens: The Wardens are a secretive order of skilled individuals trained in the use of powerful Icons. Wardens study the ancient art of iconography, learning to imbue symbols with magical properties. Through their training, they master the art of Icon placement, harnessing the energy of the symbols to create protective barriers, summon elemental forces, or unleash devastating spells upon their foes. The Sanctum of Sacred Glyphs: The Sanctum of Sacred Glyphs is a revered institution where individuals train in the use of potent Icons. Students within the sanctum study the intricate art of glyph creation and activation, and learn to channel their magical energies into carefully crafted symbols, unleashing various effects when the Icons are placed and activated. Under the guidance of skilled instructors, they delve into the depths of ancient knowledge, discovering new and powerful Icon combinations. The Order of Elemental Sigils: The Order of Elemental Sigils is a distinguished organization that focuses on the use of Icons to harness the power of the elements. Members of the order study the art of elemental magic, learning to infuse Icons with the essence of Eire, water, earth, or air. These Icons, when placed and activated, evoke elemental forces, unleashing destructive spells, creating protective barriers, or manipulating the environment to their advantage. The Glyphbound: The Glyphbound is a clandestine group of skilled practitioners who utilize powerful Icons to manipulate reality. Members of the society undergo rigorous training in the creation, placement, and activation of glyphs. They study the art of channeling magical energies into these Icons, unleashing a myriad of effects when triggered, from healing and restoration to offensive spells and illusions. The Ghena: The Ghena are a tribe that inhabits the many islands of the Azari Archipelago, and are famous for their ability to infuse the powers of their ancestors into their Icons. This allows them to create all sorts of effects, from creating barriers of protection, to disrupting magical forces. The Ghena rarely teach outsiders their secrets, but a blood debt will usually allow a non-native to study among them. The Celestial Scribes: The Celestial Scribes are revered scholars and practitioners who delve into the mysteries of ancient texts and symbols. They study the intricate art of iconography, unlocking the secrets of celestial magic. Through their training, they learn to create powerful Icons inscribed with celestial symbols. Placing these Icons invokes the power of the stars and celestial bodies, enabling them to manipulate time, summon celestial allies, or tap into the cosmic forces."
+        }
+      ]
+    },
+    {
+      "id": "mindbinder",
+      "name": "Mindbinder",
+      "summary": "You have learned to worm your magic into your target’s mind, subtly influencing their actions to your favor, or directly taking complete control over them. Enemies attacking you always suffer -10 to their Combat Skill.",
+      "pageRef": "PDF p. 42-43",
+      "abilities": [
+        {
+          "rank": 1,
+          "name": "S;II?5>> M@=H",
+          "aetherCost": 5,
+          "sustained": false,
+          "description": "Free Action. Cost: 5 Aether The target cannot cast any spells until the next round."
+        },
+        {
+          "rank": 2,
+          "name": "H567 M@=H",
+          "aetherCost": 10,
+          "sustained": false,
+          "description": "1 Standard Action. Cost: 10 Aether Your mind is forever malleable, and there’s no harm that cannot be undone. Recover D4 Sanity. This spell can only be used once per camp rest."
+        },
+        {
+          "rank": 3,
+          "name": "C67O",
+          "aetherCost": 10,
+          "sustained": false,
+          "description": "1 Standard Action. Cost: 10 Aether All enemy targets in the room stop attacking you, allowing you to move on. You must immediately leave the room and cannot scavenge or loot it. Calm does not work on Overseers."
+        },
+        {
+          "rank": 4,
+          "name": "D:O@=685",
+          "aetherCost": 10,
+          "sustained": false,
+          "description": "Free Action. Cost: 10 Aether You force your mind upon your target, forever destroying their will. The target becomes your minion. This spell doesn’t work on Overseers."
+        },
+        {
+          "rank": 5,
+          "name": "M@=H 8: S8:=5",
+          "aetherCost": 5,
+          "sustained": false,
+          "description": "Free Action. Cost: 5 Aether Your will is overbearing, crushing your target’s mind. Your target becomes Paralyzed for D4 rounds. D6 WHERE DID YOU TRAIN? The Unchained: Located within the remains of an ancient citadel, the Unchained is a group of mindbinders dedicated to the study and refinement of mind control magic. Members delve into the depths of psychic arts, honing their abilities to manipulate thoughts, emotions, and perceptions. Under the guidance of skilled mentors, they learn to exert influence over others' minds, practicing techniques of telepathy, illusion, and subtle manipulation. The Guild of Minds: The Guild of Minds is an elusive organization that specializes in training individuals in the arts of mind control and psychic manipulation. Members of the guild study a range of disciplines, including telekinesis, telepathy, and mesmerism, and learn to probe the depths of consciousness, exert control over thoughts and actions, and unleash the power of their minds with precision. The Sanctum of Psionic Insight: The Sanctum of Psionic Insight serves as a sanctuary for those who seek to master mind control magic. Its members usually arrive at the institution after having suffered persecution due to their inability to control their power. The lucky ones arrive under the Sanctum’s safe grounds, with the vast majority being burned at the stake as heretics or witches. Once safe, students within the sanctum immerse themselves in the study of psionics, developing their mental prowess and sharpening their abilities to manipulate minds. The Order of Serenity: The Order of Serenity is a revered order that trains individuals in the art of mind control and hypnotic suggestion. Members of the order undergo rigorous mental conditioning, studying the techniques of inducing trance, implanting suggestions, and exerting control over the thoughts and actions of others. The Closed Fist: Housed within an imposing fortress in the Duchy of Tyrros, the Closed Fist is a controversial organization that delves into the darkest aspects of mind control magic. Students within the institute explore forbidden arts, studying techniques such as mental compulsion, thought alteration, and psychic domination, pursuing the absolute submission of their victims’ minds. The Sovereign: The Temple Sovereign is a revered sanctuary where individuals train in the art of mind control magic while emphasizing the importance of ethical conduct and personal responsibility. Students within the temple delve into psychic disciplines such as telepathy, empathy, and mental shielding, learning to channel their abilities with restraint, respecting the boundaries of free will while honing their skills in mental influence and persuasion."
+        }
+      ]
+    },
+    {
+      "id": "ritualist",
+      "name": "Ritualist",
+      "summary": "You’ve studied the ancient words and symbols of power, granting you control over the turning of the spheres and their dominion over the material world. When you start a ritual you are Immune to all damage for 1 round.",
+      "pageRef": "PDF p. 44-45",
+      "abilities": [
+        {
+          "rank": 1,
+          "name": "A>8?67 P;=@>9O5=8",
+          "aetherCost": 5,
+          "sustained": false,
+          "description": "1 Standard Action. Cost: 5 Aether, 1xRitual Ingredients You bring the spheres’ punishment upon your target, dealing D4 Arcane damage per 1xRitual Ingredients spent."
+        },
+        {
+          "rank": 2,
+          "name": "A5895?@B B75>>@=<",
+          "aetherCost": 10,
+          "sustained": false,
+          "description": "1 Standard Action. Cost: 10 Aether, 1xRitual Ingredients A gust of astral winds blows around you, healing you and all allies. Recover D6 Wounds per 1xRitual Ingredients spent."
+        },
+        {
+          "rank": 3,
+          "name": "C756=>5 M@=H",
+          "aetherCost": 10,
+          "sustained": false,
+          "description": "1 Standard Action. Cost: 10 Aether, 1xRitual Ingredients A torrent of universal truth pours into your mind, washing all corruption away. Recover 1 Sanity per 1xRitual Ingredients spent."
+        },
+        {
+          "rank": 4,
+          "name": "E=89?677",
+          "aetherCost": 5,
+          "sustained": false,
+          "description": "1 Standard Action. Cost: 5 Aether, 2xRitual Ingredients You link your target’s soul to yours, making them forever yours. The target becomes your minion. This spell doesn’t work on Overseers."
+        },
+        {
+          "rank": 5,
+          "name": "A?B6=5 T:??5=8",
+          "aetherCost": 5,
+          "sustained": false,
+          "description": "1 Standard Action. Cost: 5 Aether, 1xRitual Ingredients You open a tear in the fabric of reality, pouring raw arcane energies over your targets. Deal 2D10 Arcane damage to a single target, but you can spend 1xRitual Ingredients per extra target. D6 WHERE DID YOU TRAIN? The Arcane Circle: The Arcane Circle is a renowned institution where individuals train in the intricate art of ritual magic. There, students study the ancient texts and esoteric knowledge surrounding rituals, symbols, and incantations. Under the guidance of experienced ritualists, they learn to harness the latent power of sacred rites, conducting intricate ceremonies that tap into the aetheric energies of the world. The Silent Enigma: Hidden within a remote mountain range, the Silent Enigma is a prestigious school that specializes in the study and practice of ritual magic. Students delve deep into the complexities of arcane rituals, exploring the connections between symbols, gestures, and the manipulation of magical energies. They learn to decipher ancient scripts, perform sacred rites, and unlock the secrets of conducting powerful rituals. The Temple of Mystical Convergence: Located in a serene valley not far from Veldonia, the Temple of Mystical Convergence is a revered sanctuary dedicated to the mastery of ritual magic and the worship of Jherenos, God of Magic. Within the temple's tranquil halls, students immerse themselves in the study of ancient rites, invocations, and the manipulation of arcane forces through complex ceremonies. Under the guidance of knowledgeable priests, they learn to harmonize elements, commune with spirits, and manifest the desired effects through the art of ritual magic. The Coven of Sacred Mysteries: A clandestine gathering of ritualists, the Coven of Sacred Mysteries is a secretive society that delves into the depths of ancient rituals and forbidden knowledge. Aspiring practitioners of ritual magic seek initiation into the coven, where they explore the intricate connections between symbols, chants, and gestures. Under the tutelage of enigmatic mentors, they learn to channel magical energies, invoke entities, and tap into the profound power of ritualistic practices. The Shrine of Sacred Rites: Housed within a remote sanctuary in the depths of Harw Canyon, the Shrine of Sacred Rites is a revered place of training for those seeking to master the art of ritual magic. Students undertake intensive studies in ceremonial magic, mastering the precise timing, gestures, and invocations necessary to invoke the desired effects. Guided by experienced ritualists, they explore the interplay of symbolism, mysticism, and the manipulation of magical energies to enact powerful rituals. The Order of the Spheres: The Order of Spheres is a revered organization dedicated to the preservation and mastery of ritual magic. Within the order's sanctuaries, individuals train to become adept ritualists, delving into the intricacies of ancient rites and sacred ceremonies. They study the interweaving of symbols, elemental correspondences, and the harmonization of energies through precise rituals."
+        }
+      ]
+    },
+    {
+      "id": "stormbrand",
+      "name": "Stormbrand",
+      "summary": "Wielding two weapons and harnessing the power of storms, you fall upon your enemies as a hurricane, your technique and mastery of magic combined into a single force of destruction. You don’t suffer the negative consequences of wielding two one-handed weapons.",
+      "pageRef": "PDF p. 46-47",
+      "abilities": [
+        {
+          "rank": 1,
+          "name": "I=N;>5 W56I:=",
+          "aetherCost": 4,
+          "sustained": true,
+          "description": "1 Standard Action. Cost: 4 Aether (Sustained) You imbue your weapon with the power of the storm. Your attacks deal +D4 Air damage."
+        },
+        {
+          "rank": 2,
+          "name": "C:;=85?>9:BU",
+          "aetherCost": 6,
+          "sustained": false,
+          "description": "Reaction. Cost: 6 Aether If you successfully parry an attack, you send a shockwave through your weapon, dealing D6 Air damage to your opponent."
+        },
+        {
+          "rank": 3,
+          "name": "T5OI5>8",
+          "aetherCost": 8,
+          "sustained": false,
+          "description": "1 Standard Action. Requires a melee attack check. Cost: 8 Aether You rain an unending storm of blows upon all enemies in the room, dealing 3D4 Air damage to all of them."
+        },
+        {
+          "rank": 4,
+          "name": "T9;=H5?:;> S7@B5",
+          "aetherCost": 6,
+          "sustained": false,
+          "description": "1 Standard Action. Requires a melee attack check. Cost: 6 Aether You unleash a charged attack with one of your weapons, obliterating your opponent’s defenses. Your target’s loses all armor in the location of your choice."
+        },
+        {
+          "rank": 5,
+          "name": "W9@?7T@=H",
+          "aetherCost": 0,
+          "sustained": false,
+          "description": "1 Standard Action. Requires a melee attack check You spin with infernal speed, striking and confusing your opponents. All enemies in the room become Dazed for D4 rounds. D6 WHERE DID YOU TRAIN? Stormblade Sentinel: The Stormblade Sentinels are an ancient order of warriors who specialize in dual wielding one-handed weapons and harnessing storm-related magic. Masters of lightning and tempest, they strike fear into the hearts of their enemies. Initiated warriors undergo rigorous training in lightning manipulation, learning to channel the raw power of storms into their weapons. The Thunderstrike Brotherhood: This secretive organization trains individuals in the art of dual wielding and storm magic. Members of the brotherhood study the intricate connection between storm energy and combat techniques. Through intense training regimens, they learn to manipulate thunder, conjure gusts of wind, and imbue their dual weapons with electrifying power. They become formidable adversaries, striking with lightning speed and unleashing the fury of the storm upon their foes. The Tempest Enclave: Situated within The Eye, a tempest-torn region in the Katarian Sea, the Tempest Enclave is a revered sanctuary where warriors and spellcasters alike come to specialize in dual wielding and storm-related magic. Students within the enclave undergo immersive training in the art of storm manipulation, mastering the elemental forces of wind, lightning, and rain. They hone their dual wielding skills, seamlessly blending weapon strikes with powerful storm-infused spells to create a devastating combination on the battlefield. The Order of the Cyclone: The Order of the Cyclone is a legendary sect of dual-wielding warriors and storm mages who have dedicated their lives to mastering the fusion of martial combat and storm magic. Through their training, members learn to weave storm energy into their weapon strikes, creating whirlwinds of destruction and wielding the power of thunder and lightning with lethal precision. The Galeblade Guild: This is a renowned organization that specializes in training individuals in the art of dual wielding and storm-related magic. Guild members study the intricacies of wind manipulation, storm summoning, and lightning-based spells. They become adept at seamlessly combining their lightning-fast dual weapon strikes with elemental bursts of wind and lightning, unleashing devastating whirlwinds of destruction upon their foes. The Thunderstorm Citadel: Situated atop a mountaintop shrouded in perpetual storm clouds, the Thunderstorm Citadel is a legendary training ground for those seeking mastery in dual wielding and storm magic. Graduates of the citadel become formidable dual-wielding warriors, capable of harnessing the fury of storms to decimate their adversaries."
+        }
+      ]
+    },
+    {
+      "id": "tracker",
+      "name": "Tracker",
+      "summary": "As a Tracker you are a master of stealth, survival, and trap detection, using your keen senses and knowledge of the wilderness to navigate treacherous terrains of the necropolis and hunt down elusive targets. You have Advantage on all Scavenge and Perception checks.",
+      "pageRef": "PDF p. 48-49",
+      "abilities": [
+        {
+          "rank": 1,
+          "name": "EH@E75 F;=<@",
+          "aetherCost": 0,
+          "sustained": false,
+          "description": "Passive Each time you make a successful Scavenging check you Eind 1xCooking Ingredients."
+        },
+        {
+          "rank": 2,
+          "name": "S58 T?6I",
+          "aetherCost": 0,
+          "sustained": false,
+          "description": "1 Standard Action If you win the Surprise check before combat starts, you can set up a trap as your Eirst combat action. The trap triggers as soon as one of your opponents makes an attack unless they pass an Awareness check. The trap deals 3D4 Piercing damage."
+        },
+        {
+          "rank": 3,
+          "name": "C:=B567 C6OI",
+          "aetherCost": 0,
+          "sustained": false,
+          "description": "Passive You know how to set up your camp in a way that it becomes difficult to spot. Increase your Camp Check roll by +2."
+        },
+        {
+          "rank": 4,
+          "name": "W@77 8: S;?M@M5",
+          "aetherCost": 0,
+          "sustained": false,
+          "description": "Passive Your determination and tenacity allow you to endure even the most gruesome wounds. If an attack would drop your Health to 0 or less, it drops to 1 instead. This effect can only happen once per camp rest."
+        },
+        {
+          "rank": 5,
+          "name": "AM:@H D6=<5?",
+          "aetherCost": 0,
+          "sustained": false,
+          "description": "Passive You are absolutely aware of the danger around you, and can avoid it or delay it for a while. The Tension Die starts at D10, instead of D8. D6 WHERE DID YOU TRAIN? The Shadowstalkers: The Shadowstalkers are a clandestine group of skilled trackers and trap setters who specialize in avoiding enemies and navigating dangerous terrain. They are experts in stealth, camouflage, and wilderness survival. Thanks to their training, Shadowstalkers excel at evading detection, gaining the upper hand in engagements, and remaining unseen as they navigate through hostile territories. The Tracker's Guild: The Tracker's Guild is a renowned organization dedicated to training individuals in the art of tracking, trap setting, and evasion. Members of the guild undergo rigorous training in wilderness survival, developing keen senses and an acute understanding of animal behavior. They master the art of tracking, deciphering footprints, signs, and clues left behind by both human and creature alike. The Forest Sentinels: The Forest Sentinels are a group of skilled scouts and hunters trained in the arts of tracking, trap setting, and stealthy evasion. Operating primarily in dense woodlands, they possess an intimate understanding of the natural environment and the creatures that inhabit it. Through their training, they learn to move silently, set intricate snares and pitfalls, and read the subtle signs of their surroundings. The Trailblazers: The Trailblazers are a renowned group of explorers and survivalists known for their expertise in tracking, setting traps, and evading enemies. They possess keen observational skills, enabling them to decipher subtle clues, identify potential dangers, and set effective traps to safeguard their expeditions into uncharted territories. The Trailblazers are adept at staying one step ahead, using their knowledge of the environment and resourcefulness to avoid or outwit adversaries. The Royal Hunters: The Royal Hunters are a specialized order of skilled hunters and trappers who employ their knowledge of tracking and evasion at the service of the King. They undergo rigorous training in stealth techniques, learning to move silently, conceal their presence, and read the signs left by their targets, using their understanding of animal behavior and tactical expertise to outmaneuver both human adversaries and dangerous creatures. The Path[inders: The Pathfinders are an elite group of scouts and adventurers trained in the arts of tracking, trap setting, and avoiding enemies. These skilled individuals possess a deep connection with nature and possess an uncanny ability to navigate treacherous terrains without leaving a trace. They employ a combination of stealth, camouflage, and intricate trap systems to remain unseen and secure their surroundings."
+        }
+      ]
+    },
+    {
+      "id": "umbra_phantom",
+      "name": "Umbra Phantom",
+      "summary": "Umbra Phantom You are one with the shadows, and darkness is your domain. The necropolis might be daunting and full of terrors for others, but you feel at home, the perennial darkness wrapped as a mantle around your shoulders. +10 Magic Resistance, +5 Sanity.",
+      "pageRef": "PDF p. 50-51",
+      "abilities": [
+        {
+          "rank": 1,
+          "name": "D6?U>@<98",
+          "aetherCost": 5,
+          "sustained": true,
+          "description": "1 Standard Action. Cost: 5 Aether (sustained) You can see in the most absolute darkness as if it were broad daylight. You no longer need a lightsource."
+        },
+        {
+          "rank": 2,
+          "name": "S96H:T M6H=5>>",
+          "aetherCost": 0,
+          "sustained": false,
+          "description": "1 Standard Action. Cost: Special You plunge your soul into the realm of shadows, your mind breaking as you pull the dark energy and wield it against your target. Deal D4 Psychic damage for each point of Sanity spent."
+        },
+        {
+          "rank": 3,
+          "name": "V6=@>9",
+          "aetherCost": 4,
+          "sustained": false,
+          "description": "1 Standard Action. Cost: 4 Aether Your shadow appears to envelop you, leaving nothing behind. You immediately disengage from combat and can exit the room you’re in without any consequences. This Ability may only be used once per rest."
+        },
+        {
+          "rank": 4,
+          "name": "R56I5?",
+          "aetherCost": 0,
+          "sustained": false,
+          "description": "1 Standard Action. Requires a melee attack check You consume your target’s soul to strengthen yours. If your attack kills your opponent, recover D4 Sanity."
+        },
+        {
+          "rank": 5,
+          "name": "S96H:T C7:=5",
+          "aetherCost": 10,
+          "sustained": false,
+          "description": "1 Standard Action. Cost: 10 Aether Your shadow steps away from you, gaining tridimensionality and joining you in your Eight. An exact copy of you, with your same capabilities and powers is now under your control. The Shadow Clone lasts for D4+1 rounds, and all its effects and summoned Abilities dispel with it once the duration runs out. A Shadow Clone cannot create another Shadow Clone. D6 WHERE DID YOU TRAIN? The Twilight Brotherhood: An ancient and enigmatic order, the Twilight Brotherhood specializes in training shadow masters, stealthy rogues, and assassins who harness the power of darkness and shadows. Initiates undertake rigorous training in shadow manipulation, illusion, and the art of concealment. They learn to blend seamlessly with the darkness, becoming one with the shadows and striking their targets from the veil of obscurity. The Veil: Operating from the labyrinthine alleys and hidden hideouts of Westhumbria, the Veil is a clandestine organization that trains individuals in the art of shadow-based combat and infiltration. Members study shadow magic, enhancing their abilities to move undetected, manipulate shadows, and strike with precision. The guild's intricate network of informants and covert operatives provides a wealth of resources for those seeking to embrace the path of shadows. The Great Temple of Kevona: The Great Temple of Kevona, Goddess of the Night, is a renowned training ground for shadow masters, rogue operatives, and assassins. Here, students immerse themselves in the study of shadow arts, learning to manipulate darkness, create illusions, and move with unmatched stealth. They train in the arts of silent takedowns, trap detection, and the utilization of shadow- infused weaponry. The Hall of Whispers: Located in a hidden mountain retreat, the Hall of Whispers is a sanctuary for those seeking mastery over darkness and the shadows. Within its ancient halls, shadow masters, rogues, and assassins hone their skills in subterfuge, silent movement, and shadowy combat techniques. They learn to call upon the powers of shadow, obscuring their presence, and manipulating the darkness to their advantage. The Order of Nightfall: Embracing the mystique of the night, the Order of Nightfall trains individuals in the arts of shadow manipulation and assassination. Aspiring shadow masters receive comprehensive instruction in stealth, illusion, and the art of disappearing into the shadows. They learn to tap into the dark energies, melding with the night, and employing shadowy techniques to strike swiftly and decisively. The Temple of Eternal Shadows: Shrouded in perpetual darkness, the Temple of Eternal Shadows is a revered shrine dedicated to the Unnamed, God of Shadows. Students undergo rigorous training in shadow magic, stealthy movement, and the use of shadow-infused weapons. Guided by the temple's mysterious masters, they learn to harness the secrets of darkness, becoming ethereal predators that strike fear into the hearts of their enemies."
+        }
+      ]
+    },
+    {
+      "id": "weapon_master",
+      "name": "Weapon Master",
+      "summary": "Weapon Master A lifetime of dedication to your weapon of choice has granted you a level of technique and mastery unrivaled by lesser warriors. Choose a weapon: your weapon skill is increased by 20 and the damage you deal by D4 when wielding it.",
+      "pageRef": "PDF p. 52-53",
+      "abilities": [
+        {
+          "rank": 1,
+          "name": "EM6>@M5 S8?@U5",
+          "aetherCost": 0,
+          "sustained": false,
+          "description": "1 Standard Action. Requires a melee attack check You strike at your opponent, while at the same time sidestepping their attack. If you score a hit, your next defensive check receives +20."
+        },
+        {
+          "rank": 2,
+          "name": "S;?5 B7:T",
+          "aetherCost": 4,
+          "sustained": false,
+          "description": "1 Standard Action. Requires a melee attack check. Cost: 4 Aether You see through your enemy’s weaknesses and exploit them with ease. As long as you pass your weapon skill check, your opponent cannot defend from this attack in any way."
+        },
+        {
+          "rank": 3,
+          "name": "OM5?T957O@=< T5B9=@\\;5",
+          "aetherCost": 6,
+          "sustained": false,
+          "description": "Free Action. Cost: 6 Aether Your mastery over your weapon leaves your opponent confused and overwhelmed. Reduce the target’s Combat Skill by 20 until the end of combat. This Ability can only be used once against the same opponent."
+        },
+        {
+          "rank": 4,
+          "name": "T9:;>6=H S8?@U5>",
+          "aetherCost": 4,
+          "sustained": false,
+          "description": "1 Standard Action. Requires a melee attack check. Cost: 4 Aether Your weapon becomes a blur, as you strike all opponents near you. Perform an attack against all opponents you’re currently engaged with. If struck, you deal the normal damage and they become Dazed for 1 round."
+        },
+        {
+          "rank": 5,
+          "name": "O=5 W@89 Y:;? W56I:=",
+          "aetherCost": 0,
+          "sustained": false,
+          "description": "Passive Your weapon can never break, and all damage you make with it is considered Psychic damage, in addition to its normal physical damage. Additionally, You can reduce your weapon skill by 20 to increase your Toughness by 10 until the end of combat. D6 WHERE DID YOU TRAIN? The Grand Colosseum: A magnificent arena located in the heart of Karonia, the Grand Colosseum attracts warriors from all corners of the realm seeking to master the art of melee combat. Here, renowned masters and seasoned Eighters gather to train aspiring warriors in a variety of melee weapons. Students learn techniques, tactics, and the nuances of different weapon styles, fostering a well-rounded mastery of melee combat. The Isle of the Enlightened Blades: A secluded island shrouded in mystery, the Isle of the Enlightened Blades is home to Oko, the legendary master of melee combat. Students from far and wide seek the guidance of this revered master, who imparts timeless wisdom and trains them in the way of the sword, axe, spear, or any other weapon of their choosing. The serene environment and rigorous training allow individuals to delve deep into the essence of melee combat. The Great Library of Martial Arts: Housed within the grand library of Akropoia, this prestigious institution serves as a repository of knowledge on various martial arts and melee weapons. Students have access to an extensive collection of ancient texts, scrolls, and treatises on the subject. Under the guidance of experienced mentors, they study the history, techniques, and philosophies associated with a wide array of melee weapons, enabling them to develop a comprehensive understanding of the art. The Valley of the Master Smiths: Nestled amidst picturesque landscapes, the Valley of the Master Smiths is renowned for its guild of revered weapon artisans. Apprentices journey here to learn the art of crafting and wielding melee weapons from the master smiths. They gain insight into the design, construction, and maintenance of diverse weapons, while also receiving hands-on training in their usage. This immersive experience enhances their understanding of melee combat. Peak Galha: Peak Galha is a revered training ground for warriors seeking to master the art of melee combat. The school is led by a master who possesses unparalleled skill in a wide range of weapons. Students undergo rigorous physical training, spar with fellow practitioners, and receive personalized instruction on weapon techniques. The serene atmosphere and breathtaking vistas inspire a deep connection between the warriors and their chosen weapons. The Wandering Sage: Legend speaks of a wandering sage, a nomadic warrior who travels the land, imparting wisdom and training in the art of melee combat. Those fortunate enough to encounter this enigmatic Eigure are blessed with the opportunity to learn from their vast experience and expertise. The sage teaches the foundations of melee combat, encouraging students to explore the intricacies of different weapons and develop their own unique Eighting style through observation, practice, and guidance."
+        }
+      ]
+    },
+    {
+      "id": "wraith",
+      "name": "Wraith",
+      "summary": "You twist, slip and turn, your complete control over your body allowing you to perform superhuman feats and to seemingly be everywhere at once. You can use your Acrobatics skill to avoid attacks or dodge traps.",
+      "pageRef": "PDF p. 54-55",
+      "abilities": [
+        {
+          "rank": 1,
+          "name": "C:OE68 AT6?5=5>>",
+          "aetherCost": 5,
+          "sustained": false,
+          "description": "1 Standard Action. Cost: 5 Aether You expand your awareness beyond what’s usually possible, increasing your defensive checks by 20 for the rest of combat."
+        },
+        {
+          "rank": 2,
+          "name": "SI68@67 AT6?5=5>>",
+          "aetherCost": 0,
+          "sustained": false,
+          "description": "Passive You are always paying attention to your surroundings. Increase any Acrobatics check to avoid traps by 20."
+        },
+        {
+          "rank": 3,
+          "name": "C?5685 OI5=@=<",
+          "aetherCost": 0,
+          "sustained": false,
+          "description": "1 Standard Action You feint and twist around your target, creating an opening for your allies to strike. All allies receive +30 to their next attack roll."
+        },
+        {
+          "rank": 4,
+          "name": "C?5685 W56U=5>>",
+          "aetherCost": 0,
+          "sustained": false,
+          "description": "1 Standard Action. Requires a melee attack check You strike at your opponent, revealing a weakness in their defenses. If the attack hits, all your future attacks against this same target receive +10 and deal +1 damage. This only works once per opponent."
+        },
+        {
+          "rank": 5,
+          "name": "F6>8 S8?@U5",
+          "aetherCost": 0,
+          "sustained": false,
+          "description": "1 Standard Action. Requires a melee attack check Your speed and accuracy are without equal. Perform a second free attack if the Eirst one strikes. D6 WHERE DID YOU TRAIN? The Whirling Shadows: The Whirling Shadows are a legendary group of acrobatic warriors known for their mastery of acrobatic combat and deceptive tactics. Through years of intense training, they have honed their agility, balance, and reflexes to perfection. Their combat style focuses on intricate feints, swift dodges, and disorienting maneuvers that leave opponents bewildered and vulnerable. The Tumbling Blades: The Tumbling Blades is an esteemed organization that specializes in training individuals in acrobatic combat and the art of deceptive maneuvers. Members of the guild undergo rigorous physical training, mastering acrobatic Elips, spins, and intricate footwork. They learn to deceive their opponents through clever feints, misdirection, and sudden changes in attack angles. The Serpent's Grace: The Serpent's Grace is a secretive group of acrobatic warriors who blend graceful movements with deceptive combat techniques. Their training focuses on developing unparalleled Elexibility, cat-like reflexes, and swift aerial maneuvers. Through intricate feints, they confuse their opponents, luring them into vulnerable positions and striking with precision. The Serpent's Grace combines acrobatics with a variety of weapons, executing daring leaps and spins that leave their foes disoriented and open to devastating attacks. The Dance of Shadows: The Dance of Shadows is a renowned acrobat troop that travels the kingdom, performing for the most prestigious merchants and nobles. Their ability to combine acrobatic feats with combat has made them famous all across the land, and even though their acts are purely just that, acts, there are plenty of warriors that spend months or even years training with them to learn their secrets. The Aerial Vanguard: The Aerial Vanguard is a specialized group of warriors trained in acrobatic combat and aerial maneuvers that are part of the king’s personal guard. Their training focuses on combining acrobatics with swift, airborne assaults. Members of the Aerial Vanguard utilize their aerial agility to confuse opponents, executing mid-air Elips, spins, and evasive maneuvers, distracting their opponents until heavier troops can intervene. The Edge of the World: The Edge of the World is a school specialized in the training of acrobats and infiltration experts. Their methods are considered brutal and extreme by most, and the rate of death for each promotion rarely goes below two thirds of the original number of students, but the results speak for themselves, and those who survive their rigorous training methods are among the best acrobats in the world."
+        }
+      ]
+    },
+    {
+      "id": "wrath_spawn",
+      "name": "Wrath-spawn",
+      "summary": "Wrath- spawn Like the Azari from the islands to the west, you let your fury and anger fuel your combat style, launching head first into every fight. Once per rest, you can spend Aether to enhance the damage of any of your attacks at a rate of 1 Aether for +1 damage.",
+      "pageRef": "PDF p. 56-57",
+      "abilities": [
+        {
+          "rank": 1,
+          "name": "B6>9",
+          "aetherCost": 0,
+          "sustained": false,
+          "description": "1 Standard Action. Requires a melee attack check You strike suddenly and violently at your opponent, increasing the damage dealt by D4."
+        },
+        {
+          "rank": 2,
+          "name": "ST55I@=< B7:T",
+          "aetherCost": 0,
+          "sustained": false,
+          "description": "1 Standard Action. Requires a melee attack check You strike all enemies in melee range with a single swipe of your weapon."
+        },
+        {
+          "rank": 3,
+          "name": "P?5B@>@:= S8?@U5",
+          "aetherCost": 0,
+          "sustained": false,
+          "description": "1 Standard Action. Requires a melee attack check You aim carefully at your opponent, increasing your attack skill by 30."
+        },
+        {
+          "rank": 4,
+          "name": "C96?<5",
+          "aetherCost": 2,
+          "sustained": false,
+          "description": "1 Standard Action. Cost: 2 Aether You immediately disengage from combat (if already engaged) and rush towards the chosen target, dealing 2D6 Bludgeoning damage. You can also initiate combat this way."
+        },
+        {
+          "rank": 5,
+          "name": "V@B@:;> W6??@:?",
+          "aetherCost": 0,
+          "sustained": false,
+          "description": "Passive You are Resistant to Slashing damage. Heal 1 Toughness each time you deal damage with your Bash Ability. D6 WHERE DID YOU TRAIN? The Bloodthorn Clan: Hailing from the rugged highlands, the Bloodthorn Clan is a fearsome warrior society that embraces the power of rage in combat. Their members undergo intense physical training, honing their strength, endurance, and battle prowess. They channel their fury into devastating attacks, unleashing relentless assaults on their opponents. The clan's rugged stronghold serves as a training ground, where warriors learn to harness their inner rage and tap into their primal instincts. The Rageforge Arena: The Rageforge Arena is a renowned Eighting pit where berserker Eighters gather to showcase their unbridled fury. Instructors at the arena provide specialized training in the art of combat, teaching students how to channel their anger to heighten their physical abilities and tap into a state of unstoppable aggression. The arena's brutal battles and Eierce competitions serve as a proving ground for aspiring berserkers. The Azari Tribes: Nestled in harsh desert islands, the Azari Tribes are known for their savage Eighting style that channels raw fury. Warriors of the tribes embrace their inner rage, embracing a reckless mentality in battle. Training takes place amidst the scorching sands, where seasoned warriors pass down their knowledge of primal combat techniques. The tribes' rich heritage and connection to their ancestral spirits further amplify their ferocity in combat. The Temple of Wrathful Fury: Hidden deep within treacherous mountains, the Temple of Wrathful Fury is a secluded sanctuary where warriors seek enlightenment in their martial pursuits. Here, masters teach disciples to embrace their anger as a source of strength, guiding them to harness their rage while maintaining control and focus. Students endure grueling physical conditioning, engage in intense combat training, and delve into meditative practices to achieve a harmonious balance between fury and discipline. The Warhalls of Rend: Located within the war-torn region of Southern Elkshire, the Warhalls of Rend are renowned for producing some of the Eiercest Eighters in the land. Within these ancient halls, aspiring warriors learn to channel their inner turmoil into a devastating force on the battlefield. They undergo brutal training regimens, learning techniques that amplify their aggression and empower their strikes. The warhalls resonate with the echoes of battle cries and the thundering footsteps of those who embrace their fury. The Caverns of Wild[ire: Deep beneath an active volcanic region lie the treacherous Caverns of Wildfire, a crucible where Eighters endure harsh trials to refine their combat style. Fueled by the intense heat and volatile environment, the caverns push warriors to the brink, forcing them to channel their anger into explosive power. Trainees learn to embrace the chaos, unleashing their fury with relentless assaults, weaponizing their inner Eire to overcome any adversary."
+        }
+      ]
+    },
+    {
+      "id": "zealot",
+      "name": "Zealot",
+      "summary": "Only faith can give true meaning to your life, and you have long decided to dedicate it to your deity’s cause. The heretic will burn, and everyone will eventually accept the glory of your cause. Your faith guides you, always. 3 times per Domain you can re-roll any check.",
+      "pageRef": "PDF p. 58-59",
+      "abilities": [
+        {
+          "rank": 1,
+          "name": "H:7A W56I:=",
+          "aetherCost": 5,
+          "sustained": true,
+          "description": "1 Standard Action. Cost: 5 Aether (sustained) You channel your faith into your weapon, marking it as a divine instrument. Increase your weapon’s damage by D4 (Holy)."
+        },
+        {
+          "rank": 2,
+          "name": "P;?@NA@=< F76O5>",
+          "aetherCost": 5,
+          "sustained": false,
+          "description": "1 Standard Action. Cost: 5 Aether A bolt of pure Eire falls upon your target, dealing 2D10 Fire damage."
+        },
+        {
+          "rank": 3,
+          "name": "AE>:7;8@:=",
+          "aetherCost": 0,
+          "sustained": false,
+          "description": "You forgive yourself for the sins you’ve committed, for all earthly creatures are impure. Recover 2 Health, 2 Sanity. This Ability can only be used at camp, once per stay."
+        },
+        {
+          "rank": 4,
+          "name": "G:H’> W@77",
+          "aetherCost": 6,
+          "sustained": false,
+          "description": "1 Standard Action. Cost: 6 Aether Your conviction is so pure that those standing against you cannot withstand its strength. Deal D4+1 Psychic damage, recover as much Sanity."
+        },
+        {
+          "rank": 5,
+          "name": "S6=B8;6?A",
+          "aetherCost": 5,
+          "sustained": true,
+          "description": "1 Standard Action. Cost: 5 Aether (sustained) Your aura gains a holy component, protecting those around you. You and your allies receive +20 Magic Resistance. D6 WHERE DID YOU TRAIN? The Order of the Sacred Flame: A devout and zealous order, the Order of the Sacred Flame trains individuals in the ways of religious warfare and spiritual fervor towards Sonlios, God of Fire. Zealots, inquisitors, and priests undergo rigorous training in combat, theological studies, and the art of exorcism. They wield divine magic, harnessing their faith to smite enemies of their religion and protect the faithful. The Sanctuary of Divine Justice: Situated within the grand cathedral of Veldonia, the Sanctuary of Divine Justice is a revered institution that educates and trains followers of Ekoimene, God of Justice. Here, students study holy texts, receive teachings on religious doctrine, and learn the art of interrogation and investigation. The sanctuary's halls echo with prayers and the sound of weapons clashing as students hone their combat skills in preparation for their divine duties. The Holy Citadel: The Holy Citadel serves as a bastion for devout warriors, inquisitors, and priests who devote their lives to protecting their faith in honor of Auna, Goddess of Duty. The citadel provides comprehensive training in martial combat, scripture, and divine magic. Zealots and inquisitors learn to wield their faith as a weapon, purging heresy, and defending the tenets of their religion. The Monastery of Devoted Vigilance: The Monastery of Devoted Vigilance is a religious order that trains priests and inquisitors in the service of Vuntune, Goddess of Victory. Within the monastery's tranquil walls, disciples learn to cultivate their connection to the divine, administer sacred rites, and invoke miracles. Inquisitors receive training in investigation, discerning truth from deception, and purging darkness from within their religious community. The Covenant of Righteous Fury: A secretive sect, the Covenant of Righteous Fury trains religious zealots and inquisitors to be relentless champions of Aos, God of Truth. Worship of Aos is forbidden across the Alderworth Kingdom, due to its priesthood’s tendency to cause public insurrections. Members undergo arduous physical and spiritual training, mastering various weapons and divine spells. They are taught to unleash their zeal with righteous fury, hunting down heretics, and defending the sanctity of their religious beliefs. The Temple of Sacred Retribution: Situated at the heart of a Karonia, the Temple of Sacred Retribution is a revered institution that trains priests, inquisitors, and religious zealots in matters of faith and revenge, all according to the tenets of their god Hythos, God of Vengeance. Students receive extensive teachings on religious doctrine, moral principles, and the application of divine justice. They learn to wield divine magic, dispense judgment upon transgressors, and guide the faithful in times of spiritual crisis."
+        }
+      ]
+    }
+  ]
+}
