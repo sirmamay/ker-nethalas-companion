@@ -13,3 +13,7 @@
 .externalNativeBuild
 .cxx
 local.properties
+# Archivos locales del extractor (nunca subir PDFs pesados)
+*.pdf
+tools/output/
+tools/__pycache__/

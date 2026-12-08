@@ -65,4 +65,5 @@
     <string name="tables_applied">¡Aplicado!</string>
     <string name="tables_all_entries">Tabla Completa</string>
     <string name="traits_search_hint">Filtrar creature traits...</string>
+    <string name="tab_combat">Combate</string>
 </resources>

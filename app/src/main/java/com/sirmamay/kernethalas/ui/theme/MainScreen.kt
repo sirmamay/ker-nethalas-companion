@@ -22,13 +22,14 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.sirmamay.kernethalas.R
 import com.sirmamay.kernethalas.model.CampPlan
 import com.sirmamay.kernethalas.model.CharacterState
 import com.sirmamay.kernethalas.ui.theme.*
 
-private enum class SectionTab { STATUS, MAP, TABLES, SKILLS, CAMP }
+private enum class SectionTab { STATUS, COMBAT, MAP, TABLES, SKILLS, CAMP }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -38,7 +39,7 @@ fun MainScreen(viewModel: KerNethalasViewModel) {
     val context = LocalContext.current
 
     var selectedTab by remember { mutableStateOf(SectionTab.STATUS) }
-    var rightPaneTab by remember { mutableStateOf(SectionTab.MAP) }
+    var rightPaneTab by remember { mutableStateOf(SectionTab.COMBAT) }
     var selectedTableId by remember {
         mutableStateOf(viewModel.referenceDb.tables.firstOrNull()?.id ?: "growing_darkness")
     }
@@ -91,31 +92,37 @@ fun MainScreen(viewModel: KerNethalasViewModel) {
                             selected = selectedTab == SectionTab.STATUS,
                             onClick = { selectedTab = SectionTab.STATUS },
                             icon = { Icon(Icons.Default.Favorite, null) },
-                            label = { Text(stringResource(R.string.tab_status), maxLines = 1) }
+                            label = { Text(stringResource(R.string.tab_status), maxLines = 1, overflow = TextOverflow.Ellipsis) }
+                        )
+                        NavigationBarItem(
+                            selected = selectedTab == SectionTab.COMBAT,
+                            onClick = { selectedTab = SectionTab.COMBAT },
+                            icon = { Icon(Icons.Default.Shield, null) },
+                            label = { Text(stringResource(R.string.tab_combat), maxLines = 1, overflow = TextOverflow.Ellipsis) }
                         )
                         NavigationBarItem(
                             selected = selectedTab == SectionTab.MAP,
                             onClick = { selectedTab = SectionTab.MAP },
                             icon = { Icon(Icons.Default.Map, null) },
-                            label = { Text(stringResource(R.string.tab_map), maxLines = 1) }
+                            label = { Text(stringResource(R.string.tab_map), maxLines = 1, overflow = TextOverflow.Ellipsis) }
                         )
                         NavigationBarItem(
                             selected = selectedTab == SectionTab.TABLES,
                             onClick = { selectedTab = SectionTab.TABLES },
                             icon = { Icon(Icons.Default.MenuBook, null) },
-                            label = { Text(stringResource(R.string.tab_tables), maxLines = 1) }
+                            label = { Text(stringResource(R.string.tab_tables), maxLines = 1, overflow = TextOverflow.Ellipsis) }
                         )
                         NavigationBarItem(
                             selected = selectedTab == SectionTab.SKILLS,
                             onClick = { selectedTab = SectionTab.SKILLS },
                             icon = { Icon(Icons.Default.Checklist, null) },
-                            label = { Text(stringResource(R.string.tab_skills), maxLines = 1) }
+                            label = { Text(stringResource(R.string.tab_skills), maxLines = 1, overflow = TextOverflow.Ellipsis) }
                         )
                         NavigationBarItem(
                             selected = selectedTab == SectionTab.CAMP,
                             onClick = { selectedTab = SectionTab.CAMP },
                             icon = { Icon(Icons.Default.LocalFireDepartment, null) },
-                            label = { Text(stringResource(R.string.tab_camp), maxLines = 1) }
+                            label = { Text(stringResource(R.string.tab_camp), maxLines = 1, overflow = TextOverflow.Ellipsis) }
                         )
                     }
                 }
@@ -140,9 +147,23 @@ fun MainScreen(viewModel: KerNethalasViewModel) {
                     }
                     VerticalDivider(modifier = Modifier.fillMaxHeight().padding(vertical = 8.dp))
                     Column(modifier = Modifier.weight(0.56f)) {
-                        val rightTabs = listOf(SectionTab.MAP, SectionTab.TABLES, SectionTab.SKILLS, SectionTab.CAMP)
+                        val rightTabs = listOf(
+                            SectionTab.COMBAT,
+                            SectionTab.MAP,
+                            SectionTab.TABLES,
+                            SectionTab.SKILLS,
+                            SectionTab.CAMP
+                        )
                         val selectedIndex = rightTabs.indexOf(rightPaneTab).coerceAtLeast(0)
-                        PrimaryTabRow(selectedTabIndex = selectedIndex) {
+                        PrimaryScrollableTabRow(
+                            selectedTabIndex = selectedIndex,
+                            edgePadding = 4.dp
+                        ) {
+                            Tab(
+                                selected = rightPaneTab == SectionTab.COMBAT,
+                                onClick = { rightPaneTab = SectionTab.COMBAT },
+                                text = { Text(stringResource(R.string.tab_combat), maxLines = 1) }
+                            )
                             Tab(
                                 selected = rightPaneTab == SectionTab.MAP,
                                 onClick = { rightPaneTab = SectionTab.MAP },
@@ -166,6 +187,7 @@ fun MainScreen(viewModel: KerNethalasViewModel) {
                         }
                         Spacer(Modifier.height(8.dp))
                         when (rightPaneTab) {
+                            SectionTab.COMBAT -> CombatPane(heroLevelExternal = state.level)
                             SectionTab.MAP -> DungeonMapPane(map = state.dungeonMap, vm = viewModel)
                             SectionTab.TABLES -> TablesPane(
                                 db = viewModel.referenceDb,
@@ -193,6 +215,7 @@ fun MainScreen(viewModel: KerNethalasViewModel) {
                             onOpenBreather = { showBreatherDialog = true },
                             onOpenGrowingDarkness = openGrowingDarknessTable
                         )
+                        SectionTab.COMBAT -> CombatPane(heroLevelExternal = state.level)
                         SectionTab.MAP -> DungeonMapPane(map = state.dungeonMap, vm = viewModel)
                         SectionTab.TABLES -> TablesPane(
                             db = viewModel.referenceDb,
@@ -312,12 +335,16 @@ private fun StatusPane(
         }
 
         item {
-            StatStepperCard(stringResource(R.string.health), state.health, state.maxHealth, CrimsonAccent,
-                onMinus = { vm.adjustHealth(-1) }, onPlus = { vm.adjustHealth(1) })
+            StatStepperCard(
+                stringResource(R.string.health), state.health, state.maxHealth, CrimsonAccent,
+                onMinus = { vm.adjustHealth(-1) }, onPlus = { vm.adjustHealth(1) }
+            )
         }
         item {
-            StatStepperCard(stringResource(R.string.toughness), state.toughness, state.maxToughness, AmberToughness,
-                onMinus = { vm.adjustToughness(-1) }, onPlus = { vm.adjustToughness(1) })
+            StatStepperCard(
+                stringResource(R.string.toughness), state.toughness, state.maxToughness, AmberToughness,
+                onMinus = { vm.adjustToughness(-1) }, onPlus = { vm.adjustToughness(1) }
+            )
         }
         item {
             StatStepperCard(
@@ -338,8 +365,10 @@ private fun StatusPane(
             )
         }
         item {
-            StatStepperCard(stringResource(R.string.sanity), state.sanity, state.maxSanity, CyanSanity,
-                onMinus = { vm.adjustSanity(-1) }, onPlus = { vm.adjustSanity(1) })
+            StatStepperCard(
+                stringResource(R.string.sanity), state.sanity, state.maxSanity, CyanSanity,
+                onMinus = { vm.adjustSanity(-1) }, onPlus = { vm.adjustSanity(1) }
+            )
         }
 
         item {

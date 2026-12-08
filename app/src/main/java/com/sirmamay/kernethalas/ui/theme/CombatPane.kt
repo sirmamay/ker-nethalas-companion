@@ -1,0 +1,729 @@
+package com.sirmamay.kernethalas.ui.theme
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.KeyboardArrowDown
+import androidx.compose.material.icons.filled.KeyboardArrowUp
+import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material.icons.filled.Search
+import androidx.compose.material3.AssistChip
+import androidx.compose.material3.Button
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.rememberModalBottomSheetState
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.sirmamay.kernethalas.model.ActiveEnemy
+import com.sirmamay.kernethalas.model.CombatLogEntry
+import com.sirmamay.kernethalas.model.CreatureData
+
+private val TYPE_FILTERS = listOf("Todos", "Overseers", "Demon", "Undead", "Animal", "Humanoid")
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun CombatPane(
+    modifier: Modifier = Modifier,
+    combatViewModel: CombatViewModel = viewModel(),
+    heroLevelExternal: Int? = null
+) {
+    val state by combatViewModel.uiState.collectAsState()
+    var showBestiarySheet by remember { mutableStateOf(false) }
+    var showLog by remember { mutableStateOf(false) }
+
+    LaunchedEffect(heroLevelExternal) {
+        if (heroLevelExternal != null) {
+            combatViewModel.setHeroLevel(heroLevelExternal)
+        }
+    }
+
+    Column(
+        modifier = modifier
+            .fillMaxSize()
+            .padding(horizontal = 12.dp, vertical = 8.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp)
+    ) {
+        // Cabecera de control de combate
+        CombatHeaderCard(
+            round = state.round,
+            heroLevel = state.heroLevel,
+            hasAliveEnemies = state.activeEnemies.any { it.isAlive },
+            hasAnyEnemies = state.activeEnemies.isNotEmpty(),
+            levelLockedExternally = heroLevelExternal != null,
+            onLevelChange = combatViewModel::setHeroLevel,
+            onAddClick = { showBestiarySheet = true },
+            onRollAllD6 = combatViewModel::rollActionsForAllAlive,
+            onNextRound = combatViewModel::nextRound,
+            onClear = combatViewModel::clearEncounter
+        )
+
+        if (state.loadError != null) {
+            Text(
+                text = state.loadError ?: "",
+                color = MaterialTheme.colorScheme.error,
+                style = MaterialTheme.typography.bodyMedium
+            )
+        }
+
+        if (state.activeEnemies.isEmpty()) {
+            EmptyEncounterCard(
+                catalogCount = state.catalog.size,
+                onOpenBestiary = { showBestiarySheet = true }
+            )
+        } else {
+            LazyColumn(
+                modifier = Modifier.weight(1f),
+                verticalArrangement = Arrangement.spacedBy(10.dp),
+                contentPadding = PaddingValues(bottom = 16.dp)
+            ) {
+                items(state.activeEnemies, key = { it.instanceId }) { enemy ->
+                    ActiveEnemyCard(
+                        enemy = enemy,
+                        heroLevel = state.heroLevel,
+                        onAdjustHp = { delta -> combatViewModel.adjustEnemyHp(enemy.instanceId, delta) },
+                        onAdjustMaxHp = { delta -> combatViewModel.adjustEnemyMaxHp(enemy.instanceId, delta) },
+                        onRollD6 = { combatViewModel.rollActionForEnemy(enemy.instanceId) },
+                        onRemove = { combatViewModel.removeEnemy(enemy.instanceId) }
+                    )
+                }
+
+                if (state.defeatedSpoils.isNotEmpty()) {
+                    item(key = "spoils_summary") {
+                        SpoilsSummaryCard(spoils = state.defeatedSpoils)
+                    }
+                }
+
+                if (state.combatLog.isNotEmpty()) {
+                    item(key = "combat_log") {
+                        CombatLogCard(
+                            entries = state.combatLog,
+                            expanded = showLog,
+                            onToggle = { showLog = !showLog }
+                        )
+                    }
+                }
+            }
+        }
+    }
+
+    if (showBestiarySheet) {
+        val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+        ModalBottomSheet(
+            onDismissRequest = { showBestiarySheet = false },
+            sheetState = sheetState
+        ) {
+            BestiaryPickerSheet(
+                creatures = state.filteredCatalog,
+                searchQuery = state.searchQuery,
+                selectedFilter = state.selectedFilter,
+                heroLevel = state.heroLevel,
+                onQueryChange = combatViewModel::updateSearchQuery,
+                onFilterChange = combatViewModel::updateTypeFilter,
+                onAddSingle = { creature ->
+                    combatViewModel.addCreature(creature, count = 1)
+                    showBestiarySheet = false
+                },
+                onAddRolled = { creature ->
+                    combatViewModel.addCreatureRollingNumber(creature)
+                    showBestiarySheet = false
+                }
+            )
+        }
+    }
+}
+
+@Composable
+private fun CombatHeaderCard(
+    round: Int,
+    heroLevel: Int,
+    hasAliveEnemies: Boolean,
+    hasAnyEnemies: Boolean,
+    levelLockedExternally: Boolean,
+    onLevelChange: (Int) -> Unit,
+    onAddClick: () -> Unit,
+    onRollAllD6: () -> Unit,
+    onNextRound: () -> Unit,
+    onClear: () -> Unit
+) {
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
+    ) {
+        Column(
+            modifier = Modifier.padding(12.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Column {
+                    Text(
+                        text = "Ronda $round",
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Bold
+                    )
+                    Text(
+                        text = "Nivel PJ: $heroLevel",
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    if (!levelLockedExternally) {
+                        OutlinedButton(
+                            onClick = { onLevelChange(heroLevel - 1) },
+                            contentPadding = PaddingValues(horizontal = 10.dp, vertical = 2.dp),
+                            enabled = heroLevel > 1
+                        ) { Text("Nv -") }
+                        Spacer(Modifier.width(4.dp))
+                        OutlinedButton(
+                            onClick = { onLevelChange(heroLevel + 1) },
+                            contentPadding = PaddingValues(horizontal = 10.dp, vertical = 2.dp),
+                            enabled = heroLevel < 20
+                        ) { Text("Nv +") }
+                    }
+                    if (hasAnyEnemies) {
+                        IconButton(onClick = onClear) {
+                            Icon(Icons.Default.Refresh, contentDescription = "Reiniciar encuentro")
+                        }
+                    }
+                }
+            }
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                Button(
+                    onClick = onAddClick,
+                    modifier = Modifier.weight(1f),
+                    contentPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp)
+                ) {
+                    Icon(Icons.Default.Add, contentDescription = null)
+                    Spacer(Modifier.width(4.dp))
+                    Text("Enemigo", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                }
+
+                FilledTonalButton(
+                    onClick = onRollAllD6,
+                    enabled = hasAliveEnemies,
+                    modifier = Modifier.weight(1f),
+                    contentPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp)
+                ) {
+                    Text("Turno D6", maxLines = 1)
+                }
+
+                OutlinedButton(
+                    onClick = onNextRound,
+                    enabled = hasAnyEnemies,
+                    contentPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp)
+                ) {
+                    Text("+Ronda", maxLines = 1)
+                }
+            }
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun ActiveEnemyCard(
+    enemy: ActiveEnemy,
+    heroLevel: Int,
+    onAdjustHp: (Int) -> Unit,
+    onAdjustMaxHp: (Int) -> Unit,
+    onRollD6: () -> Unit,
+    onRemove: () -> Unit
+) {
+    var showAllActions by remember(enemy.instanceId) { mutableStateOf(false) }
+    val c = enemy.creature
+    val hpFraction = (enemy.currentHp.toFloat() / enemy.maxHp.coerceAtLeast(1)).coerceIn(0f, 1f)
+
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        colors = CardDefaults.cardColors(
+            containerColor = if (enemy.isAlive) {
+                MaterialTheme.colorScheme.surface
+            } else {
+                MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f)
+            }
+        )
+    ) {
+        Column(
+            modifier = Modifier.padding(12.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            // Título y eliminar
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = enemy.label,
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Bold,
+                        textDecoration = if (enemy.isAlive) TextDecoration.None else TextDecoration.LineThrough
+                    )
+                    Text(
+                        text = "${c.type} · ${c.pageRef}",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+
+                IconButton(onClick = onRemove) {
+                    Icon(Icons.Default.Delete, contentDescription = "Quitar enemigo")
+                }
+            }
+
+            // Barra y controles de HP
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    text = if (enemy.isAlive) "HP ${enemy.currentHp} / ${enemy.maxHp}" else "DERROTADO (0 / ${enemy.maxHp})",
+                    style = MaterialTheme.typography.titleSmall,
+                    fontWeight = FontWeight.SemiBold,
+                    color = if (enemy.isAlive) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error
+                )
+                Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                    OutlinedButton(
+                        onClick = { onAdjustHp(-5) },
+                        contentPadding = PaddingValues(horizontal = 8.dp, vertical = 0.dp)
+                    ) { Text("-5") }
+                    OutlinedButton(
+                        onClick = { onAdjustHp(-1) },
+                        contentPadding = PaddingValues(horizontal = 8.dp, vertical = 0.dp)
+                    ) { Text("-1") }
+                    OutlinedButton(
+                        onClick = { onAdjustHp(+1) },
+                        contentPadding = PaddingValues(horizontal = 8.dp, vertical = 0.dp)
+                    ) { Text("+1") }
+                    TextButton(
+                        onClick = { onAdjustMaxHp(+1) },
+                        contentPadding = PaddingValues(horizontal = 6.dp, vertical = 0.dp)
+                    ) { Text("Max+") }
+                }
+            }
+
+            LinearProgressIndicator(
+                progress = { hpFraction },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(6.dp)
+            )
+
+            // Stats principales
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween
+            ) {
+                StatBadge("CS", "${c.combatSkill}")
+                StatBadge("AW", "${c.awareness}")
+                StatBadge("EN", "${c.endurance}")
+                StatBadge("AT", "${c.athletics}")
+                StatBadge("MR", "${c.magicResistance}")
+            }
+
+            // Defensa y punto débil
+            Text(
+                text = "Armadura: ${c.armor}  ·  Impacto: ${c.hitLocation}",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+
+            // Traits
+            if (c.traits.isNotEmpty()) {
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    verticalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
+                    c.traits.forEach { trait ->
+                        AssistChip(
+                            onClick = {},
+                            label = { Text(trait, style = MaterialTheme.typography.labelSmall) }
+                        )
+                    }
+                }
+            }
+
+            // Level Adaptation (destacado si PJ >= 5)
+            if (c.levelAdaptationRaw.isNotBlank()) {
+                val highlight = heroLevel >= 5
+                Surface(
+                    color = if (highlight) {
+                        MaterialTheme.colorScheme.tertiaryContainer
+                    } else {
+                        MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.6f)
+                    },
+                    shape = MaterialTheme.shapes.small,
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Text(
+                        text = "Escalado: ${c.levelAdaptationRaw}",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = if (highlight) {
+                            MaterialTheme.colorScheme.onTertiaryContainer
+                        } else {
+                            MaterialTheme.colorScheme.onSurfaceVariant
+                        },
+                        modifier = Modifier.padding(8.dp)
+                    )
+                }
+            }
+
+            HorizontalDivider()
+
+            // Acciones D6
+            if (c.actions.isEmpty()) {
+                Text(
+                    text = "Sin tabla D6 (invocación/esbirro). Usa ataque básico con CS ${c.combatSkill}.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            } else {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Button(
+                        onClick = onRollD6,
+                        enabled = enemy.isAlive,
+                        contentPadding = PaddingValues(horizontal = 14.dp, vertical = 6.dp)
+                    ) {
+                        Text("Tirar Acción D6")
+                    }
+
+                    TextButton(onClick = { showAllActions = !showAllActions }) {
+                        Text(if (showAllActions) "Ocultar tabla" else "Ver D6 (${c.actions.size})")
+                        Icon(
+                            imageVector = if (showAllActions) {
+                                Icons.Default.KeyboardArrowUp
+                            } else {
+                                Icons.Default.KeyboardArrowDown
+                            },
+                            contentDescription = null
+                        )
+                    }
+                }
+
+                // Última acción tirada
+                enemy.lastRoll?.action?.let { act ->
+                    Surface(
+                        color = MaterialTheme.colorScheme.primaryContainer,
+                        shape = MaterialTheme.shapes.medium,
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Column(
+                            modifier = Modifier.padding(10.dp),
+                            verticalArrangement = Arrangement.spacedBy(4.dp)
+                        ) {
+                            Text(
+                                text = "D6 = ${enemy.lastRoll.dieRoll} · ${act.name}" +
+                                        if (act.kind.isNotBlank()) " (${act.kind})" else "",
+                                style = MaterialTheme.typography.titleSmall,
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.onPrimaryContainer
+                            )
+                            Text(
+                                text = act.description,
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onPrimaryContainer
+                            )
+                        }
+                    }
+                }
+
+                // Tabla D6 completa expandible
+                if (showAllActions) {
+                    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        c.actions.forEach { act ->
+                            Surface(
+                                color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
+                                shape = MaterialTheme.shapes.small,
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
+                                Column(modifier = Modifier.padding(8.dp)) {
+                                    Text(
+                                        text = "[${act.roll}] ${act.name}" +
+                                                if (act.kind.isNotBlank()) " (${act.kind})" else "",
+                                        style = MaterialTheme.typography.labelMedium,
+                                        fontWeight = FontWeight.Bold
+                                    )
+                                    Text(
+                                        text = act.description,
+                                        style = MaterialTheme.typography.bodySmall
+                                    )
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun StatBadge(label: String, value: String) {
+    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+        Text(
+            text = label,
+            style = MaterialTheme.typography.labelSmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+        Text(
+            text = value,
+            style = MaterialTheme.typography.bodyMedium,
+            fontWeight = FontWeight.Bold
+        )
+    }
+}
+
+@Composable
+private fun SpoilsSummaryCard(spoils: List<Pair<String, String>>) {
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer)
+    ) {
+        Column(
+            modifier = Modifier.padding(12.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp)
+        ) {
+            Text(
+                text = "Botín pendiente (Spoils)",
+                style = MaterialTheme.typography.titleSmall,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.onSecondaryContainer
+            )
+            spoils.forEach { (enemyName, loot) ->
+                Text(
+                    text = "• $enemyName: $loot",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSecondaryContainer
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun CombatLogCard(
+    entries: List<CombatLogEntry>,
+    expanded: Boolean,
+    onToggle: () -> Unit
+) {
+    Card(modifier = Modifier.fillMaxWidth()) {
+        Column(modifier = Modifier.padding(10.dp)) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    text = "Bitácora (${entries.size})",
+                    style = MaterialTheme.typography.titleSmall,
+                    fontWeight = FontWeight.SemiBold
+                )
+                TextButton(onClick = onToggle) {
+                    Text(if (expanded) "Ocultar" else "Ver")
+                }
+            }
+            if (expanded) {
+                entries.take(15).forEach { log ->
+                    Text(
+                        text = "[R${log.round}] ${log.message}",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun EmptyEncounterCard(
+    catalogCount: Int,
+    onOpenBestiary: () -> Unit
+) {
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.4f))
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(24.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(10.dp)
+        ) {
+            Text(
+                text = "Sin encuentro activo",
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold
+            )
+            Text(
+                text = "$catalogCount fichas cargadas del bestiario. Añade criaturas o invocaciones para llevar HP, armadura y acciones D6.",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            Button(onClick = onOpenBestiary) {
+                Icon(Icons.Default.Add, contentDescription = null)
+                Spacer(Modifier.width(6.dp))
+                Text("Abrir Bestiario")
+            }
+        }
+    }
+}
+
+@Composable
+private fun BestiaryPickerSheet(
+    creatures: List<CreatureData>,
+    searchQuery: String,
+    selectedFilter: String,
+    heroLevel: Int,
+    onQueryChange: (String) -> Unit,
+    onFilterChange: (String) -> Unit,
+    onAddSingle: (CreatureData) -> Unit,
+    onAddRolled: (CreatureData) -> Unit
+) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp)
+            .padding(bottom = 24.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp)
+    ) {
+        Text(
+            text = "Bestiario (${creatures.size})",
+            style = MaterialTheme.typography.titleLarge,
+            fontWeight = FontWeight.Bold
+        )
+
+        OutlinedTextField(
+            value = searchQuery,
+            onValueChange = onQueryChange,
+            modifier = Modifier.fillMaxWidth(),
+            singleLine = true,
+            placeholder = { Text("Buscar por nombre, tipo o rasgo...") },
+            leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
+            trailingIcon = {
+                if (searchQuery.isNotEmpty()) {
+                    IconButton(onClick = { onQueryChange("") }) {
+                        Icon(Icons.Default.Close, contentDescription = "Limpiar")
+                    }
+                }
+            }
+        )
+
+        LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            items(TYPE_FILTERS) { filter ->
+                FilterChip(
+                    selected = selectedFilter == filter,
+                    onClick = { onFilterChange(filter) },
+                    label = { Text(filter) }
+                )
+            }
+        }
+
+        LazyColumn(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(420.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            items(creatures, key = { it.id }) { creature ->
+                Card(modifier = Modifier.fillMaxWidth()) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(10.dp),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = creature.name,
+                                style = MaterialTheme.typography.titleSmall,
+                                fontWeight = FontWeight.Bold
+                            )
+                            Text(
+                                text = "${creature.type} · HP ${creature.scaledBaseHp(heroLevel)} · CS ${creature.combatSkill} · Cant: ${creature.number}",
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+
+                        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                            if (creature.hasVariableNumber) {
+                                FilledTonalButton(
+                                    onClick = { onAddRolled(creature) },
+                                    contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp)
+                                ) {
+                                    Text(creature.number, style = MaterialTheme.typography.labelSmall)
+                                }
+                            }
+                            Button(
+                                onClick = { onAddSingle(creature) },
+                                contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp)
+                            ) {
+                                Text("+1", style = MaterialTheme.typography.labelSmall)
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

@@ -1,178 +1,6 @@
 {
   "tables": [
     {
-      "id": "growing_darkness",
-      "name": "Growing Darkness",
-      "dieType": "D100",
-      "maxRoll": 100,
-      "pageRef": "p. 106-108",
-      "entries": [
-        {
-          "min": 1,
-          "max": 36,
-          "title": "Check Book (p. 106-107)",
-          "effect": "Result 1-36: consult pages 106-107 of KNeth.pdf (you can add these entries directly in assets/tables.json)."
-        },
-        {
-          "min": 37,
-          "max": 50,
-          "title": "Ambush!",
-          "effect": "You are ambushed! Roll on the Combat Encounter table. Your opponents surprise you."
-        },
-        {
-          "min": 51,
-          "max": 52,
-          "title": "Demonic Surge",
-          "effect": "All Demon opponents receive +10 Combat Skill."
-        },
-        {
-          "min": 53,
-          "max": 54,
-          "title": "Suffocating Mist",
-          "effect": "A suffocating mist surrounds you. Make an Endurance check to avoid receiving 3D4 Poison damage."
-        },
-        {
-          "min": 55,
-          "max": 56,
-          "title": "Deep Weakness",
-          "effect": "A weakness seems to seep into your very bones. Whenever you receive damage from any source, you receive +1 damage."
-        },
-        {
-          "min": 57,
-          "max": 58,
-          "title": "Sudden Confusion",
-          "effect": "Confusion suddenly fills your mind, and you have trouble remembering your actions these last few days. Reduce a skill of your choosing by 10."
-        },
-        {
-          "min": 59,
-          "max": 60,
-          "title": "Chill of the Grave",
-          "effect": "The ever-present chill of the grave becomes even more tangible. All Undead opponents receive +10 Combat Skill."
-        },
-        {
-          "min": 61,
-          "max": 62,
-          "title": "Physical Scars",
-          "effect": "Your mental wounds are starting to leave physical marks. Anytime you lose Sanity, make an Endurance check. If you fail, you suffer D6 Psychic damage."
-        },
-        {
-          "min": 63,
-          "max": 64,
-          "title": "Swarm of Hellbats",
-          "effect": "A swarm of hellbats surrounds you. Make a successful combat check: if you pass you receive 10 XP, if you fail you suffer D10 Slashing damage.",
-          "quickAction": "XP_10"
-        },
-        {
-          "min": 65,
-          "max": 66,
-          "title": "Distant Orders",
-          "effect": "You hear the faint sound of orders being shouted in the distance. All Humanoid opponents receive +10 Combat Skill."
-        },
-        {
-          "min": 67,
-          "max": 68,
-          "title": "Lost Time",
-          "effect": "You blink a few times, snapping out of it; how long have you been staring at nothing? Reduce your Lightsource by D4."
-        },
-        {
-          "min": 69,
-          "max": 70,
-          "title": "Thick Darkness",
-          "effect": "The darkness seems to grow thicker and denser. Reduce your Lightsource by 2 instead of 1 each time you enter a room.",
-          "quickAction": "THICK_DARKNESS"
-        },
-        {
-          "min": 71,
-          "max": 72,
-          "title": "Angry Dead",
-          "effect": "You are swarmed by the spirits of the angry dead. Make a Resolve check: if you pass you earn 20 XP, if you fail you lose D4 Sanity.",
-          "quickAction": "XP_20"
-        },
-        {
-          "min": 73,
-          "max": 74,
-          "title": "Dull Mind",
-          "effect": "Your mind becomes dull and you have problems recalling things. All non-combat skill checks increase their difficulty and are considered Demanding (-10)."
-        },
-        {
-          "min": 75,
-          "max": 76,
-          "title": "Psychic Assault",
-          "effect": "Your mind is suddenly assaulted from within. You suffer D6 Psychic damage per each Madness you have."
-        },
-        {
-          "min": 77,
-          "max": 78,
-          "title": "Trembling Ground",
-          "effect": "The ground trembles, and it feels like each step you take is heavier. All Construct opponents receive +10 Combat Skill."
-        },
-        {
-          "min": 79,
-          "max": 80,
-          "title": "Falling Debris",
-          "effect": "The ground shakes and debris falls from above. Make a successful Dodge check or receive 3D6 Bludgeoning damage."
-        },
-        {
-          "min": 81,
-          "max": 100,
-          "title": "Overseer Influence",
-          "effect": "An inhuman voice screams, whispers and yells; somehow, you know that's an Overseer. Roll on the Overseer Influence table. All opponents from this Domain benefit from the result, but they also grant +10 XP."
-        }
-      ]
-    },
-    {
-      "id": "potion_aging",
-      "name": "Potion Aging",
-      "dieType": "D20",
-      "maxRoll": 20,
-      "pageRef": "p. 111",
-      "entries": [
-        {
-          "min": 1,
-          "max": 2,
-          "title": "Turned to Poison",
-          "effect": "The potion has turned into a poison. Make a successful Endurance check or become Poisoned.",
-          "quickAction": "ADD_POISONED"
-        },
-        {
-          "min": 3,
-          "max": 4,
-          "title": "Explosive!",
-          "effect": "The potion has become extremely unstable, and it explodes the second you open it. You suffer 2D4 Bludgeoning damage."
-        },
-        {
-          "min": 5,
-          "max": 6,
-          "title": "Useless",
-          "effect": "The potion has lost all its potency. No effect after drinking it."
-        },
-        {
-          "min": 7,
-          "max": 10,
-          "title": "Weakened",
-          "effect": "The potion has lost some potency. Its effects only last 50% of what they're supposed to, and have their efficacy halved."
-        },
-        {
-          "min": 11,
-          "max": 17,
-          "title": "Intact",
-          "effect": "The potion works as intended."
-        },
-        {
-          "min": 18,
-          "max": 19,
-          "title": "Refined by Time",
-          "effect": "The potion has been refined by time. Its effects last 50% longer and have their efficacy doubled."
-        },
-        {
-          "min": 20,
-          "max": 20,
-          "title": "Permanent Enhancement",
-          "effect": "The potion has been completely enhanced, making its effects permanent."
-        }
-      ]
-    },
-    {
       "id": "camp_check",
       "name": "Camp Check Reference",
       "dieType": "D20",
@@ -190,6 +18,286 @@
           "max": 20,
           "title": "Safe Rest",
           "effect": "Everything is fine and you have rested safely. Apply full camping benefits (halved only if you lacked 1x Ration)."
+        }
+      ]
+    },
+    {
+      "id": "growing_darkness",
+      "name": "Growing Darkness",
+      "dieType": "D100",
+      "maxRoll": 100,
+      "pageRef": "PDF p. 106-108",
+      "entries": [
+        {
+          "min": 1,
+          "max": 2,
+          "title": "",
+          "effect": ", the Tension die drops down in value, as explained on the Usage Die rules on page 64. D8→D6→D4 The Tension Die always starts at D8, and resets back to D8 after rolling 1-2 on the D4, which triggers a roll on the Growing Darkness table. Growing Darkness events only affect a single Domain, but remain in play for that Domain, so keep that in mind if you return at a later date. Once you enter a new Domain for the Eirst time, reset the Tension Die back to D8. The following circumstances will trigger a Tension Die check: \u0001Moving from one room (or corridor) to the next one. \u0001Making noise. \u0001SpeciEic circumstances, triggered by certain events or creatures. D100 GROWING DARKNESS"
+        },
+        {
+          "min": 1,
+          "max": 2,
+          "title": "",
+          "effect": "A choir of howls Eills the air. All Animal opponents receive +10 Combat Skill."
+        },
+        {
+          "min": 3,
+          "max": 4,
+          "title": "",
+          "effect": "The shadows grow longer around you. Make a Resolve check. If you fail, you lose 1 Sanity per each active Event."
+        },
+        {
+          "min": 5,
+          "max": 6,
+          "title": "",
+          "effect": "The gravity of your wounds resonates within your very being. If you aren’t fully healed, you receive D6 Psychic damage."
+        },
+        {
+          "min": 7,
+          "max": 8,
+          "title": "",
+          "effect": "You’re slowly losing your grip over your own mind. If your Sanity is not at its maximum, you automatically lose 1 Sanity."
+        },
+        {
+          "min": 9,
+          "max": 10,
+          "title": "",
+          "effect": "You feel your spirit drained. Reduce your max Aether by D4."
+        },
+        {
+          "min": 11,
+          "max": 12,
+          "title": "",
+          "effect": "The very air you breathe is conspiring against your survival. Reduce your max Toughness by D6."
+        },
+        {
+          "min": 13,
+          "max": 14,
+          "title": "",
+          "effect": "You hear a distant rumbling and feel a chilling gust of wind. All elemental opponents receive +10 Combat Skill."
+        },
+        {
+          "min": 15,
+          "max": 16,
+          "title": "",
+          "effect": "Did you hear that? They’re coming for you. Whenever you Take a Breather you not only reduce the Tension Die by one stage, you must also immediately make a Tension Die check. 107 D100 GROWING DARKNESS (CONT.)"
+        },
+        {
+          "min": 17,
+          "max": 18,
+          "title": "",
+          "effect": "Your hands are shaking too much. Reduce your Camp check roll by 1."
+        },
+        {
+          "min": 19,
+          "max": 20,
+          "title": "",
+          "effect": "Regardless of how hard you try to concentrate, you just can’t. You can no longer Attune at camp."
+        },
+        {
+          "min": 21,
+          "max": 22,
+          "title": "",
+          "effect": "Your spirit feels weaker. Reduce your Magic Resistance by 5."
+        },
+        {
+          "min": 23,
+          "max": 24,
+          "title": "",
+          "effect": "There’s a shift in the astral currents. All Astral opponents receive +10 Combat Skill."
+        },
+        {
+          "min": 25,
+          "max": 26,
+          "title": "",
+          "effect": "You turned too suddenly and smashed your hip against a corner. Make a Belt check."
+        },
+        {
+          "min": 27,
+          "max": 28,
+          "title": "",
+          "effect": "This place… it knows, and it watches you. Make a Resolve check. If you fail, you lose D4 Sanity."
+        },
+        {
+          "min": 29,
+          "max": 30,
+          "title": "",
+          "effect": "You need a break. You can barely keep your eyes open. The next time you are attacked, your opponent surprises you."
+        },
+        {
+          "min": 31,
+          "max": 32,
+          "title": "",
+          "effect": "An oppressive, dark will sets its sights upon your party. Roll D6 for each Companion you have. A result of 1 means they are destroyed. If you have no Companions you suffer D20 Psychic damage."
+        },
+        {
+          "min": 33,
+          "max": 34,
+          "title": "",
+          "effect": "A crescendo of cries and screams suddenly Eills the halls. Dismiss all other effects in play caused by Growing Darkness. For each effect dismissed this way you lose 1 Sanity and 1 Health."
+        },
+        {
+          "min": 35,
+          "max": 36,
+          "title": "",
+          "effect": "Vines and roots seem to suddenly grow all around you. All Plant opponents receive +10 Combat Skill."
+        },
+        {
+          "min": 37,
+          "max": 50,
+          "title": "",
+          "effect": "You are ambushed! Roll on the Combat Encounter table. Your opponents surprise you."
+        },
+        {
+          "min": 51,
+          "max": 52,
+          "title": "",
+          "effect": "All Demon opponents receive +10 Combat Skill."
+        },
+        {
+          "min": 53,
+          "max": 54,
+          "title": "",
+          "effect": "A suffocating mist surrounds you. Make an Endurance check to avoid receiving 3D4 Poison damage."
+        },
+        {
+          "min": 55,
+          "max": 56,
+          "title": "",
+          "effect": "A weakness seems to seep into your very bones. Whenever you receive damage from any source, you receive +1 damage."
+        },
+        {
+          "min": 57,
+          "max": 58,
+          "title": "",
+          "effect": "Confusion suddenly Eills your mind, and you have trouble remembering your actions these last few days. Reduce a skill of your choosing by 10."
+        },
+        {
+          "min": 59,
+          "max": 60,
+          "title": "",
+          "effect": "The ever-present chill of the grave becomes even more tangible. All Undead opponents receive +10 Combat Skill."
+        },
+        {
+          "min": 61,
+          "max": 62,
+          "title": "",
+          "effect": "Your mental wounds are starting to leave physical marks. Anytime you lose Sanity, make an Endurance check. If you fail, you suffer D6 Psychic damage."
+        },
+        {
+          "min": 63,
+          "max": 64,
+          "title": "Swarm of Hellbats",
+          "effect": "A swarm of hellbats surrounds you. Make a successful combat check, if you pass it you receive 10 XP, if you fail you suffer D10 Slashing damage. Ker Nethalas 108 D100 GROWING DARKNESS (CONT.)",
+          "quickAction": "XP_10"
+        },
+        {
+          "min": 65,
+          "max": 66,
+          "title": "",
+          "effect": "You hear the faint sound of orders being shouted in the distance. All Humanoid opponents receive +10 Combat Skill."
+        },
+        {
+          "min": 67,
+          "max": 68,
+          "title": "",
+          "effect": "You blink a few times, snapping out of it; how long have you been staring at nothing? Reduce your Lightsource by D4."
+        },
+        {
+          "min": 69,
+          "max": 70,
+          "title": "Thick Darkness",
+          "effect": "The darkness seems to grow thicker and denser. Reduce your lightsource by 2 instead of 1 each time you enter a room.",
+          "quickAction": "THICK_DARKNESS"
+        },
+        {
+          "min": 71,
+          "max": 72,
+          "title": "Angry Dead",
+          "effect": "You are swarmed by the spirits of the angry dead. Make a Resolve check, if you pass it you earn 20 XP. If you fail you lose D4 Sanity.",
+          "quickAction": "XP_20"
+        },
+        {
+          "min": 73,
+          "max": 74,
+          "title": "",
+          "effect": "Your mind becomes dull and you have problems recalling things. All non-combat skill checks increase their difEiculty and are considered Demanding (-10)."
+        },
+        {
+          "min": 75,
+          "max": 76,
+          "title": "",
+          "effect": "Your mind is suddenly assaulted from within. You suffer D6 Psychic damage per each Madness you have."
+        },
+        {
+          "min": 77,
+          "max": 78,
+          "title": "",
+          "effect": "The ground trembles, and it feels like each step you take is heavier. All Construct opponents receive +10 Combat Skill."
+        },
+        {
+          "min": 79,
+          "max": 80,
+          "title": "",
+          "effect": "The ground shakes and debris falls from above. Make a successful Dodge check or receive 3D6 Bludgeoning damage."
+        },
+        {
+          "min": 81,
+          "max": 100,
+          "title": "",
+          "effect": "An inhuman voice screams, whispers and yells; somehow, you know that’s an Overseer. Roll on the Overseer InEluence table. All opponents from this Domain beneEit from the result, but they also grant +10 XP."
+        }
+      ]
+    },
+    {
+      "id": "potion_aging",
+      "name": "Potion Aging",
+      "dieType": "D20",
+      "maxRoll": 20,
+      "pageRef": "PDF p. 111",
+      "entries": [
+        {
+          "min": 1,
+          "max": 2,
+          "title": "Turned to Poison",
+          "effect": "The potion has turned into a poison. Make a successful Endurance check or become Poisoned.",
+          "quickAction": "ADD_POISONED"
+        },
+        {
+          "min": 3,
+          "max": 4,
+          "title": "",
+          "effect": "The potion has become extremely unstable, and it explodes the second you open it. You suffer 2D4 Bludgeoning damage."
+        },
+        {
+          "min": 5,
+          "max": 6,
+          "title": "",
+          "effect": "The potion has lost all its potency. No effect after drinking it."
+        },
+        {
+          "min": 7,
+          "max": 10,
+          "title": "",
+          "effect": "The potion has lost some potency. Its effects only last 50% of what they’re supposed to, and have their efficacy halved."
+        },
+        {
+          "min": 11,
+          "max": 17,
+          "title": "",
+          "effect": "The potion works as intended."
+        },
+        {
+          "min": 18,
+          "max": 19,
+          "title": "",
+          "effect": "The potion has been refined by time. Its effects last 50% longer and have their efficacy doubled."
+        },
+        {
+          "min": 20,
+          "max": 20,
+          "title": "",
+          "effect": "The potion has been completely enhanced, making its effects permanent."
         }
       ]
     }
