@@ -433,19 +433,26 @@ class KerNethalasViewModel(application: Application) : AndroidViewModel(applicat
         _campPlan.update(transform)
     }
 
+    // En KerNethalasViewModel.kt — asegúrate de que adjustSupplies cubra todos los suministros:
     fun adjustSupplies(
         rations: Int = 0,
         crafting: Int = 0,
         cooking: Int = 0,
-        bandages: Int = 0
-    ) = updateAndSave {
-        val s = it.supplies
-        it.copy(
+        bandages: Int = 0,
+        torches: Int = 0,
+        lampOil: Int = 0,
+        ritual: Int = 0
+    ) = updateAndSave { current ->
+        val s = current.supplies
+        current.copy(
             supplies = s.copy(
                 rations = (s.rations + rations).coerceAtLeast(0),
                 craftingSupplies = (s.craftingSupplies + crafting).coerceAtLeast(0),
                 cookingIngredients = (s.cookingIngredients + cooking).coerceAtLeast(0),
-                bandages = (s.bandages + bandages).coerceAtLeast(0)
+                bandages = (s.bandages + bandages).coerceAtLeast(0),
+                torches = (s.torches + torches).coerceAtLeast(0),
+                lampOil = (s.lampOil + lampOil).coerceAtLeast(0),
+                ritualIngredients = (s.ritualIngredients + ritual).coerceAtLeast(0)
             )
         )
     }

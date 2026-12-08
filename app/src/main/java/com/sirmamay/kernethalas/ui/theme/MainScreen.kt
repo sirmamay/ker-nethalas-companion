@@ -86,6 +86,21 @@ fun MainScreen(viewModel: KerNethalasViewModel) {
             selectedTableId = "potion_aging"
             if (isFoldOpen) rightPaneTab = SectionTab.TABLES else selectedTab = SectionTab.TABLES
         }
+        val equippedGearSummary = buildList {
+            state.gear.mainHand?.let { w ->
+                add("Arma: ${w.name} (${w.damageDie} ${w.damageType})")
+            }
+            if (!state.gear.offHandShieldName.isNullOrBlank() || state.gear.offHandShieldIntegrity > 0) {
+                val shieldLabel = state.gear.offHandShieldName ?: "Escudo"
+                add("$shieldLabel [INT ${state.gear.offHandShieldIntegrity}, Parry +${state.gear.offHandShieldParry}]")
+            }
+            if (state.gear.armorPieces.isNotEmpty()) {
+                val zones = state.gear.armorPieces.joinToString(", ") { piece ->
+                    "${piece.zone.label} +${piece.protection} (${piece.currentIntegrity}/${piece.maxIntegrity})"
+                }
+                add("Armadura: $zones")
+            }
+        }.joinToString(" · ").ifBlank { null }
 
         Scaffold(
             topBar = {
@@ -258,7 +273,8 @@ fun MainScreen(viewModel: KerNethalasViewModel) {
                                 heroLevelExternal = state.level,
                                 traitsReference = viewModel.referenceDb.creatureTraits,
                                 onOpenEndFight = { showEndFightDialog = true },
-                                onOpenSpoilsTable = openSpoilsTable
+                                onOpenSpoilsTable = openSpoilsTable,
+                                equippedGearSummary = equippedGearSummary
                             )
                             SectionTab.GEAR -> GearPane(
                                 state = state,
@@ -298,7 +314,8 @@ fun MainScreen(viewModel: KerNethalasViewModel) {
                             heroLevelExternal = state.level,
                             traitsReference = viewModel.referenceDb.creatureTraits,
                             onOpenEndFight = { showEndFightDialog = true },
-                            onOpenSpoilsTable = openSpoilsTable
+                            onOpenSpoilsTable = openSpoilsTable,
+                            equippedGearSummary = equippedGearSummary
                         )
                         SectionTab.GEAR -> GearPane(
                             state = state,
@@ -681,16 +698,16 @@ private fun CampPane(state: CharacterState, plan: CampPlan, vm: KerNethalasViewM
                     SupplyRow("Cooking Ingredients", state.supplies.cookingIngredients, { vm.adjustSupplies(cooking = -1) }, { vm.adjustSupplies(cooking = 1) })
                     SupplyRow("Bandages", state.supplies.bandages, { vm.adjustSupplies(bandages = -1) }, { vm.adjustSupplies(bandages = 1) })
                     SupplyRow("Torches", state.supplies.torches,
-                        { vm.updateCampPlan { _ -> plan } },
-                        { vm.updateCampPlan { _ -> plan } }
+                        { vm.adjustSupplies(torches = -1) },
+                        { vm.adjustSupplies(torches = 1) }
                     )
                     SupplyRow("Lamp Oil", state.supplies.lampOil,
-                        { vm.updateCampPlan { _ -> plan } },
-                        { vm.updateCampPlan { _ -> plan } }
+                        { vm.adjustSupplies(lampOil = -1) },
+                        { vm.adjustSupplies(lampOil = 1) }
                     )
                     SupplyRow("Ritual Ingredients", state.supplies.ritualIngredients,
-                        { vm.updateCampPlan { _ -> plan } },
-                        { vm.updateCampPlan { _ -> plan } }
+                        { vm.adjustSupplies(ritual = -1) },
+                        { vm.adjustSupplies(ritual = 1) }
                     )
                 }
             }

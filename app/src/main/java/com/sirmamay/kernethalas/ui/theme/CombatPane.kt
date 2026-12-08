@@ -72,7 +72,8 @@ fun CombatPane(
     heroLevelExternal: Int? = null,
     traitsReference: List<TraitReference> = emptyList(),
     onOpenEndFight: (() -> Unit)? = null,
-    onOpenSpoilsTable: (() -> Unit)? = null
+    onOpenSpoilsTable: (() -> Unit)? = null,
+    equippedGearSummary: String? = null
 ) {
     val state by combatViewModel.uiState.collectAsState()
     var showBestiarySheet by remember { mutableStateOf(false) }
@@ -115,6 +116,18 @@ fun CombatPane(
             onNextRound = combatViewModel::nextRound,
             onClear = combatViewModel::clearEncounter
         )
+        if (!equippedGearSummary.isNullOrBlank()) {
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
+            ) {
+                Text(
+                    text = equippedGearSummary,
+                    style = MaterialTheme.typography.labelMedium,
+                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)
+                )
+            }
+        }
 
         if (state.loadError != null) {
             Text(
