@@ -3,10 +3,12 @@ package com.sirmamay.kernethalas.ui
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import com.sirmamay.kernethalas.data.CharacterStorage
+import com.sirmamay.kernethalas.data.TableRepository
 import com.sirmamay.kernethalas.model.CampPlan
 import com.sirmamay.kernethalas.model.CharacterState
 import com.sirmamay.kernethalas.model.DungeonMapState
 import com.sirmamay.kernethalas.model.MapCell
+import com.sirmamay.kernethalas.model.ReferenceDatabase
 import com.sirmamay.kernethalas.model.TileType
 import com.sirmamay.kernethalas.model.UsageDie
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -16,6 +18,9 @@ import kotlinx.coroutines.flow.update
 
 class KerNethalasViewModel(application: Application) : AndroidViewModel(application) {
     private val storage = CharacterStorage(application)
+    private val tableRepository = TableRepository(application)
+
+    val referenceDb: ReferenceDatabase = tableRepository.loadDatabase()
 
     private val _state = MutableStateFlow(storage.load())
     val state: StateFlow<CharacterState> = _state.asStateFlow()
@@ -31,7 +36,6 @@ class KerNethalasViewModel(application: Application) : AndroidViewModel(applicat
         }
     }
 
-    // Perfil y máximos del personaje
     fun updateCharacterProfile(
         name: String,
         level: Int,
@@ -71,6 +75,20 @@ class KerNethalasViewModel(application: Application) : AndroidViewModel(applicat
             current.activeConditions + condition
         }
         current.copy(activeConditions = next)
+    }
+
+    fun addCondition(condition: String) = updateAndSave { current ->
+        if (condition in current.activeConditions) current
+        else current.copy(activeConditions = current.activeConditions + condition)
+    }
+
+    fun applyQuickAction(action: String) {
+        when (action) {
+            "XP_10" -> addXp(10)
+            "XP_20" -> addXp(20)
+            "THICK_DARKNESS" -> toggleThickDarkness(true)
+            "ADD_POISONED" -> addCondition("Poisoned")
+        }
     }
 
     fun adjustHealth(delta: Int) = updateAndSave {
@@ -179,7 +197,6 @@ class KerNethalasViewModel(application: Application) : AndroidViewModel(applicat
         )
     }
 
-    // Mapeador de Mazmorra (Domain Map)
     fun paintMapCell(row: Int, col: Int, tileType: TileType?) = updateAndSave { current ->
         val map = current.dungeonMap
         val key = DungeonMapState.key(row, col)
@@ -227,7 +244,6 @@ class KerNethalasViewModel(application: Application) : AndroidViewModel(applicat
         )
     }
 
-    // Suministros y Campamento
     fun updateCampPlan(transform: (CampPlan) -> CampPlan) {
         _campPlan.update(transform)
     }

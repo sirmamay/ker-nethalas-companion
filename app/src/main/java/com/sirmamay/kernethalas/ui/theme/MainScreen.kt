@@ -4,6 +4,7 @@ import android.app.LocaleManager
 import android.content.Context
 import android.os.Build
 import android.os.LocaleList
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -27,7 +28,7 @@ import com.sirmamay.kernethalas.model.CampPlan
 import com.sirmamay.kernethalas.model.CharacterState
 import com.sirmamay.kernethalas.ui.theme.*
 
-private enum class SectionTab { STATUS, MAP, SKILLS, CAMP }
+private enum class SectionTab { STATUS, MAP, TABLES, SKILLS, CAMP }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -38,6 +39,9 @@ fun MainScreen(viewModel: KerNethalasViewModel) {
 
     var selectedTab by remember { mutableStateOf(SectionTab.STATUS) }
     var rightPaneTab by remember { mutableStateOf(SectionTab.MAP) }
+    var selectedTableId by remember {
+        mutableStateOf(viewModel.referenceDb.tables.firstOrNull()?.id ?: "growing_darkness")
+    }
 
     var showEndFightDialog by remember { mutableStateOf(false) }
     var showBreatherDialog by remember { mutableStateOf(false) }
@@ -45,6 +49,11 @@ fun MainScreen(viewModel: KerNethalasViewModel) {
 
     BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
         val isFoldOpen = maxWidth >= 600.dp
+
+        val openGrowingDarknessTable = {
+            selectedTableId = "growing_darkness"
+            if (isFoldOpen) rightPaneTab = SectionTab.TABLES else selectedTab = SectionTab.TABLES
+        }
 
         Scaffold(
             topBar = {
@@ -82,25 +91,31 @@ fun MainScreen(viewModel: KerNethalasViewModel) {
                             selected = selectedTab == SectionTab.STATUS,
                             onClick = { selectedTab = SectionTab.STATUS },
                             icon = { Icon(Icons.Default.Favorite, null) },
-                            label = { Text(stringResource(R.string.tab_status)) }
+                            label = { Text(stringResource(R.string.tab_status), maxLines = 1) }
                         )
                         NavigationBarItem(
                             selected = selectedTab == SectionTab.MAP,
                             onClick = { selectedTab = SectionTab.MAP },
                             icon = { Icon(Icons.Default.Map, null) },
-                            label = { Text(stringResource(R.string.tab_map)) }
+                            label = { Text(stringResource(R.string.tab_map), maxLines = 1) }
+                        )
+                        NavigationBarItem(
+                            selected = selectedTab == SectionTab.TABLES,
+                            onClick = { selectedTab = SectionTab.TABLES },
+                            icon = { Icon(Icons.Default.MenuBook, null) },
+                            label = { Text(stringResource(R.string.tab_tables), maxLines = 1) }
                         )
                         NavigationBarItem(
                             selected = selectedTab == SectionTab.SKILLS,
                             onClick = { selectedTab = SectionTab.SKILLS },
                             icon = { Icon(Icons.Default.Checklist, null) },
-                            label = { Text(stringResource(R.string.tab_skills)) }
+                            label = { Text(stringResource(R.string.tab_skills), maxLines = 1) }
                         )
                         NavigationBarItem(
                             selected = selectedTab == SectionTab.CAMP,
                             onClick = { selectedTab = SectionTab.CAMP },
                             icon = { Icon(Icons.Default.LocalFireDepartment, null) },
-                            label = { Text(stringResource(R.string.tab_camp)) }
+                            label = { Text(stringResource(R.string.tab_camp), maxLines = 1) }
                         )
                     }
                 }
@@ -119,33 +134,45 @@ fun MainScreen(viewModel: KerNethalasViewModel) {
                             state = state,
                             vm = viewModel,
                             onOpenEndFight = { showEndFightDialog = true },
-                            onOpenBreather = { showBreatherDialog = true }
+                            onOpenBreather = { showBreatherDialog = true },
+                            onOpenGrowingDarkness = openGrowingDarknessTable
                         )
                     }
                     VerticalDivider(modifier = Modifier.fillMaxHeight().padding(vertical = 8.dp))
                     Column(modifier = Modifier.weight(0.56f)) {
-                        val rightTabs = listOf(SectionTab.MAP, SectionTab.SKILLS, SectionTab.CAMP)
+                        val rightTabs = listOf(SectionTab.MAP, SectionTab.TABLES, SectionTab.SKILLS, SectionTab.CAMP)
                         val selectedIndex = rightTabs.indexOf(rightPaneTab).coerceAtLeast(0)
                         PrimaryTabRow(selectedTabIndex = selectedIndex) {
                             Tab(
                                 selected = rightPaneTab == SectionTab.MAP,
                                 onClick = { rightPaneTab = SectionTab.MAP },
-                                text = { Text(stringResource(R.string.tab_map)) }
+                                text = { Text(stringResource(R.string.tab_map), maxLines = 1) }
+                            )
+                            Tab(
+                                selected = rightPaneTab == SectionTab.TABLES,
+                                onClick = { rightPaneTab = SectionTab.TABLES },
+                                text = { Text(stringResource(R.string.tab_tables), maxLines = 1) }
                             )
                             Tab(
                                 selected = rightPaneTab == SectionTab.SKILLS,
                                 onClick = { rightPaneTab = SectionTab.SKILLS },
-                                text = { Text(stringResource(R.string.tab_skills)) }
+                                text = { Text(stringResource(R.string.tab_skills), maxLines = 1) }
                             )
                             Tab(
                                 selected = rightPaneTab == SectionTab.CAMP,
                                 onClick = { rightPaneTab = SectionTab.CAMP },
-                                text = { Text(stringResource(R.string.tab_camp)) }
+                                text = { Text(stringResource(R.string.tab_camp), maxLines = 1) }
                             )
                         }
                         Spacer(Modifier.height(8.dp))
                         when (rightPaneTab) {
                             SectionTab.MAP -> DungeonMapPane(map = state.dungeonMap, vm = viewModel)
+                            SectionTab.TABLES -> TablesPane(
+                                db = viewModel.referenceDb,
+                                selectedTableId = selectedTableId,
+                                onSelectTableId = { selectedTableId = it },
+                                vm = viewModel
+                            )
                             SectionTab.SKILLS -> SkillsPane(state = state, vm = viewModel)
                             else -> CampPane(state = state, plan = campPlan, vm = viewModel)
                         }
@@ -163,9 +190,16 @@ fun MainScreen(viewModel: KerNethalasViewModel) {
                             state = state,
                             vm = viewModel,
                             onOpenEndFight = { showEndFightDialog = true },
-                            onOpenBreather = { showBreatherDialog = true }
+                            onOpenBreather = { showBreatherDialog = true },
+                            onOpenGrowingDarkness = openGrowingDarknessTable
                         )
                         SectionTab.MAP -> DungeonMapPane(map = state.dungeonMap, vm = viewModel)
+                        SectionTab.TABLES -> TablesPane(
+                            db = viewModel.referenceDb,
+                            selectedTableId = selectedTableId,
+                            onSelectTableId = { selectedTableId = it },
+                            vm = viewModel
+                        )
                         SectionTab.SKILLS -> SkillsPane(state = state, vm = viewModel)
                         SectionTab.CAMP -> CampPane(state = state, plan = campPlan, vm = viewModel)
                     }
@@ -229,7 +263,8 @@ private fun StatusPane(
     state: CharacterState,
     vm: KerNethalasViewModel,
     onOpenEndFight: () -> Unit,
-    onOpenBreather: () -> Unit
+    onOpenBreather: () -> Unit,
+    onOpenGrowingDarkness: () -> Unit
 ) {
     LazyColumn(
         verticalArrangement = Arrangement.spacedBy(10.dp),
@@ -237,7 +272,10 @@ private fun StatusPane(
     ) {
         if (state.growingDarknessAlert) {
             item {
-                Card(colors = CardDefaults.cardColors(containerColor = CrimsonAccent.copy(alpha = 0.25f))) {
+                Card(
+                    colors = CardDefaults.cardColors(containerColor = CrimsonAccent.copy(alpha = 0.28f)),
+                    modifier = Modifier.fillMaxWidth().clickable { onOpenGrowingDarkness() }
+                ) {
                     Row(
                         modifier = Modifier.fillMaxWidth().padding(12.dp),
                         verticalAlignment = Alignment.CenterVertically,
@@ -327,7 +365,6 @@ private fun StatusPane(
             }
         }
 
-        // Condiciones activas
         item {
             Card(modifier = Modifier.fillMaxWidth()) {
                 Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {

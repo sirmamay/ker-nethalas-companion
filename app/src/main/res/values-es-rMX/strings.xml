@@ -2,8 +2,9 @@
     <string name="app_name">Ker Nethalas Companion</string>
     <string name="tab_status">Estado</string>
     <string name="tab_map">Mapa</string>
+    <string name="tab_tables">Tablas</string>
     <string name="tab_skills">Skills</string>
-    <string name="tab_camp">Campamento</string>
+    <string name="tab_camp">Camp.</string>
 
     <string name="vitals_title">Estado y Recursos</string>
     <string name="health">Health (Salud)</string>
@@ -24,7 +25,7 @@
     <string name="btn_breather">Tomar Respiro</string>
     <string name="btn_degrade_die">Bajar Dado</string>
     <string name="btn_reset_die">Reiniciar</string>
-    <string name="growing_darkness_alert">¡Growing Darkness activado! Tira tu D100 físico en la tabla.</string>
+    <string name="growing_darkness_alert">¡Growing Darkness activado! Toca para abrir tabla e ingresar tu D100 físico.</string>
 
     <string name="dialog_end_fight_title">Fin de Combate</string>
     <string name="dialog_end_fight_desc">Tira tu D4 físico e ingresa cuánto Toughness recuperas:</string>
@@ -57,4 +58,11 @@
     <string name="map_note_placeholder">ej. Cofre cerrado, Altar, Salida...</string>
     <string name="save">Guardar</string>
     <string name="clear">Limpiar</string>
+
+    <string name="tables_traits_chip">Traits</string>
+    <string name="tables_roll_label">Tirada física %1$s (1–%2$d)</string>
+    <string name="tables_apply_effect">Aplicar Efecto</string>
+    <string name="tables_applied">¡Aplicado!</string>
+    <string name="tables_all_entries">Tabla Completa</string>
+    <string name="traits_search_hint">Filtrar creature traits...</string>
 </resources>

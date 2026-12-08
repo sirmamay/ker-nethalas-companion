@@ -2,6 +2,7 @@
     <string name="app_name">Ker Nethalas Companion</string>
     <string name="tab_status">Status</string>
     <string name="tab_map">Map</string>
+    <string name="tab_tables">Tables</string>
     <string name="tab_skills">Skills</string>
     <string name="tab_camp">Camp</string>
 
@@ -24,7 +25,7 @@
     <string name="btn_breather">Take a Breather</string>
     <string name="btn_degrade_die">Step Down</string>
     <string name="btn_reset_die">Reset</string>
-    <string name="growing_darkness_alert">Growing Darkness Triggered! Roll physical D100 on table.</string>
+    <string name="growing_darkness_alert">Growing Darkness Triggered! Tap to open table &amp; enter physical D100.</string>
 
     <string name="dialog_end_fight_title">End of Fight</string>
     <string name="dialog_end_fight_desc">Roll your physical D4 and enter the Toughness recovered:</string>
@@ -57,4 +58,11 @@
     <string name="map_note_placeholder">e.g. Locked chest, Altar, Exit...</string>
     <string name="save">Save</string>
     <string name="clear">Clear</string>
+
+    <string name="tables_traits_chip">Traits</string>
+    <string name="tables_roll_label">Physical %1$s Roll (1–%2$d)</string>
+    <string name="tables_apply_effect">Apply Effect</string>
+    <string name="tables_applied">Applied!</string>
+    <string name="tables_all_entries">Full Table</string>
+    <string name="traits_search_hint">Filter creature traits...</string>
 </resources>
