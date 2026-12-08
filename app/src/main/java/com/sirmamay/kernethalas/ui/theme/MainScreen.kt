@@ -100,7 +100,10 @@ fun MainScreen(viewModel: KerNethalasViewModel) {
                 }
                 add("Armadura: $zones")
             }
-        }.joinToString(" · ").ifBlank { null }
+            if (state.gear.beltQuickslots.isNotEmpty()) {
+                add("Cinturón: ${state.gear.beltQuickslots.joinToString(", ")}")
+            }
+        }.joinToString(" · ").ifBlank { "Sin arma, escudo ni armadura equipados" }
 
         Scaffold(
             topBar = {
@@ -133,61 +136,33 @@ fun MainScreen(viewModel: KerNethalasViewModel) {
             },
             bottomBar = {
                 if (!isFoldOpen) {
-                    NavigationBar {
-                        NavigationBarItem(
-                            selected = selectedTab == SectionTab.STATUS,
-                            onClick = { selectedTab = SectionTab.STATUS },
-                            icon = { Icon(Icons.Default.Favorite, null) },
-                            label = { Text(stringResource(R.string.tab_status), maxLines = 1, overflow = TextOverflow.Ellipsis) }
-                        )
-                        NavigationBarItem(
-                            selected = selectedTab == SectionTab.COMBAT,
-                            onClick = { selectedTab = SectionTab.COMBAT },
-                            icon = { Icon(Icons.Default.Shield, null) },
-                            label = { Text(stringResource(R.string.tab_combat), maxLines = 1, overflow = TextOverflow.Ellipsis) }
-                        )
-                        NavigationBarItem(
-                            selected = selectedTab == SectionTab.GEAR,
-                            onClick = { selectedTab = SectionTab.GEAR },
-                            icon = { Icon(Icons.Default.Backpack, null) },
-                            label = { Text("Equipo", maxLines = 1, overflow = TextOverflow.Ellipsis) }
-                        )
-                        NavigationBarItem(
-                            selected = selectedTab == SectionTab.PROGRESSION,
-                            onClick = { selectedTab = SectionTab.PROGRESSION },
-                            icon = { Icon(Icons.Default.TrendingUp, null) },
-                            label = { Text("Level Up", maxLines = 1, overflow = TextOverflow.Ellipsis) }
-                        )
-                        NavigationBarItem(
-                            selected = selectedTab == SectionTab.MAP,
-                            onClick = { selectedTab = SectionTab.MAP },
-                            icon = { Icon(Icons.Default.Map, null) },
-                            label = { Text(stringResource(R.string.tab_map), maxLines = 1, overflow = TextOverflow.Ellipsis) }
-                        )
-                        NavigationBarItem(
-                            selected = selectedTab == SectionTab.MASTERIES,
-                            onClick = { selectedTab = SectionTab.MASTERIES },
-                            icon = { Icon(Icons.Default.AutoAwesome, null) },
-                            label = { Text("Masteries", maxLines = 1, overflow = TextOverflow.Ellipsis) }
-                        )
-                        NavigationBarItem(
-                            selected = selectedTab == SectionTab.TABLES,
-                            onClick = { selectedTab = SectionTab.TABLES },
-                            icon = { Icon(Icons.Default.MenuBook, null) },
-                            label = { Text(stringResource(R.string.tab_tables), maxLines = 1, overflow = TextOverflow.Ellipsis) }
-                        )
-                        NavigationBarItem(
-                            selected = selectedTab == SectionTab.SKILLS,
-                            onClick = { selectedTab = SectionTab.SKILLS },
-                            icon = { Icon(Icons.Default.Checklist, null) },
-                            label = { Text(stringResource(R.string.tab_skills), maxLines = 1, overflow = TextOverflow.Ellipsis) }
-                        )
-                        NavigationBarItem(
-                            selected = selectedTab == SectionTab.CAMP,
-                            onClick = { selectedTab = SectionTab.CAMP },
-                            icon = { Icon(Icons.Default.LocalFireDepartment, null) },
-                            label = { Text(stringResource(R.string.tab_camp), maxLines = 1, overflow = TextOverflow.Ellipsis) }
-                        )
+                    val bottomTabs = listOf(
+                        Triple(SectionTab.STATUS, Icons.Default.Favorite, stringResource(R.string.tab_status)),
+                        Triple(SectionTab.COMBAT, Icons.Default.Shield, stringResource(R.string.tab_combat)),
+                        Triple(SectionTab.GEAR, Icons.Default.Backpack, "Equipo"),
+                        Triple(SectionTab.PROGRESSION, Icons.Default.TrendingUp, "Level Up"),
+                        Triple(SectionTab.MAP, Icons.Default.Map, stringResource(R.string.tab_map)),
+                        Triple(SectionTab.MASTERIES, Icons.Default.AutoAwesome, "Masteries"),
+                        Triple(SectionTab.TABLES, Icons.Default.MenuBook, stringResource(R.string.tab_tables)),
+                        Triple(SectionTab.SKILLS, Icons.Default.Checklist, stringResource(R.string.tab_skills)),
+                        Triple(SectionTab.CAMP, Icons.Default.LocalFireDepartment, stringResource(R.string.tab_camp))
+                    )
+                    val selectedIndex = bottomTabs.indexOfFirst { it.first == selectedTab }.coerceAtLeast(0)
+                    Surface(tonalElevation = 3.dp) {
+                        PrimaryScrollableTabRow(
+                            selectedTabIndex = selectedIndex,
+                            edgePadding = 4.dp,
+                            modifier = Modifier.navigationBarsPadding()
+                        ) {
+                            bottomTabs.forEach { (tab, icon, label) ->
+                                Tab(
+                                    selected = selectedTab == tab,
+                                    onClick = { selectedTab = tab },
+                                    icon = { Icon(icon, contentDescription = null) },
+                                    text = { Text(label, maxLines = 1, overflow = TextOverflow.Ellipsis) }
+                                )
+                            }
+                        }
                     }
                 }
             }
