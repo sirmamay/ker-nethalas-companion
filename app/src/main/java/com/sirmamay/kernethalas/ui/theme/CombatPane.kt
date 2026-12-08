@@ -23,6 +23,7 @@ import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Search
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
@@ -59,6 +60,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.sirmamay.kernethalas.model.ActiveEnemy
 import com.sirmamay.kernethalas.model.CombatLogEntry
 import com.sirmamay.kernethalas.model.CreatureData
+import com.sirmamay.kernethalas.model.TraitReference
 
 private val TYPE_FILTERS = listOf("Todos", "Overseers", "Demon", "Undead", "Animal", "Humanoid")
 
@@ -67,16 +69,32 @@ private val TYPE_FILTERS = listOf("Todos", "Overseers", "Demon", "Undead", "Anim
 fun CombatPane(
     modifier: Modifier = Modifier,
     combatViewModel: CombatViewModel = viewModel(),
-    heroLevelExternal: Int? = null
+    heroLevelExternal: Int? = null,
+    traitsReference: List<TraitReference> = emptyList(),
+    onOpenEndFight: (() -> Unit)? = null,
+    onOpenSpoilsTable: (() -> Unit)? = null
 ) {
     val state by combatViewModel.uiState.collectAsState()
     var showBestiarySheet by remember { mutableStateOf(false) }
     var showLog by remember { mutableStateOf(false) }
+    var inspectedTrait by remember { mutableStateOf<Pair<String, String>?>(null) }
 
     LaunchedEffect(heroLevelExternal) {
         if (heroLevelExternal != null) {
             combatViewModel.setHeroLevel(heroLevelExternal)
         }
+    }
+
+    fun inspectTrait(traitName: String) {
+        val baseName = traitName.substringBefore("(").trim()
+        val match = traitsReference.firstOrNull {
+            it.name.equals(traitName, ignoreCase = true) ||
+                    it.name.equals(baseName, ignoreCase = true) ||
+                    baseName.startsWith(it.name, ignoreCase = true)
+        }
+        val desc = match?.description
+            ?: "Rasgo especial de criatura ($traitName). Aplica su efecto literal en combate."
+        inspectedTrait = traitName to desc
     }
 
     Column(
@@ -85,7 +103,6 @@ fun CombatPane(
             .padding(horizontal = 12.dp, vertical = 8.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
-        // Cabecera de control de combate
         CombatHeaderCard(
             round = state.round,
             heroLevel = state.heroLevel,
@@ -125,13 +142,19 @@ fun CombatPane(
                         onAdjustHp = { delta -> combatViewModel.adjustEnemyHp(enemy.instanceId, delta) },
                         onAdjustMaxHp = { delta -> combatViewModel.adjustEnemyMaxHp(enemy.instanceId, delta) },
                         onRollD6 = { combatViewModel.rollActionForEnemy(enemy.instanceId) },
+                        onRollHitLoc = { combatViewModel.rollHitLocationForEnemy(enemy.instanceId) },
+                        onTraitClick = ::inspectTrait,
                         onRemove = { combatViewModel.removeEnemy(enemy.instanceId) }
                     )
                 }
 
-                if (state.defeatedSpoils.isNotEmpty()) {
+                if (state.defeatedSpoils.isNotEmpty() || onOpenEndFight != null) {
                     item(key = "spoils_summary") {
-                        SpoilsSummaryCard(spoils = state.defeatedSpoils)
+                        SpoilsSummaryCard(
+                            spoils = state.defeatedSpoils,
+                            onOpenEndFight = onOpenEndFight,
+                            onOpenSpoilsTable = onOpenSpoilsTable
+                        )
                     }
                 }
 
@@ -171,6 +194,17 @@ fun CombatPane(
                 }
             )
         }
+    }
+
+    inspectedTrait?.let { (name, desc) ->
+        AlertDialog(
+            onDismissRequest = { inspectedTrait = null },
+            title = { Text(name, fontWeight = FontWeight.Bold) },
+            text = { Text(desc, style = MaterialTheme.typography.bodyMedium) },
+            confirmButton = {
+                TextButton(onClick = { inspectedTrait = null }) { Text("Cerrar") }
+            }
+        )
     }
 }
 
@@ -278,6 +312,8 @@ private fun ActiveEnemyCard(
     onAdjustHp: (Int) -> Unit,
     onAdjustMaxHp: (Int) -> Unit,
     onRollD6: () -> Unit,
+    onRollHitLoc: () -> Unit,
+    onTraitClick: (String) -> Unit,
     onRemove: () -> Unit
 ) {
     var showAllActions by remember(enemy.instanceId) { mutableStateOf(false) }
@@ -298,7 +334,6 @@ private fun ActiveEnemyCard(
             modifier = Modifier.padding(12.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            // Título y eliminar
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
@@ -323,7 +358,6 @@ private fun ActiveEnemyCard(
                 }
             }
 
-            // Barra y controles de HP
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
@@ -362,7 +396,6 @@ private fun ActiveEnemyCard(
                     .height(6.dp)
             )
 
-            // Stats principales
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween
@@ -374,14 +407,13 @@ private fun ActiveEnemyCard(
                 StatBadge("MR", "${c.magicResistance}")
             }
 
-            // Defensa y punto débil
             Text(
                 text = "Armadura: ${c.armor}  ·  Impacto: ${c.hitLocation}",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
 
-            // Traits
+            // Traits clickeables
             if (c.traits.isNotEmpty()) {
                 FlowRow(
                     horizontalArrangement = Arrangement.spacedBy(6.dp),
@@ -389,14 +421,13 @@ private fun ActiveEnemyCard(
                 ) {
                     c.traits.forEach { trait ->
                         AssistChip(
-                            onClick = {},
+                            onClick = { onTraitClick(trait) },
                             label = { Text(trait, style = MaterialTheme.typography.labelSmall) }
                         )
                     }
                 }
             }
 
-            // Level Adaptation (destacado si PJ >= 5)
             if (c.levelAdaptationRaw.isNotBlank()) {
                 val highlight = heroLevel >= 5
                 Surface(
@@ -423,29 +454,35 @@ private fun ActiveEnemyCard(
 
             HorizontalDivider()
 
-            // Acciones D6
-            if (c.actions.isEmpty()) {
-                Text(
-                    text = "Sin tabla D6 (invocación/esbirro). Usa ataque básico con CS ${c.combatSkill}.",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            } else {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
+            // Botones de acción D6 + Hit Location D20
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                if (c.actions.isNotEmpty()) {
                     Button(
                         onClick = onRollD6,
                         enabled = enemy.isAlive,
-                        contentPadding = PaddingValues(horizontal = 14.dp, vertical = 6.dp)
+                        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp)
                     ) {
-                        Text("Tirar Acción D6")
+                        Text("Acción D6", maxLines = 1)
                     }
+                }
 
+                FilledTonalButton(
+                    onClick = onRollHitLoc,
+                    enabled = enemy.isAlive,
+                    contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp)
+                ) {
+                    Text("Hit Loc D20", maxLines = 1)
+                }
+
+                Spacer(Modifier.weight(1f))
+
+                if (c.actions.isNotEmpty()) {
                     TextButton(onClick = { showAllActions = !showAllActions }) {
-                        Text(if (showAllActions) "Ocultar tabla" else "Ver D6 (${c.actions.size})")
+                        Text(if (showAllActions) "Ocultar" else "D6 (${c.actions.size})")
                         Icon(
                             imageVector = if (showAllActions) {
                                 Icons.Default.KeyboardArrowUp
@@ -456,55 +493,84 @@ private fun ActiveEnemyCard(
                         )
                     }
                 }
+            }
 
-                // Última acción tirada
-                enemy.lastRoll?.action?.let { act ->
-                    Surface(
-                        color = MaterialTheme.colorScheme.primaryContainer,
-                        shape = MaterialTheme.shapes.medium,
-                        modifier = Modifier.fillMaxWidth()
+            if (c.actions.isEmpty()) {
+                Text(
+                    text = "Sin tabla D6 (invocación/esbirro). Usa ataque básico con CS ${c.combatSkill}.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+
+            // Resultado de Hit Location D20
+            enemy.lastHitLocation?.let { hit ->
+                Surface(
+                    color = if (hit.isWeakSpot) {
+                        CrimsonAccent.copy(alpha = 0.28f)
+                    } else {
+                        MaterialTheme.colorScheme.secondaryContainer
+                    },
+                    shape = MaterialTheme.shapes.small,
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Text(
+                        text = "Impacto D20 = ${hit.dieRoll} · ${hit.bodyPart}" +
+                                if (hit.isWeakSpot) "  ★ ¡CRÍTICO (Punto Débil)!" else "",
+                        style = MaterialTheme.typography.labelMedium,
+                        fontWeight = FontWeight.Bold,
+                        color = if (hit.isWeakSpot) AmberToughness else MaterialTheme.colorScheme.onSecondaryContainer,
+                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp)
+                    )
+                }
+            }
+
+            // Última acción D6 tirada
+            enemy.lastRoll?.action?.let { act ->
+                Surface(
+                    color = MaterialTheme.colorScheme.primaryContainer,
+                    shape = MaterialTheme.shapes.medium,
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Column(
+                        modifier = Modifier.padding(10.dp),
+                        verticalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
-                        Column(
-                            modifier = Modifier.padding(10.dp),
-                            verticalArrangement = Arrangement.spacedBy(4.dp)
-                        ) {
-                            Text(
-                                text = "D6 = ${enemy.lastRoll.dieRoll} · ${act.name}" +
-                                        if (act.kind.isNotBlank()) " (${act.kind})" else "",
-                                style = MaterialTheme.typography.titleSmall,
-                                fontWeight = FontWeight.Bold,
-                                color = MaterialTheme.colorScheme.onPrimaryContainer
-                            )
-                            Text(
-                                text = act.description,
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onPrimaryContainer
-                            )
-                        }
+                        Text(
+                            text = "D6 = ${enemy.lastRoll.dieRoll} · ${act.name}" +
+                                    if (act.kind.isNotBlank()) " (${act.kind})" else "",
+                            style = MaterialTheme.typography.titleSmall,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.onPrimaryContainer
+                        )
+                        Text(
+                            text = act.description,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onPrimaryContainer
+                        )
                     }
                 }
+            }
 
-                // Tabla D6 completa expandible
-                if (showAllActions) {
-                    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                        c.actions.forEach { act ->
-                            Surface(
-                                color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
-                                shape = MaterialTheme.shapes.small,
-                                modifier = Modifier.fillMaxWidth()
-                            ) {
-                                Column(modifier = Modifier.padding(8.dp)) {
-                                    Text(
-                                        text = "[${act.roll}] ${act.name}" +
-                                                if (act.kind.isNotBlank()) " (${act.kind})" else "",
-                                        style = MaterialTheme.typography.labelMedium,
-                                        fontWeight = FontWeight.Bold
-                                    )
-                                    Text(
-                                        text = act.description,
-                                        style = MaterialTheme.typography.bodySmall
-                                    )
-                                }
+            if (showAllActions) {
+                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    c.actions.forEach { act ->
+                        Surface(
+                            color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
+                            shape = MaterialTheme.shapes.small,
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Column(modifier = Modifier.padding(8.dp)) {
+                                Text(
+                                    text = "[${act.roll}] ${act.name}" +
+                                            if (act.kind.isNotBlank()) " (${act.kind})" else "",
+                                    style = MaterialTheme.typography.labelMedium,
+                                    fontWeight = FontWeight.Bold
+                                )
+                                Text(
+                                    text = act.description,
+                                    style = MaterialTheme.typography.bodySmall
+                                )
                             }
                         }
                     }
@@ -531,27 +597,58 @@ private fun StatBadge(label: String, value: String) {
 }
 
 @Composable
-private fun SpoilsSummaryCard(spoils: List<Pair<String, String>>) {
+private fun SpoilsSummaryCard(
+    spoils: List<Pair<String, String>>,
+    onOpenEndFight: (() -> Unit)?,
+    onOpenSpoilsTable: (() -> Unit)?
+) {
     Card(
         modifier = Modifier.fillMaxWidth(),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer)
     ) {
         Column(
             modifier = Modifier.padding(12.dp),
-            verticalArrangement = Arrangement.spacedBy(4.dp)
+            verticalArrangement = Arrangement.spacedBy(6.dp)
         ) {
-            Text(
-                text = "Botín pendiente (Spoils)",
-                style = MaterialTheme.typography.titleSmall,
-                fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.onSecondaryContainer
-            )
-            spoils.forEach { (enemyName, loot) ->
+            if (spoils.isNotEmpty()) {
                 Text(
-                    text = "• $enemyName: $loot",
-                    style = MaterialTheme.typography.bodySmall,
+                    text = "Botín pendiente (Spoils)",
+                    style = MaterialTheme.typography.titleSmall,
+                    fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onSecondaryContainer
                 )
+                spoils.forEach { (enemyName, loot) ->
+                    Text(
+                        text = "• $enemyName: $loot",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSecondaryContainer
+                    )
+                }
+            }
+            if (onOpenEndFight != null || onOpenSpoilsTable != null) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    if (onOpenEndFight != null) {
+                        Button(
+                            onClick = onOpenEndFight,
+                            modifier = Modifier.weight(1f),
+                            contentPadding = PaddingValues(horizontal = 10.dp, vertical = 6.dp)
+                        ) {
+                            Text("Fin de Pelea (D4)", maxLines = 1)
+                        }
+                    }
+                    if (onOpenSpoilsTable != null) {
+                        OutlinedButton(
+                            onClick = onOpenSpoilsTable,
+                            modifier = Modifier.weight(1f),
+                            contentPadding = PaddingValues(horizontal = 10.dp, vertical = 6.dp)
+                        ) {
+                            Text("Abrir Spoils", maxLines = 1)
+                        }
+                    }
+                }
             }
         }
     }

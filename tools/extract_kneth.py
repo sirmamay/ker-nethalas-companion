@@ -44,6 +44,12 @@ KEYWORDS_TO_FIND = [
 ROLL_RANGE_RE = re.compile(r"^\s*(\d{1,3})\s*[-–—]\s*(\d{1,3})\s*(.*)$")
 ROLL_SINGLE_RE = re.compile(r"^\s*(\d{1,3})\s+(.*)$")
 PURE_NUM_RE = re.compile(r"^\s*(\d{1,3})\s*$")
+RUNNING_HEADER_RE = re.compile(
+    r"^(Ker\s+Nethalas|Exploring(\s+Ker\s+Nethalas)?|Combat\s+Encounters|"
+    r"Loot\s*&\s*Spoils|Spoils\s*&\s*Loot|The\s+Rules|Stepping\s+Into\s+Darkness)$",
+    re.I,
+)
+DIE_HEADER_RE = re.compile(r"^(D4|D6|D8|D10|D12|D20|D100|\|)$", re.I)
 
 # Patrones para fichas de bestiario
 STATS1_HDR_RE = re.compile(
@@ -166,52 +172,113 @@ def cmd_inspect(pdf_path: Path) -> None:
             print(f"  {kw:<18} -> págs PDF: {preview}{suffix}")
 
 
-def extract_table_entries(doc: fitz.Document, page_indices: list[int], max_roll: int) -> list[dict]:
+def extract_table_entries(
+        doc: fitz.Document,
+        page_indices: list[int],
+        max_roll: int,
+        start_marker: str | None = None,
+        end_marker: str | None = None,
+) -> list[dict]:
     lines: list[str] = []
     for idx in page_indices:
-        text = doc[idx].get_text("text")
-        for raw_line in text.splitlines():
-            clean = re.sub(r"\s+", " ", raw_line).strip()
-            if not clean:
+        pno_str = str(idx + 1)
+        page_lines = [
+            re.sub(r"\s+", " ", raw_line).strip()
+            for raw_line in doc[idx].get_text("text").splitlines()
+        ]
+        page_lines = [ln for ln in page_lines if ln]
+
+        for pos, clean in enumerate(page_lines):
+            # Ignora encabezado superior y número de página al inicio de cada hoja
+            if pos < 4 and (clean == pno_str or RUNNING_HEADER_RE.match(clean)):
                 continue
-            if re.match(r"^(Exploring|Combat Encounters|\d+\s+Ker\s+Nethalas|D100|D20|\|)", clean, re.I):
+            if DIE_HEADER_RE.match(clean) or re.search(r"\(CONT\.\)$", clean, re.I):
                 continue
             lines.append(clean)
 
+    # Recorte opcional por marcadores para páginas con múltiples tablas
+    if start_marker or end_marker:
+        joined = "\n".join(lines)
+        if start_marker:
+            m_start = re.search(re.escape(start_marker), joined, re.I)
+            if m_start:
+                joined = joined[m_start.end() :]
+        if end_marker:
+            m_end = re.search(re.escape(end_marker), joined, re.I)
+            if m_end:
+                joined = joined[: m_end.start()]
+        lines = [ln for ln in joined.splitlines() if ln.strip()]
+
+    def norm_roll(n: int) -> int:
+        return 100 if (n == 0 and max_roll == 100) else n
+
+    max_jump = 10 if max_roll >= 50 else 5
     entries: list[dict] = []
     current: dict | None = None
     pending_range: tuple[int, int] | None = None
 
     for line in lines:
+        expected_next = (current["max"] + 1) if current else 1
+
         m_range = ROLL_RANGE_RE.match(line)
         m_pure = PURE_NUM_RE.match(line)
         m_single = ROLL_SINGLE_RE.match(line) if (not m_range and not m_pure) else None
 
         if m_range:
-            lo, hi, rest = int(m_range.group(1)), int(m_range.group(2)), m_range.group(3).strip()
-            if hi == 0 and max_roll == 100:
-                hi = 100
-            if 1 <= lo <= hi <= max_roll:
+            lo = norm_roll(int(m_range.group(1)))
+            hi = norm_roll(int(m_range.group(2)))
+            rest = m_range.group(3).strip()
+            valid_seq = (
+                    (current is None and pending_range is None and lo == 1)
+                    or (
+                            current is not None
+                            and bool(current["effect"])
+                            and expected_next <= lo <= expected_next + max_jump
+                    )
+            )
+            valid_rest = (not rest) or (not rest[0].islower())
+            if 1 <= lo <= hi <= max_roll and valid_seq and valid_rest:
                 if rest:
                     if current:
                         entries.append(current)
                     current = {"min": lo, "max": hi, "title": "", "effect": rest}
                     pending_range = None
                 else:
-                    pending_range = (lo, hi)
-                continue
-        elif m_pure:
-            val = int(m_pure.group(1))
-            if 1 <= val <= max_roll:
-                if current and (not current["effect"] or val > current["max"]):
-                    if current["effect"]:
+                    if current and current["effect"]:
                         entries.append(current)
                         current = None
-                    pending_range = (val, val)
+                    pending_range = (lo, hi)
                 continue
-        elif m_single:
-            val, rest = int(m_single.group(1)), m_single.group(2).strip()
-            if 1 <= val <= max_roll and len(rest) > 2 and (not current or val > current["max"]):
+
+        elif m_pure and pending_range is None:
+            val = norm_roll(int(m_pure.group(1)))
+            valid_seq = (
+                    (current is None and val == 1)
+                    or (
+                            current is not None
+                            and bool(current["effect"])
+                            and expected_next <= val <= expected_next + max_jump
+                    )
+            )
+            if 1 <= val <= max_roll and valid_seq:
+                if current:
+                    entries.append(current)
+                    current = None
+                pending_range = (val, val)
+                continue
+
+        elif m_single and pending_range is None:
+            val = norm_roll(int(m_single.group(1)))
+            rest = m_single.group(2).strip()
+            valid_seq = (
+                    (current is None and val == 1)
+                    or (
+                            current is not None
+                            and bool(current["effect"])
+                            and expected_next <= val <= expected_next + max_jump
+                    )
+            )
+            if 1 <= val <= max_roll and len(rest) >= 2 and not rest[0].islower() and valid_seq:
                 if current:
                     entries.append(current)
                 current = {"min": val, "max": val, "title": "", "effect": rest}
@@ -220,11 +287,9 @@ def extract_table_entries(doc: fitz.Document, page_indices: list[int], max_roll:
 
         if pending_range is not None:
             lo, hi = pending_range
-            if current:
-                entries.append(current)
             current = {"min": lo, "max": hi, "title": "", "effect": line}
             pending_range = None
-        elif current:
+        elif current is not None:
             current["effect"] = (current["effect"] + " " + line).strip()
 
     if current:
@@ -239,7 +304,13 @@ def cmd_tables(args: argparse.Namespace) -> None:
     doc = fitz.open(args.pdf)
     max_roll = int(re.sub(r"\D", "", args.die))
     page_indices = parse_page_range(args.pages, len(doc))
-    entries = extract_table_entries(doc, page_indices, max_roll)
+    entries = extract_table_entries(
+        doc,
+        page_indices,
+        max_roll,
+        start_marker=args.start_marker,
+        end_marker=args.end_marker,
+    )
 
     if not entries:
         print("No se detectaron filas de tabla en esas páginas.")
@@ -413,7 +484,6 @@ def parse_creature_page(
                 name_candidate = ln
                 break
 
-    # Bloque 1: TYPE | NUMBER | AWARENESS | ENDURANCE | ATHLETICS | HEALTH
     s1_end = m_s2.start() if m_s2 else (m_tr.start() if m_tr else len(text))
     s1_flat = clean_field(text[m_s1.end() : s1_end])
     m_row1 = STATS1_ROW_RE.match(s1_flat)
@@ -429,7 +499,6 @@ def parse_creature_page(
         ctype, number = "Unknown", "1"
         awareness = endurance = athletics = health = 0
 
-    # Bloque 2: HIT LOCATION | ARMOR | COMBAT SKILL | MAGIC RESISTANCE | SPOILS
     if m_s2:
         s2_end = m_tr.start() if m_tr else (m_lv.start() if m_lv else len(text))
         hit_location, armor, combat_skill, magic_resistance, spoils = parse_stats2_block(
@@ -438,7 +507,6 @@ def parse_creature_page(
     else:
         hit_location, armor, combat_skill, magic_resistance, spoils = "Humanoid", "0", 0, 0, ""
 
-    # Bloque 3: TRAIT(S)
     traits: list[str] = []
     if m_tr:
         tr_end = m_lv.start() if m_lv else len(text)
@@ -446,7 +514,6 @@ def parse_creature_page(
         if tr_raw and tr_raw.lower() not in ("none", "-", "–", "—", "n/a"):
             traits = [t.strip() for t in re.split(r"[,;]", tr_raw) if t.strip()]
 
-    # Bloque 4: LEVEL ADAPTATION (y detección de nombre al pie en esbirros)
     level_adapt = ""
     hp_per_lvl = 0
     if m_lv:
@@ -461,7 +528,6 @@ def parse_creature_page(
     if not name_candidate:
         name_candidate = f"Creature_p{page_num}"
 
-    # Bloque 5: D6 ACTIONS
     actions: list[dict] = []
     if m_ac:
         ac_end = m_s1.start() if m_ac.end() < m_s1.start() else len(text)
@@ -497,7 +563,7 @@ def cmd_bestiary(args: argparse.Namespace) -> None:
     page_indices = parse_page_range(args.pages, len(doc))
 
     creatures: list[dict] = []
-    meta: list[dict] = []  # rastrea página final y si es esbirro
+    meta: list[dict] = []
     pending_intro: tuple[int, str] | None = None
 
     for idx in page_indices:
@@ -507,18 +573,14 @@ def cmd_bestiary(args: argparse.Namespace) -> None:
         s1_matches = list(STATS1_HDR_RE.finditer(text))
         m_s1 = s1_matches[0] if s1_matches else None
 
-        # Página sin stats ni acciones: guarda título si es portada/lore de Overseer (Diseño B)
         if not m_s1 and not m_ac:
             intro_title = extract_intro_title(text)
             pending_intro = (page_num, intro_title) if intro_title else None
             continue
 
-        first_block_pos = min(
-            [m.start() for m in (m_ac, m_s1) if m is not None]
-        )
+        first_block_pos = min([m.start() for m in (m_ac, m_s1) if m is not None])
         starts_without_title = is_header_only_prefix(text[:first_block_pos])
 
-        # Diseño B: título + lore en p. anterior; acciones + stats en esta página
         if starts_without_title and pending_intro and pending_intro[0] == page_num - 1 and m_s1:
             intro_page, intro_name = pending_intro
             main_end = s1_matches[1].start() if len(s1_matches) > 1 else len(text)
@@ -540,7 +602,6 @@ def cmd_bestiary(args: argparse.Namespace) -> None:
             pending_intro = None
             continue
 
-        # Diseño A: p. anterior tenía stats sin acciones; esta p. abre directo con sus D6 ACTIONS
         if (
                 m_ac
                 and starts_without_title
@@ -562,7 +623,6 @@ def cmd_bestiary(args: argparse.Namespace) -> None:
             pending_intro = None
             continue
 
-        # Ficha normal en una sola página
         creature = parse_creature_page(text, page_num)
         if creature:
             creatures.append(creature)
@@ -603,6 +663,8 @@ def main() -> None:
     p_tab.add_argument("--name", required=True)
     p_tab.add_argument("--die", required=True)
     p_tab.add_argument("--pages", required=True)
+    p_tab.add_argument("--start-marker", default=None)
+    p_tab.add_argument("--end-marker", default=None)
 
     p_best = sub.add_parser("bestiary", help="Extrae bloques de criaturas hacia assets/bestiary.json")
     p_best.add_argument("pdf", type=Path)

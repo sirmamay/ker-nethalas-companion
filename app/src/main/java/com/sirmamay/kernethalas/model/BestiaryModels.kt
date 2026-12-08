@@ -54,26 +54,44 @@ data class CreatureAction(
     val description: String = ""
 )
 
+@Serializable
 data class RolledActionResult(
     val dieRoll: Int,
-    val action: CreatureAction?
+    val action: CreatureAction? = null
 )
 
+@Serializable
+data class HitLocationResult(
+    val dieRoll: Int,
+    val bodyPart: String,
+    val isWeakSpot: Boolean
+)
+
+@Serializable
 data class ActiveEnemy(
     val instanceId: String = UUID.randomUUID().toString(),
     val creature: CreatureData,
     val label: String,
     val maxHp: Int,
     val currentHp: Int,
-    val lastRoll: RolledActionResult? = null
+    val lastRoll: RolledActionResult? = null,
+    val lastHitLocation: HitLocationResult? = null
 ) {
     val isAlive: Boolean get() = currentHp > 0
 }
 
+@Serializable
 data class CombatLogEntry(
     val id: String = UUID.randomUUID().toString(),
     val round: Int,
     val message: String
+)
+
+@Serializable
+data class CombatSavedState(
+    val activeEnemies: List<ActiveEnemy> = emptyList(),
+    val round: Int = 1,
+    val combatLog: List<CombatLogEntry> = emptyList()
 )
 
 data class CombatUiState(
@@ -105,6 +123,68 @@ data class CombatUiState(
         get() = activeEnemies
             .filter { !it.isAlive && it.creature.spoils.isNotBlank() && it.creature.spoils != "–" }
             .map { it.label to it.creature.spoils }
+}
+
+object HitLocationTables {
+    private val weakSpotRegex = Regex("""\(([^)]+)\)""")
+
+    private val arachnid = listOf(
+        1..2 to "Right Rear Leg", 3..4 to "Left Rear Leg",
+        5..6 to "Mid Right Leg", 7..8 to "Mid Left Leg",
+        9..10 to "Fore Right Leg", 11..12 to "Fore Left Leg",
+        13..14 to "Abdomen", 15..16 to "Front Right Leg",
+        17..18 to "Front Left Leg", 19..20 to "Cephalothorax"
+    )
+
+    private val wingedBiped = listOf(
+        1..1 to "Right Leg", 2..2 to "Left Leg",
+        3..3 to "Abdomen", 4..4 to "Chest",
+        5..9 to "Right Wing", 10..13 to "Left Wing",
+        14..14 to "Right Arm", 15..15 to "Left Arm",
+        16..20 to "Head"
+    )
+
+    private val insectoid = listOf(
+        1..1 to "Right Rear Leg", 2..2 to "Left Rear Leg",
+        3..3 to "Right Middle Leg", 4..4 to "Left Middle Leg",
+        5..9 to "Abdomen", 10..13 to "Thorax",
+        14..14 to "Right Front Leg", 15..15 to "Left Front Leg",
+        16..20 to "Head"
+    )
+
+    private val quadruped = listOf(
+        1..3 to "Right Hind Leg", 4..6 to "Left Hind Leg",
+        7..9 to "Hindquarters", 10..12 to "Forequarters",
+        13..15 to "Right Front Leg", 16..18 to "Left Front Leg",
+        19..20 to "Head"
+    )
+
+    private val serpentoid = listOf(
+        1..17 to "Body", 18..20 to "Head"
+    )
+
+    private val humanoid = listOf(
+        1..3 to "Right Leg", 4..6 to "Left Leg",
+        7..9 to "Abdomen", 10..12 to "Chest",
+        13..15 to "Left Arm", 16..18 to "Right Arm",
+        19..20 to "Head"
+    )
+
+    fun rollFor(hitLocationSpec: String): HitLocationResult {
+        val roll = Random.nextInt(1, 21)
+        val table = when {
+            hitLocationSpec.contains("Arachnid", ignoreCase = true) -> arachnid
+            hitLocationSpec.contains("Winged", ignoreCase = true) -> wingedBiped
+            hitLocationSpec.contains("Insectoid", ignoreCase = true) -> insectoid
+            hitLocationSpec.contains("Quadruped", ignoreCase = true) -> quadruped
+            hitLocationSpec.contains("Serpentoid", ignoreCase = true) -> serpentoid
+            else -> humanoid
+        }
+        val bodyPart = table.firstOrNull { roll in it.first }?.second ?: "Body"
+        val weakSpot = weakSpotRegex.find(hitLocationSpec)?.groupValues?.getOrNull(1)?.trim()
+        val isWeakSpot = !weakSpot.isNullOrBlank() && bodyPart.equals(weakSpot, ignoreCase = true)
+        return HitLocationResult(dieRoll = roll, bodyPart = bodyPart, isWeakSpot = isWeakSpot)
+    }
 }
 
 object CombatDice {

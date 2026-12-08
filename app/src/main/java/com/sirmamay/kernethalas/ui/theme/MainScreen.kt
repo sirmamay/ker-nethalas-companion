@@ -187,7 +187,15 @@ fun MainScreen(viewModel: KerNethalasViewModel) {
                         }
                         Spacer(Modifier.height(8.dp))
                         when (rightPaneTab) {
-                            SectionTab.COMBAT -> CombatPane(heroLevelExternal = state.level)
+                            SectionTab.COMBAT -> CombatPane(
+                                heroLevelExternal = state.level,
+                                traitsReference = viewModel.referenceDb.creatureTraits,
+                                onOpenEndFight = { showEndFightDialog = true },
+                                onOpenSpoilsTable = {
+                                    selectedTableId = "spoils"
+                                    if (isFoldOpen) rightPaneTab = SectionTab.TABLES else selectedTab = SectionTab.TABLES
+                                }
+                            )
                             SectionTab.MAP -> DungeonMapPane(map = state.dungeonMap, vm = viewModel)
                             SectionTab.TABLES -> TablesPane(
                                 db = viewModel.referenceDb,
@@ -215,7 +223,15 @@ fun MainScreen(viewModel: KerNethalasViewModel) {
                             onOpenBreather = { showBreatherDialog = true },
                             onOpenGrowingDarkness = openGrowingDarknessTable
                         )
-                        SectionTab.COMBAT -> CombatPane(heroLevelExternal = state.level)
+                        SectionTab.COMBAT -> CombatPane(
+                            heroLevelExternal = state.level,
+                            traitsReference = viewModel.referenceDb.creatureTraits,
+                            onOpenEndFight = { showEndFightDialog = true },
+                            onOpenSpoilsTable = {
+                                selectedTableId = "spoils"
+                                if (isFoldOpen) rightPaneTab = SectionTab.TABLES else selectedTab = SectionTab.TABLES
+                            }
+                        )
                         SectionTab.MAP -> DungeonMapPane(map = state.dungeonMap, vm = viewModel)
                         SectionTab.TABLES -> TablesPane(
                             db = viewModel.referenceDb,

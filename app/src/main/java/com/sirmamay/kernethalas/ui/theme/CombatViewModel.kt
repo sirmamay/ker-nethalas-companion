@@ -1,26 +1,61 @@
 package com.sirmamay.kernethalas.ui.theme
 
 import android.app.Application
+import android.content.Context
 import androidx.lifecycle.AndroidViewModel
 import com.sirmamay.kernethalas.data.BestiaryRepository
 import com.sirmamay.kernethalas.model.ActiveEnemy
 import com.sirmamay.kernethalas.model.CombatDice
 import com.sirmamay.kernethalas.model.CombatLogEntry
+import com.sirmamay.kernethalas.model.CombatSavedState
 import com.sirmamay.kernethalas.model.CombatUiState
 import com.sirmamay.kernethalas.model.CreatureData
+import com.sirmamay.kernethalas.model.HitLocationTables
+import com.sirmamay.kernethalas.model.RolledActionResult
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
+import kotlinx.serialization.encodeToString
+import kotlinx.serialization.json.Json
 
 class CombatViewModel(application: Application) : AndroidViewModel(application) {
 
     private val repository = BestiaryRepository(application.applicationContext)
-    private val _uiState = MutableStateFlow(CombatUiState())
+    private val prefs = application.getSharedPreferences("ker_nethalas_combat_state", Context.MODE_PRIVATE)
+    private val json = Json { ignoreUnknownKeys = true }
+
+    private val _uiState = MutableStateFlow(loadSavedUiState())
     val uiState: StateFlow<CombatUiState> = _uiState.asStateFlow()
 
     init {
         loadBestiary()
+    }
+
+    private fun loadSavedUiState(): CombatUiState {
+        val raw = prefs.getString("encounter_json", null) ?: return CombatUiState()
+        val saved = runCatching { json.decodeFromString<CombatSavedState>(raw) }.getOrNull()
+            ?: return CombatUiState()
+        return CombatUiState(
+            activeEnemies = saved.activeEnemies,
+            round = saved.round.coerceAtLeast(1),
+            combatLog = saved.combatLog
+        )
+    }
+
+    private fun updateAndPersist(transform: (CombatUiState) -> CombatUiState) {
+        _uiState.update { current ->
+            val updated = transform(current)
+            val payload = CombatSavedState(
+                activeEnemies = updated.activeEnemies,
+                round = updated.round,
+                combatLog = updated.combatLog
+            )
+            runCatching { json.encodeToString(payload) }.getOrNull()?.let { encoded ->
+                prefs.edit().putString("encounter_json", encoded).apply()
+            }
+            updated
+        }
     }
 
     private fun loadBestiary() {
@@ -37,8 +72,8 @@ class CombatViewModel(application: Application) : AndroidViewModel(application) 
 
     fun setHeroLevel(level: Int) {
         val clamped = level.coerceIn(1, 20)
-        _uiState.update { state ->
-            if (state.heroLevel == clamped) return@update state
+        updateAndPersist { state ->
+            if (state.heroLevel == clamped) return@updateAndPersist state
             val updatedEnemies = state.activeEnemies.map { enemy ->
                 val newMax = enemy.creature.scaledBaseHp(clamped)
                 val delta = newMax - enemy.maxHp
@@ -63,7 +98,7 @@ class CombatViewModel(application: Application) : AndroidViewModel(application) 
 
     fun addCreature(creature: CreatureData, count: Int = 1, rollNote: String? = null) {
         val safeCount = count.coerceIn(1, 12)
-        _uiState.update { state ->
+        updateAndPersist { state ->
             val existingSame = state.activeEnemies.count { it.creature.id == creature.id }
             val hp = creature.scaledBaseHp(state.heroLevel)
             val newOnes = (1..safeCount).map { idx ->
@@ -98,7 +133,7 @@ class CombatViewModel(application: Application) : AndroidViewModel(application) 
     }
 
     fun adjustEnemyHp(instanceId: String, delta: Int) {
-        _uiState.update { state ->
+        updateAndPersist { state ->
             var defeatMsg: String? = null
             val updated = state.activeEnemies.map { enemy ->
                 if (enemy.instanceId != instanceId) return@map enemy
@@ -116,7 +151,7 @@ class CombatViewModel(application: Application) : AndroidViewModel(application) 
     }
 
     fun adjustEnemyMaxHp(instanceId: String, delta: Int) {
-        _uiState.update { state ->
+        updateAndPersist { state ->
             val updated = state.activeEnemies.map { enemy ->
                 if (enemy.instanceId != instanceId) return@map enemy
                 val newMax = (enemy.maxHp + delta).coerceAtLeast(1)
@@ -127,8 +162,25 @@ class CombatViewModel(application: Application) : AndroidViewModel(application) 
         }
     }
 
+    fun rollHitLocationForEnemy(instanceId: String) {
+        updateAndPersist { state ->
+            var logMsg: String? = null
+            val updated = state.activeEnemies.map { enemy ->
+                if (enemy.instanceId != instanceId) return@map enemy
+                val result = HitLocationTables.rollFor(enemy.creature.hitLocation)
+                val critTag = if (result.isWeakSpot) " ¡CRÍTICO (Punto Débil)!" else ""
+                logMsg = "Impacto a ${enemy.label} [D20=${result.dieRoll}] → ${result.bodyPart}$critTag"
+                enemy.copy(lastHitLocation = result)
+            }
+            state.copy(
+                activeEnemies = updated,
+                combatLog = logMsg?.let { prependLog(state, it) } ?: state.combatLog
+            )
+        }
+    }
+
     fun rollActionForEnemy(instanceId: String) {
-        _uiState.update { state ->
+        updateAndPersist { state ->
             var logMsg: String? = null
             val updated = state.activeEnemies.map { enemy ->
                 if (enemy.instanceId != instanceId) return@map enemy
@@ -139,7 +191,7 @@ class CombatViewModel(application: Application) : AndroidViewModel(application) 
                 } else {
                     "${enemy.label} (esbirro) ataca con CS ${enemy.creature.combatSkill}"
                 }
-                enemy.copy(lastRoll = com.sirmamay.kernethalas.model.RolledActionResult(die, matched))
+                enemy.copy(lastRoll = RolledActionResult(die, matched))
             }
             state.copy(
                 activeEnemies = updated,
@@ -149,7 +201,7 @@ class CombatViewModel(application: Application) : AndroidViewModel(application) 
     }
 
     fun rollActionsForAllAlive() {
-        _uiState.update { state ->
+        updateAndPersist { state ->
             val logs = mutableListOf<CombatLogEntry>()
             val updated = state.activeEnemies.map { enemy ->
                 if (!enemy.isAlive) return@map enemy
@@ -161,7 +213,7 @@ class CombatViewModel(application: Application) : AndroidViewModel(application) 
                     "${enemy.label} → Ataque base (CS ${enemy.creature.combatSkill})"
                 }
                 logs.add(CombatLogEntry(round = state.round, message = text))
-                enemy.copy(lastRoll = com.sirmamay.kernethalas.model.RolledActionResult(die, matched))
+                enemy.copy(lastRoll = RolledActionResult(die, matched))
             }
             state.copy(
                 activeEnemies = updated,
@@ -171,13 +223,13 @@ class CombatViewModel(application: Application) : AndroidViewModel(application) 
     }
 
     fun removeEnemy(instanceId: String) {
-        _uiState.update { state ->
+        updateAndPersist { state ->
             state.copy(activeEnemies = state.activeEnemies.filterNot { it.instanceId == instanceId })
         }
     }
 
     fun nextRound() {
-        _uiState.update { state ->
+        updateAndPersist { state ->
             val next = state.round + 1
             state.copy(
                 round = next,
@@ -187,7 +239,7 @@ class CombatViewModel(application: Application) : AndroidViewModel(application) 
     }
 
     fun clearEncounter() {
-        _uiState.update {
+        updateAndPersist {
             it.copy(activeEnemies = emptyList(), round = 1, combatLog = emptyList())
         }
     }
