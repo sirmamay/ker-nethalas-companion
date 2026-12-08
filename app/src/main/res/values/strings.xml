@@ -1,6 +1,7 @@
 <resources>
     <string name="app_name">Ker Nethalas Companion</string>
     <string name="tab_status">Status</string>
+    <string name="tab_map">Map</string>
     <string name="tab_skills">Skills</string>
     <string name="tab_camp">Camp</string>
 
@@ -44,4 +45,16 @@
     <string name="camp_sanity_roll">Physical D4 Sanity Roll</string>
     <string name="camp_success">Passed (10+)</string>
     <string name="camp_fail">Failed (Encounter / Half)</string>
+
+    <string name="edit_character">Edit Character</string>
+    <string name="char_name">Name</string>
+    <string name="char_level">Level</string>
+    <string name="conditions_title">Active Conditions</string>
+    <string name="map_hint">Tap to paint • Long-press cell for note</string>
+    <string name="map_clear">New Domain</string>
+    <string name="map_clear_confirm">Clear the entire map and start a new Domain?</string>
+    <string name="map_note_title">Cell Note (%1$d, %2$d)</string>
+    <string name="map_note_placeholder">e.g. Locked chest, Altar, Exit...</string>
+    <string name="save">Save</string>
+    <string name="clear">Clear</string>
 </resources>

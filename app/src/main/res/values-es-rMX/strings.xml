@@ -1,6 +1,7 @@
 <resources>
     <string name="app_name">Ker Nethalas Companion</string>
     <string name="tab_status">Estado</string>
+    <string name="tab_map">Mapa</string>
     <string name="tab_skills">Skills</string>
     <string name="tab_camp">Campamento</string>
 
@@ -44,4 +45,16 @@
     <string name="camp_sanity_roll">Tirada física D4 de Sanity</string>
     <string name="camp_success">Éxito (10+)</string>
     <string name="camp_fail">Fallo (Encuentro / Mitad)</string>
+
+    <string name="edit_character">Editar Personaje</string>
+    <string name="char_name">Nombre</string>
+    <string name="char_level">Nivel</string>
+    <string name="conditions_title">Condiciones Activas</string>
+    <string name="map_hint">Toca para pintar • Mantén presionado para nota</string>
+    <string name="map_clear">Nuevo Domain</string>
+    <string name="map_clear_confirm">¿Limpiar todo el mapa y empezar un nuevo Domain?</string>
+    <string name="map_note_title">Nota de Casilla (%1$d, %2$d)</string>
+    <string name="map_note_placeholder">ej. Cofre cerrado, Altar, Salida...</string>
+    <string name="save">Guardar</string>
+    <string name="clear">Limpiar</string>
 </resources>

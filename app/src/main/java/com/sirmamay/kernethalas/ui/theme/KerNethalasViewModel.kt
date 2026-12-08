@@ -5,6 +5,9 @@ import androidx.lifecycle.AndroidViewModel
 import com.sirmamay.kernethalas.data.CharacterStorage
 import com.sirmamay.kernethalas.model.CampPlan
 import com.sirmamay.kernethalas.model.CharacterState
+import com.sirmamay.kernethalas.model.DungeonMapState
+import com.sirmamay.kernethalas.model.MapCell
+import com.sirmamay.kernethalas.model.TileType
 import com.sirmamay.kernethalas.model.UsageDie
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -26,6 +29,48 @@ class KerNethalasViewModel(application: Application) : AndroidViewModel(applicat
             storage.save(updated)
             updated
         }
+    }
+
+    // Perfil y máximos del personaje
+    fun updateCharacterProfile(
+        name: String,
+        level: Int,
+        maxHealth: Int,
+        maxToughness: Int,
+        maxAether: Int,
+        maxSanity: Int,
+        magicResistance: Int,
+        exhaustionResistance: Int
+    ) = updateAndSave { current ->
+        val safeMaxHp = maxHealth.coerceAtLeast(1)
+        val safeMaxTough = maxToughness.coerceAtLeast(1)
+        val safeMaxAether = maxAether.coerceAtLeast(0)
+        val safeMaxSanity = maxSanity.coerceAtLeast(1)
+        val safeSustained = current.sustainedAether.coerceAtMost(safeMaxAether)
+        current.copy(
+            name = name.ifBlank { "Survivor" },
+            level = level.coerceAtLeast(1),
+            maxHealth = safeMaxHp,
+            health = current.health.coerceIn(0, safeMaxHp),
+            maxToughness = safeMaxTough,
+            toughness = current.toughness.coerceIn(0, safeMaxTough),
+            maxAether = safeMaxAether,
+            sustainedAether = safeSustained,
+            aether = current.aether.coerceIn(0, (safeMaxAether - safeSustained).coerceAtLeast(0)),
+            maxSanity = safeMaxSanity,
+            sanity = current.sanity.coerceIn(0, safeMaxSanity),
+            magicResistance = magicResistance.coerceIn(0, 100),
+            exhaustionResistance = exhaustionResistance.coerceAtLeast(0)
+        )
+    }
+
+    fun toggleCondition(condition: String) = updateAndSave { current ->
+        val next = if (condition in current.activeConditions) {
+            current.activeConditions - condition
+        } else {
+            current.activeConditions + condition
+        }
+        current.copy(activeConditions = next)
     }
 
     fun adjustHealth(delta: Int) = updateAndSave {
@@ -134,6 +179,55 @@ class KerNethalasViewModel(application: Application) : AndroidViewModel(applicat
         )
     }
 
+    // Mapeador de Mazmorra (Domain Map)
+    fun paintMapCell(row: Int, col: Int, tileType: TileType?) = updateAndSave { current ->
+        val map = current.dungeonMap
+        val key = DungeonMapState.key(row, col)
+        val updatedCells = if (tileType == null) {
+            map.cells - key
+        } else {
+            val existingNote = map.cells[key]?.note ?: ""
+            map.cells + (key to MapCell(type = tileType, note = existingNote))
+        }
+        current.copy(dungeonMap = map.copy(cells = updatedCells))
+    }
+
+    fun movePlayerOnMap(row: Int, col: Int) = updateAndSave { current ->
+        val map = current.dungeonMap
+        val key = DungeonMapState.key(row, col)
+        val updatedCells = if (key in map.cells) {
+            map.cells
+        } else {
+            map.cells + (key to MapCell(type = TileType.ROOM))
+        }
+        current.copy(
+            dungeonMap = map.copy(
+                playerRow = row,
+                playerCol = col,
+                cells = updatedCells
+            )
+        )
+    }
+
+    fun updateMapCellNote(row: Int, col: Int, note: String) = updateAndSave { current ->
+        val map = current.dungeonMap
+        val key = DungeonMapState.key(row, col)
+        val existing = map.cells[key] ?: MapCell(TileType.ROOM)
+        current.copy(
+            dungeonMap = map.copy(
+                cells = map.cells + (key to existing.copy(note = note.trim()))
+            )
+        )
+    }
+
+    fun clearDungeonMap() = updateAndSave { current ->
+        current.copy(
+            dungeonMap = DungeonMapState(),
+            domainDie = UsageDie.D10
+        )
+    }
+
+    // Suministros y Campamento
     fun updateCampPlan(transform: (CampPlan) -> CampPlan) {
         _campPlan.update(transform)
     }

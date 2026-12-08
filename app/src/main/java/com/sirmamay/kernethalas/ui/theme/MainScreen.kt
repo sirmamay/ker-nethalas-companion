@@ -7,6 +7,9 @@ import android.os.LocaleList
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
@@ -17,13 +20,14 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.sirmamay.kernethalas.R
 import com.sirmamay.kernethalas.model.CampPlan
 import com.sirmamay.kernethalas.model.CharacterState
 import com.sirmamay.kernethalas.ui.theme.*
 
-private enum class SectionTab { STATUS, SKILLS, CAMP }
+private enum class SectionTab { STATUS, MAP, SKILLS, CAMP }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -33,10 +37,11 @@ fun MainScreen(viewModel: KerNethalasViewModel) {
     val context = LocalContext.current
 
     var selectedTab by remember { mutableStateOf(SectionTab.STATUS) }
-    var rightPaneTab by remember { mutableStateOf(SectionTab.SKILLS) }
+    var rightPaneTab by remember { mutableStateOf(SectionTab.MAP) }
 
     var showEndFightDialog by remember { mutableStateOf(false) }
     var showBreatherDialog by remember { mutableStateOf(false) }
+    var showEditCharDialog by remember { mutableStateOf(false) }
 
     BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
         val isFoldOpen = maxWidth >= 600.dp
@@ -52,13 +57,16 @@ fun MainScreen(viewModel: KerNethalasViewModel) {
                                 fontWeight = FontWeight.Bold
                             )
                             Text(
-                                text = "XP: ${state.xp} / 1000",
+                                text = "XP: ${state.xp} / 1000  •  MR: ${state.magicResistance}  •  ER: ${state.exhaustionResistance}",
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.secondary
                             )
                         }
                     },
                     actions = {
+                        IconButton(onClick = { showEditCharDialog = true }) {
+                            Icon(Icons.Default.Edit, contentDescription = stringResource(R.string.edit_character))
+                        }
                         TextButton(onClick = { toggleLanguage(context) }) {
                             Icon(Icons.Default.Translate, contentDescription = "Language", modifier = Modifier.size(18.dp))
                             Spacer(Modifier.width(4.dp))
@@ -75,6 +83,12 @@ fun MainScreen(viewModel: KerNethalasViewModel) {
                             onClick = { selectedTab = SectionTab.STATUS },
                             icon = { Icon(Icons.Default.Favorite, null) },
                             label = { Text(stringResource(R.string.tab_status)) }
+                        )
+                        NavigationBarItem(
+                            selected = selectedTab == SectionTab.MAP,
+                            onClick = { selectedTab = SectionTab.MAP },
+                            icon = { Icon(Icons.Default.Map, null) },
+                            label = { Text(stringResource(R.string.tab_map)) }
                         )
                         NavigationBarItem(
                             selected = selectedTab == SectionTab.SKILLS,
@@ -100,7 +114,7 @@ fun MainScreen(viewModel: KerNethalasViewModel) {
                         .padding(horizontal = 12.dp),
                     horizontalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
-                    Box(modifier = Modifier.weight(0.46f)) {
+                    Box(modifier = Modifier.weight(0.44f)) {
                         StatusPane(
                             state = state,
                             vm = viewModel,
@@ -109,8 +123,15 @@ fun MainScreen(viewModel: KerNethalasViewModel) {
                         )
                     }
                     VerticalDivider(modifier = Modifier.fillMaxHeight().padding(vertical = 8.dp))
-                    Column(modifier = Modifier.weight(0.54f)) {
-                        PrimaryTabRow(selectedTabIndex = if (rightPaneTab == SectionTab.SKILLS) 0 else 1) {
+                    Column(modifier = Modifier.weight(0.56f)) {
+                        val rightTabs = listOf(SectionTab.MAP, SectionTab.SKILLS, SectionTab.CAMP)
+                        val selectedIndex = rightTabs.indexOf(rightPaneTab).coerceAtLeast(0)
+                        PrimaryTabRow(selectedTabIndex = selectedIndex) {
+                            Tab(
+                                selected = rightPaneTab == SectionTab.MAP,
+                                onClick = { rightPaneTab = SectionTab.MAP },
+                                text = { Text(stringResource(R.string.tab_map)) }
+                            )
                             Tab(
                                 selected = rightPaneTab == SectionTab.SKILLS,
                                 onClick = { rightPaneTab = SectionTab.SKILLS },
@@ -123,10 +144,10 @@ fun MainScreen(viewModel: KerNethalasViewModel) {
                             )
                         }
                         Spacer(Modifier.height(8.dp))
-                        if (rightPaneTab == SectionTab.SKILLS) {
-                            SkillsPane(state = state, vm = viewModel)
-                        } else {
-                            CampPane(state = state, plan = campPlan, vm = viewModel)
+                        when (rightPaneTab) {
+                            SectionTab.MAP -> DungeonMapPane(map = state.dungeonMap, vm = viewModel)
+                            SectionTab.SKILLS -> SkillsPane(state = state, vm = viewModel)
+                            else -> CampPane(state = state, plan = campPlan, vm = viewModel)
                         }
                     }
                 }
@@ -144,6 +165,7 @@ fun MainScreen(viewModel: KerNethalasViewModel) {
                             onOpenEndFight = { showEndFightDialog = true },
                             onOpenBreather = { showBreatherDialog = true }
                         )
+                        SectionTab.MAP -> DungeonMapPane(map = state.dungeonMap, vm = viewModel)
                         SectionTab.SKILLS -> SkillsPane(state = state, vm = viewModel)
                         SectionTab.CAMP -> CampPane(state = state, plan = campPlan, vm = viewModel)
                     }
@@ -179,17 +201,29 @@ fun MainScreen(viewModel: KerNethalasViewModel) {
             }
         )
     }
+
+    if (showEditCharDialog) {
+        EditCharacterDialog(
+            state = state,
+            onDismiss = { showEditCharDialog = false },
+            onSave = { name, level, maxHp, maxTough, maxAether, maxSanity, mr, er ->
+                viewModel.updateCharacterProfile(name, level, maxHp, maxTough, maxAether, maxSanity, mr, er)
+                showEditCharDialog = false
+            }
+        )
+    }
 }
 
 private fun toggleLanguage(context: Context) {
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
         val localeManager = context.getSystemService(LocaleManager::class.java)
         val current = localeManager.applicationLocales.toLanguageTags()
-        val nextLocale = if (current.startsWith("es")) "en" else "es"
+        val nextLocale = if (current.startsWith("es")) "en" else "es-MX"
         localeManager.applicationLocales = LocaleList.forLanguageTags(nextLocale)
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun StatusPane(
     state: CharacterState,
@@ -290,6 +324,32 @@ private fun StatusPane(
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Checkbox(checked = state.thickDarknessActive, onCheckedChange = { vm.toggleThickDarkness(it) })
                 Text(stringResource(R.string.thick_darkness), style = MaterialTheme.typography.bodySmall)
+            }
+        }
+
+        // Condiciones activas
+        item {
+            Card(modifier = Modifier.fillMaxWidth()) {
+                Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Text(stringResource(R.string.conditions_title), style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold)
+                    FlowRow(
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        verticalArrangement = Arrangement.spacedBy(4.dp)
+                    ) {
+                        CharacterState.standardConditions.forEach { condition ->
+                            val active = condition in state.activeConditions
+                            FilterChip(
+                                selected = active,
+                                onClick = { vm.toggleCondition(condition) },
+                                label = { Text(condition) },
+                                colors = FilterChipDefaults.filterChipColors(
+                                    selectedContainerColor = CrimsonAccent.copy(alpha = 0.35f),
+                                    selectedLabelColor = Color.White
+                                )
+                            )
+                        }
+                    }
+                }
             }
         }
 
@@ -457,6 +517,88 @@ private fun CampPane(state: CharacterState, plan: CampPlan, vm: KerNethalasViewM
             }
         }
     }
+}
+
+@Composable
+private fun EditCharacterDialog(
+    state: CharacterState,
+    onDismiss: () -> Unit,
+    onSave: (String, Int, Int, Int, Int, Int, Int, Int) -> Unit
+) {
+    var name by remember { mutableStateOf(state.name) }
+    var level by remember { mutableStateOf(state.level.toString()) }
+    var maxHp by remember { mutableStateOf(state.maxHealth.toString()) }
+    var maxTough by remember { mutableStateOf(state.maxToughness.toString()) }
+    var maxAether by remember { mutableStateOf(state.maxAether.toString()) }
+    var maxSanity by remember { mutableStateOf(state.maxSanity.toString()) }
+    var mr by remember { mutableStateOf(state.magicResistance.toString()) }
+    var er by remember { mutableStateOf(state.exhaustionResistance.toString()) }
+
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.edit_character)) },
+        text = {
+            Column(
+                modifier = Modifier.verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                OutlinedTextField(
+                    value = name,
+                    onValueChange = { name = it },
+                    label = { Text(stringResource(R.string.char_name)) },
+                    singleLine = true,
+                    modifier = Modifier.fillMaxWidth()
+                )
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    NumberField(stringResource(R.string.char_level), level, { level = it }, Modifier.weight(1f))
+                    NumberField("Max ${stringResource(R.string.health)}", maxHp, { maxHp = it }, Modifier.weight(1f))
+                }
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    NumberField("Max ${stringResource(R.string.toughness)}", maxTough, { maxTough = it }, Modifier.weight(1f))
+                    NumberField("Max ${stringResource(R.string.aether)}", maxAether, { maxAether = it }, Modifier.weight(1f))
+                }
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    NumberField("Max ${stringResource(R.string.sanity)}", maxSanity, { maxSanity = it }, Modifier.weight(1f))
+                    NumberField(stringResource(R.string.magic_res), mr, { mr = it }, Modifier.weight(1f))
+                }
+                NumberField(stringResource(R.string.exhaustion_res), er, { er = it }, Modifier.fillMaxWidth())
+            }
+        },
+        confirmButton = {
+            Button(onClick = {
+                onSave(
+                    name,
+                    level.toIntOrNull() ?: state.level,
+                    maxHp.toIntOrNull() ?: state.maxHealth,
+                    maxTough.toIntOrNull() ?: state.maxToughness,
+                    maxAether.toIntOrNull() ?: state.maxAether,
+                    maxSanity.toIntOrNull() ?: state.maxSanity,
+                    mr.toIntOrNull() ?: state.magicResistance,
+                    er.toIntOrNull() ?: state.exhaustionResistance
+                )
+            }) { Text(stringResource(R.string.save)) }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) }
+        }
+    )
+}
+
+@Composable
+private fun NumberField(
+    label: String,
+    value: String,
+    onValueChange: (String) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    OutlinedTextField(
+        value = value,
+        onValueChange = { input -> onValueChange(input.filter { it.isDigit() }) },
+        label = { Text(label, maxLines = 1) },
+        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+        singleLine = true,
+        modifier = modifier
+    )
 }
 
 @Composable

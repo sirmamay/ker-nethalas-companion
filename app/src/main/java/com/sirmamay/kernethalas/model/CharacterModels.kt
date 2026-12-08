@@ -18,6 +18,35 @@ enum class UsageDie(val label: String) {
 }
 
 @Serializable
+enum class TileType {
+    ROOM,
+    CORRIDOR,
+    CAMP,
+    TRAP,
+    LOCKED,
+    LAIR
+}
+
+@Serializable
+data class MapCell(
+    val type: TileType = TileType.ROOM,
+    val note: String = ""
+)
+
+@Serializable
+data class DungeonMapState(
+    val domainName: String = "Domain 1",
+    val gridSize: Int = 15,
+    val playerRow: Int = 7,
+    val playerCol: Int = 7,
+    val cells: Map<String, MapCell> = mapOf("7,7" to MapCell(TileType.ROOM, "Start"))
+) {
+    companion object {
+        fun key(row: Int, col: Int): String = "$row,$col"
+    }
+}
+
+@Serializable
 data class SkillEntry(
     val id: String,
     val name: String,
@@ -70,12 +99,17 @@ data class CharacterState(
 
     val activeConditions: List<String> = emptyList(),
     val supplies: CampSupplies = CampSupplies(),
-    val skills: List<SkillEntry> = defaultSkills()
+    val skills: List<SkillEntry> = defaultSkills(),
+    val dungeonMap: DungeonMapState = DungeonMapState()
 ) {
     val effectiveMaxAether: Int
         get() = (maxAether - sustainedAether).coerceAtLeast(0)
 
     companion object {
+        val standardConditions = listOf(
+            "Bleeding", "Poisoned", "Burning", "Blinded", "Stunned", "Prone", "Diseased"
+        )
+
         fun defaultSkills(): List<SkillEntry> = listOf(
             SkillEntry("acrobatics", "Acrobatics", 10),
             SkillEntry("athletics", "Athletics", 10),
