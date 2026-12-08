@@ -1,0 +1,47 @@
+<resources>
+    <string name="app_name">Ker Nethalas Companion</string>
+    <string name="tab_status">Status</string>
+    <string name="tab_skills">Skills</string>
+    <string name="tab_camp">Camp</string>
+
+    <string name="vitals_title">Vitals &amp; Resources</string>
+    <string name="health">Health</string>
+    <string name="toughness">Toughness</string>
+    <string name="aether">Aether</string>
+    <string name="sustained_aether">Sustained</string>
+    <string name="sanity">Sanity</string>
+    <string name="exhaustion">Exhaustion</string>
+    <string name="exhaustion_res">Exh. Res.</string>
+    <string name="magic_res">Magic Res.</string>
+    <string name="lightsource">Lightsource</string>
+    <string name="tension_die">Tension Die</string>
+    <string name="domain_die">Lair / Exit Die</string>
+    <string name="thick_darkness">Thick Darkness (-2 Light/Room)</string>
+
+    <string name="btn_new_room">New Room</string>
+    <string name="btn_end_fight">End of Fight (+D4)</string>
+    <string name="btn_breather">Take a Breather</string>
+    <string name="btn_degrade_die">Step Down</string>
+    <string name="btn_reset_die">Reset</string>
+    <string name="growing_darkness_alert">Growing Darkness Triggered! Roll physical D100 on table.</string>
+
+    <string name="dialog_end_fight_title">End of Fight</string>
+    <string name="dialog_end_fight_desc">Roll your physical D4 and enter the Toughness recovered:</string>
+    <string name="dialog_breather_title">Taking a Breather</string>
+    <string name="dialog_breather_desc">Roll your physical D10 for Toughness. Also applies: +1 Health, -2 Exhaustion, -5 Lightsource, Tension Die -1 stage.</string>
+    <string name="confirm">Apply</string>
+    <string name="cancel">Cancel</string>
+
+    <string name="skills_title">Character Skills (D100)</string>
+    <string name="skills_doubles_hint">Check box when rolling doubles for Camp improvement</string>
+
+    <string name="camp_title">Setting Camp</string>
+    <string name="camp_supplies_title">Camp Supplies</string>
+    <string name="camp_has_ration">Spend 1x Ration (unchecked = benefits halved)</string>
+    <string name="camp_rest_only">Rest Only (-5 Exh, +1 HP, +2 Check, no other activities)</string>
+    <string name="camp_check_summary">Roll physical D20 %1$s (Success on 10+)</string>
+    <string name="camp_exhaustion_preview">Activity Exhaustion: %1$s</string>
+    <string name="camp_sanity_roll">Physical D4 Sanity Roll</string>
+    <string name="camp_success">Passed (10+)</string>
+    <string name="camp_fail">Failed (Encounter / Half)</string>
+</resources>
