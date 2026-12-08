@@ -28,6 +28,10 @@ import com.sirmamay.kernethalas.R
 import com.sirmamay.kernethalas.model.CampPlan
 import com.sirmamay.kernethalas.model.CharacterState
 import com.sirmamay.kernethalas.ui.theme.*
+import com.sirmamay.kernethalas.BuildConfig
+import com.sirmamay.kernethalas.data.ReleaseUpdateInfo
+import com.sirmamay.kernethalas.data.UpdateChecker
+import kotlinx.coroutines.launch
 
 private enum class SectionTab { STATUS, COMBAT, MAP, TABLES, SKILLS, CAMP }
 
@@ -47,6 +51,65 @@ fun MainScreen(viewModel: KerNethalasViewModel) {
     var showEndFightDialog by remember { mutableStateOf(false) }
     var showBreatherDialog by remember { mutableStateOf(false) }
     var showEditCharDialog by remember { mutableStateOf(false) }
+
+    val scope = rememberCoroutineScope()
+    var availableUpdate by remember { mutableStateOf<ReleaseUpdateInfo?>(null) }
+    var isDownloadingUpdate by remember { mutableStateOf(false) }
+    var updateError by remember { mutableStateOf<String?>(null) }
+
+    LaunchedEffect(Unit) {
+        availableUpdate = UpdateChecker.checkForUpdate(BuildConfig.VERSION_NAME)
+    }
+
+    availableUpdate?.let { release ->
+        AlertDialog(
+            onDismissRequest = { if (!isDownloadingUpdate) availableUpdate = null },
+            title = { Text("Actualización ${release.tagName}") },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text("Hay una nueva versión disponible (actual: v${BuildConfig.VERSION_NAME}).")
+                    if (release.notes.isNotBlank()) {
+                        Text(release.notes, style = MaterialTheme.typography.bodySmall)
+                    }
+                    if (isDownloadingUpdate) {
+                        LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
+                        Text("Descargando APK...", style = MaterialTheme.typography.labelSmall)
+                    }
+                    updateError?.let { err ->
+                        Text(err, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.labelSmall)
+                    }
+                }
+            },
+            confirmButton = {
+                Button(
+                    enabled = !isDownloadingUpdate,
+                    onClick = {
+                        isDownloadingUpdate = true
+                        updateError = null
+                        scope.launch {
+                            val file = UpdateChecker.downloadApk(context, release.apkUrl)
+                            isDownloadingUpdate = false
+                            if (file != null) {
+                                UpdateChecker.installApk(context, file)
+                            } else {
+                                updateError = "No se pudo descargar el APK."
+                            }
+                        }
+                    }
+                ) {
+                    Text(if (isDownloadingUpdate) "Descargando..." else "Actualizar")
+                }
+            },
+            dismissButton = {
+                TextButton(
+                    enabled = !isDownloadingUpdate,
+                    onClick = { availableUpdate = null }
+                ) {
+                    Text("Después")
+                }
+            }
+        )
+    }
 
     BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
         val isFoldOpen = maxWidth >= 600.dp
