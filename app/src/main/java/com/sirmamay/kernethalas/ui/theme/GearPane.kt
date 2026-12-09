@@ -134,10 +134,10 @@ fun GearPane(
                                 checked = gear.hasBackpack,
                                 onCheckedChange = { vm.toggleBackpack(it) }
                             )
-                            Text("Backpack (+20)", style = MaterialTheme.typography.bodySmall)
+                            Text("Mochila (+20)", style = MaterialTheme.typography.bodySmall)
                         }
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            Text("Pouches (+5): ${gear.pouchesCount}/3", style = MaterialTheme.typography.bodySmall)
+                            Text("Bolsas (+5): ${gear.pouchesCount}/3", style = MaterialTheme.typography.bodySmall)
                             IconButton(onClick = { vm.adjustPouches(-1) }, modifier = Modifier.size(30.dp)) {
                                 Icon(Icons.Default.Remove, null, modifier = Modifier.size(16.dp))
                             }
@@ -309,7 +309,7 @@ fun GearPane(
                                 checked = gear.hasBelt,
                                 onCheckedChange = { vm.toggleBelt(it) }
                             )
-                            Text("Belt (${gear.beltQuickslots.size}/4)", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+                            Text("Cinturón (${gear.beltQuickslots.size}/4)", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
                         }
                         if (gear.hasBelt && gear.beltQuickslots.isNotEmpty()) {
                             OutlinedButton(
@@ -319,9 +319,9 @@ fun GearPane(
                                     val lost = gear.beltQuickslots.getOrNull(idx)
                                     if (lost != null) {
                                         vm.removeBeltQuickslotAt(idx)
-                                        lastBeltCheck = "Belt Check D4=$roll: se destruyó '$lost'."
+                                        lastBeltCheck = "Tirada de Cinturón D4=$roll: se destruyó '$lost'."
                                     } else {
-                                        lastBeltCheck = "Belt Check D4=$roll: ranura vacía."
+                                        lastBeltCheck = "Tirada de Cinturón D4=$roll: ranura vacía."
                                     }
                                 },
                                 contentPadding = PaddingValues(horizontal = 10.dp, vertical = 2.dp)
@@ -434,7 +434,7 @@ fun GearPane(
                                         TextButton(
                                             onClick = onOpenPotionAging,
                                             contentPadding = PaddingValues(horizontal = 6.dp, vertical = 0.dp)
-                                        ) { Text("Age") }
+                                        ) { Text("Envejecer") }
                                     }
                                     IconButton(onClick = { vm.adjustBagItemQty(item.id, -1) }, modifier = Modifier.size(30.dp)) {
                                         Icon(Icons.Default.Remove, null, modifier = Modifier.size(16.dp))

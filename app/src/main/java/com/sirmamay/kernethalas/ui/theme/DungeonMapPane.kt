@@ -51,12 +51,12 @@ import kotlin.random.Random
 private enum class MapTool(val label: String, val tileType: TileType?, val color: Color) {
     TILE("Loseta", TileType.ROOM, Color(0xFF475569)),
     ROTATE("Rotar", null, AmberToughness),
-    MOVE("Hero", null, CrimsonAccent),
+    MOVE("Héroe", null, CrimsonAccent),
     CAMP("Camp", TileType.CAMP, Color(0xFF2E6F40)),
-    TRAP("Trap", TileType.TRAP, Color(0xFF9E2A2B)),
-    LOCKED("Lock", TileType.LOCKED, Color(0xFFB07D2B)),
-    LAIR("Lair", TileType.LAIR, Color(0xFF6B3FA0)),
-    ERASE("Erase", null, Color(0xFF1A1E26))
+    TRAP("Trampa", TileType.TRAP, Color(0xFF9E2A2B)),
+    LOCKED("Bloqueo", TileType.LOCKED, Color(0xFFB07D2B)),
+    LAIR("Guarida", TileType.LAIR, Color(0xFF6B3FA0)),
+    ERASE("Borrar", null, Color(0xFF1A1E26))
 }
 
 @Serializable
@@ -157,13 +157,13 @@ fun DungeonMapPane(map: DungeonMapState, vm: KerNethalasViewModel) {
                     onClick = { cellSizeDp = (cellSizeDp - 8).coerceAtLeast(32) },
                     modifier = Modifier.size(32.dp)
                 ) {
-                    Icon(Icons.Default.Remove, contentDescription = "Zoom out", modifier = Modifier.size(18.dp))
+                    Icon(Icons.Default.Remove, contentDescription = "Alejar", modifier = Modifier.size(18.dp))
                 }
                 IconButton(
                     onClick = { cellSizeDp = (cellSizeDp + 8).coerceAtMost(96) },
                     modifier = Modifier.size(32.dp)
                 ) {
-                    Icon(Icons.Default.Add, contentDescription = "Zoom in", modifier = Modifier.size(18.dp))
+                    Icon(Icons.Default.Add, contentDescription = "Acercar", modifier = Modifier.size(18.dp))
                 }
                 TextButton(onClick = { showClearDialog = true }) {
                     Text(stringResource(R.string.map_clear), color = CrimsonAccent)
@@ -195,7 +195,7 @@ fun DungeonMapPane(map: DungeonMapState, vm: KerNethalasViewModel) {
                     if (brushBitmap != null) {
                         Image(
                             bitmap = brushBitmap,
-                            contentDescription = "Tile #$selectedTileId",
+                            contentDescription = "Loseta #$selectedTileId",
                             contentScale = ContentScale.FillBounds,
                             modifier = Modifier
                                 .fillMaxSize()
@@ -385,7 +385,7 @@ fun DungeonMapPane(map: DungeonMapState, vm: KerNethalasViewModel) {
                                     if (tileBitmap != null && visual != null) {
                                         Image(
                                             bitmap = tileBitmap,
-                                            contentDescription = "Tile #${visual.tileId}",
+                                            contentDescription = "Loseta #${visual.tileId}",
                                             contentScale = ContentScale.FillBounds,
                                             modifier = Modifier
                                                 .fillMaxSize()
@@ -411,7 +411,7 @@ fun DungeonMapPane(map: DungeonMapState, vm: KerNethalasViewModel) {
                                         ) {
                                             Icon(
                                                 Icons.Default.Person,
-                                                contentDescription = "Hero",
+                                                contentDescription = "Héroe",
                                                 tint = Color.White,
                                                 modifier = Modifier.size((cellSizeDp * 0.36f).dp)
                                             )
@@ -670,7 +670,7 @@ private fun TilePickerSheet(
                     if (bmp != null) {
                         Image(
                             bitmap = bmp,
-                            contentDescription = "Tile #$id",
+                            contentDescription = "Loseta #$id",
                             contentScale = ContentScale.FillBounds,
                             modifier = Modifier.fillMaxSize()
                         )

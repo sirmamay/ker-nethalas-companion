@@ -77,7 +77,7 @@ fun MasteriesPane(
                             color = VioletAether
                         )
                         Text(
-                            text = "Sustained: ${state.sustainedAether}  ·  Catalog: ${vm.masteriesCatalog.size} Masteries",
+                            text = "Sostenido: ${state.sustainedAether}  ·  Catálogo: ${vm.masteriesCatalog.size} Maestrías",
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -95,7 +95,7 @@ fun MasteriesPane(
             item {
                 Card(modifier = Modifier.fillMaxWidth()) {
                     Text(
-                        text = "No tienes Masterías asignadas todavía. Toca '+ Mastery' para elegir una de las 20.",
+                        text = "No tienes Maestrías asignadas todavía. Toca '+ Mastería' para elegir una de las 20.",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.padding(12.dp)
@@ -163,14 +163,14 @@ fun MasteriesPane(
                                         )
                                         Column {
                                             Text(
-                                                text = "Rank ${ability.rank} - ${ability.name}",
+                                                text = "Rango ${ability.rank} - ${ability.name}",
                                                 style = MaterialTheme.typography.bodyMedium,
                                                 fontWeight = FontWeight.SemiBold
                                             )
                                             val costLabel = when {
-                                                ability.sustained -> "Cost: ${ability.aetherCost} Aether (sustained)"
-                                                ability.aetherCost > 0 -> "Cost: ${ability.aetherCost} Aether"
-                                                else -> "Passive / Action"
+                                                ability.sustained -> "Costo: ${ability.aetherCost} Aether (sostenido)"
+                                                ability.aetherCost > 0 -> "Costo: ${ability.aetherCost} Aether"
+                                                else -> "Pasiva / Acción"
                                             }
                                             Text(
                                                 text = costLabel,
@@ -185,14 +185,14 @@ fun MasteriesPane(
                                             FilterChip(
                                                 selected = sustainedActive,
                                                 onClick = { vm.useOrToggleAbility(mState.masteryId, ability) },
-                                                label = { Text(if (sustainedActive) "Active" else "Sustain") }
+                                                label = { Text(if (sustainedActive) "Activa" else "Sostener") }
                                             )
                                         } else {
                                             OutlinedButton(
                                                 onClick = { vm.useOrToggleAbility(mState.masteryId, ability) },
                                                 contentPadding = PaddingValues(horizontal = 10.dp, vertical = 2.dp)
                                             ) {
-                                                Text("Use (-${ability.aetherCost})")
+                                                Text("Usar (-${ability.aetherCost})")
                                             }
                                         }
                                     }
@@ -225,7 +225,7 @@ fun MasteriesPane(
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 Text(
-                    text = "Masteries Catalog (${vm.masteriesCatalog.size})",
+                    text = "Catálogo de Maestrías (${vm.masteriesCatalog.size})",
                     style = MaterialTheme.typography.titleLarge,
                     fontWeight = FontWeight.Bold
                 )
@@ -246,7 +246,7 @@ fun MasteriesPane(
                                 Column(modifier = Modifier.weight(1f)) {
                                     Text(entry.name, fontWeight = FontWeight.Bold)
                                     Text(
-                                        text = "${entry.abilities.size} abilities · ${entry.pageRef}",
+                                        text = "${entry.abilities.size} habilidades · ${entry.pageRef}",
                                         style = MaterialTheme.typography.labelSmall,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
@@ -258,7 +258,7 @@ fun MasteriesPane(
                                         showCatalogSheet = false
                                     }
                                 ) {
-                                    Text(if (alreadyAdded) "Assigned" else "Add")
+                                    Text(if (alreadyAdded) "Asignada" else "Añadir")
                                 }
                             }
                         }

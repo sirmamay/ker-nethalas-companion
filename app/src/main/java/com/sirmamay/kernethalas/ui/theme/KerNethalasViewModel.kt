@@ -1,6 +1,7 @@
 package com.sirmamay.kernethalas.ui
 
 import android.app.Application
+import android.content.Context
 import androidx.lifecycle.AndroidViewModel
 import com.sirmamay.kernethalas.data.CharacterRoster
 import com.sirmamay.kernethalas.data.CharacterSlot
@@ -25,9 +26,26 @@ import kotlinx.serialization.json.Json
 import java.util.UUID
 import kotlin.random.Random
 
+data class GuideProgressState(
+    val isDialogOpen: Boolean = false,
+    val returnBannerVisible: Boolean = false,
+    val mode: Int = 0,
+    val creationStep: Int = 0,
+    val turnStep: Int = 0,
+    val creationSaved: Boolean = false
+) {
+    val badgeLabel: String
+        get() = if (mode == 0) {
+            "Crear PJ (${creationStep + 1}/4)"
+        } else {
+            "Turno (${turnStep + 1}/6)"
+        }
+}
+
 class KerNethalasViewModel(application: Application) : AndroidViewModel(application) {
     private val storage = CharacterStorage(application)
     private val tableRepository = TableRepository(application)
+    private val guidePrefs = application.getSharedPreferences("guide_progress", Context.MODE_PRIVATE)
 
     val referenceDb: ReferenceDatabase = tableRepository.loadDatabase()
 
@@ -43,6 +61,68 @@ class KerNethalasViewModel(application: Application) : AndroidViewModel(applicat
 
     private val _campPlan = MutableStateFlow(CampPlan())
     val campPlan: StateFlow<CampPlan> = _campPlan.asStateFlow()
+
+    private val _guideProgress = MutableStateFlow(
+        GuideProgressState(
+            mode = guidePrefs.getInt("mode", 0).coerceIn(0, 1),
+            creationStep = guidePrefs.getInt("creationStep", 0).coerceIn(0, 3),
+            turnStep = guidePrefs.getInt("turnStep", 0).coerceIn(0, 5)
+        )
+    )
+    val guideProgress: StateFlow<GuideProgressState> = _guideProgress.asStateFlow()
+
+    private fun saveGuidePrefs(next: GuideProgressState) {
+        guidePrefs.edit()
+            .putInt("mode", next.mode)
+            .putInt("creationStep", next.creationStep)
+            .putInt("turnStep", next.turnStep)
+            .apply()
+    }
+
+    fun openGuide() {
+        _guideProgress.update { it.copy(isDialogOpen = true, returnBannerVisible = false) }
+    }
+
+    fun closeGuide(keepReturnBanner: Boolean = false) {
+        _guideProgress.update {
+            it.copy(
+                isDialogOpen = false,
+                returnBannerVisible = keepReturnBanner
+            )
+        }
+    }
+
+    fun dismissGuideBanner() {
+        _guideProgress.update { it.copy(returnBannerVisible = false) }
+    }
+
+    fun setGuideMode(mode: Int) {
+        _guideProgress.update { current ->
+            val next = current.copy(mode = mode.coerceIn(0, 1))
+            saveGuidePrefs(next)
+            next
+        }
+    }
+
+    fun setGuideCreationStep(step: Int) {
+        _guideProgress.update { current ->
+            val next = current.copy(creationStep = step.coerceIn(0, 3))
+            saveGuidePrefs(next)
+            next
+        }
+    }
+
+    fun setGuideTurnStep(step: Int) {
+        _guideProgress.update { current ->
+            val next = current.copy(turnStep = step.coerceIn(0, 5))
+            saveGuidePrefs(next)
+            next
+        }
+    }
+
+    fun setGuideCreationSaved(saved: Boolean) {
+        _guideProgress.update { it.copy(creationSaved = saved) }
+    }
 
     private fun updateAndSave(transform: (CharacterState) -> CharacterState) {
         val currentRoster = _roster.value
@@ -72,7 +152,7 @@ class KerNethalasViewModel(application: Application) : AndroidViewModel(applicat
         val safeMaxSanity = maxSanity.coerceAtLeast(1)
         val safeSustained = current.sustainedAether.coerceAtMost(safeMaxAether)
         current.copy(
-            name = name.ifBlank { "Survivor" },
+            name = name.ifBlank { "Sobreviviente" },
             level = level.coerceAtLeast(1),
             maxHealth = safeMaxHp,
             health = current.health.coerceIn(0, safeMaxHp),
@@ -694,7 +774,7 @@ class KerNethalasViewModel(application: Application) : AndroidViewModel(applicat
     }
 
     fun createCharacter(name: String) {
-        val cleanName = name.trim().ifBlank { "Survivor ${_roster.value.slots.size + 1}" }
+        val cleanName = name.trim().ifBlank { "Sobreviviente ${_roster.value.slots.size + 1}" }
         val newSlot = CharacterSlot(
             id = UUID.randomUUID().toString(),
             state = CharacterState().copy(name = cleanName)
@@ -726,9 +806,11 @@ class KerNethalasViewModel(application: Application) : AndroidViewModel(applicat
         storage.saveRoster(nextRoster)
         return true
     }
+
     fun updateCampaignNotes(notes: String) = updateAndSave { current ->
         current.copy(campaignNotes = notes)
     }
+
     fun applyCharacterCreation(
         name: String,
         health: Int,
@@ -739,7 +821,7 @@ class KerNethalasViewModel(application: Application) : AndroidViewModel(applicat
         resetGearForIntro: Boolean,
         createNewSlot: Boolean
     ) {
-        val cleanName = name.trim().ifBlank { "Survivor" }
+        val cleanName = name.trim().ifBlank { "Sobreviviente" }
         val baseSkills = CharacterState.defaultSkills().map { skill ->
             val bonus = skillBonuses[skill.id] ?: 0
             skill.copy(

@@ -56,25 +56,25 @@ fun CampPane(
             Card(modifier = Modifier.fillMaxWidth()) {
                 Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Text(stringResource(R.string.camp_supplies_title), fontWeight = FontWeight.Bold)
-                    CampSupplyStepper("Rations", state.supplies.rations,
+                    CampSupplyStepper("Raciones", state.supplies.rations,
                         { vm.adjustSupplies(rations = -1) },
                         { vm.adjustSupplies(rations = 1) })
-                    CampSupplyStepper("Crafting Supplies", state.supplies.craftingSupplies,
+                    CampSupplyStepper("Suministros de Crafteo", state.supplies.craftingSupplies,
                         { vm.adjustSupplies(crafting = -1) },
                         { vm.adjustSupplies(crafting = 1) })
-                    CampSupplyStepper("Cooking Ingredients", state.supplies.cookingIngredients,
+                    CampSupplyStepper("Ingredientes de Cocina", state.supplies.cookingIngredients,
                         { vm.adjustSupplies(cooking = -1) },
                         { vm.adjustSupplies(cooking = 1) })
-                    CampSupplyStepper("Bandages", state.supplies.bandages,
+                    CampSupplyStepper("Vendas", state.supplies.bandages,
                         { vm.adjustSupplies(bandages = -1) },
                         { vm.adjustSupplies(bandages = 1) })
-                    CampSupplyStepper("Torches", state.supplies.torches,
+                    CampSupplyStepper("Antorchas", state.supplies.torches,
                         { vm.adjustSupplies(torches = -1) },
                         { vm.adjustSupplies(torches = 1) })
-                    CampSupplyStepper("Lamp Oil", state.supplies.lampOil,
+                    CampSupplyStepper("Aceite de Lámpara", state.supplies.lampOil,
                         { vm.adjustSupplies(lampOil = -1) },
                         { vm.adjustSupplies(lampOil = 1) })
-                    CampSupplyStepper("Ritual Ingredients", state.supplies.ritualIngredients,
+                    CampSupplyStepper("Ingredientes de Ritual", state.supplies.ritualIngredients,
                         { vm.adjustSupplies(ritual = -1) },
                         { vm.adjustSupplies(ritual = 1) })
                 }
@@ -101,31 +101,31 @@ fun CampPane(
 
                     if (!plan.restOnly) {
                         HorizontalDivider()
-                        CampSupplyStepper("Barricade (+5 Check, +1 Exh, 1 Sup)", plan.barricadeCount,
+                        CampSupplyStepper("Barricada (+5 Tirada, +1 Agot, 1 Sum)", plan.barricadeCount,
                             { vm.updateCampPlan { it.copy(barricadeCount = (it.barricadeCount - 1).coerceAtLeast(0)) } },
                             { vm.updateCampPlan { it.copy(barricadeCount = it.barricadeCount + 1) } })
-                        CampSupplyStepper("Cooking (-1 Check, +1 Exh)", plan.cookCount,
+                        CampSupplyStepper("Cocinar (-1 Tirada, +1 Agot)", plan.cookCount,
                             { vm.updateCampPlan { it.copy(cookCount = (it.cookCount - 1).coerceAtLeast(0)) } },
                             { vm.updateCampPlan { it.copy(cookCount = it.cookCount + 1) } })
-                        CampSupplyStepper("Craft Bandages (-1 Check, +1 Exh)", plan.craftBandagesCount,
+                        CampSupplyStepper("Crear Vendas (-1 Tirada, +1 Agot)", plan.craftBandagesCount,
                             { vm.updateCampPlan { it.copy(craftBandagesCount = (it.craftBandagesCount - 1).coerceAtLeast(0)) } },
                             { vm.updateCampPlan { it.copy(craftBandagesCount = it.craftBandagesCount + 1) } })
-                        CampSupplyStepper("Craft Lamp Oil (-2 Check, +1 Exh, 2 Sup)", plan.craftLampOilCount,
+                        CampSupplyStepper("Crear Aceite (-2 Tirada, +1 Agot, 2 Sum)", plan.craftLampOilCount,
                             { vm.updateCampPlan { it.copy(craftLampOilCount = (it.craftLampOilCount - 1).coerceAtLeast(0)) } },
                             { vm.updateCampPlan { it.copy(craftLampOilCount = it.craftLampOilCount + 1) } })
-                        CampSupplyStepper("Craft Torches (-2 Check, +1 Exh)", plan.craftTorchesCount,
+                        CampSupplyStepper("Crear Antorchas (-2 Tirada, +1 Agot)", plan.craftTorchesCount,
                             { vm.updateCampPlan { it.copy(craftTorchesCount = (it.craftTorchesCount - 1).coerceAtLeast(0)) } },
                             { vm.updateCampPlan { it.copy(craftTorchesCount = it.craftTorchesCount + 1) } })
-                        CampSupplyStepper("Craft Ritual (-2 Check, +1 Exh, 5 Sup)", plan.craftRitualCount,
+                        CampSupplyStepper("Crear Ritual (-2 Tirada, +1 Agot, 5 Sum)", plan.craftRitualCount,
                             { vm.updateCampPlan { it.copy(craftRitualCount = (it.craftRitualCount - 1).coerceAtLeast(0)) } },
                             { vm.updateCampPlan { it.copy(craftRitualCount = it.craftRitualCount + 1) } })
-                        CampSupplyStepper("Repair Gear (-2 Check, +2 Exh, 2 Sup)", plan.repairCount,
+                        CampSupplyStepper("Reparar Equipo (-2 Tirada, +2 Agot, 2 Sum)", plan.repairCount,
                             { vm.updateCampPlan { it.copy(repairCount = (it.repairCount - 1).coerceAtLeast(0)) } },
                             { vm.updateCampPlan { it.copy(repairCount = it.repairCount + 1) } })
-                        CampSupplyStepper("Heal Condition (+1 Exh, 1 Bandage)", plan.healConditionsCount,
+                        CampSupplyStepper("Curar Condición (+1 Agot, 1 Venda)", plan.healConditionsCount,
                             { vm.updateCampPlan { it.copy(healConditionsCount = (it.healConditionsCount - 1).coerceAtLeast(0)) } },
                             { vm.updateCampPlan { it.copy(healConditionsCount = it.healConditionsCount + 1) } })
-                        CampSupplyStepper("Attune (+1 Exh)", plan.attuneCount,
+                        CampSupplyStepper("Sintonizar (+1 Agot)", plan.attuneCount,
                             { vm.updateCampPlan { it.copy(attuneCount = (it.attuneCount - 1).coerceAtLeast(0)) } },
                             { vm.updateCampPlan { it.copy(attuneCount = it.attuneCount + 1) } })
                     }

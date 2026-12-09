@@ -115,6 +115,14 @@ private val turnSteps = listOf(
 @Composable
 fun GuidedPlayDialog(
     state: CharacterState,
+    mode: Int,
+    onModeChange: (Int) -> Unit,
+    wizardStep: Int,
+    onWizardStepChange: (Int) -> Unit,
+    currentTurnStep: Int,
+    onTurnStepChange: (Int) -> Unit,
+    creationSaved: Boolean,
+    onCreationSavedChange: (Boolean) -> Unit,
     onApplyCreation: (
         name: String,
         health: Int,
@@ -129,10 +137,6 @@ fun GuidedPlayDialog(
     onOpenManualAi: () -> Unit,
     onDismiss: () -> Unit
 ) {
-    var mode by remember { mutableIntStateOf(0) } // 0 = Crear PJ, 1 = Turno a turno
-    var wizardStep by remember { mutableIntStateOf(0) } // 0..3
-    var currentTurnStep by remember { mutableIntStateOf(0) }
-
     var charName by remember { mutableStateOf(state.name) }
     var createNewSlot by remember { mutableStateOf(false) }
     var resetGearForIntro by remember { mutableStateOf(false) }
@@ -145,7 +149,6 @@ fun GuidedPlayDialog(
     val initialBonuses: Map<String, Int> = emptyMap()
     var skillBonuses by remember { mutableStateOf(initialBonuses) }
     var selectedBonus by remember { mutableIntStateOf(60) }
-    var creationSaved by remember { mutableStateOf(false) }
 
     val baseSkills = remember { CharacterState.defaultSkills() }
 
@@ -198,13 +201,13 @@ fun GuidedPlayDialog(
                 ) {
                     FilterChip(
                         selected = mode == 0,
-                        onClick = { mode = 0 },
+                        onClick = { onModeChange(0) },
                         label = { Text("1. Crear PJ") },
                         modifier = Modifier.weight(1f)
                     )
                     FilterChip(
                         selected = mode == 1,
-                        onClick = { mode = 1 },
+                        onClick = { onModeChange(1) },
                         label = { Text("2. Turno a turno") },
                         modifier = Modifier.weight(1f)
                     )
@@ -263,7 +266,7 @@ fun GuidedPlayDialog(
                                     toughRoll = Random.nextInt(1, 7) + Random.nextInt(1, 7) + 10
                                     aetherRoll = Random.nextInt(1, 7) + 8
                                     sanityRoll = Random.nextInt(1, 7) + 8
-                                    creationSaved = false
+                                    onCreationSavedChange(false)
                                 },
                                 modifier = Modifier.fillMaxWidth()
                             ) {
@@ -282,33 +285,33 @@ fun GuidedPlayDialog(
                                 label = "Health (Vida)",
                                 formula = "1D6 + 8 · Si llega a 0 mueres",
                                 value = hpRoll,
-                                onRoll = { hpRoll = Random.nextInt(1, 7) + 8; creationSaved = false },
-                                onMinus = { hpRoll = (hpRoll - 1).coerceAtLeast(1); creationSaved = false },
-                                onPlus = { hpRoll = (hpRoll + 1).coerceAtMost(30); creationSaved = false }
+                                onRoll = { hpRoll = Random.nextInt(1, 7) + 8; onCreationSavedChange(false) },
+                                onMinus = { hpRoll = (hpRoll - 1).coerceAtLeast(1); onCreationSavedChange(false) },
+                                onPlus = { hpRoll = (hpRoll + 1).coerceAtMost(30); onCreationSavedChange(false) }
                             )
                             AttributeRollRow(
                                 label = "Toughness (Aguante)",
                                 formula = "2D6 + 10 · Recibe daño antes que Health",
                                 value = toughRoll,
-                                onRoll = { toughRoll = Random.nextInt(1, 7) + Random.nextInt(1, 7) + 10; creationSaved = false },
-                                onMinus = { toughRoll = (toughRoll - 1).coerceAtLeast(1); creationSaved = false },
-                                onPlus = { toughRoll = (toughRoll + 1).coerceAtMost(40); creationSaved = false }
+                                onRoll = { toughRoll = Random.nextInt(1, 7) + Random.nextInt(1, 7) + 10; onCreationSavedChange(false) },
+                                onMinus = { toughRoll = (toughRoll - 1).coerceAtLeast(1); onCreationSavedChange(false) },
+                                onPlus = { toughRoll = (toughRoll + 1).coerceAtMost(40); onCreationSavedChange(false) }
                             )
                             AttributeRollRow(
                                 label = "Aether (Magia)",
                                 formula = "1D6 + 8 · Se gasta en habilidades de Maestrías",
                                 value = aetherRoll,
-                                onRoll = { aetherRoll = Random.nextInt(1, 7) + 8; creationSaved = false },
-                                onMinus = { aetherRoll = (aetherRoll - 1).coerceAtLeast(0); creationSaved = false },
-                                onPlus = { aetherRoll = (aetherRoll + 1).coerceAtMost(30); creationSaved = false }
+                                onRoll = { aetherRoll = Random.nextInt(1, 7) + 8; onCreationSavedChange(false) },
+                                onMinus = { aetherRoll = (aetherRoll - 1).coerceAtLeast(0); onCreationSavedChange(false) },
+                                onPlus = { aetherRoll = (aetherRoll + 1).coerceAtMost(30); onCreationSavedChange(false) }
                             )
                             AttributeRollRow(
                                 label = "Sanity (Cordura)",
                                 formula = "1D6 + 8 · Estabilidad mental ante el horror",
                                 value = sanityRoll,
-                                onRoll = { sanityRoll = Random.nextInt(1, 7) + 8; creationSaved = false },
-                                onMinus = { sanityRoll = (sanityRoll - 1).coerceAtLeast(1); creationSaved = false },
-                                onPlus = { sanityRoll = (sanityRoll + 1).coerceAtMost(30); creationSaved = false }
+                                onRoll = { sanityRoll = Random.nextInt(1, 7) + 8; onCreationSavedChange(false) },
+                                onMinus = { sanityRoll = (sanityRoll - 1).coerceAtLeast(1); onCreationSavedChange(false) },
+                                onPlus = { sanityRoll = (sanityRoll + 1).coerceAtMost(30); onCreationSavedChange(false) }
                             )
 
                             Text(
@@ -325,7 +328,6 @@ fun GuidedPlayDialog(
                                 color = MaterialTheme.colorScheme.secondary
                             )
 
-                            // Tarjeta guía dinámica que dice qué toca en este momento
                             Surface(
                                 shape = MaterialTheme.shapes.small,
                                 color = MaterialTheme.colorScheme.secondaryContainer,
@@ -347,7 +349,7 @@ fun GuidedPlayDialog(
                                 FilledTonalButton(
                                     onClick = {
                                         skillBonuses = suggestedBonuses
-                                        creationSaved = false
+                                        onCreationSavedChange(false)
                                     },
                                     modifier = Modifier.weight(1f)
                                 ) {
@@ -357,7 +359,7 @@ fun GuidedPlayDialog(
                                     onClick = {
                                         skillBonuses = emptyMap()
                                         selectedBonus = 60
-                                        creationSaved = false
+                                        onCreationSavedChange(false)
                                     }
                                 ) {
                                     Icon(Icons.Default.Refresh, contentDescription = "Reiniciar", modifier = Modifier.size(16.dp))
@@ -409,14 +411,14 @@ fun GuidedPlayDialog(
                                                     val next = skillBonuses - skill.id
                                                     skillBonuses = next
                                                     selectedBonus = assigned
-                                                    creationSaved = false
+                                                    onCreationSavedChange(false)
                                                 } else if (canAssign) {
                                                     val next = skillBonuses + (skill.id to selectedBonus)
                                                     skillBonuses = next
                                                     if (next.values.count { it == selectedBonus } >= (bonusCaps[selectedBonus] ?: 0)) {
                                                         selectedBonus = nextAvailableBonus(next)
                                                     }
-                                                    creationSaved = false
+                                                    onCreationSavedChange(false)
                                                 }
                                             }
                                     ) {
@@ -479,8 +481,8 @@ fun GuidedPlayDialog(
                                         resetGearForIntro,
                                         createNewSlot
                                     )
-                                    creationSaved = true
-                                    wizardStep = 2
+                                    onCreationSavedChange(true)
+                                    onWizardStepChange(2)
                                 },
                                 modifier = Modifier.fillMaxWidth()
                             ) {
@@ -573,7 +575,7 @@ fun GuidedPlayDialog(
                                         }
                                     }
                                     Button(
-                                        onClick = { mode = 1 },
+                                        onClick = { onModeChange(1) },
                                         modifier = Modifier.fillMaxWidth()
                                     ) {
                                         Text("Listo: pasar a Turno a turno")
@@ -591,14 +593,14 @@ fun GuidedPlayDialog(
                     ) {
                         OutlinedButton(
                             enabled = wizardStep > 0,
-                            onClick = { wizardStep-- }
+                            onClick = { onWizardStepChange(wizardStep - 1) }
                         ) {
                             Icon(Icons.Default.ArrowBack, contentDescription = null, modifier = Modifier.size(16.dp))
                             Spacer(Modifier.width(4.dp))
                             Text("Anterior")
                         }
                         if (wizardStep < 3) {
-                            Button(onClick = { wizardStep++ }) {
+                            Button(onClick = { onWizardStepChange(wizardStep + 1) }) {
                                 Text("Siguiente")
                                 Spacer(Modifier.width(4.dp))
                                 Icon(Icons.Default.ArrowForward, contentDescription = null, modifier = Modifier.size(16.dp))
@@ -654,7 +656,7 @@ fun GuidedPlayDialog(
                     ) {
                         OutlinedButton(
                             enabled = currentTurnStep > 0,
-                            onClick = { currentTurnStep-- }
+                            onClick = { onTurnStepChange(currentTurnStep - 1) }
                         ) {
                             Icon(Icons.Default.ArrowBack, contentDescription = null, modifier = Modifier.size(16.dp))
                             Spacer(Modifier.width(4.dp))
@@ -662,7 +664,8 @@ fun GuidedPlayDialog(
                         }
                         Button(
                             onClick = {
-                                currentTurnStep = if (currentTurnStep < turnSteps.lastIndex) currentTurnStep + 1 else 0
+                                val nextStep = if (currentTurnStep < turnSteps.lastIndex) currentTurnStep + 1 else 0
+                                onTurnStepChange(nextStep)
                             }
                         ) {
                             Text(if (currentTurnStep < turnSteps.lastIndex) "Siguiente" else "Reiniciar bucle")

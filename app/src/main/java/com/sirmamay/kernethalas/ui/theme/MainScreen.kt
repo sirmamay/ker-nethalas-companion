@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -43,6 +44,8 @@ fun MainScreen(viewModel: KerNethalasViewModel) {
     val state by viewModel.state.collectAsState()
     val roster by viewModel.roster.collectAsState()
     val campPlan by viewModel.campPlan.collectAsState()
+    val guideProgress by viewModel.guideProgress.collectAsState()
+
     val activePenaltiesSummary = remember(state.gear) {
         buildList {
             if (state.gear.totalManeuverabilityPenalty != 0) {
@@ -71,7 +74,6 @@ fun MainScreen(viewModel: KerNethalasViewModel) {
     var showCharactersDialog by remember { mutableStateOf(false) }
     var showNotesDialog by remember { mutableStateOf(false) }
     var showManualAiDialog by remember { mutableStateOf(false) }
-    var showGuidedPlayDialog by remember { mutableStateOf(false) }
     var pendingUpdate by remember { mutableStateOf<ReleaseUpdateInfo?>(null) }
     var isDownloadingUpdate by remember { mutableStateOf(false) }
     var updateStatusMessage by remember { mutableStateOf<String?>(null) }
@@ -145,6 +147,47 @@ fun MainScreen(viewModel: KerNethalasViewModel) {
 
         Scaffold(
             snackbarHost = { SnackbarHost(snackbarHostState) },
+            floatingActionButtonPosition = FabPosition.Center,
+            floatingActionButton = {
+                if (guideProgress.returnBannerVisible && !guideProgress.isDialogOpen) {
+                    Surface(
+                        shape = RoundedCornerShape(24.dp),
+                        color = MaterialTheme.colorScheme.primaryContainer,
+                        shadowElevation = 6.dp
+                    ) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            modifier = Modifier
+                                .clickable { viewModel.openGuide() }
+                                .padding(start = 14.dp, end = 6.dp, top = 6.dp, bottom = 6.dp)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.ArrowBack,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.onPrimaryContainer,
+                                modifier = Modifier.size(18.dp)
+                            )
+                            Spacer(Modifier.width(6.dp))
+                            Text(
+                                text = "Volver a Guía · ${guideProgress.badgeLabel}",
+                                style = MaterialTheme.typography.labelLarge,
+                                color = MaterialTheme.colorScheme.onPrimaryContainer
+                            )
+                            IconButton(
+                                onClick = { viewModel.dismissGuideBanner() },
+                                modifier = Modifier.size(30.dp)
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Default.Close,
+                                    contentDescription = "Ocultar acceso rápido",
+                                    tint = MaterialTheme.colorScheme.onPrimaryContainer,
+                                    modifier = Modifier.size(16.dp)
+                                )
+                            }
+                        }
+                    }
+                }
+            },
             topBar = {
                 TopAppBar(
                     title = {
@@ -185,7 +228,7 @@ fun MainScreen(viewModel: KerNethalasViewModel) {
                             Icon(Icons.Default.Edit, contentDescription = stringResource(R.string.edit_character))
                         }
                         TextButton(onClick = { toggleLanguage(context) }) {
-                            Icon(Icons.Default.Translate, contentDescription = "Language", modifier = Modifier.size(18.dp))
+                            Icon(Icons.Default.Translate, contentDescription = "Idioma", modifier = Modifier.size(18.dp))
                             Spacer(Modifier.width(4.dp))
                             Text("ES/EN")
                         }
@@ -202,7 +245,7 @@ fun MainScreen(viewModel: KerNethalasViewModel) {
                                     leadingIcon = { Icon(Icons.Default.Explore, contentDescription = null) },
                                     onClick = {
                                         showMoreMenu = false
-                                        showGuidedPlayDialog = true
+                                        viewModel.openGuide()
                                     }
                                 )
                                 DropdownMenuItem(
@@ -600,9 +643,17 @@ fun MainScreen(viewModel: KerNethalasViewModel) {
     if (showManualAiDialog) {
         ManualAssistantDialog(onDismiss = { showManualAiDialog = false })
     }
-    if (showGuidedPlayDialog) {
+    if (guideProgress.isDialogOpen) {
         GuidedPlayDialog(
             state = state,
+            mode = guideProgress.mode,
+            onModeChange = { viewModel.setGuideMode(it) },
+            wizardStep = guideProgress.creationStep,
+            onWizardStepChange = { viewModel.setGuideCreationStep(it) },
+            currentTurnStep = guideProgress.turnStep,
+            onTurnStepChange = { viewModel.setGuideTurnStep(it) },
+            creationSaved = guideProgress.creationSaved,
+            onCreationSavedChange = { viewModel.setGuideCreationSaved(it) },
             onApplyCreation = { name, hp, tough, aether, sanity, skillBonuses, resetGear, createNewSlot ->
                 viewModel.applyCharacterCreation(
                     name = name,
@@ -619,7 +670,7 @@ fun MainScreen(viewModel: KerNethalasViewModel) {
                 }
             },
             onNavigate = { target ->
-                showGuidedPlayDialog = false
+                viewModel.closeGuide(keepReturnBanner = true)
                 when (target) {
                     "EDIT_CHAR" -> showEditCharDialog = true
                     "STATUS" -> selectedTab = SectionTab.STATUS
@@ -633,10 +684,10 @@ fun MainScreen(viewModel: KerNethalasViewModel) {
                 }
             },
             onOpenManualAi = {
-                showGuidedPlayDialog = false
+                viewModel.closeGuide(keepReturnBanner = true)
                 showManualAiDialog = true
             },
-            onDismiss = { showGuidedPlayDialog = false }
+            onDismiss = { viewModel.closeGuide(keepReturnBanner = false) }
         )
     }
 }

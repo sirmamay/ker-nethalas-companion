@@ -101,7 +101,7 @@ fun ProgressionPane(
                             fontWeight = FontWeight.Bold
                         )
                         Text(
-                            text = "Ability Points: ${state.abilityPoints}",
+                            text = "Puntos de Habilidad: ${state.abilityPoints}",
                             style = MaterialTheme.typography.titleSmall,
                             fontWeight = FontWeight.SemiBold,
                             color = VioletAether
@@ -127,7 +127,7 @@ fun ProgressionPane(
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     Text(
-                        text = "Level Up (1,000 XP → +1 Ability Point + 1 Benefit)",
+                        text = "Subir de Nivel (1,000 XP → +1 Punto de Habilidad + 1 Beneficio)",
                         style = MaterialTheme.typography.titleSmall,
                         fontWeight = FontWeight.Bold
                     )
@@ -181,7 +181,7 @@ fun ProgressionPane(
                         },
                         modifier = Modifier.fillMaxWidth()
                     ) {
-                        Text(if (canLevelUp) "Apply Level Up (-1,000 XP)" else "Need ${1000 - state.xp} more XP")
+                        Text(if (canLevelUp) "Aplicar Subida de Nivel (-1,000 XP)" else "Faltan ${1000 - state.xp} XP")
                     }
                 }
             }
@@ -194,14 +194,14 @@ fun ProgressionPane(
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     Text(
-                        text = "Skill Improvement (Doubles Marked · Max 80)",
+                        text = "Mejora de Habilidad (Dobles Marcadas · Máx. 80)",
                         style = MaterialTheme.typography.titleSmall,
                         fontWeight = FontWeight.Bold
                     )
 
                     if (markedSkills.isEmpty()) {
                         Text(
-                            text = "No skills marked for improvement right now.",
+                            text = "No hay habilidades marcadas para mejora ahora.",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -216,7 +216,7 @@ fun ProgressionPane(
                                 Column(modifier = Modifier.weight(1f)) {
                                     Text(sk.name, fontWeight = FontWeight.SemiBold)
                                     Text(
-                                        text = "Current: ${sk.value} · Roll D100 > ${sk.value} for +D4, else +1",
+                                        text = "Actual: ${sk.value} · Tira D100 > ${sk.value} para +D4, si no +1",
                                         style = MaterialTheme.typography.labelSmall,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
@@ -224,7 +224,7 @@ fun ProgressionPane(
                                 OutlinedButton(
                                     onClick = { lastImprovementLog = vm.rollSkillImprovement(sk.name) }
                                 ) {
-                                    Text("Roll D100")
+                                    Text("Tirar D100")
                                 }
                             }
                         }
@@ -249,7 +249,7 @@ fun ProgressionPane(
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     Text(
-                        text = "Perks",
+                        text = "Ventajas",
                         style = MaterialTheme.typography.titleSmall,
                         fontWeight = FontWeight.Bold
                     )
