@@ -4,8 +4,8 @@
     <string name="tab_combat">Combate</string>
     <string name="tab_map">Mapa</string>
     <string name="tab_tables">Tablas</string>
-    <string name="tab_skills">Skills</string>
-    <string name="tab_camp">Camp</string>
+    <string name="tab_skills">Habilidades</string>
+    <string name="tab_camp">Campamento</string>
 
     <string name="vitals_title">Signos Vitales y Recursos</string>
     <string name="health">Salud (Health)</string>
@@ -36,7 +36,7 @@
     <string name="cancel">Cancelar</string>
 
     <string name="skills_title">Habilidades del Personaje (D100)</string>
-    <string name="skills_doubles_hint">Marca la casilla al sacar dobles para mejorar en Camp</string>
+    <string name="skills_doubles_hint">Marca la casilla al sacar dobles para mejorar en Campamento</string>
 
     <string name="camp_title">Montar Campamento</string>
     <string name="camp_supplies_title">Suministros de Campamento</string>
@@ -55,13 +55,13 @@
     <string name="map_hint">Toca para pintar • Mantén presionado para agregar nota</string>
     <string name="map_clear">Nuevo Dominio</string>
     <string name="map_clear_confirm">¿Borrar todo el mapa e iniciar un nuevo Dominio?</string>
-    <string name="map_note_title">Nota de casilla (%1$d, %2$d)</string>
+    <string name="map_note_title">Nota de casilla (%1$d, \%2$d)</string>
     <string name="map_note_placeholder">Ej. Cofre cerrado, Altar, Salida...</string>
     <string name="save">Guardar</string>
     <string name="clear">Limpiar</string>
 
     <string name="tables_traits_chip">Rasgos</string>
-    <string name="tables_roll_label">Tirada física %1$s (1–%2$d)</string>
+    <string name="tables_roll_label">Tirada física %1$s (1–\%2$d)</string>
     <string name="tables_apply_effect">Aplicar Efecto</string>
     <string name="tables_applied">¡Aplicado!</string>
     <string name="tables_all_entries">Tabla Completa</string>

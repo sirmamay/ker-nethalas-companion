@@ -193,7 +193,7 @@ fun MainScreen(viewModel: KerNethalasViewModel) {
                     title = {
                         Column {
                             Text(
-                                text = "${state.name} • Lvl ${state.level} (v${BuildConfig.VERSION_NAME})",
+                                text = "${state.name} • Nv ${state.level} (v${BuildConfig.VERSION_NAME})",
                                 style = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.Bold,
                                 maxLines = 1,
@@ -304,9 +304,9 @@ fun MainScreen(viewModel: KerNethalasViewModel) {
                         Triple(SectionTab.STATUS, Icons.Default.Favorite, stringResource(R.string.tab_status)),
                         Triple(SectionTab.COMBAT, Icons.Default.Shield, stringResource(R.string.tab_combat)),
                         Triple(SectionTab.GEAR, Icons.Default.Backpack, "Equipo"),
-                        Triple(SectionTab.PROGRESSION, Icons.Default.TrendingUp, "Level Up"),
+                        Triple(SectionTab.PROGRESSION, Icons.Default.TrendingUp, "Subir Nivel"),
                         Triple(SectionTab.MAP, Icons.Default.Map, stringResource(R.string.tab_map)),
-                        Triple(SectionTab.MASTERIES, Icons.Default.AutoAwesome, "Masteries"),
+                        Triple(SectionTab.MASTERIES, Icons.Default.AutoAwesome, "Maestrías"),
                         Triple(SectionTab.TABLES, Icons.Default.MenuBook, stringResource(R.string.tab_tables)),
                         Triple(SectionTab.SKILLS, Icons.Default.Checklist, stringResource(R.string.tab_skills)),
                         Triple(SectionTab.CAMP, Icons.Default.LocalFireDepartment, stringResource(R.string.tab_camp))
@@ -379,12 +379,12 @@ fun MainScreen(viewModel: KerNethalasViewModel) {
                             Tab(
                                 selected = rightPaneTab == SectionTab.PROGRESSION,
                                 onClick = { rightPaneTab = SectionTab.PROGRESSION },
-                                text = { Text("Level Up", maxLines = 1) }
+                                text = { Text("Subir Nivel", maxLines = 1) }
                             )
                             Tab(
                                 selected = rightPaneTab == SectionTab.MASTERIES,
                                 onClick = { rightPaneTab = SectionTab.MASTERIES },
-                                text = { Text("Masteries", maxLines = 1) }
+                                text = { Text("Maestrías", maxLines = 1) }
                             )
                             Tab(
                                 selected = rightPaneTab == SectionTab.MAP,
@@ -857,7 +857,7 @@ private fun StatusPane(
                             FilterChip(
                                 selected = active,
                                 onClick = { vm.toggleCondition(condition) },
-                                label = { Text(condition) },
+                                label = { Text(when (condition) { "Bleeding" -> "Sangrando"; "Poisoned" -> "Envenenado"; "Burning" -> "Ardiendo"; "Blinded" -> "Cegado"; "Stunned" -> "Aturdido"; "Prone" -> "Derribado"; "Diseased" -> "Enfermo"; else -> condition }) },
                                 colors = FilterChipDefaults.filterChipColors(
                                     selectedContainerColor = CrimsonAccent.copy(alpha = 0.35f),
                                     selectedLabelColor = Color.White
@@ -929,7 +929,7 @@ private fun SkillsPane(state: CharacterState, vm: KerNethalasViewModel) {
                             checked = skill.markedForImprovement,
                             onCheckedChange = { vm.toggleSkillDoubleMark(skill.id) }
                         )
-                        Text(skill.name, modifier = Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
+                        Text(when (skill.id) { "acrobatics" -> "Acrobacias (Acrobatics)"; "athletics" -> "Atletismo (Athletics)"; "bladed" -> "Armas de Filo (Bladed)"; "bludgeoning" -> "Armas Contundentes"; "dodge" -> "Esquivar (Dodge)"; "endurance" -> "Aguante (Endurance)"; "medicine" -> "Medicina (Medicine)"; "perception" -> "Percepción (Perception)"; "reason" -> "Razón (Reason)"; "resolve" -> "Voluntad (Resolve)"; "scavenging" -> "Rebuscar (Scavenging)"; "shafted" -> "Armas de Asta (Shafted)"; "stealth" -> "Sigilo (Stealth)"; "thievery" -> "Latrocinio (Thievery)"; "unarmed" -> "Sin Armas / Puños"; else -> skill.name }, modifier = Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
                         IconButton(onClick = { vm.adjustSkill(skill.id, -5) }) { Text("-5") }
                         Text(
                             text = "${skill.value}",
@@ -1011,14 +1011,14 @@ private fun EditCharacterDialog(
                 )
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     NumberField(stringResource(R.string.char_level), level, { level = it }, Modifier.weight(1f))
-                    NumberField("Max ${stringResource(R.string.health)}", maxHp, { maxHp = it }, Modifier.weight(1f))
+                    NumberField("Máx. ${stringResource(R.string.health)}", maxHp, { maxHp = it }, Modifier.weight(1f))
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    NumberField("Max ${stringResource(R.string.toughness)}", maxTough, { maxTough = it }, Modifier.weight(1f))
-                    NumberField("Max ${stringResource(R.string.aether)}", maxAether, { maxAether = it }, Modifier.weight(1f))
+                    NumberField("Máx. ${stringResource(R.string.toughness)}", maxTough, { maxTough = it }, Modifier.weight(1f))
+                    NumberField("Máx. ${stringResource(R.string.aether)}", maxAether, { maxAether = it }, Modifier.weight(1f))
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    NumberField("Max ${stringResource(R.string.sanity)}", maxSanity, { maxSanity = it }, Modifier.weight(1f))
+                    NumberField("Máx. ${stringResource(R.string.sanity)}", maxSanity, { maxSanity = it }, Modifier.weight(1f))
                     NumberField(stringResource(R.string.magic_res), mr, { mr = it }, Modifier.weight(1f))
                 }
                 NumberField(stringResource(R.string.exhaustion_res), er, { er = it }, Modifier.fillMaxWidth())
@@ -1093,7 +1093,7 @@ private fun CharacterSlotsDialog(
                                         fontWeight = if (isActive) FontWeight.Bold else FontWeight.Medium
                                     )
                                     Text(
-                                        text = "Lvl ${slot.state.level} • HP ${slot.state.health}/${slot.state.maxHealth} • XP ${slot.state.xp}",
+                                        text = "Nv ${slot.state.level} • HP ${slot.state.health}/${slot.state.maxHealth} • XP ${slot.state.xp}",
                                         style = MaterialTheme.typography.labelSmall,
                                         color = MaterialTheme.colorScheme.secondary
                                     )

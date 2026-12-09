@@ -40,14 +40,14 @@ private data class LevelBenefitOption(
 )
 
 private val LEVEL_BENEFITS = listOf(
-    LevelBenefitOption("health_d4", "+D4 Health"),
-    LevelBenefitOption("toughness_d6", "+D6 Toughness"),
-    LevelBenefitOption("sanity_d4", "+D4 Sanity"),
-    LevelBenefitOption("aether_d6", "+D6 Aether"),
-    LevelBenefitOption("exhaustion_res", "+1 Exhaustion Resistance"),
-    LevelBenefitOption("psychic_d4", "+D4 Psychic Damage"),
-    LevelBenefitOption("skill_plus_5", "+5 to a Skill (max 80)", needsSkill = true),
-    LevelBenefitOption("magic_res_10", "+10 Magic Resistance")
+    LevelBenefitOption("health_d4", "+D4 Salud (Health)"),
+    LevelBenefitOption("toughness_d6", "+D6 Aguante (Toughness)"),
+    LevelBenefitOption("sanity_d4", "+D4 Cordura (Sanity)"),
+    LevelBenefitOption("aether_d6", "+D6 Éter (Aether)"),
+    LevelBenefitOption("exhaustion_res", "+1 Res. al Agotamiento"),
+    LevelBenefitOption("psychic_d4", "+D4 Daño Psíquico"),
+    LevelBenefitOption("skill_plus_5", "+5 a una Habilidad (máx. 80)", needsSkill = true),
+    LevelBenefitOption("magic_res_10", "+10 Resistencia Mágica")
 )
 
 private val AVAILABLE_PERKS = listOf(
@@ -112,9 +112,9 @@ fun ProgressionPane(
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                         verticalArrangement = Arrangement.spacedBy(6.dp)
                     ) {
-                        OutlinedButton(onClick = { vm.addXp(10) }) { Text("+10 XP (Door/Trap)") }
-                        OutlinedButton(onClick = { vm.addXp(50) }) { Text("+50 XP (Encounter/Domain)") }
-                        OutlinedButton(onClick = { vm.addXp(200) }) { Text("+200 XP (Overseer)") }
+                        OutlinedButton(onClick = { vm.addXp(10) }) { Text("+10 XP (Puerta/Trampa)") }
+                        OutlinedButton(onClick = { vm.addXp(50) }) { Text("+50 XP (Encuentro/Dominio)") }
+                        OutlinedButton(onClick = { vm.addXp(200) }) { Text("+200 XP (Jefe / Overseer)") }
                     }
                 }
             }
@@ -150,7 +150,7 @@ fun ProgressionPane(
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
-                            Text("Skill (+5):", style = MaterialTheme.typography.bodySmall)
+                            Text("Habilidad (+5):", style = MaterialTheme.typography.bodySmall)
                             OutlinedButton(onClick = { skillMenuExpanded = true }) {
                                 Text(selectedSkillName.ifBlank { state.skills.first().name })
                             }

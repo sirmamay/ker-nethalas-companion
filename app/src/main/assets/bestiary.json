@@ -12,12 +12,12 @@
       "magicResistance": 60,
       "number": "1",
       "hitLocation": "Humanoid (Head)",
-      "armor": "1 (Chest)",
+      "armor": "1 (Pecho)",
       "traits": [
         "Frightening"
       ],
       "spoils": "Tabla de Botín (Spoils)",
-      "levelAdaptationRaw": "+1 Health/level After level 5: +D4 damage After level 10: +D6 damage, +10 Combat Skill",
+      "levelAdaptationRaw": "+1 Salud/nivel Desde nivel 5: +D4 daño Desde nivel 10: +D6 daño, +10 Combate (CS)",
       "hpPerLevel": 1,
       "actions": [
         {
@@ -59,13 +59,13 @@
       "magicResistance": 30,
       "number": "1",
       "hitLocation": "Humanoid (Head)",
-      "armor": "1 (Chest)",
+      "armor": "1 (Pecho)",
       "traits": [
         "Frightening",
         "Undead"
       ],
       "spoils": "Tabla de Botín (Spoils)",
-      "levelAdaptationRaw": "After level 5: +3 Health, +D4 damage, +1 Armor (all body parts except chest) After level 10: +D6 damage, +10 Combat Skill",
+      "levelAdaptationRaw": "Desde nivel 5: +3 Salud, +D4 daño, +1 Armadura (todas las zonas excepto pecho) Desde nivel 10: +D6 daño, +10 Combate (CS)",
       "hpPerLevel": 0,
       "actions": [
         {
@@ -107,12 +107,12 @@
       "magicResistance": 30,
       "number": "1",
       "hitLocation": "Humanoid (Head)",
-      "armor": "1 (Chest, Head)",
+      "armor": "1 (Pecho, Cabeza)",
       "traits": [
         "Penetrating (1)"
       ],
       "spoils": "Tabla de Botín (Spoils)",
-      "levelAdaptationRaw": "After level 5: +D4 damage, +10 Combat Skill, +1 Armor After level 10: +D6 Health, +D6 damage, +10 Combat Skill",
+      "levelAdaptationRaw": "Desde nivel 5: +D4 daño, +10 Combate (CS), +1 Armadura Desde nivel 10: +D6 Salud, +D6 daño, +10 Combate (CS)",
       "hpPerLevel": 0,
       "actions": [
         {
@@ -154,12 +154,12 @@
       "magicResistance": 60,
       "number": "1",
       "hitLocation": "Quadruped (Head)",
-      "armor": "2 (Chest)",
+      "armor": "2 (Pecho)",
       "traits": [
         "Penetrating (1)"
       ],
       "spoils": "Tabla de Botín (Spoils)",
-      "levelAdaptationRaw": "After level 5: +D6 Health, +2 damage, +10 Combat Skill After level 10: +D4 Health, +D4 damage, +10 Magic Resistance",
+      "levelAdaptationRaw": "Desde nivel 5: +D6 Salud, +2 daño, +10 Combate (CS) Desde nivel 10: +D4 Salud, +D4 daño, +10 Res. Mágica",
       "hpPerLevel": 0,
       "actions": [
         {
@@ -206,7 +206,7 @@
         "Swift"
       ],
       "spoils": "Tabla de Recursos (Resources)",
-      "levelAdaptationRaw": "After level 5: +1 damage, +10 Combat Skill After level 10: +D4 damage, +10 Combat Skill, +10 Magic Resistance",
+      "levelAdaptationRaw": "Desde nivel 5: +1 daño, +10 Combate (CS) Desde nivel 10: +D4 daño, +10 Combate (CS), +10 Res. Mágica",
       "hpPerLevel": 0,
       "actions": [
         {
@@ -248,12 +248,12 @@
       "magicResistance": 60,
       "number": "1",
       "hitLocation": "Humanoid (Head)",
-      "armor": "2 (Chest)",
+      "armor": "2 (Pecho)",
       "traits": [
         "Penetrating (1)"
       ],
       "spoils": "Tabla de Botín (Spoils)",
-      "levelAdaptationRaw": "+1 Health/level After level 5: +D4 damage, +10 Combat Skill After level 10: +D6 damage, +10 Magic Resistance",
+      "levelAdaptationRaw": "+1 Salud/nivel Desde nivel 5: +D4 daño, +10 Combate (CS) Desde nivel 10: +D6 daño, +10 Res. Mágica",
       "hpPerLevel": 1,
       "actions": [
         {
@@ -342,13 +342,13 @@
       "magicResistance": 30,
       "number": "1",
       "hitLocation": "Humanoid (Head)",
-      "armor": "2 (Chest)",
+      "armor": "2 (Pecho)",
       "traits": [
         "Penetrating (1)",
         "Undead"
       ],
       "spoils": "Tabla de Botín (Spoils)",
-      "levelAdaptationRaw": "After level 5: +4 Health, +D4 damage, +10 Combat Skill After level 10: +D6 damage, +10 Magic Resistance",
+      "levelAdaptationRaw": "Desde nivel 5: +4 Salud, +D4 daño, +10 Combate (CS) Desde nivel 10: +D6 daño, +10 Res. Mágica",
       "hpPerLevel": 0,
       "actions": [
         {
@@ -395,7 +395,7 @@
         "Undead"
       ],
       "spoils": "Tabla de Recursos (Resources)",
-      "levelAdaptationRaw": "After level 5: +D4 damage, +1 Armor (all body parts except abdomen) After level 10: +D4 Health, +D6 damage, +10 Combat Skill",
+      "levelAdaptationRaw": "Desde nivel 5: +D4 daño, +1 Armadura (todas las zonas except abdomen) Desde nivel 10: +D4 Salud, +D6 daño, +10 Combate (CS)",
       "hpPerLevel": 0,
       "actions": [
         {
@@ -437,13 +437,13 @@
       "magicResistance": 30,
       "number": "1",
       "hitLocation": "Serpentoid (Head)",
-      "armor": "1 (full body)",
+      "armor": "1 (Cuerpo completo)",
       "traits": [
         "Penetrating (1)",
         "Alert"
       ],
       "spoils": "Tabla de Recursos (Resources)",
-      "levelAdaptationRaw": "After level 5: +2 Health, +D4 damage, +10 Combat Skill After level 10: +D4 Health, +D6 damage, +10 Combat Skill",
+      "levelAdaptationRaw": "Desde nivel 5: +2 Salud, +D4 daño, +10 Combate (CS) Desde nivel 10: +D4 Salud, +D6 daño, +10 Combate (CS)",
       "hpPerLevel": 0,
       "actions": [
         {
@@ -485,13 +485,13 @@
       "magicResistance": 30,
       "number": "3",
       "hitLocation": "Insectoid (Head)",
-      "armor": "1 (full body)",
+      "armor": "1 (Cuerpo completo)",
       "traits": [
         "Penetrating (1)",
         "Pack"
       ],
       "spoils": "Tabla de Recursos (Resources)",
-      "levelAdaptationRaw": "After level 5: +3 Health, +D4 damage, +10 Combat Skill After level 10: +D6 damage, +10 Combat Skill",
+      "levelAdaptationRaw": "Desde nivel 5: +3 Salud, +D4 daño, +10 Combate (CS) Desde nivel 10: +D6 daño, +10 Combate (CS)",
       "hpPerLevel": 0,
       "actions": [
         {
@@ -539,7 +539,7 @@
         "Horrifying"
       ],
       "spoils": "Tabla de Recursos (Resources)",
-      "levelAdaptationRaw": "After level 5: +3 Health, +D4 damage, +10 Combat Skill After level 10: +D6 damage, +10 Combat Skill",
+      "levelAdaptationRaw": "Desde nivel 5: +3 Salud, +D4 daño, +10 Combate (CS) Desde nivel 10: +D6 daño, +10 Combate (CS)",
       "hpPerLevel": 0,
       "actions": [
         {
@@ -581,12 +581,12 @@
       "magicResistance": 30,
       "number": "2",
       "hitLocation": "Humanoid (Head)",
-      "armor": "1 (chest)",
+      "armor": "1 (Pecho)",
       "traits": [
         "Undead"
       ],
       "spoils": "Tabla de Botín (Spoils)",
-      "levelAdaptationRaw": "After level 5: +D4 damage, +10 Combat Skill, +1 Armor (all body parts except chest) After level 10: +D6 Health, +D6 damage",
+      "levelAdaptationRaw": "Desde nivel 5: +D4 daño, +10 Combate (CS), +1 Armadura (todas las zonas excepto pecho) Desde nivel 10: +D6 Salud, +D6 daño",
       "hpPerLevel": 0,
       "actions": [
         {
@@ -628,13 +628,13 @@
       "magicResistance": 30,
       "number": "1",
       "hitLocation": "Humanoid (Head)",
-      "armor": "1 (chest)",
+      "armor": "1 (Pecho)",
       "traits": [
         "Frightening",
         "Alert"
       ],
       "spoils": "Tabla de Botín (Spoils)",
-      "levelAdaptationRaw": "After level 5: +D4 damage, +10 Combat Skill After level 10: + D4 Health, +D6 damage, +10 Magic Resistance",
+      "levelAdaptationRaw": "Desde nivel 5: +D4 daño, +10 Combate (CS) Desde nivel 10: + D4 Salud, +D6 daño, +10 Res. Mágica",
       "hpPerLevel": 0,
       "actions": [
         {
@@ -676,10 +676,10 @@
       "magicResistance": 30,
       "number": "1",
       "hitLocation": "Serpentoid (Head)",
-      "armor": "1 (chest)",
+      "armor": "1 (Pecho)",
       "traits": [],
       "spoils": "Tabla de Recursos (Resources)",
-      "levelAdaptationRaw": "+1 Health/level After level 5: +D4 damage, +10 Combat Skill After level 10: +D6 damage, +10 Magic Resistance",
+      "levelAdaptationRaw": "+1 Salud/nivel Desde nivel 5: +D4 daño, +10 Combate (CS) Desde nivel 10: +D6 daño, +10 Res. Mágica",
       "hpPerLevel": 1,
       "actions": [
         {
@@ -721,12 +721,12 @@
       "magicResistance": 30,
       "number": "1",
       "hitLocation": "Humanoid (Head)",
-      "armor": "1 (all body parts)",
+      "armor": "1 (Todas las zonas)",
       "traits": [
         "Undead"
       ],
       "spoils": "Tabla de Botín (Spoils)",
-      "levelAdaptationRaw": "After level 5: +D4 Health, +D4 damage, +10 Combat Skill After level 10: +D6 damage, +10 Combat Skill",
+      "levelAdaptationRaw": "Desde nivel 5: +D4 Salud, +D4 daño, +10 Combate (CS) Desde nivel 10: +D6 daño, +10 Combate (CS)",
       "hpPerLevel": 0,
       "actions": [
         {
@@ -820,7 +820,7 @@
         "Undead"
       ],
       "spoils": "Tabla de Recursos (Resources)",
-      "levelAdaptationRaw": "After level 5: +2 Health, +D4 damage, +10 Combat Skill After level 10: +2 Health, +D6 damage, +10 Combat Skill",
+      "levelAdaptationRaw": "Desde nivel 5: +2 Salud, +D4 daño, +10 Combate (CS) Desde nivel 10: +2 Salud, +D6 daño, +10 Combate (CS)",
       "hpPerLevel": 0,
       "actions": [
         {
@@ -862,13 +862,13 @@
       "magicResistance": 30,
       "number": "1",
       "hitLocation": "Arachnid (Cephalothorax)",
-      "armor": "1 (full body)",
+      "armor": "1 (Cuerpo completo)",
       "traits": [
         "Penetrating (1)",
         "Alert"
       ],
       "spoils": "Tabla de Recursos (Resources)",
-      "levelAdaptationRaw": "After level 5: +4 Health, +D4 damage, +10 Combat Skill After level 10: +D6 damage, +10 Combat Skill",
+      "levelAdaptationRaw": "Desde nivel 5: +4 Salud, +D4 daño, +10 Combate (CS) Desde nivel 10: +D6 daño, +10 Combate (CS)",
       "hpPerLevel": 0,
       "actions": [
         {
@@ -915,7 +915,7 @@
         "Penetrating (1)"
       ],
       "spoils": "Tabla de Recursos (Resources)",
-      "levelAdaptationRaw": "After level 5: +D4 damage, +10 Combat Skill After level 10: +D6 damage, +20 Combat Skill",
+      "levelAdaptationRaw": "Desde nivel 5: +D4 daño, +10 Combate (CS) Desde nivel 10: +D6 daño, +20 Combate (CS)",
       "hpPerLevel": 0,
       "actions": [
         {
@@ -960,7 +960,7 @@
       "armor": "–",
       "traits": [],
       "spoils": "Tabla de Botín (Spoils)",
-      "levelAdaptationRaw": "After level 5: +2 Health, +D4 damage, +10 Combat Skill After level 10: +D4 Health, +D6 damage, +20 Combat Skill",
+      "levelAdaptationRaw": "Desde nivel 5: +2 Salud, +D4 daño, +10 Combate (CS) Desde nivel 10: +D4 Salud, +D6 daño, +20 Combate (CS)",
       "hpPerLevel": 0,
       "actions": [
         {
@@ -1007,7 +1007,7 @@
         "Undead"
       ],
       "spoils": "Tabla de Botín (Spoils)",
-      "levelAdaptationRaw": "After level 5: +D4 Health, +D4 damage, +10 Combat Skill After level 10: +D4 Health, +D6 damage, +10 Combat Skill",
+      "levelAdaptationRaw": "Desde nivel 5: +D4 Salud, +D4 daño, +10 Combate (CS) Desde nivel 10: +D4 Salud, +D6 daño, +10 Combate (CS)",
       "hpPerLevel": 0,
       "actions": [
         {
@@ -1054,7 +1054,7 @@
         "Undead"
       ],
       "spoils": "Tabla de Recursos (Resources)",
-      "levelAdaptationRaw": "After level 5: +D4 Health, +D4 damage, +10 Combat Skill After level 10: +D4 Health, +D6 damage, +20 Combat Skill",
+      "levelAdaptationRaw": "Desde nivel 5: +D4 Salud, +D4 daño, +10 Combate (CS) Desde nivel 10: +D4 Salud, +D6 daño, +20 Combate (CS)",
       "hpPerLevel": 0,
       "actions": [
         {
@@ -1096,13 +1096,13 @@
       "magicResistance": 40,
       "number": "1",
       "hitLocation": "Serpentoid (Head)",
-      "armor": "1 (Head)",
+      "armor": "1 (Cabeza)",
       "traits": [
         "Venomous",
         "Undead"
       ],
       "spoils": "Tabla de Recursos (Resources)",
-      "levelAdaptationRaw": "After level 5: +D4 damage, +10 Combat Skill After level 10: +D6 damage, +10 Combat Skill",
+      "levelAdaptationRaw": "Desde nivel 5: +D4 daño, +10 Combate (CS) Desde nivel 10: +D6 daño, +10 Combate (CS)",
       "hpPerLevel": 0,
       "actions": [
         {
@@ -1144,12 +1144,12 @@
       "magicResistance": 60,
       "number": "1",
       "hitLocation": "Winged Biped (Head)",
-      "armor": "1 (Head)",
+      "armor": "1 (Cabeza)",
       "traits": [
         "Frightening"
       ],
       "spoils": "Tabla de Botín (Spoils)",
-      "levelAdaptationRaw": "After level 5: +D4 Health, +D4 damage, +20 Combat Skill After level 10: +D4 Health, +D6 damage, +10 Combat Skill",
+      "levelAdaptationRaw": "Desde nivel 5: +D4 Salud, +D4 daño, +20 Combate (CS) Desde nivel 10: +D4 Salud, +D6 daño, +10 Combate (CS)",
       "hpPerLevel": 0,
       "actions": [
         {
@@ -1191,14 +1191,14 @@
       "magicResistance": 30,
       "number": "1",
       "hitLocation": "Humanoid (Head)",
-      "armor": "1 (Head)",
+      "armor": "1 (Cabeza)",
       "traits": [
         "Frightening",
         "Undead",
         "Venomous"
       ],
       "spoils": "Tabla de Botín (Spoils)",
-      "levelAdaptationRaw": "After level 5: +3 Health, +D4 damage, +1 Armor (all body parts except chest) After level 10: +D6 damage, +10 Combat Skill",
+      "levelAdaptationRaw": "Desde nivel 5: +3 Salud, +D4 daño, +1 Armadura (todas las zonas excepto pecho) Desde nivel 10: +D6 daño, +10 Combate (CS)",
       "hpPerLevel": 0,
       "actions": [
         {
@@ -1246,7 +1246,7 @@
         "Vulnerable to Water damage"
       ],
       "spoils": "Tabla de Botín (Spoils)",
-      "levelAdaptationRaw": "After level 5: +5 Health, +D4 damage After level 10: +D6 damage, +10 Combat Skill",
+      "levelAdaptationRaw": "Desde nivel 5: +5 Salud, +D4 daño Desde nivel 10: +D6 daño, +10 Combate (CS)",
       "hpPerLevel": 0,
       "actions": [
         {
@@ -1288,10 +1288,10 @@
       "magicResistance": 30,
       "number": "3",
       "hitLocation": "Humanoid (Head)",
-      "armor": "1 (Head)",
+      "armor": "1 (Cabeza)",
       "traits": [],
       "spoils": "Tabla de Botín (Spoils)",
-      "levelAdaptationRaw": "After level 5: +D6 Health, +D4 damage, +1 Armor (all body parts except chest) After level 10: +D6 damage, +20 Combat Skill",
+      "levelAdaptationRaw": "Desde nivel 5: +D6 Salud, +D4 daño, +1 Armadura (todas las zonas excepto pecho) Desde nivel 10: +D6 daño, +20 Combate (CS)",
       "hpPerLevel": 0,
       "actions": [
         {
@@ -1333,12 +1333,12 @@
       "magicResistance": 30,
       "number": "1",
       "hitLocation": "Quadruped (Head)",
-      "armor": "1 (Chest)",
+      "armor": "1 (Pecho)",
       "traits": [
         "Penetrating (2)"
       ],
       "spoils": "Tabla de Botín (Spoils)",
-      "levelAdaptationRaw": "After level 5: +3 Health, +D4 damage, +1 Armor (all body parts except chest) After level 10: +D6 damage, +10 Combat Skill",
+      "levelAdaptationRaw": "Desde nivel 5: +3 Salud, +D4 daño, +1 Armadura (todas las zonas excepto pecho) Desde nivel 10: +D6 daño, +10 Combate (CS)",
       "hpPerLevel": 0,
       "actions": [
         {
@@ -1380,12 +1380,12 @@
       "magicResistance": 60,
       "number": "1",
       "hitLocation": "Humanoid (Head)",
-      "armor": "1 (Chest)",
+      "armor": "1 (Pecho)",
       "traits": [
         "Undead"
       ],
       "spoils": "Tabla de Botín (Spoils)",
-      "levelAdaptationRaw": "After level 5: +3 Health, +D4 damage, +1 Armor (all body parts except chest) After level 10: +D6 damage, +10 Combat Skill",
+      "levelAdaptationRaw": "Desde nivel 5: +3 Salud, +D4 daño, +1 Armadura (todas las zonas excepto pecho) Desde nivel 10: +D6 daño, +10 Combate (CS)",
       "hpPerLevel": 0,
       "actions": [
         {
@@ -1433,7 +1433,7 @@
         "Frightening"
       ],
       "spoils": "Tabla de Botín (Spoils)",
-      "levelAdaptationRaw": "After level 5: +3 Health, +D4 damage After level 10: +D6 damage, +10 Combat Skill",
+      "levelAdaptationRaw": "Desde nivel 5: +3 Salud, +D4 daño Desde nivel 10: +D6 daño, +10 Combate (CS)",
       "hpPerLevel": 0,
       "actions": [
         {
@@ -1475,7 +1475,7 @@
       "magicResistance": 20,
       "number": "2",
       "hitLocation": "Humanoid (Head)",
-      "armor": "1 (Chest)",
+      "armor": "1 (Pecho)",
       "traits": [
         "Undead",
         "Frightening"
@@ -1537,7 +1537,7 @@
         "Vulnerable to Air damage"
       ],
       "spoils": "Tabla de Botín (Spoils)",
-      "levelAdaptationRaw": "After level 5: +5 Health, +D4 damage After level 10: +D6 damage, +10 Combat Skill",
+      "levelAdaptationRaw": "Desde nivel 5: +5 Salud, +D4 daño Desde nivel 10: +D6 daño, +10 Combate (CS)",
       "hpPerLevel": 0,
       "actions": [
         {
@@ -1585,7 +1585,7 @@
         "Venomous"
       ],
       "spoils": "Tabla de Recursos (Resources)",
-      "levelAdaptationRaw": "After level 5: +D4 Health, +D4 damage, +10 Combat Skill After level 10: +D6 damage, +20 Combat Skill",
+      "levelAdaptationRaw": "Desde nivel 5: +D4 Salud, +D4 daño, +10 Combate (CS) Desde nivel 10: +D6 daño, +20 Combate (CS)",
       "hpPerLevel": 0,
       "actions": [
         {
@@ -1627,12 +1627,12 @@
       "magicResistance": 30,
       "number": "1",
       "hitLocation": "Serpentoid (Head)",
-      "armor": "2 (body)",
+      "armor": "2 (Cuerpo)",
       "traits": [
         "Venomous"
       ],
       "spoils": "Tabla de Recursos (Resources)",
-      "levelAdaptationRaw": "After level 5: +D4 damage, +10 Combat Skill After level 10: +D6 damage, +10 Combat Skill",
+      "levelAdaptationRaw": "Desde nivel 5: +D4 daño, +10 Combate (CS) Desde nivel 10: +D6 daño, +10 Combate (CS)",
       "hpPerLevel": 0,
       "actions": [
         {
@@ -1680,7 +1680,7 @@
         "Resistant to all physical, non-magical damage"
       ],
       "spoils": "Tabla de Botín (Spoils)",
-      "levelAdaptationRaw": "After level 5: +2 Health, +D4 damage, +10 Combat Skill After level 10: +D6 damage, +10 Magic Resistance",
+      "levelAdaptationRaw": "Desde nivel 5: +2 Salud, +D4 daño, +10 Combate (CS) Desde nivel 10: +D6 daño, +10 Res. Mágica",
       "hpPerLevel": 0,
       "actions": [
         {
@@ -1727,7 +1727,7 @@
         "Resistant to all physical, non-magical damage"
       ],
       "spoils": "Tabla de Botín (Spoils)",
-      "levelAdaptationRaw": "After level 5: +2 Health, +D4 damage, +10 Combat Skill After level 10: +2 Health, +D6 damage, +10 Magic Resistance",
+      "levelAdaptationRaw": "Desde nivel 5: +2 Salud, +D4 daño, +10 Combate (CS) Desde nivel 10: +2 Salud, +D6 daño, +10 Res. Mágica",
       "hpPerLevel": 0,
       "actions": [
         {
@@ -1769,12 +1769,12 @@
       "magicResistance": 60,
       "number": "1",
       "hitLocation": "Humanoid (Head)",
-      "armor": "1 (All body parts)",
+      "armor": "1 (Todas las zonas)",
       "traits": [
         "Undead"
       ],
       "spoils": "Tabla de Botín (Spoils)",
-      "levelAdaptationRaw": "After level 5: +D4 Health, +D4 damage, +10 Combat Skill After level 10: +D6 damage, +10 Combat Skill",
+      "levelAdaptationRaw": "Desde nivel 5: +D4 Salud, +D4 daño, +10 Combate (CS) Desde nivel 10: +D6 daño, +10 Combate (CS)",
       "hpPerLevel": 0,
       "actions": [
         {
@@ -1816,10 +1816,10 @@
       "magicResistance": 30,
       "number": "1",
       "hitLocation": "Humanoid (Head)",
-      "armor": "1 (All body parts)",
+      "armor": "1 (Todas las zonas)",
       "traits": [],
       "spoils": "Tabla de Botín (Spoils)",
-      "levelAdaptationRaw": "After level 5: +D4 Health, +D4 damage, +10 Combat Skill After level 10: +D4 Health, +D6 damage, +10 Magic Resistance",
+      "levelAdaptationRaw": "Desde nivel 5: +D4 Salud, +D4 daño, +10 Combate (CS) Desde nivel 10: +D4 Salud, +D6 daño, +10 Res. Mágica",
       "hpPerLevel": 0,
       "actions": [
         {
@@ -1866,7 +1866,7 @@
         "Resistant to all physical, non-magical damage"
       ],
       "spoils": "Tabla de Botín (Spoils)",
-      "levelAdaptationRaw": "After level 5: +2 Health, +D4 damage, +10 Combat Skill After level 10: +2 Health, +D6 damage, +10 Magic Resistance",
+      "levelAdaptationRaw": "Desde nivel 5: +2 Salud, +D4 daño, +10 Combate (CS) Desde nivel 10: +2 Salud, +D6 daño, +10 Res. Mágica",
       "hpPerLevel": 0,
       "actions": [
         {
@@ -1908,14 +1908,14 @@
       "magicResistance": 30,
       "number": "1",
       "hitLocation": "Quadruped (Head)",
-      "armor": "1 (All body parts)",
+      "armor": "1 (Todas las zonas)",
       "traits": [
         "Penetrating (1)",
         "Alert",
         "Venomous"
       ],
       "spoils": "Tabla de Botín (Spoils)",
-      "levelAdaptationRaw": "After level 5: +5 Health, +D4 damage, +10 Combat Skill After level 10: +D6 damage, +10 Combat Skill",
+      "levelAdaptationRaw": "Desde nivel 5: +5 Salud, +D4 daño, +10 Combate (CS) Desde nivel 10: +D6 daño, +10 Combate (CS)",
       "hpPerLevel": 0,
       "actions": [
         {
@@ -1963,7 +1963,7 @@
         "Frightening"
       ],
       "spoils": "Tabla de Botín (Spoils)",
-      "levelAdaptationRaw": "After level 5: +5 Health, +D4 damage, +10 Combat Skill After level 10: +D6 damage, +10 Combat Skill",
+      "levelAdaptationRaw": "Desde nivel 5: +5 Salud, +D4 daño, +10 Combate (CS) Desde nivel 10: +D6 daño, +10 Combate (CS)",
       "hpPerLevel": 0,
       "actions": [
         {
@@ -2005,12 +2005,12 @@
       "magicResistance": 40,
       "number": "1",
       "hitLocation": "Humanoid (Head)",
-      "armor": "1 (Chest)",
+      "armor": "1 (Pecho)",
       "traits": [
         "Swift"
       ],
       "spoils": "Tabla de Botín (Spoils)",
-      "levelAdaptationRaw": "After level 5: +3 Health, +D4 damage, +10 Magic Resistance After level 10: +D6 damage, +10 Combat Skill",
+      "levelAdaptationRaw": "Desde nivel 5: +3 Salud, +D4 daño, +10 Res. Mágica Desde nivel 10: +D6 daño, +10 Combate (CS)",
       "hpPerLevel": 0,
       "actions": [
         {
@@ -2052,7 +2052,7 @@
       "magicResistance": 50,
       "number": "1",
       "hitLocation": "Humanoid (Head)",
-      "armor": "1 (All body parts)",
+      "armor": "1 (Todas las zonas)",
       "traits": [
         "Penetrating (2)",
         "Frightening",
@@ -2060,7 +2060,7 @@
         "Swift"
       ],
       "spoils": "1 tirada en la tabla Valuable y 1 tirada en la tabla Precious",
-      "levelAdaptationRaw": "After level 5: +D6 damage, +1 Armor (all body parts) After level 10: +D6 damage, +10 Combat Skill",
+      "levelAdaptationRaw": "Desde nivel 5: +D6 daño, +1 Armadura (todas las zonas) Desde nivel 10: +D6 daño, +10 Combate (CS)",
       "hpPerLevel": 0,
       "actions": [
         {
@@ -2134,7 +2134,7 @@
         "Swift"
       ],
       "spoils": "1 tirada en la tabla Valuable y 1 tirada en la tabla Precious",
-      "levelAdaptationRaw": "After level 5: +D10 damage After level 10: +D10 Health, +D6 damage, +10 Combat Skill",
+      "levelAdaptationRaw": "Desde nivel 5: +D10 daño Desde nivel 10: +D10 Salud, +D6 daño, +10 Combate (CS)",
       "hpPerLevel": 0,
       "actions": [
         {
@@ -2200,14 +2200,14 @@
       "magicResistance": 30,
       "number": "1",
       "hitLocation": "Quadruped (Head)",
-      "armor": "1 (All body parts)",
+      "armor": "1 (Todas las zonas)",
       "traits": [
         "Penetrating (2)",
         "Savage",
         "Ruthlessness (1)"
       ],
       "spoils": "1 tirada en la tabla Valuable y 1 tirada en la tabla Precious",
-      "levelAdaptationRaw": "After level 5: +D10+2 damage After level 10: +D10 Health, +D6 damage, +10 Combat Skill",
+      "levelAdaptationRaw": "Desde nivel 5: +D10+2 daño Desde nivel 10: +D10 Salud, +D6 daño, +10 Combate (CS)",
       "hpPerLevel": 0,
       "actions": [
         {
@@ -2273,14 +2273,14 @@
       "magicResistance": 50,
       "number": "1",
       "hitLocation": "Serpentoid (Head)",
-      "armor": "1 (All body parts)",
+      "armor": "1 (Todas las zonas)",
       "traits": [
         "Penetrating (2)",
         "Ruthlessness (1)",
         "Immune to Poison damage"
       ],
       "spoils": "1 tirada en la tabla Valuable y 1 tirada en la tabla Precious",
-      "levelAdaptationRaw": "After level 5: +D10 damage, +1 Armor (all body parts) After level 10: +D10 Health, +D6 damage, +10 Combat Skill",
+      "levelAdaptationRaw": "Desde nivel 5: +D10 daño, +1 Armadura (todas las zonas) Desde nivel 10: +D10 Salud, +D6 daño, +10 Combate (CS)",
       "hpPerLevel": 0,
       "actions": [
         {
@@ -2346,14 +2346,14 @@
       "magicResistance": 30,
       "number": "1",
       "hitLocation": "Quadruped (Head)",
-      "armor": "1 (All body parts)",
+      "armor": "1 (Todas las zonas)",
       "traits": [
         "Penetrating (2)",
         "Ruthlessness (1)",
         "Immune to Cold damage"
       ],
       "spoils": "1 tirada en la tabla Valuable y 1 tirada en la tabla Precious",
-      "levelAdaptationRaw": "After level 5: +D10 damage, +1 Armor (all body parts) After level 10: +D10 Health, +D6 damage, +10 Combat Skill",
+      "levelAdaptationRaw": "Desde nivel 5: +D10 daño, +1 Armadura (todas las zonas) Desde nivel 10: +D10 Salud, +D6 daño, +10 Combate (CS)",
       "hpPerLevel": 0,
       "actions": [
         {
@@ -2419,14 +2419,14 @@
       "magicResistance": 50,
       "number": "1",
       "hitLocation": "Humanoid (Head)",
-      "armor": "1 (All body parts)",
+      "armor": "1 (Todas las zonas)",
       "traits": [
         "Penetrating (2)",
         "Ruthlessness (2)",
         "Frightening"
       ],
       "spoils": "1 tirada en la tabla Valuable y 1 tirada en la tabla Precious",
-      "levelAdaptationRaw": "After level 5: +D10 damage, +1 Armor (all body parts) After level 10: +D10 Health, +D6 damage, +10 Combat Skill",
+      "levelAdaptationRaw": "Desde nivel 5: +D10 daño, +1 Armadura (todas las zonas) Desde nivel 10: +D10 Salud, +D6 daño, +10 Combate (CS)",
       "hpPerLevel": 0,
       "actions": [
         {
@@ -2492,13 +2492,13 @@
       "magicResistance": 50,
       "number": "1",
       "hitLocation": "Humanoid (Head)",
-      "armor": "1 (All body parts)",
+      "armor": "1 (Todas las zonas)",
       "traits": [
         "Ruthlessness (2)",
         "Swift"
       ],
       "spoils": "1 tirada en la tabla Valuable y 1 tirada en la tabla Precious",
-      "levelAdaptationRaw": "After level 5: +D4 Health, +D6 damage After level 10: +D4 Health, +D6 damage, +10 Combat Skill",
+      "levelAdaptationRaw": "Desde nivel 5: +D4 Salud, +D6 daño Desde nivel 10: +D4 Salud, +D6 daño, +10 Combate (CS)",
       "hpPerLevel": 0,
       "actions": [
         {
@@ -2564,12 +2564,12 @@
       "magicResistance": 50,
       "number": "1",
       "hitLocation": "Humanoid (Head)",
-      "armor": "1 (All body parts)",
+      "armor": "1 (Todas las zonas)",
       "traits": [
         "Ruthlessness (2)"
       ],
       "spoils": "1 tirada en la tabla Valuable y 1 tirada en la tabla Precious",
-      "levelAdaptationRaw": "After level 5: +D4 Health, +D6 damage, +10 Combat Skill After level 10: +D4 Health, +D6 damage, +10 Combat Skill",
+      "levelAdaptationRaw": "Desde nivel 5: +D4 Salud, +D6 daño, +10 Combate (CS) Desde nivel 10: +D4 Salud, +D6 daño, +10 Combate (CS)",
       "hpPerLevel": 0,
       "actions": [
         {
@@ -2640,7 +2640,7 @@
         "Restored by Fire damage"
       ],
       "spoils": "–",
-      "levelAdaptationRaw": "After level 5: +5 Health, +D4 damage After level 10: +D6 damage, +10 Combat Skill",
+      "levelAdaptationRaw": "Desde nivel 5: +5 Salud, +D4 daño Desde nivel 10: +D6 daño, +10 Combate (CS)",
       "hpPerLevel": 0,
       "actions": [],
       "pageRef": "p. 181"
@@ -2657,12 +2657,12 @@
       "magicResistance": 60,
       "number": "1",
       "hitLocation": "Humanoid (Head)",
-      "armor": "1 (All body parts)",
+      "armor": "1 (Todas las zonas)",
       "traits": [
         "Ruthlessness (2)"
       ],
       "spoils": "1 tirada en la tabla Valuable y 1 tirada en la tabla Precious",
-      "levelAdaptationRaw": "After level 5: +D4 Health, +D6 damage, +10 Combat Skill After level 10: +D4 Health, +D6 damage, +10 Combat Skill",
+      "levelAdaptationRaw": "Desde nivel 5: +D4 Salud, +D6 daño, +10 Combate (CS) Desde nivel 10: +D4 Salud, +D6 daño, +10 Combate (CS)",
       "hpPerLevel": 0,
       "actions": [
         {
@@ -2728,12 +2728,12 @@
       "magicResistance": 50,
       "number": "1",
       "hitLocation": "Humanoid (Head)",
-      "armor": "1 (All body parts)",
+      "armor": "1 (Todas las zonas)",
       "traits": [
         "Ruthlessness (2)"
       ],
       "spoils": "1 tirada en la tabla Valuable y 1 tirada en la tabla Precious",
-      "levelAdaptationRaw": "After level 5: +D4 Health, +D6 damage, +10 Combat Skill After level 10: +D4 Health, +D6 damage, +10 Combat Skill",
+      "levelAdaptationRaw": "Desde nivel 5: +D4 Salud, +D6 daño, +10 Combate (CS) Desde nivel 10: +D4 Salud, +D6 daño, +10 Combate (CS)",
       "hpPerLevel": 0,
       "actions": [
         {

@@ -210,7 +210,7 @@ fun GearPane(
                         ) {
                             Column(modifier = Modifier.weight(1f)) {
                                 Text(
-                                    text = "$shieldName · Parry +${gear.offHandShieldParry}",
+                                    text = "$shieldName · Parada +${gear.offHandShieldParry}",
                                     style = MaterialTheme.typography.bodyMedium,
                                     fontWeight = FontWeight.SemiBold
                                 )
@@ -328,7 +328,7 @@ fun GearPane(
                             ) {
                                 Icon(Icons.Default.Casino, null, modifier = Modifier.size(16.dp))
                                 Spacer(Modifier.width(4.dp))
-                                Text("D4 Check")
+                                Text("Tirada D4")
                             }
                         }
                     }
@@ -391,7 +391,7 @@ fun GearPane(
                             TextButton(
                                 onClick = onOpenPotionAging,
                                 contentPadding = PaddingValues(horizontal = 8.dp, vertical = 2.dp)
-                            ) { Text("Aging D20") }
+                            ) { Text("Caducidad D20") }
                             Button(
                                 onClick = { showAddItemDialog = true },
                                 contentPadding = PaddingValues(horizontal = 10.dp, vertical = 2.dp)
@@ -423,7 +423,7 @@ fun GearPane(
                                         fontWeight = FontWeight.Medium
                                     )
                                     Text(
-                                        text = "Peso: ${item.weight.name}" +
+                                        text = "Peso: ${when (item.weight.name) { "NONE" -> "Nulo"; "LIGHT" -> "Ligero"; "HEAVY" -> "Pesado"; else -> "Normal" }}" +
                                                 if (item.notes.isNotBlank()) " · ${item.notes}" else "",
                                         style = MaterialTheme.typography.labelSmall,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -501,7 +501,7 @@ fun GearPane(
                                     Column(modifier = Modifier.weight(1f)) {
                                         Text(s.name, fontWeight = FontWeight.Bold)
                                         Text(
-                                            "Parry +${s.parryBonus} · Integridad ${s.integrityDie}",
+                                            "Parada +${s.parryBonus} · Integridad ${s.integrityDie}",
                                             style = MaterialTheme.typography.labelSmall,
                                             color = MaterialTheme.colorScheme.onSurfaceVariant
                                         )
@@ -586,7 +586,7 @@ fun GearPane(
                     }
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Checkbox(checked = isPotion, onCheckedChange = { isPotion = it })
-                        Text("Es poción (usa Potion Aging)", style = MaterialTheme.typography.bodySmall)
+                        Text("Es poción (usa Envejecimiento)", style = MaterialTheme.typography.bodySmall)
                     }
                     OutlinedTextField(
                         value = notes,

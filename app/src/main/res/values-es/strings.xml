@@ -1,0 +1,69 @@
+<resources>
+    <string name="app_name">Ker Nethalas Companion</string>
+    <string name="tab_status">Estado</string>
+    <string name="tab_combat">Combate</string>
+    <string name="tab_map">Mapa</string>
+    <string name="tab_tables">Tablas</string>
+    <string name="tab_skills">Habilidades</string>
+    <string name="tab_camp">Campamento</string>
+
+    <string name="vitals_title">Signos Vitales y Recursos</string>
+    <string name="health">Salud (Health)</string>
+    <string name="toughness">Aguante (Toughness)</string>
+    <string name="aether">Éter (Aether)</string>
+    <string name="sustained_aether">Sostenido</string>
+    <string name="sanity">Cordura (Sanity)</string>
+    <string name="exhaustion">Agotamiento</string>
+    <string name="exhaustion_res">Res. Agot.</string>
+    <string name="magic_res">Res. Mágica</string>
+    <string name="lightsource">Fuente de Luz</string>
+    <string name="tension_die">Dado de Tensión</string>
+    <string name="domain_die">Dado de Dominio / Guarida</string>
+    <string name="thick_darkness">Oscuridad densa (-2 Luz/Sala)</string>
+
+    <string name="btn_new_room">Nueva Sala</string>
+    <string name="btn_end_fight">Fin Combate (+D4)</string>
+    <string name="btn_breather">Tomar Respiro</string>
+    <string name="btn_degrade_die">Bajar Dado</string>
+    <string name="btn_reset_die">Reiniciar</string>
+    <string name="growing_darkness_alert">¡Oscuridad Creciente activada! Toca para abrir la tabla e ingresar tu D100 físico.</string>
+
+    <string name="dialog_end_fight_title">Fin de Combate</string>
+    <string name="dialog_end_fight_desc">Tira tu D4 físico e ingresa el Aguante (Toughness) recuperado:</string>
+    <string name="dialog_breather_title">Tomar un Respiro</string>
+    <string name="dialog_breather_desc">Tira tu D10 físico para recuperar Aguante. También aplica: +1 Salud, -2 Agotamiento, -5 Luz y baja 1 paso el Dado de Tensión.</string>
+    <string name="confirm">Aplicar</string>
+    <string name="cancel">Cancelar</string>
+
+    <string name="skills_title">Habilidades del Personaje (D100)</string>
+    <string name="skills_doubles_hint">Marca la casilla al sacar dobles para mejorar en Campamento</string>
+
+    <string name="camp_title">Montar Campamento</string>
+    <string name="camp_supplies_title">Suministros de Campamento</string>
+    <string name="camp_has_ration">Gastar 1x Ración (sin marcar = beneficios a la mitad)</string>
+    <string name="camp_rest_only">Solo Descansar (-5 Agot., +1 Salud, +2 Tirada, sin otras actividades)</string>
+    <string name="camp_check_summary">Tira D20 físico %1$s (Éxito con 10+)</string>
+    <string name="camp_exhaustion_preview">Agotamiento por actividades: %1$s</string>
+    <string name="camp_sanity_roll">Tirada física D4 de Cordura</string>
+    <string name="camp_success">Superado (10+)</string>
+    <string name="camp_fail">Fallado (Encuentro / Mitad)</string>
+
+    <string name="edit_character">Editar Personaje</string>
+    <string name="char_name">Nombre</string>
+    <string name="char_level">Nivel</string>
+    <string name="conditions_title">Condiciones Activas</string>
+    <string name="map_hint">Toca para pintar • Mantén presionado para agregar nota</string>
+    <string name="map_clear">Nuevo Dominio</string>
+    <string name="map_clear_confirm">¿Borrar todo el mapa e iniciar un nuevo Dominio?</string>
+    <string name="map_note_title">Nota de casilla (%1$d, \%2$d)</string>
+    <string name="map_note_placeholder">Ej. Cofre cerrado, Altar, Salida...</string>
+    <string name="save">Guardar</string>
+    <string name="clear">Limpiar</string>
+
+    <string name="tables_traits_chip">Rasgos</string>
+    <string name="tables_roll_label">Tirada física %1$s (1–\%2$d)</string>
+    <string name="tables_apply_effect">Aplicar Efecto</string>
+    <string name="tables_applied">¡Aplicado!</string>
+    <string name="tables_all_entries">Tabla Completa</string>
+    <string name="traits_search_hint">Filtrar rasgos de criatura...</string>
+</resources>

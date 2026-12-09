@@ -20,6 +20,24 @@ import kotlin.random.Random
 
 private val weaponSkillIds = setOf("bladed", "bludgeoning", "shafted", "unarmed")
 
+private val skillNamesEs = mapOf(
+    "acrobatics" to "Acrobacias (Acrobatics)",
+    "athletics" to "Atletismo (Athletics)",
+    "bladed" to "Armas de Filo (Bladed)",
+    "bludgeoning" to "Armas Contundentes",
+    "dodge" to "Esquivar (Dodge)",
+    "endurance" to "Aguante (Endurance)",
+    "medicine" to "Medicina (Medicine)",
+    "perception" to "Percepción (Perception)",
+    "reason" to "Razón (Reason)",
+    "resolve" to "Voluntad (Resolve)",
+    "scavenging" to "Rebuscar (Scavenging)",
+    "shafted" to "Armas de Asta (Shafted)",
+    "stealth" to "Sigilo (Stealth)",
+    "thievery" to "Latrocinio (Thievery)",
+    "unarmed" to "Sin Armas / Puños"
+)
+
 private val skillDescriptionsEs = mapOf(
     "acrobatics" to "Equilibrio, saltos, esquivar trampas y moverse en terreno difícil.",
     "athletics" to "Fuerza física, trepar, forzar puertas y esfuerzos corporales.",
@@ -30,7 +48,7 @@ private val skillDescriptionsEs = mapOf(
     "medicine" to "Curar heridas, tratar condiciones negativas y usar vendas.",
     "perception" to "Detectar trampas, puertas secretas y peligros ocultos.",
     "reason" to "Descifrar runas, enigmas, mecanismos y conocimiento arcano.",
-    "resolve" to "Fuerza mental para resistir miedo, horror y pérdida de Sanity.",
+    "resolve" to "Fuerza mental para resistir miedo, horror y pérdida de Cordura.",
     "scavenging" to "Buscar suministros, materiales de crafteo y botín en salas.",
     "shafted" to "Atacar y parar con lanzas, alabardas y armas de asta.",
     "stealth" to "Moverte en silencio y evitar alertar a las criaturas.",
@@ -60,6 +78,11 @@ private val suggestedBonuses = mapOf(
     "thievery" to 10,
     "reason" to 10
 )
+
+private fun tablePageLabel(db: ReferenceDatabase, tableId: String): String {
+    val ref = db.tables.firstOrNull { it.id == tableId }?.pageRef.orEmpty().trim()
+    return if (ref.isNotBlank()) "Manual $ref" else ""
+}
 
 private fun lookupTableResult(db: ReferenceDatabase, tableId: String, roll: Int?): String? {
     if (roll == null) return null
@@ -109,6 +132,7 @@ fun GuidedPlayDialog(
     var toughRoll by remember { mutableIntStateOf(state.maxToughness.coerceIn(12, 24)) }
     var aetherRoll by remember { mutableIntStateOf(state.maxAether.coerceIn(9, 16)) }
     var sanityRoll by remember { mutableIntStateOf(state.maxSanity.coerceIn(9, 16)) }
+
     val emptySkillBonuses: Map<String, Int> = emptyMap()
     var skillBonuses by remember { mutableStateOf(emptySkillBonuses) }
     var selectedBonus by remember { mutableIntStateOf(60) }
@@ -122,6 +146,8 @@ fun GuidedPlayDialog(
     var contentType by remember { mutableStateOf("") } // "EMPTY", "EVENT", "TRAP", "COMBAT"
     var detailRollText by remember { mutableStateOf("") }
     var combatTableId by remember { mutableStateOf("combat_encounters_a") }
+    var combatTablePickNote by remember { mutableStateOf("") }
+    var showCombatHowTo by remember { mutableStateOf(true) }
 
     val safeTurnStep = currentTurnStep.coerceIn(0, 3)
 
@@ -149,7 +175,7 @@ fun GuidedPlayDialog(
     val activeSkillInstruction = remember(skillBonuses, selectedBonus) {
         val remCurrent = remainingFor(selectedBonus)
         when {
-            skillBonuses.size >= 12 -> "¡Listo! Ya repartiste las 12 mejoras. Toca 'Guardar atributos y skills' abajo."
+            skillBonuses.size >= 12 -> "¡Listo! Ya repartiste las 12 mejoras. Toca 'Guardar atributos y habilidades' abajo."
             selectedBonus == 60 && remCurrent > 0 ->
                 "Ahora toca 1 habilidad de [Arma] (las primeras 4 de la lista) para darle +60."
             selectedBonus == 40 && remCurrent > 0 ->
@@ -191,7 +217,7 @@ fun GuidedPlayDialog(
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .heightIn(max = 450.dp)
+                    .heightIn(max = 460.dp)
                     .verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
@@ -203,7 +229,7 @@ fun GuidedPlayDialog(
                     Text(
                         text = when (wizardStep) {
                             0 -> "Paso 1 de 4: Nombre y Atributos iniciales"
-                            1 -> "Paso 2 de 4: Repartir 12 mejoras en Skills (${skillBonuses.size}/12)"
+                            1 -> "Paso 2 de 4: Repartir 12 mejoras en Habilidades (${skillBonuses.size}/12)"
                             2 -> "Paso 3 de 4: Elegir 2 Maestrías iniciales"
                             else -> "Paso 4 de 4: Equipo inicial y arranque"
                         },
@@ -228,7 +254,7 @@ fun GuidedPlayDialog(
                                     onCheckedChange = { createNewSlot = it }
                                 )
                                 Text(
-                                    text = "Crear en un nuevo slot (conservar personaje actual)",
+                                    text = "Crear en un nuevo espacio (conservar personaje actual)",
                                     style = MaterialTheme.typography.bodySmall
                                 )
                             }
@@ -249,13 +275,13 @@ fun GuidedPlayDialog(
                             }
 
                             Text(
-                                text = "Toca el dado para tirar digital, o usa - / + para anotar tus dados físicos:",
+                                text = "Usa - / + para anotar tus dados físicos, o toca el dado para tirar digital:",
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.secondary
                             )
 
                             AttributeRollRow(
-                                label = "Health (Vida)",
+                                label = "Salud (Health)",
                                 formula = "1D6 + 8 · Si llega a 0 mueres",
                                 value = hpRoll,
                                 onRoll = { hpRoll = Random.nextInt(1, 7) + 8; onCreationSavedChange(false) },
@@ -263,15 +289,15 @@ fun GuidedPlayDialog(
                                 onPlus = { hpRoll = (hpRoll + 1).coerceAtMost(30); onCreationSavedChange(false) }
                             )
                             AttributeRollRow(
-                                label = "Toughness (Aguante)",
-                                formula = "2D6 + 10 · Recibe daño antes que Health",
+                                label = "Aguante (Toughness)",
+                                formula = "2D6 + 10 · Recibe daño antes que Salud",
                                 value = toughRoll,
                                 onRoll = { toughRoll = Random.nextInt(1, 7) + Random.nextInt(1, 7) + 10; onCreationSavedChange(false) },
                                 onMinus = { toughRoll = (toughRoll - 1).coerceAtLeast(1); onCreationSavedChange(false) },
                                 onPlus = { toughRoll = (toughRoll + 1).coerceAtMost(40); onCreationSavedChange(false) }
                             )
                             AttributeRollRow(
-                                label = "Aether (Magia)",
+                                label = "Éter (Aether)",
                                 formula = "1D6 + 8 · Se gasta en habilidades de Maestrías",
                                 value = aetherRoll,
                                 onRoll = { aetherRoll = Random.nextInt(1, 7) + 8; onCreationSavedChange(false) },
@@ -279,7 +305,7 @@ fun GuidedPlayDialog(
                                 onPlus = { aetherRoll = (aetherRoll + 1).coerceAtMost(30); onCreationSavedChange(false) }
                             )
                             AttributeRollRow(
-                                label = "Sanity (Cordura)",
+                                label = "Cordura (Sanity)",
                                 formula = "1D6 + 8 · Estabilidad mental ante el horror",
                                 value = sanityRoll,
                                 onRoll = { sanityRoll = Random.nextInt(1, 7) + 8; onCreationSavedChange(false) },
@@ -288,7 +314,7 @@ fun GuidedPlayDialog(
                             )
 
                             Text(
-                                text = "Valores fijos a Nivel 1: Magic Resistance = 20 · Exhaustion Resistance = 0",
+                                text = "Valores fijos a Nivel 1: Res. Mágica = 20 · Res. Agotamiento = 0",
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.secondary
                             )
@@ -296,7 +322,7 @@ fun GuidedPlayDialog(
 
                         1 -> {
                             Text(
-                                text = "Regla de Skills: el manual te da exactamente 12 bonos para repartir en 12 habilidades distintas (no se pueden acumular en la misma): 1 de +60 (Arma), 1 de +40 (Arma), 3 de +30, 3 de +20 y 4 de +10.",
+                                text = "Regla de Habilidades: el manual da exactamente 12 bonos para repartir en 12 habilidades distintas (sin acumular en la misma): 1 de +60 (Arma), 1 de +40 (Arma), 3 de +30, 3 de +20 y 4 de +10.",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.secondary
                             )
@@ -369,6 +395,7 @@ fun GuidedPlayDialog(
                                     val canAssign = assigned == null &&
                                             remainingFor(selectedBonus) > 0 &&
                                             !needsWeapon
+                                    val displayName = skillNamesEs[skill.id] ?: skill.name
 
                                     Surface(
                                         shape = MaterialTheme.shapes.small,
@@ -407,7 +434,7 @@ fun GuidedPlayDialog(
                                                 verticalArrangement = Arrangement.spacedBy(2.dp)
                                             ) {
                                                 Text(
-                                                    text = if (isWeapon) "${skill.name} [Arma]" else skill.name,
+                                                    text = if (isWeapon) "$displayName [Arma]" else displayName,
                                                     style = MaterialTheme.typography.bodySmall,
                                                     fontWeight = if (assigned != null || (selectedBonus >= 40 && isWeapon)) FontWeight.Bold else FontWeight.Medium
                                                 )
@@ -462,7 +489,7 @@ fun GuidedPlayDialog(
                                 Icon(Icons.Default.Check, contentDescription = null, modifier = Modifier.size(18.dp))
                                 Spacer(Modifier.width(6.dp))
                                 Text(
-                                    if (skillBonuses.size == 12) "Guardar atributos y skills"
+                                    if (skillBonuses.size == 12) "Guardar atributos y habilidades"
                                     else "Guardar ahora (${skillBonuses.size}/12 bonos)"
                                 )
                             }
@@ -490,7 +517,7 @@ fun GuidedPlayDialog(
                                     )
                                     if (creationSaved) {
                                         Text(
-                                            text = "✓ Atributos y skills ya guardados en tu hoja.",
+                                            text = "✓ Atributos y habilidades ya guardados en tu hoja.",
                                             style = MaterialTheme.typography.labelSmall,
                                             color = MaterialTheme.colorScheme.primary
                                         )
@@ -501,7 +528,7 @@ fun GuidedPlayDialog(
                                     ) {
                                         Icon(Icons.Default.OpenInNew, contentDescription = null, modifier = Modifier.size(16.dp))
                                         Spacer(Modifier.width(6.dp))
-                                        Text("Ir a Masteries para elegirlas")
+                                        Text("Ir a Maestrías para elegirlas")
                                     }
                                 }
                             }
@@ -527,7 +554,7 @@ fun GuidedPlayDialog(
                                         style = MaterialTheme.typography.bodySmall
                                     )
                                     Text(
-                                        text = "• Opción B (Dominio estándar): Equipa tu arma, armadura, mochila y suministros iniciales en Equipo y Camp.",
+                                        text = "• Opción B (Dominio estándar): Equipa tu arma, armadura, mochila y suministros iniciales en Equipo y Campamento.",
                                         style = MaterialTheme.typography.bodySmall
                                     )
                                     Row(
@@ -544,7 +571,7 @@ fun GuidedPlayDialog(
                                             onClick = { onNavigate("CAMP") },
                                             modifier = Modifier.weight(1f)
                                         ) {
-                                            Text("Ir a Camp")
+                                            Text("Campamento")
                                         }
                                     }
                                     Button(
@@ -621,7 +648,7 @@ fun GuidedPlayDialog(
                                         fontWeight = FontWeight.Bold
                                     )
                                     Text(
-                                        text = "Al abrir una puerta hacia una zona nueva pierdes $lightCost de Luz${if (state.thickDarknessActive) " (Oscuridad densa activa)" else ""} y recuperas tu Éter disponible (${state.effectiveMaxAether}).",
+                                        text = "Cada vez que abres una puerta hacia una zona nueva pierdes $lightCost de Luz${if (state.thickDarknessActive) " (Oscuridad densa activa)" else ""} y recuperas tu Éter disponible (${state.effectiveMaxAether}).",
                                         style = MaterialTheme.typography.bodySmall
                                     )
                                     Text(
@@ -658,11 +685,11 @@ fun GuidedPlayDialog(
                         1 -> {
                             val shapeRoll = shapeRollText.toIntOrNull()?.coerceIn(1, 100)
                             val isCorridor = shapeRoll != null && shapeRoll <= 25
-                            val isRoom = shapeRoll != null && shapeRoll >= 26
                             val descMax = if (isCorridor) 20 else 100
                             val descTableId = if (isCorridor) "corridor_description" else "room_description"
                             val descRoll = descRollText.toIntOrNull()?.coerceIn(1, descMax)
                             val descResult = lookupTableResult(referenceDb, descTableId, descRoll)
+                            val descPage = tablePageLabel(referenceDb, descTableId)
 
                             Surface(
                                 shape = MaterialTheme.shapes.small,
@@ -679,7 +706,7 @@ fun GuidedPlayDialog(
                                         fontWeight = FontWeight.Bold
                                     )
                                     Text(
-                                        text = "1–25 = Pasillo · 26–100 = Sala. Ese mismo número es la Loseta que colocas en el Mapa.",
+                                        text = "1–25 = Pasillo · 26–100 = Sala. Ese número es la Loseta que colocas en el Mapa.",
                                         style = MaterialTheme.typography.bodySmall
                                     )
                                     DiceInputRow(
@@ -728,9 +755,9 @@ fun GuidedPlayDialog(
 
                                         Text(
                                             text = if (isCorridor) {
-                                                "2) Descripción de Pasillo (opcional, D20)"
+                                                "2) Descripción de Pasillo (opcional, D20 · $descPage)"
                                             } else {
-                                                "2) Descripción de Sala (opcional, D100)"
+                                                "2) Descripción de Sala (opcional, D100 · $descPage)"
                                             },
                                             style = MaterialTheme.typography.labelMedium,
                                             fontWeight = FontWeight.SemiBold
@@ -742,10 +769,9 @@ fun GuidedPlayDialog(
                                             onValueChange = { descRollText = it }
                                         )
                                         if (descResult != null) {
-                                            Text(
-                                                text = descResult,
-                                                style = MaterialTheme.typography.bodySmall,
-                                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                                            ResultCard(
+                                                title = "Descripción ($descPage)",
+                                                body = descResult
                                             )
                                         }
                                     }
@@ -785,13 +811,13 @@ fun GuidedPlayDialog(
                                     )
                                     if (isCorridor) {
                                         Text(
-                                            text = "Nota: Sacaste Pasillo (#$shapeRoll). Normalmente los pasillos no generan contenido extra salvo que un evento indique lo contrario, pero igual puedes tirar abajo si tu partida lo pide.",
+                                            text = "Sacaste Pasillo (#$shapeRoll). Normalmente los pasillos no generan contenido extra salvo que un evento indique lo contrario, pero igual puedes tirar abajo si lo necesitas.",
                                             style = MaterialTheme.typography.labelSmall,
                                             color = MaterialTheme.colorScheme.secondary
                                         )
                                     } else {
                                         Text(
-                                            text = "Tira tu D10 físico de Contenido de Sala (o toca directamente qué salió en tu manual): 1–2 Vacía · 3–5 Evento · 6–7 Trampa · 8–10 Enemigos.",
+                                            text = "Tira tu D10 físico de Contenido de Sala (o elige abajo qué salió): 1–2 Vacía · 3–5 Evento · 6–7 Trampa · 8–10 Enemigos.",
                                             style = MaterialTheme.typography.bodySmall
                                         )
                                     }
@@ -843,9 +869,10 @@ fun GuidedPlayDialog(
 
                                     when (contentType) {
                                         "EMPTY" -> {
+                                            val pRef = tablePageLabel(referenceDb, "scavenging")
                                             HorizontalDivider()
                                             Text(
-                                                text = "Sala vacía: puedes intentar Rebuscar (Scavenging) tirando tu D20 físico.",
+                                                text = "Sala vacía: puedes intentar Rebuscar (Scavenging, $pRef) tirando tu D20 físico.",
                                                 style = MaterialTheme.typography.bodySmall,
                                                 fontWeight = FontWeight.SemiBold
                                             )
@@ -860,14 +887,15 @@ fun GuidedPlayDialog(
                                                 "scavenging",
                                                 detailRollText.toIntOrNull()?.coerceIn(1, 20)
                                             )?.let { res ->
-                                                ResultCard(title = "Rebuscar (D20 = $detailRollText)", body = res)
+                                                ResultCard(title = "Rebuscar (D20 = $detailRollText · $pRef)", body = res)
                                             }
                                         }
 
                                         "EVENT" -> {
+                                            val pRef = tablePageLabel(referenceDb, "events")
                                             HorizontalDivider()
                                             Text(
-                                                text = "Evento en la sala: tira tu D100 físico en Eventos.",
+                                                text = "Evento en la sala: tira tu D100 físico en Eventos ($pRef).",
                                                 style = MaterialTheme.typography.bodySmall,
                                                 fontWeight = FontWeight.SemiBold
                                             )
@@ -882,14 +910,15 @@ fun GuidedPlayDialog(
                                                 "events",
                                                 detailRollText.toIntOrNull()?.coerceIn(1, 100)
                                             )?.let { res ->
-                                                ResultCard(title = "Evento (D100 = $detailRollText)", body = res)
+                                                ResultCard(title = "Evento (D100 = $detailRollText · $pRef)", body = res)
                                             }
                                         }
 
                                         "TRAP" -> {
+                                            val pRef = tablePageLabel(referenceDb, "traps")
                                             HorizontalDivider()
                                             Text(
-                                                text = "¡Trampa! Tira tu D10 físico en Trampas.",
+                                                text = "¡Trampa! Tira tu D10 físico en Trampas ($pRef).",
                                                 style = MaterialTheme.typography.bodySmall,
                                                 fontWeight = FontWeight.SemiBold
                                             )
@@ -904,29 +933,60 @@ fun GuidedPlayDialog(
                                                 "traps",
                                                 detailRollText.toIntOrNull()?.coerceIn(1, 10)
                                             )?.let { res ->
-                                                ResultCard(title = "Trampa (D10 = $detailRollText)", body = res)
+                                                ResultCard(title = "Trampa (D10 = $detailRollText · $pRef)", body = res)
                                             }
                                         }
 
                                         "COMBAT" -> {
+                                            val pRef = tablePageLabel(referenceDb, combatTableId)
                                             HorizontalDivider()
                                             Text(
-                                                text = "¡Encuentro de Combate! Elige la tabla del Dominio (A o B) y anota tu D20 físico:",
-                                                style = MaterialTheme.typography.bodySmall,
-                                                fontWeight = FontWeight.SemiBold
+                                                text = "¿Por qué hay Tabla A y Tabla B?",
+                                                style = MaterialTheme.typography.labelMedium,
+                                                fontWeight = FontWeight.Bold,
+                                                color = MaterialTheme.colorScheme.primary
                                             )
-                                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                            Text(
+                                                text = "El manual tiene 40 enemigos comunes repartidos en 2 tablas de D20: Tabla A (p. 120) y Tabla B (p. 121). Para elegir cuál usar, tira 1D6 físico (1–3 = Tabla A, 4–6 = Tabla B) o usa el botón al azar:",
+                                                style = MaterialTheme.typography.bodySmall
+                                            )
+                                            Row(
+                                                modifier = Modifier.fillMaxWidth(),
+                                                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                                                verticalAlignment = Alignment.CenterVertically
+                                            ) {
                                                 FilterChip(
                                                     selected = combatTableId == "combat_encounters_a",
-                                                    onClick = { combatTableId = "combat_encounters_a" },
-                                                    label = { Text("Tabla A") }
+                                                    onClick = { combatTableId = "combat_encounters_a"; combatTablePickNote = "" },
+                                                    label = { Text("Tabla A (p. 120)") }
                                                 )
                                                 FilterChip(
                                                     selected = combatTableId == "combat_encounters_b",
-                                                    onClick = { combatTableId = "combat_encounters_b" },
-                                                    label = { Text("Tabla B") }
+                                                    onClick = { combatTableId = "combat_encounters_b"; combatTablePickNote = "" },
+                                                    label = { Text("Tabla B (p. 121)") }
                                                 )
                                             }
+                                            OutlinedButton(
+                                                onClick = {
+                                                    val d6 = Random.nextInt(1, 7)
+                                                    combatTableId = if (d6 <= 3) "combat_encounters_a" else "combat_encounters_b"
+                                                    combatTablePickNote = "D6 = $d6 → Elegida ${if (d6 <= 3) "Tabla A (p. 120)" else "Tabla B (p. 121)"}"
+                                                },
+                                                modifier = Modifier.fillMaxWidth()
+                                            ) {
+                                                Icon(Icons.Default.Casino, contentDescription = null, modifier = Modifier.size(16.dp))
+                                                Spacer(Modifier.width(6.dp))
+                                                Text("Elegir Tabla A o B al azar (1D6)")
+                                            }
+                                            if (combatTablePickNote.isNotBlank()) {
+                                                Text(
+                                                    text = combatTablePickNote,
+                                                    style = MaterialTheme.typography.labelSmall,
+                                                    color = MaterialTheme.colorScheme.primary,
+                                                    fontWeight = FontWeight.SemiBold
+                                                )
+                                            }
+
                                             DiceInputRow(
                                                 label = "D20 Encuentro (1–20)",
                                                 value = detailRollText,
@@ -938,15 +998,58 @@ fun GuidedPlayDialog(
                                                 combatTableId,
                                                 detailRollText.toIntOrNull()?.coerceIn(1, 20)
                                             )?.let { res ->
-                                                ResultCard(title = "Enemigo aparecido (D20 = $detailRollText)", body = res)
+                                                ResultCard(title = "Enemigo aparecido (D20 = $detailRollText · $pRef)", body = res)
                                             }
+
+                                            // Guía paso a paso de cómo se juega el combate
+                                            Surface(
+                                                shape = MaterialTheme.shapes.small,
+                                                color = MaterialTheme.colorScheme.tertiaryContainer.copy(alpha = 0.65f),
+                                                modifier = Modifier.fillMaxWidth()
+                                            ) {
+                                                Column(
+                                                    modifier = Modifier.padding(10.dp),
+                                                    verticalArrangement = Arrangement.spacedBy(6.dp)
+                                                ) {
+                                                    Row(
+                                                        modifier = Modifier
+                                                            .fillMaxWidth()
+                                                            .clickable { showCombatHowTo = !showCombatHowTo },
+                                                        verticalAlignment = Alignment.CenterVertically,
+                                                        horizontalArrangement = Arrangement.SpaceBetween
+                                                    ) {
+                                                        Text(
+                                                            text = "¿Cómo se juega el Combate? (Guía rápida)",
+                                                            style = MaterialTheme.typography.labelLarge,
+                                                            fontWeight = FontWeight.Bold,
+                                                            color = MaterialTheme.colorScheme.onTertiaryContainer
+                                                        )
+                                                        Icon(
+                                                            imageVector = if (showCombatHowTo) Icons.Default.ExpandLess else Icons.Default.ExpandMore,
+                                                            contentDescription = null,
+                                                            tint = MaterialTheme.colorScheme.onTertiaryContainer
+                                                        )
+                                                    }
+                                                    if (showCombatHowTo) {
+                                                        Text(
+                                                            text = "1. Quién empieza (Sorpresa): Comprueba si sorprendes o te sorprenden comparando tu Percepción/Sigilo (D100) con la Awareness del enemigo. En combate normal actúas tú primero, salvo que te sorprendan o el enemigo tenga Swift.\n" +
+                                                                    "2. Tu turno (2 Acciones): Para atacar, tira 1D100 físico y saca igual o menor a tu Habilidad de arma (si sacas dobles 11, 22, 33… márcala en Habilidades). Si aciertas, usa Zona D20 (si cae en su Punto Débil es Crítico), tira el daño de tu arma (usualmente D6), resta su Armadura y baja su HP.\n" +
+                                                                    "3. Turno del enemigo: Toca 'Acción D6' (o tira tu D6) para ver qué hace. Si te ataca, puedes usar una Reacción tirando 1D100 de Esquivar (Dodge) o Parar (Parry). El daño entra primero a tu Aguante (Toughness); cuando llegue a 0 pasa a Salud (Health). Si golpea tu armadura o escudo, baja -1 de Integridad.\n" +
+                                                                    "4. Al ganar: Toca 'Fin de Pelea (D4)' para recuperar Aguante, suma tu XP y tira en Botín (Spoils).",
+                                                            style = MaterialTheme.typography.bodySmall,
+                                                            color = MaterialTheme.colorScheme.onTertiaryContainer
+                                                        )
+                                                    }
+                                                }
+                                            }
+
                                             Button(
                                                 onClick = { onNavigate("COMBAT") },
                                                 modifier = Modifier.fillMaxWidth()
                                             ) {
                                                 Icon(Icons.Default.Shield, contentDescription = null, modifier = Modifier.size(16.dp))
                                                 Spacer(Modifier.width(6.dp))
-                                                Text("Ir a Combate (añadir del Bestiario)")
+                                                Text("Ir a Combate (añadir enemigo del Bestiario)")
                                             }
                                         }
                                     }
@@ -979,7 +1082,7 @@ fun GuidedPlayDialog(
                                         fontWeight = FontWeight.Bold
                                     )
                                     Text(
-                                        text = "Tras despejar la sala: recupera +D4 de Aguante si peleaste, tira Botín (Spoils) y baja el Dado de Tensión o Dominio cuando corresponda.",
+                                        text = "Tras despejar la sala: recupera +D4 de Aguante si peleaste, tira Botín (Spoils, p. 196) y baja el Dado de Tensión o Dominio cuando corresponda.",
                                         style = MaterialTheme.typography.bodySmall
                                     )
                                     Text(
@@ -1035,7 +1138,7 @@ fun GuidedPlayDialog(
                                             onClick = { onNavigate("CAMP") },
                                             modifier = Modifier.weight(1f)
                                         ) {
-                                            Text("Ir a Camp", maxLines = 1)
+                                            Text("Campamento", maxLines = 1)
                                         }
                                     }
                                     Button(
@@ -1046,6 +1149,7 @@ fun GuidedPlayDialog(
                                             contentRollText = ""
                                             contentType = ""
                                             detailRollText = ""
+                                            combatTablePickNote = ""
                                             onTurnStepChange(0)
                                         },
                                         modifier = Modifier.fillMaxWidth()

@@ -66,6 +66,9 @@ import com.sirmamay.kernethalas.model.CombatLogEntry
 import com.sirmamay.kernethalas.model.CreatureData
 import com.sirmamay.kernethalas.model.TraitReference
 import com.sirmamay.kernethalas.model.ArmorZone
+import androidx.compose.foundation.clickable
+import androidx.compose.material.icons.filled.ExpandLess
+import androidx.compose.material.icons.filled.ExpandMore
 
 private val TYPE_FILTERS = listOf("Todos", "Overseers", "Demon", "Undead", "Animal", "Humanoid")
 
@@ -139,6 +142,7 @@ fun CombatPane(
             onAdjustShieldIntegrity = onAdjustShieldIntegrity,
             onAdjustArmorIntegrity = onAdjustArmorIntegrity
         )
+        CombatQuickGuideCard()
         if (!activePenaltiesSummary.isNullOrBlank()) {
             Surface(
                 modifier = Modifier.fillMaxWidth(),
@@ -972,6 +976,52 @@ private fun BestiaryPickerSheet(
                         }
                     }
                 }
+            }
+        }
+    }
+}
+
+@Composable
+private fun CombatQuickGuideCard() {
+    var expanded by remember { mutableStateOf(false) }
+
+    Surface(
+        shape = MaterialTheme.shapes.small,
+        color = MaterialTheme.colorScheme.tertiaryContainer.copy(alpha = 0.7f),
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        Column(
+            modifier = Modifier.padding(10.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp)
+        ) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clickable { expanded = !expanded },
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween
+            ) {
+                Text(
+                    text = "¿Cómo se juega el Combate? (Guía rápida)",
+                    style = MaterialTheme.typography.labelLarge,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onTertiaryContainer
+                )
+                Icon(
+                    imageVector = if (expanded) Icons.Default.ExpandLess else Icons.Default.ExpandMore,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.onTertiaryContainer
+                )
+            }
+            if (expanded) {
+                Text(
+                    text = "1. Quién empieza (Sorpresa): Compara tu Percepción/Sigilo (D100) contra la Awareness del enemigo. En combate normal actúas tú primero, salvo que te sorprendan o el enemigo tenga Swift.\n" +
+                        "2. Tu turno (2 Acciones): Para atacar, tira 1D100 físico y saca igual o menor a tu Habilidad de arma (si sacas dobles 11, 22, 33… márcala en Habilidades). Si aciertas, usa Zona D20 (Punto Débil = Crítico), tira el daño del arma (usualmente D6), resta su Armadura y baja su HP.\n" +
+                        "3. Turno del enemigo: Toca 'Acción D6' (o tira tu D6) para ver qué hace. Si te ataca, puedes usar una Reacción con D100 de Esquivar (Dodge) o Parar (Parry). El daño entra primero a tu Aguante (Toughness); al llegar a 0 pasa a Salud (Health). Si golpea tu armadura o escudo, baja -1 de Integridad arriba.\n" +
+                        "4. Al ganar: Toca 'Fin de Pelea (D4)' para recuperar Aguante, suma tu XP y abre Botín (Spoils).",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onTertiaryContainer
+                )
             }
         }
     }
