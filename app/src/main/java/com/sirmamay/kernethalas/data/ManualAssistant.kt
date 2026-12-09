@@ -128,7 +128,7 @@ object ManualAssistant {
                     1. Responde ÚNICAMENTE usando la información de los fragmentos del manual proporcionados abajo.
                     2. NO inventes reglas ni supongas mecánicas que no aparezcan en el texto.
                     3. Si la respuesta no está en los fragmentos, di claramente: "No aparece en los fragmentos encontrados del manual".
-                    4. Responde en español, de forma concisa y directa para consultar en mesa.
+                    4. Responde en español, de forma clara y completa para consultar en mesa. NO uses formato Markdown (sin asteriscos ** ni #); usa viñetas simples con "•" y saltos de línea.
                     5. Cita siempre las páginas entre paréntesis, por ejemplo: (p. 42).
 
                     FRAGMENTOS DEL MANUAL:
@@ -160,7 +160,10 @@ object ManualAssistant {
                         })
                         put("generationConfig", JSONObject().apply {
                             put("temperature", 0.1)
-                            put("maxOutputTokens", 700)
+                            put("maxOutputTokens", 2048)
+                            put("thinkingConfig", JSONObject().apply {
+                                put("thinkingLevel", "minimal")
+                            })
                         })
                     }
 

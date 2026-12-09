@@ -71,6 +71,7 @@ fun MainScreen(viewModel: KerNethalasViewModel) {
     var showCharactersDialog by remember { mutableStateOf(false) }
     var showNotesDialog by remember { mutableStateOf(false) }
     var showManualAiDialog by remember { mutableStateOf(false) }
+    var showGuidedPlayDialog by remember { mutableStateOf(false) }
     var pendingUpdate by remember { mutableStateOf<ReleaseUpdateInfo?>(null) }
     var isDownloadingUpdate by remember { mutableStateOf(false) }
     var updateStatusMessage by remember { mutableStateOf<String?>(null) }
@@ -196,6 +197,14 @@ fun MainScreen(viewModel: KerNethalasViewModel) {
                                 expanded = showMoreMenu,
                                 onDismissRequest = { showMoreMenu = false }
                             ) {
+                                DropdownMenuItem(
+                                    text = { Text("Juego guiado (Cómo empezar)") },
+                                    leadingIcon = { Icon(Icons.Default.Explore, contentDescription = null) },
+                                    onClick = {
+                                        showMoreMenu = false
+                                        showGuidedPlayDialog = true
+                                    }
+                                )
                                 DropdownMenuItem(
                                     text = { Text("Consultar manual (IA)") },
                                     leadingIcon = { Icon(Icons.Default.AutoAwesome, contentDescription = null) },
@@ -590,6 +599,29 @@ fun MainScreen(viewModel: KerNethalasViewModel) {
     }
     if (showManualAiDialog) {
         ManualAssistantDialog(onDismiss = { showManualAiDialog = false })
+    }
+    if (showGuidedPlayDialog) {
+        GuidedPlayDialog(
+            onNavigate = { target ->
+                showGuidedPlayDialog = false
+                when (target) {
+                    "EDIT_CHAR" -> showEditCharDialog = true
+                    "STATUS" -> selectedTab = SectionTab.STATUS
+                    "COMBAT" -> { selectedTab = SectionTab.COMBAT; rightPaneTab = SectionTab.COMBAT }
+                    "GEAR" -> { selectedTab = SectionTab.GEAR; rightPaneTab = SectionTab.GEAR }
+                    "MASTERIES" -> { selectedTab = SectionTab.MASTERIES; rightPaneTab = SectionTab.MASTERIES }
+                    "MAP" -> { selectedTab = SectionTab.MAP; rightPaneTab = SectionTab.MAP }
+                    "TABLES" -> { selectedTab = SectionTab.TABLES; rightPaneTab = SectionTab.TABLES }
+                    "SKILLS" -> { selectedTab = SectionTab.SKILLS; rightPaneTab = SectionTab.SKILLS }
+                    "CAMP" -> { selectedTab = SectionTab.CAMP; rightPaneTab = SectionTab.CAMP }
+                }
+            },
+            onOpenManualAi = {
+                showGuidedPlayDialog = false
+                showManualAiDialog = true
+            },
+            onDismiss = { showGuidedPlayDialog = false }
+        )
     }
 }
 
