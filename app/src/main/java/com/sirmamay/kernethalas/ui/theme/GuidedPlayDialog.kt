@@ -545,17 +545,28 @@ fun GuidedPlayDialog(
                                     verticalArrangement = Arrangement.spacedBy(8.dp)
                                 ) {
                                     Text(
-                                        text = "¿Cómo quieres iniciar tu partida?",
+                                        text = "¿Cómo obtienes tu equipo y cómo empiezas?",
                                         style = MaterialTheme.typography.titleSmall,
                                         fontWeight = FontWeight.Bold
                                     )
                                     Text(
-                                        text = "• Opción A (Recomendada si es tu primera vez): Juega el dominio introductorio (Stepping Into Darkness). Empiezas sin equipo y vas recogiendo arma, luz y armadura en las primeras salas.",
+                                        text = "• Opción A — Dominio Introductorio (Stepping Into Darkness · Recomendado si es tu primera vez): Es el escenario tutorial del manual. Empiezas completamente sin equipo y vas encontrando tu primera arma, fuente de luz y armadura básica en las primeras salas. No necesitas configurar Equipo ni Campamento todavía.",
                                         style = MaterialTheme.typography.bodySmall
                                     )
                                     Text(
-                                        text = "• Opción B (Dominio estándar): Equipa tu arma, armadura, mochila y suministros iniciales en Equipo y Campamento.",
+                                        text = "• Opción B — Dominio Estándar (Partida normal): Empiezas en una mazmorra generada al azar con equipo básico de Nivel 1 antes de abrir la primera puerta:",
                                         style = MaterialTheme.typography.bodySmall
+                                    )
+                                    Text(
+                                        text = "  1) En Equipo: elige 1 Arma (de tu habilidad +60) y opcionalmente escudo, equipa armadura ligera (Tela Gruesa o Cuero Blando) y activa Mochila (+20) y Cinturón.\n" +
+                                            "  2) En Campamento: anota tus suministros iniciales (Raciones, Vendas, Antorchas/Aceite y Suministros de Crafteo).",
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = MaterialTheme.colorScheme.secondary
+                                    )
+                                    Text(
+                                        text = "Durante la partida conseguirás más equipo derrotando enemigos (Botín / Spoils, p. 196), Rebuscando en salas vacías (p. 103) o en eventos.",
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = MaterialTheme.colorScheme.primary
                                     )
                                     Row(
                                         modifier = Modifier.fillMaxWidth(),
@@ -889,6 +900,16 @@ fun GuidedPlayDialog(
                                             )?.let { res ->
                                                 ResultCard(title = "Rebuscar (D20 = $detailRollText · $pRef)", body = res)
                                             }
+                                            OutlinedButton(
+                                                onClick = {
+                                                    contentType = "COMBAT"
+                                                    detailRollText = ""
+                                                    combatTablePickNote = "Encuentro inesperado: elige Tabla A/B y tira D20."
+                                                },
+                                                modifier = Modifier.fillMaxWidth()
+                                            ) {
+                                                Text("¿Algo atrajo enemigos? Resolver Encuentro →")
+                                            }
                                         }
 
                                         "EVENT" -> {
@@ -912,6 +933,18 @@ fun GuidedPlayDialog(
                                             )?.let { res ->
                                                 ResultCard(title = "Evento (D100 = $detailRollText · $pRef)", body = res)
                                             }
+                                            FilledTonalButton(
+                                                onClick = {
+                                                    contentType = "COMBAT"
+                                                    detailRollText = ""
+                                                    combatTablePickNote = "Activado por un Evento: elige Tabla A/B y tira D20."
+                                                },
+                                                modifier = Modifier.fillMaxWidth()
+                                            ) {
+                                                Icon(Icons.Default.Warning, contentDescription = null, modifier = Modifier.size(16.dp))
+                                                Spacer(Modifier.width(6.dp))
+                                                Text("¿El evento atrajo enemigos? Resolver Encuentro →")
+                                            }
                                         }
 
                                         "TRAP" -> {
@@ -934,6 +967,18 @@ fun GuidedPlayDialog(
                                                 detailRollText.toIntOrNull()?.coerceIn(1, 10)
                                             )?.let { res ->
                                                 ResultCard(title = "Trampa (D10 = $detailRollText · $pRef)", body = res)
+                                            }
+                                            FilledTonalButton(
+                                                onClick = {
+                                                    contentType = "COMBAT"
+                                                    detailRollText = ""
+                                                    combatTablePickNote = "Activado por una Trampa: elige Tabla A/B y tira D20."
+                                                },
+                                                modifier = Modifier.fillMaxWidth()
+                                            ) {
+                                                Icon(Icons.Default.Warning, contentDescription = null, modifier = Modifier.size(16.dp))
+                                                Spacer(Modifier.width(6.dp))
+                                                Text("¿La trampa atrajo enemigos? Resolver Encuentro →")
                                             }
                                         }
 

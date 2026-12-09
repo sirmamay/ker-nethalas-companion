@@ -147,47 +147,6 @@ fun MainScreen(viewModel: KerNethalasViewModel) {
 
         Scaffold(
             snackbarHost = { SnackbarHost(snackbarHostState) },
-            floatingActionButtonPosition = FabPosition.Center,
-            floatingActionButton = {
-                if (guideProgress.returnBannerVisible && !guideProgress.isDialogOpen) {
-                    Surface(
-                        shape = RoundedCornerShape(24.dp),
-                        color = MaterialTheme.colorScheme.primaryContainer,
-                        shadowElevation = 6.dp
-                    ) {
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            modifier = Modifier
-                                .clickable { viewModel.openGuide() }
-                                .padding(start = 14.dp, end = 6.dp, top = 6.dp, bottom = 6.dp)
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.ArrowBack,
-                                contentDescription = null,
-                                tint = MaterialTheme.colorScheme.onPrimaryContainer,
-                                modifier = Modifier.size(18.dp)
-                            )
-                            Spacer(Modifier.width(6.dp))
-                            Text(
-                                text = "Volver a Guía · ${guideProgress.badgeLabel}",
-                                style = MaterialTheme.typography.labelLarge,
-                                color = MaterialTheme.colorScheme.onPrimaryContainer
-                            )
-                            IconButton(
-                                onClick = { viewModel.dismissGuideBanner() },
-                                modifier = Modifier.size(30.dp)
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Default.Close,
-                                    contentDescription = "Ocultar acceso rápido",
-                                    tint = MaterialTheme.colorScheme.onPrimaryContainer,
-                                    modifier = Modifier.size(16.dp)
-                                )
-                            }
-                        }
-                    }
-                }
-            },
             topBar = {
                 TopAppBar(
                     title = {
@@ -331,11 +290,58 @@ fun MainScreen(viewModel: KerNethalasViewModel) {
                 }
             }
         ) { padding ->
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(padding)
+            ) {
+                /* TOP_GUIDE_RETURN_BANNER */
+                if (guideProgress.returnBannerVisible && !guideProgress.isDialogOpen) {
+                    Surface(
+                        color = MaterialTheme.colorScheme.primaryContainer,
+                        tonalElevation = 4.dp,
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clickable { viewModel.openGuide() }
+                                .padding(horizontal = 12.dp, vertical = 6.dp)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.ArrowBack,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.onPrimaryContainer,
+                                modifier = Modifier.size(18.dp)
+                            )
+                            Spacer(Modifier.width(8.dp))
+                            Text(
+                                text = "Volver a Guía · ${guideProgress.badgeLabel}",
+                                style = MaterialTheme.typography.labelLarge,
+                                fontWeight = FontWeight.SemiBold,
+                                color = MaterialTheme.colorScheme.onPrimaryContainer,
+                                modifier = Modifier.weight(1f)
+                            )
+                            IconButton(
+                                onClick = { viewModel.dismissGuideBanner() },
+                                modifier = Modifier.size(28.dp)
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Default.Close,
+                                    contentDescription = "Ocultar acceso rápido",
+                                    tint = MaterialTheme.colorScheme.onPrimaryContainer,
+                                    modifier = Modifier.size(16.dp)
+                                )
+                            }
+                        }
+                    }
+                }
+                Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
             if (isFoldOpen) {
                 Row(
                     modifier = Modifier
                         .fillMaxSize()
-                        .padding(padding)
                         .padding(horizontal = 12.dp),
                     horizontalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
@@ -447,7 +453,6 @@ fun MainScreen(viewModel: KerNethalasViewModel) {
                 Box(
                     modifier = Modifier
                         .fillMaxSize()
-                        .padding(padding)
                         .padding(horizontal = 12.dp)
                 ) {
                     when (selectedTab) {
@@ -491,6 +496,8 @@ fun MainScreen(viewModel: KerNethalasViewModel) {
                         SectionTab.SKILLS -> SkillsPane(state = state, vm = viewModel)
                         SectionTab.CAMP -> CampPane(state = state, plan = campPlan, vm = viewModel)
                     }
+                }
+            }
                 }
             }
         }
