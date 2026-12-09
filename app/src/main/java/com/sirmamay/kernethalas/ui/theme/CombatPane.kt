@@ -84,6 +84,7 @@ fun CombatPane(
     shieldParry: Int = 0,
     armorPieces: List<EquippedArmorPiece> = emptyList(),
     beltQuickslots: List<String> = emptyList(),
+    activePenaltiesSummary: String? = null,
     onAdjustShieldIntegrity: (Int) -> Unit = {},
     onAdjustArmorIntegrity: (ArmorZone, Int) -> Unit = { _, _ -> }
 ) {
@@ -138,6 +139,21 @@ fun CombatPane(
             onAdjustShieldIntegrity = onAdjustShieldIntegrity,
             onAdjustArmorIntegrity = onAdjustArmorIntegrity
         )
+        if (!activePenaltiesSummary.isNullOrBlank()) {
+            Surface(
+                modifier = Modifier.fillMaxWidth(),
+                shape = MaterialTheme.shapes.small,
+                color = MaterialTheme.colorScheme.errorContainer
+            ) {
+                Text(
+                    text = "⚠ $activePenaltiesSummary",
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.onErrorContainer,
+                    fontWeight = FontWeight.SemiBold,
+                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
+                )
+            }
+        }
 
         if (state.loadError != null) {
             Text(

@@ -43,6 +43,19 @@ fun MainScreen(viewModel: KerNethalasViewModel) {
     val state by viewModel.state.collectAsState()
     val roster by viewModel.roster.collectAsState()
     val campPlan by viewModel.campPlan.collectAsState()
+    val activePenaltiesSummary = remember(state.gear) {
+        buildList {
+            if (state.gear.totalManeuverabilityPenalty != 0) {
+                add("Maniobrabilidad ${state.gear.totalManeuverabilityPenalty}")
+            }
+            if (state.gear.totalPerceptionPenalty != 0) {
+                add("Percepción ${state.gear.totalPerceptionPenalty}")
+            }
+            if (state.gear.usedBagSlots > state.gear.maxBagSlots) {
+                add("Sobrecargado (${state.gear.usedBagSlots}/${state.gear.maxBagSlots} slots)")
+            }
+        }.joinToString(" · ").ifBlank { null }
+    }
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
 
@@ -56,7 +69,8 @@ fun MainScreen(viewModel: KerNethalasViewModel) {
     var showBreatherDialog by remember { mutableStateOf(false) }
     var showEditCharDialog by remember { mutableStateOf(false) }
     var showCharactersDialog by remember { mutableStateOf(false) }
-
+    var showNotesDialog by remember { mutableStateOf(false) }
+    var showManualAiDialog by remember { mutableStateOf(false) }
     var pendingUpdate by remember { mutableStateOf<ReleaseUpdateInfo?>(null) }
     var isDownloadingUpdate by remember { mutableStateOf(false) }
     var updateStatusMessage by remember { mutableStateOf<String?>(null) }
@@ -183,6 +197,22 @@ fun MainScreen(viewModel: KerNethalasViewModel) {
                                 onDismissRequest = { showMoreMenu = false }
                             ) {
                                 DropdownMenuItem(
+                                    text = { Text("Consultar manual (IA)") },
+                                    leadingIcon = { Icon(Icons.Default.AutoAwesome, contentDescription = null) },
+                                    onClick = {
+                                        showMoreMenu = false
+                                        showManualAiDialog = true
+                                    }
+                                )
+                                DropdownMenuItem(
+                                    text = { Text("Bitácora de campaña") },
+                                    leadingIcon = { Icon(Icons.Default.Description, contentDescription = null) },
+                                    onClick = {
+                                        showMoreMenu = false
+                                        showNotesDialog = true
+                                    }
+                                )
+                                DropdownMenuItem(
                                     text = { Text("Personajes (${roster.slots.size})") },
                                     leadingIcon = { Icon(Icons.Default.Group, contentDescription = null) },
                                     onClick = {
@@ -259,6 +289,7 @@ fun MainScreen(viewModel: KerNethalasViewModel) {
                 ) {
                     Box(modifier = Modifier.weight(0.44f)) {
                         StatusPane(
+                            activePenaltiesSummary = activePenaltiesSummary,
                             state = state,
                             vm = viewModel,
                             onOpenEndFight = { showEndFightDialog = true },
@@ -328,6 +359,7 @@ fun MainScreen(viewModel: KerNethalasViewModel) {
                         when (rightPaneTab) {
                             SectionTab.COMBAT -> CombatPane(
                                 heroLevelExternal = state.level,
+                                activePenaltiesSummary = activePenaltiesSummary,
                                 traitsReference = viewModel.referenceDb.creatureTraits,
                                 onOpenEndFight = { showEndFightDialog = true },
                                 onOpenSpoilsTable = openSpoilsTable,
@@ -368,6 +400,7 @@ fun MainScreen(viewModel: KerNethalasViewModel) {
                 ) {
                     when (selectedTab) {
                         SectionTab.STATUS -> StatusPane(
+                            activePenaltiesSummary = activePenaltiesSummary,
                             state = state,
                             vm = viewModel,
                             onOpenEndFight = { showEndFightDialog = true },
@@ -376,6 +409,7 @@ fun MainScreen(viewModel: KerNethalasViewModel) {
                         )
                         SectionTab.COMBAT -> CombatPane(
                             heroLevelExternal = state.level,
+                            activePenaltiesSummary = activePenaltiesSummary,
                             traitsReference = viewModel.referenceDb.creatureTraits,
                             onOpenEndFight = { showEndFightDialog = true },
                             onOpenSpoilsTable = openSpoilsTable,
@@ -543,6 +577,20 @@ fun MainScreen(viewModel: KerNethalasViewModel) {
             onDismiss = { showCharactersDialog = false }
         )
     }
+
+    if (showNotesDialog) {
+        CampaignNotesDialog(
+            initialNotes = state.campaignNotes,
+            onSave = { notes ->
+                viewModel.updateCampaignNotes(notes)
+                showNotesDialog = false
+            },
+            onDismiss = { showNotesDialog = false }
+        )
+    }
+    if (showManualAiDialog) {
+        ManualAssistantDialog(onDismiss = { showManualAiDialog = false })
+    }
 }
 
 private fun toggleLanguage(context: Context) {
@@ -557,6 +605,7 @@ private fun toggleLanguage(context: Context) {
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun StatusPane(
+    activePenaltiesSummary: String?,
     state: CharacterState,
     vm: KerNethalasViewModel,
     onOpenEndFight: () -> Unit,
@@ -567,6 +616,22 @@ private fun StatusPane(
         verticalArrangement = Arrangement.spacedBy(10.dp),
         contentPadding = PaddingValues(vertical = 8.dp)
     ) {
+        if (!activePenaltiesSummary.isNullOrBlank()) {
+            item {
+                Card(
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.errorContainer),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Text(
+                        text = "⚠ Penalizaciones activas: $activePenaltiesSummary",
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.onErrorContainer,
+                        fontWeight = FontWeight.SemiBold,
+                        modifier = Modifier.padding(12.dp)
+                    )
+                }
+            }
+        }
         if (state.growingDarknessAlert) {
             item {
                 Card(
@@ -767,6 +832,40 @@ private fun SkillsPane(state: CharacterState, vm: KerNethalasViewModel) {
             }
         }
     }
+}
+
+@Composable
+private fun CampaignNotesDialog(
+    initialNotes: String,
+    onSave: (String) -> Unit,
+    onDismiss: () -> Unit
+) {
+    var notes by remember(initialNotes) { mutableStateOf(initialNotes) }
+
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text("Bitácora de campaña") },
+        text = {
+            OutlinedTextField(
+                value = notes,
+                onValueChange = { notes = it },
+                label = { Text("Llaves, pistas, reliquias, eventos del dominio...") },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = 180.dp, max = 320.dp)
+            )
+        },
+        confirmButton = {
+            Button(onClick = { onSave(notes) }) {
+                Text(stringResource(R.string.save))
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) {
+                Text(stringResource(R.string.cancel))
+            }
+        }
+    )
 }
 
 @Composable

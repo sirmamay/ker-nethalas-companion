@@ -726,4 +726,7 @@ class KerNethalasViewModel(application: Application) : AndroidViewModel(applicat
         storage.saveRoster(nextRoster)
         return true
     }
+    fun updateCampaignNotes(notes: String) = updateAndSave { current ->
+        current.copy(campaignNotes = notes)
+    }
 }

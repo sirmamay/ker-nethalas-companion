@@ -104,7 +104,8 @@ data class CharacterState(
     val gear: GearState = GearState(),
     val masteries: List<CharacterMasteryState> = emptyList(),
     val abilityPoints: Int = 0,
-    val perks: List<String> = emptyList()
+    val perks: List<String> = emptyList(),
+    val campaignNotes: String = ""
 ) {
     val effectiveMaxAether: Int
         get() = (maxAether - sustainedAether).coerceAtLeast(0)
