@@ -4,39 +4,39 @@
       "id": "abyssal_reaver",
       "name": "Abyssal Reaver",
       "summary": "Devastador Abisal (Abyssal Reaver): Eres un guerrero temible que recurre a los poderes oscuros del abismo, canalizando energía demoníaca en tus ataques cuerpo a cuerpo para infundir temor en el corazón de tus enemigos. Obtienes 1 de Toughness temporal por cada encuentro que superes. Este Toughness temporal permanece hasta que se gaste o hasta que descanses, y puede superar tu máximo habitual.",
-      "pageRef": "PDF p. 20-21",
+      "pageRef": "p. 20-21",
       "abilities": [
         {
           "rank": 1,
-          "name": "I=N5?=67 F76O5",
+          "name": "Llama Infernal",
           "aetherCost": 4,
           "sustained": false,
           "description": "1 Standard Action. Coste: 4 de Aether. Tu puño estalla en llamas verdes y rojas mientras lanzas una ráfaga de fuego a tu objetivo, infligiendo D6+D4 de daño Infernal."
         },
         {
           "rank": 2,
-          "name": "H577@>9 W56I:=",
+          "name": "Arma Infernal",
           "aetherCost": 5,
           "sustained": true,
           "description": "1 Standard Action. Coste: 5 de Aether (Sustained). Las llamas de los fosos del infierno cubren tu arma, aumentando su daño en D6 de daño Infernal."
         },
         {
           "rank": 3,
-          "name": "D5O:=@B P6B8",
+          "name": "Pacto Demoníaco",
           "aetherCost": 0,
           "sustained": false,
           "description": "Passive. Has hecho un pacto con un demonio, reduciendo tu Sanity máxima en 3 pero volviéndote inmune al Miedo y al Veneno."
         },
         {
           "rank": 4,
-          "name": "D5O:= S9?:;H",
+          "name": "Sudario Demoníaco",
           "aetherCost": 5,
           "sustained": false,
           "description": "1 Standard Action. Coste: 5 de Aether. Te cubres de llamas, haciendo imposible que tus oponentes te ataquen sin sufrir terribles consecuencias. Cuando un oponente te daña tras atacar, sufre D4 de daño Infernal."
         },
         {
           "rank": 5,
-          "name": "S:;7 H6?M5>8",
+          "name": "Cosecha de Almas",
           "aetherCost": 10,
           "sustained": false,
           "description": "1 Standard Action. Coste: 10 de Aether. Consumes las almas de tus enemigos, infligiendo 2D6 de daño Infernal a todos los oponentes en la habitación y recuperando 1 de Sanity por cada oponente dañado de esta manera."
@@ -47,39 +47,39 @@
       "id": "arcanist",
       "name": "Arcanist",
       "summary": "Has estudiado todo lo que hay que saber sobre el reino etérico y cómo se manifiesta en el mundo físico, lo que te otorga un conocimiento y control soberbios sobre lo arcano. Cada vez que una criatura recibe daño Arcane como resultado de tus habilidades, aumenta tu daño Arcane en +1 contra esa misma criatura.",
-      "pageRef": "PDF p. 22-23",
+      "pageRef": "p. 22-23",
       "abilities": [
         {
           "rank": 1,
-          "name": "A?B6=5 M@>>@75>",
+          "name": "Misiles Arcanos",
           "aetherCost": 4,
           "sustained": false,
           "description": "1 Standard Action. Costo: 4 Aether. Una lluvia de dardos mágicos brota de las yemas de tus dedos y persigue a tus objetivos. Hasta la mitad (1/2) de los enemigos reciben D4 de daño Arcane."
         },
         {
           "rank": 2,
-          "name": "A?B6=5 S9@57H",
+          "name": "Escudo Arcano",
           "aetherCost": 4,
           "sustained": false,
           "description": "1 Standard Action. Costo: 4 Aether. Creas un caparazón de Aether sólido puro alrededor de una parte del cuerpo elegida, otorgándote +1 de Armor en esa ubicación."
         },
         {
           "rank": 3,
-          "name": "C?5685 L@<98",
+          "name": "Crear Luz",
           "aetherCost": 5,
           "sustained": true,
           "description": "1 Standard Action. Costo: 5 Aether (Sustained). Una esfera de luz pura flota a tu alrededor. Ya no necesitas una fuente de luz (lightsource)."
         },
         {
           "rank": 4,
-          "name": "S;OO:= A?B6=5 C:OI6=@:=",
+          "name": "Invocar Compañero Arcano",
           "aetherCost": 10,
           "sustained": false,
           "description": "2 Standard Actions. Costo: 10 Aether. Creas un ser de Aether puro para que te sirva. El Arcane Companion dura hasta ser destruido. Arcane Companion — Health: 30, Magic Resistance: 40, Combat Skill: 60, Daño: D10 Arcane. Se cura con daño Arcane; Inmune a todo daño no mágico."
         },
         {
           "rank": 5,
-          "name": "A?B6=5 B:78",
+          "name": "Rayo Arcano",
           "aetherCost": 6,
           "sustained": false,
           "description": "1 Standard Action. Costo: 6 Aether. Lanzas un rayo de energía etérica a tu objetivo, infligiendo 2D10 de daño Arcane."
@@ -90,39 +90,39 @@
       "id": "brawler",
       "name": "Brawler",
       "summary": "Disfrutas el combate cara a cara, solo tus puños y tu osadía contra todos. Incontables horas de entrenamiento han convertido tu cuerpo en el arma definitiva, y ni siquiera los horrores de Ker Nethalas pueden resistir tu fuerza. Aumenta tu daño desarmado a D6, y en +D4 al usar armas de puño (Fist weapons).",
-      "pageRef": "PDF p. 24-25",
+      "pageRef": "p. 24-25",
       "abilities": [
         {
           "rank": 1,
-          "name": "F5@=8",
+          "name": "Finta",
           "aetherCost": 0,
           "sustained": false,
           "description": "1 Reaction. Requiere una tirada de Dodge. Tras ser atacado, fintas un bloqueo aprovechando tu posición. Si superas la tirada de Dodge, tu siguiente ataque recibe +20 en lugar del +10 habitual."
         },
         {
           "rank": 2,
-          "name": "UII5?B;8",
+          "name": "Gancho Ascendente",
           "aetherCost": 0,
           "sustained": false,
           "description": "1 Standard Action. Requiere una tirada de ataque cuerpo a cuerpo. Lanzas un gancho brutal contra tu oponente, infligiendo 2D10 de daño Bludgeoning. Tu siguiente tirada defensiva recibe -20."
         },
         {
           "rank": 3,
-          "name": "OM5?T957O",
+          "name": "Abrumar",
           "aetherCost": 0,
           "sustained": false,
           "description": "1 Standard Action. Requiere una tirada de ataque cuerpo a cuerpo. Lanzas un golpe salvaje que arrolla las defensas de tu oponente. Tu objetivo no puede defenderse de este ataque de ninguna manera. Esta habilidad solo puede usarse una vez por combate."
         },
         {
           "rank": 4,
-          "name": "K@H=5A S9:8",
+          "name": "Golpe a los Riñones",
           "aetherCost": 0,
           "sustained": false,
           "description": "1 Standard Action. Requiere una tirada de ataque cuerpo a cuerpo. Lanzas un puñetazo calculado a una zona vital del objetivo. El objetivo queda Stunned durante 2 rondas."
         },
         {
           "rank": 5,
-          "name": "P5?N5B8 B7:BU@=< S86=B5",
+          "name": "Postura de Bloqueo Perfecto",
           "aetherCost": 0,
           "sustained": false,
           "description": "Passive. Tu penalización por Reaction se reduce a -15 por cada reacción consecutiva después de la primera, en lugar del -30 habitual."
@@ -133,39 +133,39 @@
       "id": "bulwark",
       "name": "Bulwark",
       "summary": "Marchas hacia el combate como una fortaleza viviente, inmune a los fútiles intentos de tus enemigos por derribarte. Ignora todas las penalizaciones por usar cualquier tipo de armadura.",
-      "pageRef": "PDF p. 26-27",
+      "pageRef": "p. 26-27",
       "abilities": [
         {
           "rank": 1,
-          "name": "B?6B5",
+          "name": "Afianzarse",
           "aetherCost": 1,
           "sustained": false,
           "description": "1 Reacción (Reaction). Coste: 1 Aether. Ves venir el golpe enemigo y estás preparado para él. Reduce cualquier daño recibido en D6."
         },
         {
           "rank": 2,
-          "name": "S9@57H B6>9",
+          "name": "Golpe de Escudo",
           "aetherCost": 0,
           "sustained": false,
           "description": "1 Acción Estándar (Standard Action). Requiere una prueba de ataque cuerpo a cuerpo y un escudo equipado. Golpeas a tu oponente con tu escudo, aturdiéndolo durante D4 rondas."
         },
         {
           "rank": 3,
-          "name": "ST:?H P B:6?H",
+          "name": "Espada y Escudo",
           "aetherCost": 0,
           "sustained": false,
           "description": "1 Acción Estándar (Standard Action). Requiere una prueba de ataque cuerpo a cuerpo. Abrumas a tu oponente, primero con tu arma y luego con tu escudo. Si el golpe de tu arma impacta, puedes realizar inmediatamente un ataque gratuito que inflige D4 de daño."
         },
         {
           "rank": 4,
-          "name": "B68875 F:?O",
+          "name": "Forma de Batalla",
           "aetherCost": 0,
           "sustained": false,
           "description": "Pasiva (Passive). Aumenta tu Dureza (Toughness) en 1 de forma permanente. Cada vez que aumentes de nivel, debes aumentar tu Dureza (Toughness) en consecuencia."
         },
         {
           "rank": 5,
-          "name": "B6>8@:=",
+          "name": "Bastión",
           "aetherCost": 0,
           "sustained": false,
           "description": "Pasiva (Passive). Eres inmune al daño contundente."
@@ -176,39 +176,39 @@
       "id": "duskblade",
       "name": "Duskblade",
       "summary": "Eres un maestro del arte del asesinato, atacando de forma rápida e inesperada y ejecutando a tus oponentes con una destreza soberbia y una precisión aterradora. +2D4 de daño psíquico (Psychic damage) a los objetivos que no sean conscientes de tu presencia.",
-      "pageRef": "PDF p. 28-29",
+      "pageRef": "p. 28-29",
       "abilities": [
         {
           "rank": 1,
-          "name": "P:@>:=5H B76H5",
+          "name": "Hoja Envenenada",
           "aetherCost": 3,
           "sustained": false,
           "description": "1 Standard Action. Coste: 3 Aether. Invocas una hoja de puro veneno y se la lanzas a tu oponente. El objetivo queda Envenenado (Poisoned) (1)."
         },
         {
           "rank": 2,
-          "name": "W56U5=",
+          "name": "Debilitar",
           "aetherCost": 5,
           "sustained": false,
           "description": "1 Standard Action. Coste: 5 Aether. Empujas tu voluntad en la mente del objetivo, debilitándolo. Reduce la habilidad de combate (Combat Skill) del objetivo en -20 al defenderse durante D4+1 rondas."
         },
         {
           "rank": 3,
-          "name": "S6I",
+          "name": "Aturdir",
           "aetherCost": 0,
           "sustained": false,
           "description": "1 Standard Action. Requiere una prueba de ataque cuerpo a cuerpo (melee attack check). Golpeas a tu objetivo con el lado romo de tu arma, Aturdiéndolo (Stunning) durante D4 rondas."
         },
         {
           "rank": 4,
-          "name": "R;8975>> S8?@U5",
+          "name": "Golpe Despiadado",
           "aetherCost": 0,
           "sustained": false,
           "description": "1 Standard Action. Requiere una prueba de ataque cuerpo a cuerpo (melee attack check). Golpeas a tu oponente con fría precisión, decidido a poner fin al combate. Multiplica por 2 todo el daño infligido por tu ataque. Esta habilidad solo se puede usar una vez por habitación."
         },
         {
           "rank": 5,
-          "name": "I=M@>@E@7@8A",
+          "name": "Invisibilidad",
           "aetherCost": 6,
           "sustained": false,
           "description": "1 Standard Action. Coste: 6 Aether. Desapareces por completo de la vista, mezclándote con las sombras. Los enemigos no pueden elegirte como objetivo directamente. El efecto desaparece después de salir de la habitación actual o de realizar un ataque. Los enemigos reciben -40 a su habilidad de combate (Combat Skill) al intentar defenderse de ti mientras eres invisible."
@@ -219,39 +219,39 @@
       "id": "emissary",
       "name": "Emissary",
       "summary": "Eres la voz de tu deidad en el plano mortal y tienes la autoridad para castigar a sus enemigos y bendecir a sus hijos. Obtienes una nueva actividad de campamento (Camp): Pray (Rezar). Recupera D4 Sanity. Ganas 1 Exhaustion.",
-      "pageRef": "PDF p. 30-31",
+      "pageRef": "p. 30-31",
       "abilities": [
         {
           "rank": 1,
-          "name": "H567 W:;=H>",
+          "name": "Sanar Heridas",
           "aetherCost": 4,
           "sustained": false,
           "description": "1 Standard Action. Costo: 4 Aether, +1 Exhaustion. Canalizas el poder de tu deidad a través de tu cuerpo, restaurándolo y curando D4 Wounds (heridas)."
         },
         {
           "rank": 2,
-          "name": "U=E?56U6E75 F6@89",
+          "name": "Fe Inquebrantable",
           "aetherCost": 4,
           "sustained": false,
           "description": "Free Action. Costo: 4 Aether. Tu convicción en tu camino te permite realizar hazañas de combate imposibles para un mortal común. Aumenta tu siguiente tirada de ataque en +40."
         },
         {
           "rank": 3,
-          "name": "R5O:M5 C:=H@8@:=",
+          "name": "Eliminar Condición",
           "aetherCost": 4,
           "sustained": false,
           "description": "1 Standard Action. Costo: 4 Aether. La autoridad de tu deidad restaura tu cuerpo a su forma original, eliminando 1 condición negativa de tu elección."
         },
         {
           "rank": 4,
-          "name": "D@M@=5 J;>8@B5",
+          "name": "Justicia Divina",
           "aetherCost": 3,
           "sustained": false,
           "description": "Free Action. Costo: 3 Aether. Tu deidad declara indigno a tu oponente, anulando toda su armadura (Armor) durante 1 ronda."
         },
         {
           "rank": 5,
-          "name": "H:7A F76O5>",
+          "name": "Llamas Sagradas",
           "aetherCost": 10,
           "sustained": false,
           "description": "1 Standard Action. Costo: 10 Aether. Un rayo de llamas divinas impacta a tu objetivo, infligiendo 3D10 de daño Holy."
@@ -262,39 +262,39 @@
       "id": "flamecaster",
       "name": "Flamecaster",
       "summary": "Eres un maestro de las artes incendiarias, capaz de canalizar fuerzas ardientes para calcinar enemigos y dejar un rastro de destrucción humeante a tu paso. Eres Inmune al daño Fire.",
-      "pageRef": "PDF p. 32-33",
+      "pageRef": "p. 32-33",
       "abilities": [
         {
           "rank": 1,
-          "name": "F@?5 B:78",
+          "name": "Descarga de Fuego",
           "aetherCost": 4,
           "sustained": false,
           "description": "1 Standard Action. Costo: 4 Aether. Disparas una ráfaga de llamas desde tu mano contra tu oponente, infligiendo D8 de daño Fire."
         },
         {
           "rank": 2,
-          "name": "F76O5 SI?6A",
+          "name": "Rociada de Llamas",
           "aetherCost": 4,
           "sustained": false,
           "description": "1 Standard Action. Costo: 4 Aether. Un cono de llamas surge de la palma de tu mano, alcanzando a los enemigos frente a ti. Hasta la mitad (1/2) de los enemigos reciben D6 de daño Fire."
         },
         {
           "rank": 3,
-          "name": "F@?5 C6<5",
+          "name": "Jaula de Fuego",
           "aetherCost": 6,
           "sustained": false,
           "description": "1 Standard Action. Costo: 6 Aether. Llamas brotan del suelo, rodeando y atrapando a un oponente. El objetivo queda Entangled, pero puede intentar una tirada de Magic Resistance cada ronda para liberarse. Cada intento fallido le inflige 1 de daño Fire (sin tirar en la tabla de Damage Dealt) que no puede evitarse de ninguna forma."
         },
         {
           "rank": 4,
-          "name": "S;OO:= F@?5 E75O5=867",
+          "name": "Invocar Elemental de Fuego",
           "aetherCost": 10,
           "sustained": false,
           "description": "2 Standard Actions. Costo: 10 Aether. Invocas un elemental del plano del fuego para que te sirva. El Fire Elemental dura hasta ser destruido. Fire Elemental — Health: 20, Magic Resistance: 40, Endurance: 40, Combat Skill: 60, Daño: 2D6 Fire. Se cura con daño Fire; Vulnerable a daño Water."
         },
         {
           "rank": 5,
-          "name": "F@?5E677",
+          "name": "Bola de Fuego",
           "aetherCost": 10,
           "sustained": false,
           "description": "1 Standard Action. Costo: 10 Aether. Una bola de llamas aparece sobre tu cabeza y se estrella contra tus enemigos. Todos los oponentes en la sala reciben 2D6 de daño Fire y quedan Burning."
@@ -305,39 +305,39 @@
       "id": "frostweaver",
       "name": "Frostweaver",
       "summary": "Tu dominio sobre el hielo, el frío y todo lo congelado te otorga un poder que pocos pueden igualar. Eres una ventisca viviente que cae sobre tus enemigos con el frío de la muerte. Eres Inmune al daño Cold.",
-      "pageRef": "PDF p. 34-35",
+      "pageRef": "p. 34-35",
       "abilities": [
         {
           "rank": 1,
-          "name": "F?:>8 B:78",
+          "name": "Descarga Gélida",
           "aetherCost": 4,
           "sustained": false,
           "description": "1 Standard Action. Costo: 4 Aether. Un fragmento de hielo brota de tus manos e impacta a tu oponente en una cascada gélida, infligiendo D8+1 de daño Cold."
         },
         {
           "rank": 2,
-          "name": "IB5 S9@57H",
+          "name": "Escudo de Hielo",
           "aetherCost": 5,
           "sustained": false,
           "description": "Reaction. Costo: 5 Aether. Invocas un bloque de hielo que cubre tu brazo, protegiéndote del golpe entrante. Obtienes +30 a Parry contra un ataque entrante."
         },
         {
           "rank": 3,
-          "name": "IB5 N:M6",
+          "name": "Nova de Hielo",
           "aetherCost": 6,
           "sustained": false,
           "description": "1 Standard Action. Costo: 6 Aether. Una explosión de hielo surge contigo como epicentro, golpeando a todos los enemigos cercanos. Hasta la mitad (1/2) de los enemigos reciben D6+1 de daño Cold."
         },
         {
           "rank": 4,
-          "name": "S;OO:= F?:>8 E75O5=867",
+          "name": "Invocar Elemental de Escarcha",
           "aetherCost": 10,
           "sustained": false,
           "description": "2 Standard Actions. Costo: 10 Aether. Invocas una criatura de hielo elemental puro para que te sirva. El Frost Elemental dura hasta ser destruido. Frost Elemental — Health: 15, Magic Resistance: 40, Endurance: 60, Combat Skill: 60, Daño: 2D6 Cold. Se cura con daño Cold; Vulnerable a daño Fire."
         },
         {
           "rank": 5,
-          "name": "F?:>8 W56I:=",
+          "name": "Arma de Escarcha",
           "aetherCost": 5,
           "sustained": true,
           "description": "1 Standard Action. Costo: 5 Aether (Sustained). Tejes un arma hecha de hilos de hielo puro que se reforma incluso si se rompe, mientras mantengas el costo sostenido. Puede adoptar cualquier forma que elijas e inflige D6+1 de daño Cold."
@@ -348,39 +348,39 @@
       "id": "gravecaller",
       "name": "Gravecaller",
       "summary": "Todo muere eventualmente, y tu dominio sobre la muerte significa que, con el tiempo, todo te servirá. Gasta 1 Standard Action para sacrificar a uno de tus súbditos no-muertos y recuperar D4 Wounds (heridas) o 1 Sanity.",
-      "pageRef": "PDF p. 36-37",
+      "pageRef": "p. 36-37",
       "abilities": [
         {
           "rank": 1,
-          "name": "R6@>5 SU5758:=",
+          "name": "Alzar Esqueleto",
           "aetherCost": 5,
           "sustained": false,
           "description": "2 Standard Actions. Requiere un cadáver. Costo: 5 Aether. Animas los huesos de un humanoide o bestia recién derrotado, alzando un esqueleto que luchará por ti hasta ser destruido. Raised Skeleton — Health: 10, Magic Resistance: 20, Endurance: 30, Combat Skill: 40, Daño: D6 Slashing. Se cura con daño Necrotic; Resistente a Piercing; Vulnerable a Holy y Bludgeoning."
         },
         {
           "rank": 2,
-          "name": "C:?I>5 ECI7:>@:=",
+          "name": "Explosión Cadavérica",
           "aetherCost": 3,
           "sustained": false,
           "description": "1 Standard Action. Costo: 3 Aether. Haces explotar un cadáver cercano, infligiendo 2D6 de daño Necrotic a todos los oponentes en la sala."
         },
         {
           "rank": 3,
-          "name": "B7::H S9@57H",
+          "name": "Escudo de Sangre",
           "aetherCost": 0,
           "sustained": false,
           "description": "1 Standard Action. Costo: 1 Health, 2 Aether. Sangre brota de tus ojos y oídos formando una fina membrana. Obtienes +1 de Armor en la parte del cuerpo elegida hasta el final del combate. Solo puede usarse una vez por combate."
         },
         {
           "rank": 4,
-          "name": "R6@>5 W@<98",
+          "name": "Alzar Espectro",
           "aetherCost": 10,
           "sustained": false,
           "description": "2 Standard Actions. Requiere un cadáver. Costo: 10 Aether. Atrapas un alma cercana y la atas a tu servicio. El espectro (wight) dura hasta ser destruido. Raised Wight — Health: 20, Magic Resistance: 60, Endurance: 30, Combat Skill: 60, Daño: D10 Psychic. Se cura con daño Necrotic; Vulnerable a Holy; Inmune a todo daño no mágico."
         },
         {
           "rank": 5,
-          "name": "N5B?:7:?H",
+          "name": "Señor Nigromante",
           "aetherCost": 0,
           "sustained": false,
           "description": "Passive. Cada vez que recibes daño Necrotic de un ataque enemigo, curas 1 Health. Tus súbditos no-muertos infligen +1 de daño y aumentan su Health en +5."
@@ -391,39 +391,39 @@
       "id": "hexmancer",
       "name": "Hexmancer",
       "summary": "Dominas las artes oscuras para afligir a tus enemigos con maldiciones debilitantes y manipular su fuerza vital, sembrando la desesperación y debilitando a tus adversarios con cada toque insidioso. Al comienzo del combate, todos los oponentes deben realizar una prueba de Resistencia Mágica (Magic Resistance). Si fallan, cada vez que sufran daño de una de tus habilidades de Hexmancer, reciben +1 de daño. Puedes suprimir esta habilidad a voluntad.",
-      "pageRef": "PDF p. 38-39",
+      "pageRef": "p. 38-39",
       "abilities": [
         {
           "rank": 1,
-          "name": "S6I V@867@8A",
+          "name": "Drenar Vitalidad",
           "aetherCost": 5,
           "sustained": false,
           "description": "1 Acción Estándar (Standard Action). Coste: 5 Aether. Maldices a tu oponente, quien pierde 5 de Combat Skill cada ronda, hasta un máximo de 20."
         },
         {
           "rank": 2,
-          "name": "E=N55E75",
+          "name": "Debilitamiento",
           "aetherCost": 5,
           "sustained": false,
           "description": "1 Acción Estándar (Standard Action). Coste: 5 Aether. Maldices a tu oponente con una debilidad devastadora. El objetivo recibe +1 de daño de todas las fuentes hasta el final de la batalla."
         },
         {
           "rank": 3,
-          "name": "C;?>5 M@=H",
+          "name": "Maldecir Mente",
           "aetherCost": 5,
           "sustained": false,
           "description": "1 Acción Estándar (Standard Action). Coste: 5 Aether. Tus maldiciones se apoderan de la mente de tu objetivo, Aturdiéndolo (Stunning) durante 1 ronda si falla la prueba de Resistencia Mágica (Magic Resistance), o Atontándolo (Dazing) durante 1 ronda si la supera."
         },
         {
           "rank": 4,
-          "name": "D?6@= L@N5N:?B5",
+          "name": "Drenar Fuerza Vital",
           "aetherCost": 8,
           "sustained": false,
           "description": "1 Acción Estándar (Standard Action). Coste: 8 Aether. La vitalidad de tu objetivo se convierte en la tuya a medida que robas su fuerza vital. El objetivo sufre 3D4 de daño Necrótico (Necrotic) y tú ganas la misma cantidad de Toughness."
         },
         {
           "rank": 5,
-          "name": "P;8?5NA",
+          "name": "Putrefacción",
           "aetherCost": 15,
           "sustained": false,
           "description": "1 Acción Estándar (Standard Action). Coste: 15 Aether. Desatas tu maleficio más devastador sobre tu objetivo. Elige una parte del cuerpo de tu oponente. Esa parte del cuerpo pierde 1 de armadura cada ronda hasta llegar a 0. Una vez que llegue a 0, el objetivo debe hacer una nueva prueba de Resistencia Mágica (Magic Resistance), o Putrefy saltará a una parte del cuerpo diferente de tu elección."
@@ -434,39 +434,39 @@
       "id": "icon_caller",
       "name": "Icon Caller",
       "summary": "Canalizas el poderoso influjo de los Íconos (Icons) para desatar múltiples efectos y tejer conjuros formidables. Como Standard Action puedes colocar uno de tus Icons. Solo puedes tener 2 Icons activos a la vez; si colocas otro debes destruir uno existente. Los enemigos no pueden atacarlos directamente, pero cualquier habilidad enemiga de área los destruye. Solo puede haber 1 Icon de cada tipo a la vez.",
-      "pageRef": "PDF p. 40-41",
+      "pageRef": "p. 40-41",
       "abilities": [
         {
           "rank": 1,
-          "name": "R5>8:?@=< IB:=",
+          "name": "Ícono Restaurador",
           "aetherCost": 10,
           "sustained": false,
           "description": "1 Standard Action. Costo: 10 Aether. Colocas un poderoso Icon que cura 2 de Toughness por ronda a todos los personajes aliados."
         },
         {
           "rank": 2,
-          "name": "V@=5 IB:=",
+          "name": "Ícono de Enredaderas",
           "aetherCost": 2,
           "sustained": false,
           "description": "1 Standard Action. Costo: 2 Aether. Colocas un Icon del que brotan enredaderas, dejando Entangled a un objetivo. En cuanto el objetivo se libera, el Icon se destruye."
         },
         {
           "rank": 3,
-          "name": "F@?5E:OE IB:=",
+          "name": "Ícono Bomba de Fuego",
           "aetherCost": 10,
           "sustained": false,
           "description": "1 Standard Action. Costo: 10 Aether. Colocas un poderoso Icon que explota al inicio de la siguiente ronda, infligiendo 2D10 de daño Fire a todos los enemigos en la sala."
         },
         {
           "rank": 4,
-          "name": "R6Z:?T@=H IB:=",
+          "name": "Ícono Viento Cortante",
           "aetherCost": 10,
           "sustained": false,
           "description": "1 Standard Action. Costo: 10 Aether. Colocas un Icon que azota violentamente a tus enemigos con vientos cortantes, infligiendo D4-1 de daño Slashing cada ronda a todos los oponentes en la sala."
         },
         {
           "rank": 5,
-          "name": "A?O:? IB:=",
+          "name": "Ícono de Armadura",
           "aetherCost": 10,
           "sustained": false,
           "description": "1 Standard Action. Costo: 10 Aether. Colocas un poderoso Icon que otorga +1 de Armor a todos los personajes aliados en la parte del cuerpo que elijas."
@@ -477,39 +477,39 @@
       "id": "mindbinder",
       "name": "Mindbinder",
       "summary": "Has aprendido a colar tu magia en la mente de tu objetivo, influyendo sutilmente en sus acciones a tu favor o tomando directamente el control total sobre él. Los enemigos que te atacan siempre sufren -10 a su Habilidad de Combate (Combat Skill).",
-      "pageRef": "PDF p. 42-43",
+      "pageRef": "p. 42-43",
       "abilities": [
         {
           "rank": 1,
-          "name": "S;II?5>> M@=H",
+          "name": "Suprimir Mente",
           "aetherCost": 5,
           "sustained": false,
           "description": "Acción Gratuita (Free Action). Coste: 5 de Aether. El objetivo no puede lanzar ningún hechizo hasta la siguiente ronda."
         },
         {
           "rank": 2,
-          "name": "H567 M@=H",
+          "name": "Sanar Mente",
           "aetherCost": 10,
           "sustained": false,
           "description": "1 Acción Estándar (Standard Action). Coste: 10 de Aether. Tu mente es infinitamente maleable y no hay daño que no pueda deshacerse. Recupera D4 de Cordura (Sanity). Este hechizo solo se puede usar una vez por descanso en el campamento."
         },
         {
           "rank": 3,
-          "name": "C67O",
+          "name": "Calmar",
           "aetherCost": 10,
           "sustained": false,
           "description": "1 Acción Estándar (Standard Action). Coste: 10 de Aether. Todos los objetivos enemigos en la habitación dejan de atacarte, permitiéndote continuar. Debes abandonar la habitación inmediatamente y no puedes buscar pertrechos ni saquearla. Calma no funciona con los Capataces (Overseers)."
         },
         {
           "rank": 4,
-          "name": "D:O@=685",
+          "name": "Dominar",
           "aetherCost": 10,
           "sustained": false,
           "description": "Acción Gratuita (Free Action). Coste: 10 de Aether. Impones tu mente sobre tu objetivo, destruyendo su voluntad para siempre. El objetivo se convierte en tu esbirro. Este hechizo no funciona con los Capataces (Overseers)."
         },
         {
           "rank": 5,
-          "name": "M@=H 8: S8:=5",
+          "name": "Mente de Piedra",
           "aetherCost": 5,
           "sustained": false,
           "description": "Acción Gratuita (Free Action). Coste: 5 de Aether. Tu voluntad es abrumadora, aplastando la mente de tu objetivo. Tu objetivo queda Paralizado durante D4 rondas."
@@ -520,39 +520,39 @@
       "id": "ritualist",
       "name": "Ritualist",
       "summary": "Has estudiado las palabras y símbolos antiguos de poder, obteniendo control sobre el giro de las esferas y su dominio sobre el mundo material. Cuando inicias un ritual eres Inmune a todo daño durante 1 ronda.",
-      "pageRef": "PDF p. 44-45",
+      "pageRef": "p. 44-45",
       "abilities": [
         {
           "rank": 1,
-          "name": "A>8?67 P;=@>9O5=8",
+          "name": "Castigo Astral",
           "aetherCost": 5,
           "sustained": false,
           "description": "1 Standard Action. Costo: 5 Aether, 1x Ritual Ingredients. Descargas el castigo de las esferas sobre tu objetivo, infligiendo D4 de daño Arcane por cada 1x Ritual Ingredients gastado."
         },
         {
           "rank": 2,
-          "name": "A5895?@B B75>>@=<",
+          "name": "Bendición Etérica",
           "aetherCost": 10,
           "sustained": false,
           "description": "1 Standard Action. Costo: 10 Aether, 1x Ritual Ingredients. Una ráfaga de vientos astrales sopla a tu alrededor, curándote a ti y a todos tus aliados. Recuperan D6 Wounds (heridas) por cada 1x Ritual Ingredients gastado."
         },
         {
           "rank": 3,
-          "name": "C756=>5 M@=H",
+          "name": "Purificar Mente",
           "aetherCost": 10,
           "sustained": false,
           "description": "1 Standard Action. Costo: 10 Aether, 1x Ritual Ingredients. Un torrente de verdad universal inunda tu mente, limpiando toda corrupción. Recupera 1 Sanity por cada 1x Ritual Ingredients gastado."
         },
         {
           "rank": 4,
-          "name": "E=89?677",
+          "name": "Esclavizar",
           "aetherCost": 5,
           "sustained": false,
           "description": "1 Standard Action. Costo: 5 Aether, 2x Ritual Ingredients. Vinculas el alma de tu objetivo a la tuya, haciéndolo tuyo para siempre. El objetivo se convierte en tu súbdito (minion). Este hechizo no funciona contra Overseers."
         },
         {
           "rank": 5,
-          "name": "A?B6=5 T:??5=8",
+          "name": "Torrente Arcano",
           "aetherCost": 5,
           "sustained": false,
           "description": "1 Standard Action. Costo: 5 Aether, 1x Ritual Ingredients. Abres un desgarro en el tejido de la realidad, vertiendo energía arcana pura sobre tus enemigos. Infliges 2D10 de daño Arcane a un objetivo, pero puedes gastar 1x Ritual Ingredients por cada objetivo adicional."
@@ -563,39 +563,39 @@
       "id": "stormbrand",
       "name": "Stormbrand",
       "summary": "Empuñando dos armas y canalizando el poder de las tormentas, caes sobre tus enemigos como un huracán combinando técnica y magia en una sola fuerza destructiva. No sufres las penalizaciones por empuñar dos armas de una mano.",
-      "pageRef": "PDF p. 46-47",
+      "pageRef": "p. 46-47",
       "abilities": [
         {
           "rank": 1,
-          "name": "I=N;>5 W56I:=",
+          "name": "Imbuir Arma",
           "aetherCost": 4,
           "sustained": true,
           "description": "1 Standard Action. Costo: 4 Aether (Sustained). Imbuyes tu arma con el poder de la tormenta. Tus ataques infligen +D4 de daño Air."
         },
         {
           "rank": 2,
-          "name": "C:;=85?>9:BU",
+          "name": "Contradescarga",
           "aetherCost": 6,
           "sustained": false,
           "description": "Reaction. Costo: 6 Aether. Si logras hacer Parry con éxito a un ataque, envías una onda de choque a través de tu arma, infligiendo D6 de daño Air a tu oponente."
         },
         {
           "rank": 3,
-          "name": "T5OI5>8",
+          "name": "Tempestad",
           "aetherCost": 8,
           "sustained": false,
           "description": "1 Standard Action. Requiere una tirada de ataque cuerpo a cuerpo. Costo: 8 Aether. Desatas una tormenta incesante de golpes sobre todos los enemigos de la sala, infligiendo 3D4 de daño Air a todos ellos."
         },
         {
           "rank": 4,
-          "name": "T9;=H5?:;> S7@B5",
+          "name": "Tajo Atronador",
           "aetherCost": 6,
           "sustained": false,
           "description": "1 Standard Action. Requiere una tirada de ataque cuerpo a cuerpo. Costo: 6 Aether. Liberas un ataque cargado con una de tus armas que pulveriza las defensas enemigas. Tu objetivo pierde toda su armadura (Armor) en la ubicación que elijas."
         },
         {
           "rank": 5,
-          "name": "W9@?7T@=H",
+          "name": "Torbellino",
           "aetherCost": 0,
           "sustained": false,
           "description": "1 Standard Action. Requiere una tirada de ataque cuerpo a cuerpo. Giras a una velocidad infernal golpeando y confundiendo a tus enemigos. Todos los enemigos en la sala quedan Dazed durante D4 rondas."
@@ -606,39 +606,39 @@
       "id": "tracker",
       "name": "Tracker",
       "summary": "Como rastreador, dominas el sigilo, la supervivencia y la detección de trampas, usando tus sentidos agudos para recorrer los terrenos traicioneros de la necrópolis y cazar presas esquivas. Tienes Ventaja (Advantage) en todas las tiradas de Scavenging y Perception.",
-      "pageRef": "PDF p. 48-49",
+      "pageRef": "p. 48-49",
       "abilities": [
         {
           "rank": 1,
-          "name": "EH@E75 F;=<@",
+          "name": "Hongos Comestibles",
           "aetherCost": 0,
           "sustained": false,
           "description": "Passive. Cada vez que superas una tirada de Scavenging encuentras 1x Cooking Ingredients (ingredientes de cocina)."
         },
         {
           "rank": 2,
-          "name": "S58 T?6I",
+          "name": "Colocar Trampa",
           "aetherCost": 0,
           "sustained": false,
           "description": "1 Standard Action. Si ganas la tirada de Surprise antes de iniciar el combate, puedes colocar una trampa como tu primera acción. La trampa se activa en cuanto un oponente realiza un ataque, salvo que supere una tirada de Awareness. Inflige 3D4 de daño Piercing."
         },
         {
           "rank": 3,
-          "name": "C:=B567 C6OI",
+          "name": "Ocultar Campamento",
           "aetherCost": 0,
           "sustained": false,
           "description": "Passive. Sabes montar tu campamento de forma que resulte difícil de detectar. Suma +2 a tu tirada de Camp Check."
         },
         {
           "rank": 4,
-          "name": "W@77 8: S;?M@M5",
+          "name": "Voluntad de Sobrevivir",
           "aetherCost": 0,
           "sustained": false,
           "description": "Passive. Tu tenacidad te permite resistir incluso las heridas más brutales. Si un ataque fuera a reducir tu Health a 0 o menos, se queda en 1 en su lugar. Solo puede activarse una vez por descanso en Camp."
         },
         {
           "rank": 5,
-          "name": "AM:@H D6=<5?",
+          "name": "Evitar Peligro",
           "aetherCost": 0,
           "sustained": false,
           "description": "Passive. Percibes de inmediato el peligro a tu alrededor y puedes evitarlo o retrasarlo. Tu Dado de Tensión (Tension Die) empieza en D10 en lugar de D8."
@@ -649,39 +649,39 @@
       "id": "umbra_phantom",
       "name": "Umbra Phantom",
       "summary": "Eres uno con las sombras y la oscuridad es tu dominio. La necrópolis aterroriza a otros, pero tú te sientes en casa con la penumbra eterna envuelta como un manto sobre tus hombros. Obtienes +10 Magic Resistance y +5 Sanity.",
-      "pageRef": "PDF p. 50-51",
+      "pageRef": "p. 50-51",
       "abilities": [
         {
           "rank": 1,
-          "name": "D6?U>@<98",
+          "name": "Visión en la Oscuridad",
           "aetherCost": 5,
           "sustained": true,
           "description": "1 Standard Action. Costo: 5 Aether (Sustained). Puedes ver en la oscuridad más absoluta como si fuera pleno día. Ya no necesitas una fuente de luz (lightsource)."
         },
         {
           "rank": 2,
-          "name": "S96H:T M6H=5>>",
+          "name": "Locura Sombría",
           "aetherCost": 0,
           "sustained": false,
           "description": "1 Standard Action. Costo: Especial. Sumerges tu alma en el reino de las sombras, fracturando tu mente para canalizar energía oscura contra tu objetivo. Infliges D4 de daño Psychic por cada punto de Sanity gastado."
         },
         {
           "rank": 3,
-          "name": "V6=@>9",
+          "name": "Desvanecerse",
           "aetherCost": 4,
           "sustained": false,
           "description": "1 Standard Action. Costo: 4 Aether. Tu sombra te envuelve sin dejar rastro. Te desenganchas inmediatamente del combate y puedes salir de la sala sin consecuencias. Esta habilidad solo puede usarse una vez por descanso."
         },
         {
           "rank": 4,
-          "name": "R56I5?",
+          "name": "Segador",
           "aetherCost": 0,
           "sustained": false,
           "description": "1 Standard Action. Requiere una tirada de ataque cuerpo a cuerpo. Consumes el alma de tu objetivo para fortalecer la tuya. Si tu ataque mata al oponente, recuperas D4 Sanity."
         },
         {
           "rank": 5,
-          "name": "S96H:T C7:=5",
+          "name": "Clon de Sombra",
           "aetherCost": 10,
           "sustained": false,
           "description": "1 Standard Action. Costo: 10 Aether. Tu sombra se separa de ti, adquiere cuerpo tridimensional y se une a tu combate. Controlas una copia exacta de ti con tus mismas capacidades y poderes. El Shadow Clone dura D4+1 rondas y todos sus efectos e invocaciones se disipan al terminar. Un Shadow Clone no puede crear otro Shadow Clone."
@@ -692,39 +692,39 @@
       "id": "weapon_master",
       "name": "Weapon Master",
       "summary": "Maestro de las Armas. Toda una vida de dedicación a tu arma elegida te ha otorgado un nivel de técnica y maestría inigualable por guerreros menores. Elige un arma: tu habilidad de arma (Weapon Skill) aumenta en 20 y el daño que infliges en 1d4 al empuñarla.",
-      "pageRef": "PDF p. 52-53",
+      "pageRef": "p. 52-53",
       "abilities": [
         {
           "rank": 1,
-          "name": "EM6>@M5 S8?@U5",
+          "name": "Golpe Evasivo",
           "aetherCost": 0,
           "sustained": false,
           "description": "1 Acción Estándar (Standard Action). Requiere una prueba de ataque cuerpo a cuerpo. Golpeas a tu oponente mientras, al mismo tiempo, esquivas su ataque. Si asestas un golpe, tu próxima prueba defensiva recibe +20."
         },
         {
           "rank": 2,
-          "name": "S;?5 B7:T",
+          "name": "Golpe Certero",
           "aetherCost": 4,
           "sustained": false,
           "description": "1 Acción Estándar (Standard Action). Requiere una prueba de ataque cuerpo a cuerpo. Coste: 4 de Éter (Aether). Ves a través de las debilidades de tu enemigo y las aprovechas con facilidad. Mientras superes tu prueba de habilidad de arma (Weapon Skill), tu oponente no podrá defenderse de este ataque de ninguna manera."
         },
         {
           "rank": 3,
-          "name": "OM5?T957O@=< T5B9=@\\;5",
+          "name": "Técnica Abrumadora",
           "aetherCost": 6,
           "sustained": false,
           "description": "Acción Gratuita (Free Action). Coste: 6 de Éter (Aether). Tu maestría con el arma deja a tu oponente confundido y abrumado. Reduce la Habilidad de Combate (Combat Skill) del objetivo en 20 hasta el final del combate. Esta habilidad solo se puede usar una vez contra el mismo oponente."
         },
         {
           "rank": 4,
-          "name": "T9:;>6=H S8?@U5>",
+          "name": "Mil Golpes",
           "aetherCost": 4,
           "sustained": false,
           "description": "1 Acción Estándar (Standard Action). Requiere una prueba de ataque cuerpo a cuerpo. Coste: 4 de Éter (Aether). Tu arma se convierte en un borrón mientras golpeas a todos los oponentes cercanos. Realiza un ataque contra todos los oponentes con los que estés trabado actualmente. Si son alcanzados, les infliges el daño normal y quedan Aturdidos (Dazed) durante 1 ronda."
         },
         {
           "rank": 5,
-          "name": "O=5 W@89 Y:;? W56I:=",
+          "name": "Uno con tu Arma",
           "aetherCost": 0,
           "sustained": false,
           "description": "Pasiva (Passive). Tu arma nunca se puede romper y todo el daño que infliges con ella se considera daño Psíquico, además de su daño físico normal. Adicionalmente, puedes reducir tu habilidad de arma (Weapon Skill) en 20 para aumentar tu Dureza (Toughness) en 10 hasta el final del combate."
@@ -735,39 +735,39 @@
       "id": "wraith",
       "name": "Wraith",
       "summary": "Te retuerces, te deslizas y giras con un control absoluto sobre tu cuerpo que te permite hazañas sobrehumanas y parecer estar en todas partes a la vez. Puedes usar tu habilidad Acrobatics para evitar ataques o esquivar trampas.",
-      "pageRef": "PDF p. 54-55",
+      "pageRef": "p. 54-55",
       "abilities": [
         {
           "rank": 1,
-          "name": "C:OE68 AT6?5=5>>",
+          "name": "Conciencia de Combate",
           "aetherCost": 5,
           "sustained": false,
           "description": "1 Standard Action. Costo: 5 Aether. Expandes tu percepción más allá de lo normal, aumentando tus tiradas defensivas en +20 durante el resto del combate."
         },
         {
           "rank": 2,
-          "name": "SI68@67 AT6?5=5>>",
+          "name": "Conciencia Espacial",
           "aetherCost": 0,
           "sustained": false,
           "description": "Passive. Siempre estás atento a tu entorno. Aumenta en +20 cualquier tirada de Acrobatics para evitar trampas."
         },
         {
           "rank": 3,
-          "name": "C?5685 OI5=@=<",
+          "name": "Crear Abertura",
           "aetherCost": 0,
           "sustained": false,
           "description": "1 Standard Action. Fintas y giras alrededor de tu objetivo abriendo un hueco en su guardia. Todos tus aliados reciben +30 a su siguiente tirada de ataque."
         },
         {
           "rank": 4,
-          "name": "C?5685 W56U=5>>",
+          "name": "Crear Debilidad",
           "aetherCost": 0,
           "sustained": false,
           "description": "1 Standard Action. Requiere una tirada de ataque cuerpo a cuerpo. Golpeas a tu oponente revelando una debilidad en sus defensas. Si impactas, todos tus ataques futuros contra ese mismo objetivo reciben +10 e infligen +1 de daño. Solo aplica una vez por oponente."
         },
         {
           "rank": 5,
-          "name": "F6>8 S8?@U5",
+          "name": "Golpe Veloz",
           "aetherCost": 0,
           "sustained": false,
           "description": "1 Standard Action. Requiere una tirada de ataque cuerpo a cuerpo. Tu velocidad y precisión no tienen igual. Realiza un segundo ataque gratuito si el primero impacta."
@@ -778,39 +778,39 @@
       "id": "wrath_spawn",
       "name": "Wrath-spawn",
       "summary": "Al igual que los Azari de las islas del oeste, dejas que tu furia e ira impulsen tu estilo de combate, lanzándote de cabeza a cada pelea. Una vez por descanso, puedes gastar Aether para potenciar el daño de cualquiera de tus ataques a razón de 1 Aether por +1 de daño.",
-      "pageRef": "PDF p. 56-57",
+      "pageRef": "p. 56-57",
       "abilities": [
         {
           "rank": 1,
-          "name": "B6>9",
+          "name": "Embestida",
           "aetherCost": 0,
           "sustained": false,
           "description": "1 Standard Action. Requiere una tirada de ataque cuerpo a cuerpo. Golpeas de forma súbita y violenta a tu oponente, aumentando el daño infligido en +D4."
         },
         {
           "rank": 2,
-          "name": "ST55I@=< B7:T",
+          "name": "Golpe Barrido",
           "aetherCost": 0,
           "sustained": false,
           "description": "1 Standard Action. Requiere una tirada de ataque cuerpo a cuerpo. Golpeas a todos los enemigos al alcance cuerpo a cuerpo con un solo barrido de tu arma."
         },
         {
           "rank": 3,
-          "name": "P?5B@>@:= S8?@U5",
+          "name": "Golpe de Precisión",
           "aetherCost": 0,
           "sustained": false,
           "description": "1 Standard Action. Requiere una tirada de ataque cuerpo a cuerpo. Apuntas cuidadosamente contra tu oponente, aumentando tu habilidad de ataque en +30."
         },
         {
           "rank": 4,
-          "name": "C96?<5",
+          "name": "Carga",
           "aetherCost": 2,
           "sustained": false,
           "description": "1 Standard Action. Costo: 2 Aether. Te desenganchas inmediatamente del combate (si ya estabas trabado) y embistes hacia el objetivo elegido, infligiendo 2D6 de daño Bludgeoning. También puedes iniciar un combate de esta forma."
         },
         {
           "rank": 5,
-          "name": "V@B@:;> W6??@:?",
+          "name": "Guerrero Feroz",
           "aetherCost": 0,
           "sustained": false,
           "description": "Passive. Eres Resistente al daño Slashing. Recuperas 1 Toughness cada vez que infliges daño con tu habilidad Bash."
@@ -821,39 +821,39 @@
       "id": "zealot",
       "name": "Zealot",
       "summary": "Solo la fe da verdadero sentido a tu vida y has decidido consagrarla por entero a la causa de tu deidad. El hereje arderá y todos acabarán aceptando la gloria de tu credo. Tu fe te guía siempre: 3 veces por Dominio (Domain) puedes volver a tirar cualquier chequeo.",
-      "pageRef": "PDF p. 58-59",
+      "pageRef": "p. 58-59",
       "abilities": [
         {
           "rank": 1,
-          "name": "H:7A W56I:=",
+          "name": "Arma Sagrada",
           "aetherCost": 5,
           "sustained": true,
           "description": "1 Standard Action. Costo: 5 Aether (Sustained). Canalizas tu fe en tu arma marcándola como un instrumento divino. Aumenta el daño de tu arma en +D4 (Holy)."
         },
         {
           "rank": 2,
-          "name": "P;?@NA@=< F76O5>",
+          "name": "Llamas Purificadoras",
           "aetherCost": 5,
           "sustained": false,
           "description": "1 Standard Action. Costo: 5 Aether. Un rayo de fuego puro cae sobre tu objetivo, infligiendo 2D10 de daño Fire."
         },
         {
           "rank": 3,
-          "name": "AE>:7;8@:=",
+          "name": "Absolución",
           "aetherCost": 0,
           "sustained": false,
           "description": "Te perdonas por los pecados cometidos, pues toda criatura terrenal es impura. Recuperas 2 Health y 2 Sanity. Esta habilidad solo puede usarse en Camp, una vez por estancia."
         },
         {
           "rank": 4,
-          "name": "G:H’> W@77",
+          "name": "Voluntad Divina",
           "aetherCost": 6,
           "sustained": false,
           "description": "1 Standard Action. Costo: 6 Aether. Tu convicción es tan pura que quienes se oponen a ti no soportan su fuerza. Infliges D4+1 de daño Psychic y recuperas la misma cantidad de Sanity."
         },
         {
           "rank": 5,
-          "name": "S6=B8;6?A",
+          "name": "Santuario",
           "aetherCost": 5,
           "sustained": true,
           "description": "1 Standard Action. Costo: 5 Aether (Sustained). Tu aura adquiere un componente sagrado que protege a quienes te rodean. Tú y tus aliados reciben +20 Magic Resistance."

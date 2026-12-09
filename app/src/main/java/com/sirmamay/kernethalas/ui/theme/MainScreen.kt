@@ -646,6 +646,7 @@ fun MainScreen(viewModel: KerNethalasViewModel) {
     if (guideProgress.isDialogOpen) {
         GuidedPlayDialog(
             state = state,
+            referenceDb = viewModel.referenceDb,
             mode = guideProgress.mode,
             onModeChange = { viewModel.setGuideMode(it) },
             wizardStep = guideProgress.creationStep,
@@ -668,6 +669,17 @@ fun MainScreen(viewModel: KerNethalasViewModel) {
                 scope.launch {
                     snackbarHostState.showSnackbar("Personaje \"$name\" creado con sus tiradas y skills")
                 }
+            },
+            onEnterNewRoom = { viewModel.enterNewRoom() },
+            onStepDownTension = { viewModel.stepDownTensionDie() },
+            onStepDownDomain = { viewModel.stepDownDomainDie() },
+            onOpenEndFight = {
+                viewModel.closeGuide(keepReturnBanner = true)
+                showEndFightDialog = true
+            },
+            onOpenBreather = {
+                viewModel.closeGuide(keepReturnBanner = true)
+                showBreatherDialog = true
             },
             onNavigate = { target ->
                 viewModel.closeGuide(keepReturnBanner = true)

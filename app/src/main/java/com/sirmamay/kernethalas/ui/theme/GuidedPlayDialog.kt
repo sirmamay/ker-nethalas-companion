@@ -3,6 +3,7 @@ package com.sirmamay.kernethalas.ui.theme
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
@@ -11,17 +12,11 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.sirmamay.kernethalas.model.CharacterState
+import com.sirmamay.kernethalas.model.ReferenceDatabase
 import kotlin.random.Random
-
-private data class GuideStep(
-    val title: String,
-    val summary: String,
-    val appActionHint: String,
-    val actionLabel: String,
-    val targetKey: String
-)
 
 private val weaponSkillIds = setOf("bladed", "bludgeoning", "shafted", "unarmed")
 
@@ -66,55 +61,18 @@ private val suggestedBonuses = mapOf(
     "reason" to 10
 )
 
-private val turnSteps = listOf(
-    GuideStep(
-        title = "Paso 1: Entrar a una nueva sala",
-        summary = "Cada vez que cruzas una puerta hacia una zona nueva, consumes 1 punto de luz (2 en Oscuridad Densa) y recuperas tu Aether disponible.",
-        appActionHint = "En Estado, presiona 'Nueva Sala' (marca Oscuridad Densa si aplica).",
-        actionLabel = "Ir a Estado",
-        targetKey = "STATUS"
-    ),
-    GuideStep(
-        title = "Paso 2: Generar la sala y mapearla",
-        summary = "Determina la forma de la sala, salidas y eventos usando las tablas de referencia del dominio.",
-        appActionHint = "Consulta las tablas y luego dibuja la sala y mueve tu posición en el Mapa.",
-        actionLabel = "Ir a Mapa",
-        targetKey = "MAP"
-    ),
-    GuideStep(
-        title = "Paso 3: Resolver encuentros y combate",
-        summary = "Si hay enemigos en la sala, añade la criatura desde el bestiario y lleva su vida y rasgos turno por turno.",
-        appActionHint = "Si recibes daño en armadura o escudo, usa los botones - y + en la tarjeta superior de Combate.",
-        actionLabel = "Ir a Combate",
-        targetKey = "COMBAT"
-    ),
-    GuideStep(
-        title = "Paso 4: Fin de combate, botín y XP",
-        summary = "Al derrotar enemigos, recuperas 1D4 de Toughness, tiras en la tabla de botín (Spoils) y sumas experiencia.",
-        appActionHint = "Usa 'Fin de combate' en Estado/Combate y anota tu equipo nuevo en la pestaña Equipo.",
-        actionLabel = "Abrir Tablas",
-        targetKey = "TABLES"
-    ),
-    GuideStep(
-        title = "Paso 5: Tensión y Dominio",
-        summary = "Cuando el juego lo indique, degrada el Dado de Tensión (al agotarse activa Growing Darkness) o el Dado de Dominio para acercarte al Overseer.",
-        appActionHint = "Usa 'Degradar dado' en las tarjetas inferiores de Estado.",
-        actionLabel = "Ir a Estado",
-        targetKey = "STATUS"
-    ),
-    GuideStep(
-        title = "Paso 6: Tomar un respiro o acampar",
-        summary = "Si estás herido o con mucho agotamiento, usa Take a Breather (gasta luz y tensión) o monta un Campamento completo.",
-        appActionHint = "En Camp puedes planear raciones, curación y crafteo antes de resolver el descanso.",
-        actionLabel = "Ir a Camp",
-        targetKey = "CAMP"
-    )
-)
+private fun lookupTableResult(db: ReferenceDatabase, tableId: String, roll: Int?): String? {
+    if (roll == null) return null
+    val table = db.tables.firstOrNull { it.id == tableId } ?: return null
+    val entry = table.entries.firstOrNull { roll in it.min..it.max } ?: return null
+    return if (entry.title.isNotBlank()) "${entry.title}: ${entry.effect}" else entry.effect
+}
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun GuidedPlayDialog(
     state: CharacterState,
+    referenceDb: ReferenceDatabase,
     mode: Int,
     onModeChange: (Int) -> Unit,
     wizardStep: Int,
@@ -133,10 +91,16 @@ fun GuidedPlayDialog(
         resetGearForIntro: Boolean,
         createNewSlot: Boolean
     ) -> Unit,
+    onEnterNewRoom: () -> Unit,
+    onStepDownTension: () -> Unit,
+    onStepDownDomain: () -> Unit,
+    onOpenEndFight: () -> Unit,
+    onOpenBreather: () -> Unit,
     onNavigate: (String) -> Unit,
     onOpenManualAi: () -> Unit,
     onDismiss: () -> Unit
 ) {
+    // --- Estado del creador de PJ ---
     var charName by remember { mutableStateOf(state.name) }
     var createNewSlot by remember { mutableStateOf(false) }
     var resetGearForIntro by remember { mutableStateOf(false) }
@@ -145,12 +109,21 @@ fun GuidedPlayDialog(
     var toughRoll by remember { mutableIntStateOf(state.maxToughness.coerceIn(12, 24)) }
     var aetherRoll by remember { mutableIntStateOf(state.maxAether.coerceIn(9, 16)) }
     var sanityRoll by remember { mutableIntStateOf(state.maxSanity.coerceIn(9, 16)) }
-
-    val initialBonuses: Map<String, Int> = emptyMap()
-    var skillBonuses by remember { mutableStateOf(initialBonuses) }
+    val emptySkillBonuses: Map<String, Int> = emptyMap()
+    var skillBonuses by remember { mutableStateOf(emptySkillBonuses) }
     var selectedBonus by remember { mutableIntStateOf(60) }
-
     val baseSkills = remember { CharacterState.defaultSkills() }
+
+    // --- Estado interactivo del Asistente de Nueva Sala ---
+    var roomEnteredApplied by remember { mutableStateOf(false) }
+    var shapeRollText by remember { mutableStateOf("") }
+    var descRollText by remember { mutableStateOf("") }
+    var contentRollText by remember { mutableStateOf("") }
+    var contentType by remember { mutableStateOf("") } // "EMPTY", "EVENT", "TRAP", "COMBAT"
+    var detailRollText by remember { mutableStateOf("") }
+    var combatTableId by remember { mutableStateOf("combat_encounters_a") }
+
+    val safeTurnStep = currentTurnStep.coerceIn(0, 3)
 
     fun remainingFor(bonus: Int): Int {
         val cap = bonusCaps[bonus] ?: 0
@@ -218,7 +191,7 @@ fun GuidedPlayDialog(
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .heightIn(max = 440.dp)
+                    .heightIn(max = 450.dp)
                     .verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
@@ -357,7 +330,7 @@ fun GuidedPlayDialog(
                                 }
                                 OutlinedButton(
                                     onClick = {
-                                        skillBonuses = emptyMap()
+                                        skillBonuses = emptySkillBonuses
                                         selectedBonus = 60
                                         onCreationSavedChange(false)
                                     }
@@ -575,7 +548,10 @@ fun GuidedPlayDialog(
                                         }
                                     }
                                     Button(
-                                        onClick = { onModeChange(1) },
+                                        onClick = {
+                                            onModeChange(1)
+                                            onTurnStepChange(0)
+                                        },
                                         modifier = Modifier.fillMaxWidth()
                                     ) {
                                         Text("Listo: pasar a Turno a turno")
@@ -608,44 +584,477 @@ fun GuidedPlayDialog(
                         }
                     }
                 } else {
-                    val step = turnSteps[currentTurnStep]
+                    // =====================================================
+                    // MODO 2: ASISTENTE INTERACTIVO DE NUEVA SALA (4 PASOS)
+                    // =====================================================
                     LinearProgressIndicator(
-                        progress = { (currentTurnStep + 1).toFloat() / turnSteps.size.toFloat() },
+                        progress = { (safeTurnStep + 1) / 4f },
                         modifier = Modifier.fillMaxWidth()
                     )
                     Text(
-                        text = "Paso ${currentTurnStep + 1} de ${turnSteps.size}",
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.secondary
+                        text = when (safeTurnStep) {
+                            0 -> "Paso 1 de 4: Cruzar una puerta (Luz y Éter)"
+                            1 -> "Paso 2 de 4: Forma de sala y Mapa (D100)"
+                            2 -> "Paso 3 de 4: ¿Qué hay en la sala? (Enemigos / Evento)"
+                            else -> "Paso 4 de 4: Cierre de sala y Tensión"
+                        },
+                        style = MaterialTheme.typography.labelMedium,
+                        fontWeight = FontWeight.SemiBold,
+                        color = MaterialTheme.colorScheme.primary
                     )
-                    Surface(
-                        shape = MaterialTheme.shapes.small,
-                        color = MaterialTheme.colorScheme.surfaceVariant,
-                        modifier = Modifier.fillMaxWidth()
-                    ) {
-                        Column(
-                            modifier = Modifier.padding(12.dp),
-                            verticalArrangement = Arrangement.spacedBy(8.dp)
-                        ) {
-                            Text(
-                                text = step.title,
-                                style = MaterialTheme.typography.titleSmall,
-                                fontWeight = FontWeight.Bold
-                            )
-                            Text(step.summary, style = MaterialTheme.typography.bodySmall)
-                            HorizontalDivider()
-                            Text(
-                                text = "En la app: ${step.appActionHint}",
-                                style = MaterialTheme.typography.labelMedium,
-                                color = MaterialTheme.colorScheme.primary
-                            )
-                            Button(
-                                onClick = { onNavigate(step.targetKey) },
+
+                    when (safeTurnStep) {
+                        0 -> {
+                            val lightCost = if (state.thickDarknessActive) 2 else 1
+                            Surface(
+                                shape = MaterialTheme.shapes.small,
+                                color = MaterialTheme.colorScheme.surfaceVariant,
                                 modifier = Modifier.fillMaxWidth()
                             ) {
-                                Icon(Icons.Default.OpenInNew, contentDescription = null, modifier = Modifier.size(16.dp))
-                                Spacer(Modifier.width(6.dp))
-                                Text(step.actionLabel)
+                                Column(
+                                    modifier = Modifier.padding(12.dp),
+                                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                                ) {
+                                    Text(
+                                        text = "Entrar a una nueva sala",
+                                        style = MaterialTheme.typography.titleSmall,
+                                        fontWeight = FontWeight.Bold
+                                    )
+                                    Text(
+                                        text = "Al abrir una puerta hacia una zona nueva pierdes $lightCost de Luz${if (state.thickDarknessActive) " (Oscuridad densa activa)" else ""} y recuperas tu Éter disponible (${state.effectiveMaxAether}).",
+                                        style = MaterialTheme.typography.bodySmall
+                                    )
+                                    Text(
+                                        text = "Actual → Luz: ${state.lightsource}/${state.maxLightsource} · Éter: ${state.aether}/${state.effectiveMaxAether}",
+                                        style = MaterialTheme.typography.labelMedium,
+                                        color = MaterialTheme.colorScheme.primary
+                                    )
+                                    Button(
+                                        onClick = {
+                                            onEnterNewRoom()
+                                            roomEnteredApplied = true
+                                        },
+                                        modifier = Modifier.fillMaxWidth()
+                                    ) {
+                                        Icon(Icons.Default.Check, contentDescription = null, modifier = Modifier.size(18.dp))
+                                        Spacer(Modifier.width(6.dp))
+                                        Text(
+                                            if (roomEnteredApplied) "Aplicado ✓ (tocar de nuevo si abres otra)"
+                                            else "Aplicar Nueva Sala (-$lightCost Luz, +Éter)"
+                                        )
+                                    }
+                                    OutlinedButton(
+                                        onClick = { onNavigate("STATUS") },
+                                        modifier = Modifier.fillMaxWidth()
+                                    ) {
+                                        Icon(Icons.Default.OpenInNew, contentDescription = null, modifier = Modifier.size(16.dp))
+                                        Spacer(Modifier.width(6.dp))
+                                        Text("Ir a Estado (ver Oscuridad densa)")
+                                    }
+                                }
+                            }
+                        }
+
+                        1 -> {
+                            val shapeRoll = shapeRollText.toIntOrNull()?.coerceIn(1, 100)
+                            val isCorridor = shapeRoll != null && shapeRoll <= 25
+                            val isRoom = shapeRoll != null && shapeRoll >= 26
+                            val descMax = if (isCorridor) 20 else 100
+                            val descTableId = if (isCorridor) "corridor_description" else "room_description"
+                            val descRoll = descRollText.toIntOrNull()?.coerceIn(1, descMax)
+                            val descResult = lookupTableResult(referenceDb, descTableId, descRoll)
+
+                            Surface(
+                                shape = MaterialTheme.shapes.small,
+                                color = MaterialTheme.colorScheme.surfaceVariant,
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
+                                Column(
+                                    modifier = Modifier.padding(12.dp),
+                                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                                ) {
+                                    Text(
+                                        text = "1) Forma de la zona (Tira tu D100 físico)",
+                                        style = MaterialTheme.typography.titleSmall,
+                                        fontWeight = FontWeight.Bold
+                                    )
+                                    Text(
+                                        text = "1–25 = Pasillo · 26–100 = Sala. Ese mismo número es la Loseta que colocas en el Mapa.",
+                                        style = MaterialTheme.typography.bodySmall
+                                    )
+                                    DiceInputRow(
+                                        label = "D100 Forma (1–100)",
+                                        value = shapeRollText,
+                                        max = 100,
+                                        onValueChange = {
+                                            shapeRollText = it
+                                            descRollText = ""
+                                        }
+                                    )
+
+                                    if (shapeRoll != null) {
+                                        Surface(
+                                            shape = MaterialTheme.shapes.small,
+                                            color = MaterialTheme.colorScheme.primaryContainer,
+                                            modifier = Modifier.fillMaxWidth()
+                                        ) {
+                                            Column(
+                                                modifier = Modifier.padding(10.dp),
+                                                verticalArrangement = Arrangement.spacedBy(4.dp)
+                                            ) {
+                                                Text(
+                                                    text = if (isCorridor) {
+                                                        "Resultado: PASILLO · Loseta #$shapeRoll"
+                                                    } else {
+                                                        "Resultado: SALA · Loseta #$shapeRoll"
+                                                    },
+                                                    style = MaterialTheme.typography.titleSmall,
+                                                    fontWeight = FontWeight.Bold,
+                                                    color = MaterialTheme.colorScheme.onPrimaryContainer
+                                                )
+                                                Text(
+                                                    text = if (isCorridor) {
+                                                        "En Mapa elige la Loseta #$shapeRoll (Pasillos 1–25), rótala si hace falta y mueve a tu Héroe."
+                                                    } else {
+                                                        "En Mapa elige la Loseta #$shapeRoll (Cuartos 26–100), rótala si hace falta y mueve a tu Héroe."
+                                                    },
+                                                    style = MaterialTheme.typography.labelSmall,
+                                                    color = MaterialTheme.colorScheme.onPrimaryContainer
+                                                )
+                                            }
+                                        }
+
+                                        HorizontalDivider()
+
+                                        Text(
+                                            text = if (isCorridor) {
+                                                "2) Descripción de Pasillo (opcional, D20)"
+                                            } else {
+                                                "2) Descripción de Sala (opcional, D100)"
+                                            },
+                                            style = MaterialTheme.typography.labelMedium,
+                                            fontWeight = FontWeight.SemiBold
+                                        )
+                                        DiceInputRow(
+                                            label = if (isCorridor) "D20 Pasillo (1–20)" else "D100 Sala (1–100)",
+                                            value = descRollText,
+                                            max = descMax,
+                                            onValueChange = { descRollText = it }
+                                        )
+                                        if (descResult != null) {
+                                            Text(
+                                                text = descResult,
+                                                style = MaterialTheme.typography.bodySmall,
+                                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                                            )
+                                        }
+                                    }
+
+                                    Button(
+                                        onClick = { onNavigate("MAP") },
+                                        modifier = Modifier.fillMaxWidth()
+                                    ) {
+                                        Icon(Icons.Default.Map, contentDescription = null, modifier = Modifier.size(16.dp))
+                                        Spacer(Modifier.width(6.dp))
+                                        Text(
+                                            if (shapeRoll != null) "Ir al Mapa (colocar Loseta #$shapeRoll)"
+                                            else "Ir al Mapa"
+                                        )
+                                    }
+                                }
+                            }
+                        }
+
+                        2 -> {
+                            val shapeRoll = shapeRollText.toIntOrNull()
+                            val isCorridor = shapeRoll != null && shapeRoll in 1..25
+
+                            Surface(
+                                shape = MaterialTheme.shapes.small,
+                                color = MaterialTheme.colorScheme.surfaceVariant,
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
+                                Column(
+                                    modifier = Modifier.padding(12.dp),
+                                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                                ) {
+                                    Text(
+                                        text = "¿Cómo saber si hay enemigos?",
+                                        style = MaterialTheme.typography.titleSmall,
+                                        fontWeight = FontWeight.Bold
+                                    )
+                                    if (isCorridor) {
+                                        Text(
+                                            text = "Nota: Sacaste Pasillo (#$shapeRoll). Normalmente los pasillos no generan contenido extra salvo que un evento indique lo contrario, pero igual puedes tirar abajo si tu partida lo pide.",
+                                            style = MaterialTheme.typography.labelSmall,
+                                            color = MaterialTheme.colorScheme.secondary
+                                        )
+                                    } else {
+                                        Text(
+                                            text = "Tira tu D10 físico de Contenido de Sala (o toca directamente qué salió en tu manual): 1–2 Vacía · 3–5 Evento · 6–7 Trampa · 8–10 Enemigos.",
+                                            style = MaterialTheme.typography.bodySmall
+                                        )
+                                    }
+
+                                    DiceInputRow(
+                                        label = "D10 Contenido (1–10)",
+                                        value = contentRollText,
+                                        max = 10,
+                                        onValueChange = { raw ->
+                                            contentRollText = raw
+                                            val n = raw.toIntOrNull()
+                                            if (n != null && n in 1..10) {
+                                                contentType = when (n) {
+                                                    in 1..2 -> "EMPTY"
+                                                    in 3..5 -> "EVENT"
+                                                    in 6..7 -> "TRAP"
+                                                    else -> "COMBAT"
+                                                }
+                                                detailRollText = ""
+                                            }
+                                        }
+                                    )
+
+                                    FlowRow(
+                                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                                        verticalArrangement = Arrangement.spacedBy(4.dp)
+                                    ) {
+                                        FilterChip(
+                                            selected = contentType == "EMPTY",
+                                            onClick = { contentType = "EMPTY"; detailRollText = "" },
+                                            label = { Text("Vacía") }
+                                        )
+                                        FilterChip(
+                                            selected = contentType == "EVENT",
+                                            onClick = { contentType = "EVENT"; detailRollText = "" },
+                                            label = { Text("Evento") }
+                                        )
+                                        FilterChip(
+                                            selected = contentType == "TRAP",
+                                            onClick = { contentType = "TRAP"; detailRollText = "" },
+                                            label = { Text("Trampa") }
+                                        )
+                                        FilterChip(
+                                            selected = contentType == "COMBAT",
+                                            onClick = { contentType = "COMBAT"; detailRollText = "" },
+                                            label = { Text("¡Enemigos!") }
+                                        )
+                                    }
+
+                                    when (contentType) {
+                                        "EMPTY" -> {
+                                            HorizontalDivider()
+                                            Text(
+                                                text = "Sala vacía: puedes intentar Rebuscar (Scavenging) tirando tu D20 físico.",
+                                                style = MaterialTheme.typography.bodySmall,
+                                                fontWeight = FontWeight.SemiBold
+                                            )
+                                            DiceInputRow(
+                                                label = "D20 Rebuscar (1–20)",
+                                                value = detailRollText,
+                                                max = 20,
+                                                onValueChange = { detailRollText = it }
+                                            )
+                                            lookupTableResult(
+                                                referenceDb,
+                                                "scavenging",
+                                                detailRollText.toIntOrNull()?.coerceIn(1, 20)
+                                            )?.let { res ->
+                                                ResultCard(title = "Rebuscar (D20 = $detailRollText)", body = res)
+                                            }
+                                        }
+
+                                        "EVENT" -> {
+                                            HorizontalDivider()
+                                            Text(
+                                                text = "Evento en la sala: tira tu D100 físico en Eventos.",
+                                                style = MaterialTheme.typography.bodySmall,
+                                                fontWeight = FontWeight.SemiBold
+                                            )
+                                            DiceInputRow(
+                                                label = "D100 Eventos (1–100)",
+                                                value = detailRollText,
+                                                max = 100,
+                                                onValueChange = { detailRollText = it }
+                                            )
+                                            lookupTableResult(
+                                                referenceDb,
+                                                "events",
+                                                detailRollText.toIntOrNull()?.coerceIn(1, 100)
+                                            )?.let { res ->
+                                                ResultCard(title = "Evento (D100 = $detailRollText)", body = res)
+                                            }
+                                        }
+
+                                        "TRAP" -> {
+                                            HorizontalDivider()
+                                            Text(
+                                                text = "¡Trampa! Tira tu D10 físico en Trampas.",
+                                                style = MaterialTheme.typography.bodySmall,
+                                                fontWeight = FontWeight.SemiBold
+                                            )
+                                            DiceInputRow(
+                                                label = "D10 Trampas (1–10)",
+                                                value = detailRollText,
+                                                max = 10,
+                                                onValueChange = { detailRollText = it }
+                                            )
+                                            lookupTableResult(
+                                                referenceDb,
+                                                "traps",
+                                                detailRollText.toIntOrNull()?.coerceIn(1, 10)
+                                            )?.let { res ->
+                                                ResultCard(title = "Trampa (D10 = $detailRollText)", body = res)
+                                            }
+                                        }
+
+                                        "COMBAT" -> {
+                                            HorizontalDivider()
+                                            Text(
+                                                text = "¡Encuentro de Combate! Elige la tabla del Dominio (A o B) y anota tu D20 físico:",
+                                                style = MaterialTheme.typography.bodySmall,
+                                                fontWeight = FontWeight.SemiBold
+                                            )
+                                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                                FilterChip(
+                                                    selected = combatTableId == "combat_encounters_a",
+                                                    onClick = { combatTableId = "combat_encounters_a" },
+                                                    label = { Text("Tabla A") }
+                                                )
+                                                FilterChip(
+                                                    selected = combatTableId == "combat_encounters_b",
+                                                    onClick = { combatTableId = "combat_encounters_b" },
+                                                    label = { Text("Tabla B") }
+                                                )
+                                            }
+                                            DiceInputRow(
+                                                label = "D20 Encuentro (1–20)",
+                                                value = detailRollText,
+                                                max = 20,
+                                                onValueChange = { detailRollText = it }
+                                            )
+                                            lookupTableResult(
+                                                referenceDb,
+                                                combatTableId,
+                                                detailRollText.toIntOrNull()?.coerceIn(1, 20)
+                                            )?.let { res ->
+                                                ResultCard(title = "Enemigo aparecido (D20 = $detailRollText)", body = res)
+                                            }
+                                            Button(
+                                                onClick = { onNavigate("COMBAT") },
+                                                modifier = Modifier.fillMaxWidth()
+                                            ) {
+                                                Icon(Icons.Default.Shield, contentDescription = null, modifier = Modifier.size(16.dp))
+                                                Spacer(Modifier.width(6.dp))
+                                                Text("Ir a Combate (añadir del Bestiario)")
+                                            }
+                                        }
+                                    }
+
+                                    OutlinedButton(
+                                        onClick = { onNavigate("TABLES") },
+                                        modifier = Modifier.fillMaxWidth()
+                                    ) {
+                                        Icon(Icons.Default.MenuBook, contentDescription = null, modifier = Modifier.size(16.dp))
+                                        Spacer(Modifier.width(6.dp))
+                                        Text("Abrir pestaña Tablas completa")
+                                    }
+                                }
+                            }
+                        }
+
+                        else -> {
+                            Surface(
+                                shape = MaterialTheme.shapes.small,
+                                color = MaterialTheme.colorScheme.surfaceVariant,
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
+                                Column(
+                                    modifier = Modifier.padding(12.dp),
+                                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                                ) {
+                                    Text(
+                                        text = "Cierre de sala, Botín y Tensión",
+                                        style = MaterialTheme.typography.titleSmall,
+                                        fontWeight = FontWeight.Bold
+                                    )
+                                    Text(
+                                        text = "Tras despejar la sala: recupera +D4 de Aguante si peleaste, tira Botín (Spoils) y baja el Dado de Tensión o Dominio cuando corresponda.",
+                                        style = MaterialTheme.typography.bodySmall
+                                    )
+                                    Text(
+                                        text = "Dado de Tensión: ${state.tensionDie.label} · Dado de Dominio: ${state.domainDie.label}",
+                                        style = MaterialTheme.typography.labelMedium,
+                                        color = MaterialTheme.colorScheme.primary
+                                    )
+                                    Row(
+                                        modifier = Modifier.fillMaxWidth(),
+                                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                                    ) {
+                                        OutlinedButton(
+                                            onClick = onStepDownTension,
+                                            modifier = Modifier.weight(1f)
+                                        ) {
+                                            Text("Bajar Tensión", maxLines = 1)
+                                        }
+                                        OutlinedButton(
+                                            onClick = onStepDownDomain,
+                                            modifier = Modifier.weight(1f)
+                                        ) {
+                                            Text("Bajar Dominio", maxLines = 1)
+                                        }
+                                    }
+                                    Row(
+                                        modifier = Modifier.fillMaxWidth(),
+                                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                                    ) {
+                                        FilledTonalButton(
+                                            onClick = onOpenEndFight,
+                                            modifier = Modifier.weight(1f)
+                                        ) {
+                                            Text("Fin Combate", maxLines = 1)
+                                        }
+                                        FilledTonalButton(
+                                            onClick = onOpenBreather,
+                                            modifier = Modifier.weight(1f)
+                                        ) {
+                                            Text("Respiro", maxLines = 1)
+                                        }
+                                    }
+                                    Row(
+                                        modifier = Modifier.fillMaxWidth(),
+                                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                                    ) {
+                                        OutlinedButton(
+                                            onClick = { onNavigate("GEAR") },
+                                            modifier = Modifier.weight(1f)
+                                        ) {
+                                            Text("Equipo", maxLines = 1)
+                                        }
+                                        OutlinedButton(
+                                            onClick = { onNavigate("CAMP") },
+                                            modifier = Modifier.weight(1f)
+                                        ) {
+                                            Text("Ir a Camp", maxLines = 1)
+                                        }
+                                    }
+                                    Button(
+                                        onClick = {
+                                            roomEnteredApplied = false
+                                            shapeRollText = ""
+                                            descRollText = ""
+                                            contentRollText = ""
+                                            contentType = ""
+                                            detailRollText = ""
+                                            onTurnStepChange(0)
+                                        },
+                                        modifier = Modifier.fillMaxWidth()
+                                    ) {
+                                        Icon(Icons.Default.Refresh, contentDescription = null, modifier = Modifier.size(16.dp))
+                                        Spacer(Modifier.width(6.dp))
+                                        Text("Siguiente sala (reiniciar al Paso 1)")
+                                    }
+                                }
                             }
                         }
                     }
@@ -655,22 +1064,19 @@ fun GuidedPlayDialog(
                         horizontalArrangement = Arrangement.SpaceBetween
                     ) {
                         OutlinedButton(
-                            enabled = currentTurnStep > 0,
-                            onClick = { onTurnStepChange(currentTurnStep - 1) }
+                            enabled = safeTurnStep > 0,
+                            onClick = { onTurnStepChange(safeTurnStep - 1) }
                         ) {
                             Icon(Icons.Default.ArrowBack, contentDescription = null, modifier = Modifier.size(16.dp))
                             Spacer(Modifier.width(4.dp))
                             Text("Anterior")
                         }
-                        Button(
-                            onClick = {
-                                val nextStep = if (currentTurnStep < turnSteps.lastIndex) currentTurnStep + 1 else 0
-                                onTurnStepChange(nextStep)
+                        if (safeTurnStep < 3) {
+                            Button(onClick = { onTurnStepChange(safeTurnStep + 1) }) {
+                                Text("Siguiente")
+                                Spacer(Modifier.width(4.dp))
+                                Icon(Icons.Default.ArrowForward, contentDescription = null, modifier = Modifier.size(16.dp))
                             }
-                        ) {
-                            Text(if (currentTurnStep < turnSteps.lastIndex) "Siguiente" else "Reiniciar bucle")
-                            Spacer(Modifier.width(4.dp))
-                            Icon(Icons.Default.ArrowForward, contentDescription = null, modifier = Modifier.size(16.dp))
                         }
                     }
                 }
@@ -691,6 +1097,63 @@ fun GuidedPlayDialog(
             }
         }
     )
+}
+
+@Composable
+private fun DiceInputRow(
+    label: String,
+    value: String,
+    max: Int,
+    onValueChange: (String) -> Unit
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        OutlinedTextField(
+            value = value,
+            onValueChange = { input ->
+                val digits = input.filter { it.isDigit() }.take(3)
+                onValueChange(digits)
+            },
+            label = { Text(label, maxLines = 1) },
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+            singleLine = true,
+            modifier = Modifier.weight(1f)
+        )
+        FilledTonalIconButton(
+            onClick = { onValueChange(Random.nextInt(1, max + 1).toString()) }
+        ) {
+            Icon(Icons.Default.Casino, contentDescription = "Tirar digital")
+        }
+    }
+}
+
+@Composable
+private fun ResultCard(title: String, body: String) {
+    Surface(
+        shape = MaterialTheme.shapes.small,
+        color = MaterialTheme.colorScheme.secondaryContainer,
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        Column(
+            modifier = Modifier.padding(10.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp)
+        ) {
+            Text(
+                text = title,
+                style = MaterialTheme.typography.labelMedium,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.onSecondaryContainer
+            )
+            Text(
+                text = body,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSecondaryContainer
+            )
+        }
+    }
 }
 
 @Composable

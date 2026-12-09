@@ -38,7 +38,7 @@ data class GuideProgressState(
         get() = if (mode == 0) {
             "Crear PJ (${creationStep + 1}/4)"
         } else {
-            "Turno (${turnStep + 1}/6)"
+            "Turno (${turnStep + 1}/4)"
         }
 }
 
@@ -66,7 +66,7 @@ class KerNethalasViewModel(application: Application) : AndroidViewModel(applicat
         GuideProgressState(
             mode = guidePrefs.getInt("mode", 0).coerceIn(0, 1),
             creationStep = guidePrefs.getInt("creationStep", 0).coerceIn(0, 3),
-            turnStep = guidePrefs.getInt("turnStep", 0).coerceIn(0, 5)
+            turnStep = guidePrefs.getInt("turnStep", 0).coerceIn(0, 3)
         )
     )
     val guideProgress: StateFlow<GuideProgressState> = _guideProgress.asStateFlow()
@@ -114,7 +114,7 @@ class KerNethalasViewModel(application: Application) : AndroidViewModel(applicat
 
     fun setGuideTurnStep(step: Int) {
         _guideProgress.update { current ->
-            val next = current.copy(turnStep = step.coerceIn(0, 5))
+            val next = current.copy(turnStep = step.coerceIn(0, 3))
             saveGuidePrefs(next)
             next
         }
