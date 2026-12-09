@@ -16,7 +16,7 @@
       "traits": [
         "Frightening"
       ],
-      "spoils": "Spoils table",
+      "spoils": "Tabla de Botín (Spoils)",
       "levelAdaptationRaw": "+1 Health/level After level 5: +D4 damage After level 10: +D6 damage, +10 Combat Skill",
       "hpPerLevel": 1,
       "actions": [
@@ -24,28 +24,28 @@
           "roll": "1-2",
           "min": 1,
           "max": 2,
-          "name": "Chain Lash",
+          "name": "Azote de Cadenas",
           "kind": "Physical",
-          "description": "The Abyssal Vexator extends its ethereal chains and makes a deadly attack against a target. On a hit, the target takes D6 Piercing damage and must succeed on an Athletics check or be knocked Prone."
+          "description": "El Abyssal Vexator extiende sus cadenas etéreas y lanza un ataque letal contra un objetivo. Si impacta, el objetivo recibe D6 de daño Piercing y debe superar una tirada de Athletics o quedar Prone."
         },
         {
           "roll": "3-4",
           "min": 3,
           "max": 4,
-          "name": "Tormenting Bind",
+          "name": "Atadura Atormentadora",
           "kind": "Physical",
-          "description": "The Abyssal Vexator targets a creature it can see and attempts to wrap its chains around the creature's body. The target must succeed on a Dodge check or be restrained by the chains, becoming Entangled. At the start of the target's turn, it takes D8 Necrotic damage as the chains constrict and torment it."
+          "description": "El Abyssal Vexator elige una criatura que pueda ver e intenta envolver su cuerpo con sus cadenas. El objetivo debe superar una tirada de Dodge o quedar atrapado por las cadenas en estado Entangled. Al inicio del turno del objetivo, recibe D8 de daño Necrotic mientras las cadenas lo aprietan y atormentan."
         },
         {
           "roll": "5-6",
           "min": 5,
           "max": 6,
-          "name": "Abyssal Wither",
+          "name": "Marchitar Abisal",
           "kind": "Magical",
-          "description": "The Abyssal Vexator focuses its malevolent power on a target, who must succeed on an Endurance check or have its vitality drained away. On a failed check, the target takes D10 Necrotic damage and its maximum Health is reduced by the amount of damage taken. This reduction lasts until the target finishes a camp rest."
+          "description": "El Abyssal Vexator concentra su poder malévolo en un objetivo, que debe superar una tirada de Endurance o ver drenada su vitalidad. Si falla la tirada, el objetivo recibe D10 de daño Necrotic y su Health máximo se reduce en la misma cantidad de daño sufrido. Esta reducción dura hasta que el objetivo complete un descanso en Camp."
         }
       ],
-      "pageRef": "PDF p. 122"
+      "pageRef": "p. 122"
     },
     {
       "id": "amalgam_p123",
@@ -64,7 +64,7 @@
         "Frightening",
         "Undead"
       ],
-      "spoils": "Spoils table",
+      "spoils": "Tabla de Botín (Spoils)",
       "levelAdaptationRaw": "After level 5: +3 Health, +D4 damage, +1 Armor (all body parts except chest) After level 10: +D6 damage, +10 Combat Skill",
       "hpPerLevel": 0,
       "actions": [
@@ -72,28 +72,28 @@
           "roll": "1-2",
           "min": 1,
           "max": 2,
-          "name": "Gruesome Slam",
+          "name": "Golpe Macabro",
           "kind": "Physical",
-          "description": "The Amalgam swings one of its massive limbs at a target in a brutal, sweeping motion, dealing D8 Bludgeoning damage."
+          "description": "El Amalgam balancea una de sus enormes extremidades contra un objetivo en un barrido brutal, infligiendo D8 de daño Bludgeoning."
         },
         {
           "roll": "3-4",
           "min": 3,
           "max": 4,
-          "name": "Necrotic Burst",
+          "name": "Estallido Necrótico",
           "kind": "Physical",
-          "description": "The Amalgam's decaying flesh pulses with necrotic energy as it releases a burst of dark power. All creatures in the room must succeed on an Endurance check or take D6 Necrotic damage."
+          "description": "La carne putrefacta del Amalgam pulsa con energía necrótica al liberar una explosión de poder oscuro. Todas las criaturas en la sala deben superar una tirada de Endurance o recibir D6 de daño Necrotic."
         },
         {
           "roll": "5-6",
           "min": 5,
           "max": 6,
-          "name": "Dismembering Strike",
+          "name": "Golpe Desmembrador",
           "kind": "Physical",
-          "description": "The Amalgam focuses its assault on a single target, attempting to tear them apart. It makes a melee attack against the target, dealing D10 Slashing damage. If the attack hits, the target must succeed on an Athletics check or be knocked Prone and Entangled as the Amalgam's gnarled appendages ensnare them."
+          "description": "El Amalgam concentra su asalto en un solo objetivo intentando despedazarlo. Realiza un ataque cuerpo a cuerpo que inflige D10 de daño Slashing. Si impacta, el objetivo debe superar una tirada de Athletics o quedar Prone y Entangled al ser atrapado por los retorcidos apéndices del Amalgam."
         }
       ],
-      "pageRef": "PDF p. 123"
+      "pageRef": "p. 123"
     },
     {
       "id": "armor_construct_p124",
@@ -111,7 +111,7 @@
       "traits": [
         "Penetrating (1)"
       ],
-      "spoils": "Spoils table",
+      "spoils": "Tabla de Botín (Spoils)",
       "levelAdaptationRaw": "After level 5: +D4 damage, +10 Combat Skill, +1 Armor After level 10: +D6 Health, +D6 damage, +10 Combat Skill",
       "hpPerLevel": 0,
       "actions": [
@@ -119,28 +119,28 @@
           "roll": "1-2",
           "min": 1,
           "max": 2,
-          "name": "Crushing Fist",
+          "name": "Puño Aplastante",
           "kind": "Physical",
-          "description": "The Armor Construct swings one of its massive fists at a target with incredible force, dealing D10 Bludgeoning damage."
+          "description": "El Armor Construct descarga uno de sus enormes puños contra un objetivo con una fuerza increíble, infligiendo D10 de daño Bludgeoning."
         },
         {
           "roll": "3-4",
           "min": 3,
           "max": 4,
-          "name": "Arcane Shield",
+          "name": "Escudo Arcano",
           "kind": "",
-          "description": "The Armor Construct raises its arms, summoning a shimmering arcane shield that provides it with temporary Health equal to half its maximum Health. This temporary Health lasts until the start of the Armor Construct's next turn."
+          "description": "El Armor Construct alza sus brazos e invoca un escudo arcano resplandeciente que le otorga Health temporal igual a la mitad de su Health máximo. Este Health temporal dura hasta el inicio del siguiente turno del Armor Construct."
         },
         {
           "roll": "5-6",
           "min": 5,
           "max": 6,
-          "name": "Rune Strike",
+          "name": "Golpe Rúnico",
           "kind": "Magical",
-          "description": "The Armor Construct channels its dark arcane energy into a devastating melee attack. It makes a melee attack against a target, dealing D12 Slashing damage. If the attack hits, the target must succeed on a Magic Resistance check or be Paralyzed for 1 round."
+          "description": "El Armor Construct canaliza su oscura energía arcana en un ataque cuerpo a cuerpo devastador que inflige D12 de daño Slashing. Si impacta, el objetivo debe superar una tirada de Magic Resistance o quedar Paralyzed durante 1 ronda."
         }
       ],
-      "pageRef": "PDF p. 124"
+      "pageRef": "p. 124"
     },
     {
       "id": "astral_beast_p125",
@@ -158,7 +158,7 @@
       "traits": [
         "Penetrating (1)"
       ],
-      "spoils": "Spoils table",
+      "spoils": "Tabla de Botín (Spoils)",
       "levelAdaptationRaw": "After level 5: +D6 Health, +2 damage, +10 Combat Skill After level 10: +D4 Health, +D4 damage, +10 Magic Resistance",
       "hpPerLevel": 0,
       "actions": [
@@ -166,28 +166,28 @@
           "roll": "1-2",
           "min": 1,
           "max": 2,
-          "name": "Celestial Surge",
+          "name": "Oleada Celestial",
           "kind": "Magical",
-          "description": "The Astral Beast summons a surge of celestial energy and releases it in a directed blast, dealing D8 Arcane damage on a hit."
+          "description": "La Astral Beast invoca una oleada de energía celestial y la dispara en una ráfaga dirigida, infligiendo D8 de daño Arcane si impacta."
         },
         {
           "roll": "3-4",
           "min": 3,
           "max": 4,
-          "name": "Nebula Shield",
+          "name": "Escudo de Nebulosa",
           "kind": "",
-          "description": "The Astral Beast envelops itself in a shimmering nebula, creating a protective barrier. Until the start of its next turn, the Astral Beast becomes Resistant to all damage."
+          "description": "La Astral Beast se envuelve en una nebulosa resplandeciente creando una barrera protectora. Hasta el inicio de su siguiente turno, la Astral Beast se vuelve Resistente (Resistant) a todo tipo de daño."
         },
         {
           "roll": "5-6",
           "min": 5,
           "max": 6,
-          "name": "Astral Tempest",
+          "name": "Tempestad Astral",
           "kind": "Magical",
-          "description": "The Astral Beast channels its cosmic power and unleashes a storm of astral energy upon its surroundings. All creatures within the room must succeed on a Magic Resistance check, taking D10 Force damage on a failed check or half damage on a successful one."
+          "description": "La Astral Beast canaliza su poder cósmico y desata una tormenta de energía astral a su alrededor. Todas las criaturas en la sala deben superar una tirada de Magic Resistance: si fallan reciben D10 de daño Force, o la mitad del daño si la superan."
         }
       ],
-      "pageRef": "PDF p. 125"
+      "pageRef": "p. 125"
     },
     {
       "id": "bladewings_p126",
@@ -205,7 +205,7 @@
       "traits": [
         "Swift"
       ],
-      "spoils": "Resources table",
+      "spoils": "Tabla de Recursos (Resources)",
       "levelAdaptationRaw": "After level 5: +1 damage, +10 Combat Skill After level 10: +D4 damage, +10 Combat Skill, +10 Magic Resistance",
       "hpPerLevel": 0,
       "actions": [
@@ -213,28 +213,28 @@
           "roll": "1-2",
           "min": 1,
           "max": 2,
-          "name": "Scythe Slash",
+          "name": "Tajo Guadaña",
           "kind": "Physical",
-          "description": "The Bladewing swoops down at a target, using its razor-sharp wings to slash. It makes a melee attack, dealing D6 Slashing damage on a hit. If the target is wearing light or no armor, they are now Bleeding (1)."
+          "description": "El Bladewing se lanza en picada contra un objetivo y lo corta con sus alas afiladas como navajas. Realiza un ataque cuerpo a cuerpo que inflige D6 de daño Slashing si impacta. Si el objetivo lleva armadura ligera o no lleva armadura, queda Bleeding (1)."
         },
         {
           "roll": "3-4",
           "min": 3,
           "max": 4,
-          "name": "Shadow Dive",
+          "name": "Inmersión Sombría",
           "kind": "",
-          "description": "The Bladewing disappears into the shadows, increasing its Combat Skill for any defensive check by 30 until its next turn."
+          "description": "El Bladewing se desvanece entre las sombras, aumentando su Combat Skill en +30 para cualquier tirada defensiva hasta su siguiente turno."
         },
         {
           "roll": "5-6",
           "min": 5,
           "max": 6,
-          "name": "Shrieking Assault",
+          "name": "Asalto Chillón",
           "kind": "Physical",
-          "description": "The Bladewing screeches loudly, unsettling and distracting all creatures. Affected creatures must succeed on an Endurance check or have Disadvantage on their next attack roll. Additionally, the Bladewing can then make a melee attack against one of the affected creatures, dealing D6 Slashing damage on a hit."
+          "description": "El Bladewing emite un chillido estridente que desconcierta y distrae a todas las criaturas. Las criaturas afectadas deben superar una tirada de Endurance o sufrir Desventaja (Disadvantage) en su siguiente tirada de ataque. Además, el Bladewing puede realizar de inmediato un ataque cuerpo a cuerpo contra una de las criaturas afectadas, infligiendo D6 de daño Slashing si impacta."
         }
       ],
-      "pageRef": "PDF p. 126"
+      "pageRef": "p. 126"
     },
     {
       "id": "bloodstalker_p127",
@@ -252,7 +252,7 @@
       "traits": [
         "Penetrating (1)"
       ],
-      "spoils": "Spoils table",
+      "spoils": "Tabla de Botín (Spoils)",
       "levelAdaptationRaw": "+1 Health/level After level 5: +D4 damage, +10 Combat Skill After level 10: +D6 damage, +10 Magic Resistance",
       "hpPerLevel": 1,
       "actions": [
@@ -260,28 +260,28 @@
           "roll": "1-2",
           "min": 1,
           "max": 2,
-          "name": "Fang Strike",
+          "name": "Mordida de Colmillos",
           "kind": "Physical",
-          "description": "The Bloodstalker lunges at a target, attempting to sink its elongated fangs into their flesh. It makes a melee attack, dealing D6 Piercing damage on a hit. If the attack hits, the target must make an Endurance check or take additional D4 Necrotic damage as the Bloodstalker's bite weakens their vitality."
+          "description": "El Bloodstalker se abalanza sobre un objetivo intentando clavar sus largos colmillos en su carne. Realiza un ataque cuerpo a cuerpo que inflige D6 de daño Piercing si impacta. Si acierta, el objetivo debe superar una tirada de Endurance o recibir D4 de daño Necrotic adicional mientras la mordida debilita su vitalidad."
         },
         {
           "roll": "3",
           "min": 3,
           "max": 3,
-          "name": "Blood Frenzy",
+          "name": "Frenesí de Sangre",
           "kind": "",
-          "description": "The next time the Bloodstalker reduces a creature to 0 Health/Toughness with a melee attack, it can use a Reaction to make another melee attack against a different target within reach, gaining Advantage on the attack roll."
+          "description": "La próxima vez que el Bloodstalker reduzca a una criatura a 0 Health/Toughness con un ataque cuerpo a cuerpo, puede usar una Reaction para realizar otro ataque cuerpo a cuerpo contra un objetivo distinto a su alcance, con Ventaja (Advantage) en la tirada de ataque."
         },
         {
           "roll": "4-6",
           "min": 4,
           "max": 6,
-          "name": "Vampiric Drain",
+          "name": "Drenaje Vampírico",
           "kind": "Physical",
-          "description": "The Bloodstalker targets a creature, biting into it and dealing D8 Piercing damage. The Bloodstalker gains temporary Health equal to half the damage dealt."
+          "description": "El Bloodstalker muerde a un objetivo infligiendo D8 de daño Piercing y gana Health temporal igual a la mitad del daño infligido."
         }
       ],
-      "pageRef": "PDF p. 127"
+      "pageRef": "p. 127"
     },
     {
       "id": "blightfang_rats_p128",
@@ -299,7 +299,7 @@
       "traits": [
         "Pack"
       ],
-      "spoils": "Resources table",
+      "spoils": "Tabla de Recursos (Resources)",
       "levelAdaptationRaw": "–",
       "hpPerLevel": 0,
       "actions": [
@@ -307,28 +307,28 @@
           "roll": "1-2",
           "min": 1,
           "max": 2,
-          "name": "Bite",
+          "name": "Mordisco",
           "kind": "Physical",
-          "description": "The Blightfang Rat bites you with its sharp, needle-like teeth, dealing D6 Piercing damage."
+          "description": "La Blightfang Rat te muerde con sus dientes afilados como agujas, infligiendo D6 de daño Piercing."
         },
         {
           "roll": "3-5",
           "min": 3,
           "max": 5,
-          "name": "Scratch",
+          "name": "Arañazo",
           "kind": "Physical",
-          "description": "The Blightfang Rat scratches you, dealing D4+1 Slashing damage."
+          "description": "La Blightfang Rat te araña, infligiendo D4+1 de daño Slashing."
         },
         {
           "roll": "6",
           "min": 6,
           "max": 6,
-          "name": "Rally",
+          "name": "Arengar",
           "kind": "",
-          "description": "The Blightfang Rat screeches loudly, riling up all Blightfang Rats in the room and increasing all damage dealt by 1."
+          "description": "La Blightfang Rat chilla con fuerza, enardeciendo a todas las Blightfang Rats de la sala y aumentando todo el daño que infligen en +1."
         }
       ],
-      "pageRef": "PDF p. 128"
+      "pageRef": "p. 128"
     },
     {
       "id": "bone_golem_p129",
@@ -347,7 +347,7 @@
         "Penetrating (1)",
         "Undead"
       ],
-      "spoils": "Spoils table",
+      "spoils": "Tabla de Botín (Spoils)",
       "levelAdaptationRaw": "After level 5: +4 Health, +D4 damage, +10 Combat Skill After level 10: +D6 damage, +10 Magic Resistance",
       "hpPerLevel": 0,
       "actions": [
@@ -355,28 +355,28 @@
           "roll": "1-2",
           "min": 1,
           "max": 2,
-          "name": "Crushing Slam",
+          "name": "Impacto Aplastante",
           "kind": "Physical",
-          "description": "The Bone Golem raises one of its massive arms and slams it down onto a target, dealing D10 Bludgeoning damage on a hit. The target must succeed on an Athletics check or be knocked Prone."
+          "description": "El Bone Golem alza uno de sus enormes brazos y lo estrella contra un objetivo, infligiendo D10 de daño Bludgeoning si impacta. El objetivo debe superar una tirada de Athletics o quedar Prone."
         },
         {
           "roll": "3-4",
           "min": 3,
           "max": 4,
-          "name": "Necrotic Grasp",
+          "name": "Agarre Necrótico",
           "kind": "Magical",
-          "description": "The Bone Golem reaches out with its skeletal hand, attempting to drain the life force of a target. It deals D8 Necrotic damage on a hit, regaining Health equal to half the damage dealt."
+          "description": "El Bone Golem extiende su mano esquelética intentando drenar la fuerza vital de un objetivo. Inflige D8 de daño Necrotic si impacta y recupera Health igual a la mitad del daño infligido."
         },
         {
           "roll": "5-6",
           "min": 5,
           "max": 6,
-          "name": "Rending Strike",
+          "name": "Golpe Desgarrador",
           "kind": "Physical",
-          "description": "The Bone Golem strikes at a target with its jagged bone edges, attempting to tear through armor and flesh. It makes a melee attack, dealing D12 Slashing damage on a hit. If the target is wearing armor, it is reduced by 1 until the end of their next turn due to the Bone Golem's rending attack."
+          "description": "El Bone Golem golpea a un objetivo con los bordes dentados de sus huesos intentando rasgar carne y armadura. Realiza un ataque cuerpo a cuerpo que inflige D12 de daño Slashing si impacta. Si el objetivo lleva armadura (Armor), esta se reduce en -1 hasta el final de su siguiente turno."
         }
       ],
-      "pageRef": "PDF p. 129"
+      "pageRef": "p. 129"
     },
     {
       "id": "bone_spiders_p130",
@@ -394,7 +394,7 @@
       "traits": [
         "Undead"
       ],
-      "spoils": "Resources table",
+      "spoils": "Tabla de Recursos (Resources)",
       "levelAdaptationRaw": "After level 5: +D4 damage, +1 Armor (all body parts except abdomen) After level 10: +D4 Health, +D6 damage, +10 Combat Skill",
       "hpPerLevel": 0,
       "actions": [
@@ -402,28 +402,28 @@
           "roll": "1-2",
           "min": 1,
           "max": 2,
-          "name": "Venomous Bite",
+          "name": "Mordedura Venenosa",
           "kind": "Physical",
-          "description": "The Bone Spider lunges at a target, attempting to sink its razor-sharp fangs into their flesh to deal D6 Piercing damage on a hit. If the attack hits, the target must succeed on an Endurance check or be Paralyzed for 1 round."
+          "description": "La Bone Spider se abalanza sobre un objetivo intentando clavar sus colmillos afilados para infligir D6 de daño Piercing si impacta. Si acierta, el objetivo debe superar una tirada de Endurance o quedar Paralyzed durante 1 ronda."
         },
         {
           "roll": "3-4",
           "min": 3,
           "max": 4,
-          "name": "Skittering Assault",
+          "name": "Asalto Escurridizo",
           "kind": "Physical",
-          "description": "The Bone Spider swiftly moves across the battlefield, scaling walls and terrain with unnatural agility and attacking, dealing D4 Slashing damage. If the attack hits, the target must succeed on a Dodge check or be knocked Prone."
+          "description": "La Bone Spider se desplaza velozmente por el campo de batalla escalando paredes y terreno con agilidad antinatural para atacar, infligiendo D4 de daño Slashing. Si impacta, el objetivo debe superar una tirada de Dodge o quedar Prone."
         },
         {
           "roll": "5-6",
           "min": 5,
           "max": 6,
-          "name": "Web Bind",
+          "name": "Atadura de Telaraña",
           "kind": "Physical",
-          "description": "The Bone Spider launches strands of sticky webbing at a target within 30 feet, attempting to restrain them. The target must succeed on a dodge check or be restrained by the webbing, becoming Entangled."
+          "description": "La Bone Spider dispara hebras de telaraña pegajosa a un objetivo a hasta 30 pies intentando inmovilizarlo. El objetivo debe superar una tirada de Dodge o quedar atrapado por la red en estado Entangled."
         }
       ],
-      "pageRef": "PDF p. 130"
+      "pageRef": "p. 130"
     },
     {
       "id": "cavebound_leech_p131",
@@ -442,7 +442,7 @@
         "Penetrating (1)",
         "Alert"
       ],
-      "spoils": "Resources table",
+      "spoils": "Tabla de Recursos (Resources)",
       "levelAdaptationRaw": "After level 5: +2 Health, +D4 damage, +10 Combat Skill After level 10: +D4 Health, +D6 damage, +10 Combat Skill",
       "hpPerLevel": 0,
       "actions": [
@@ -450,28 +450,28 @@
           "roll": "1-2",
           "min": 1,
           "max": 2,
-          "name": "Constricting Grasp",
+          "name": "Agarre Constrictor",
           "kind": "Physical",
-          "description": "The Cavebound Leech lunges at a target, attempting to wrap its slimy body around them and constrict. It makes a melee attack, dealing D6 Bludgeoning damage on a hit. If the attack hits, the target is Entangled. The target takes D6 Bludgeoning damage at the start of each of their turns while Entangled."
+          "description": "La Cavebound Leech se abalanza sobre un objetivo intentando envolverlo con su cuerpo viscoso y apretarlo. Realiza un ataque cuerpo a cuerpo que inflige D6 de daño Bludgeoning si impacta. Si acierta, el objetivo queda Entangled y sufre D6 de daño Bludgeoning al inicio de cada uno de sus turnos mientras siga Entangled."
         },
         {
           "roll": "3-4",
           "min": 3,
           "max": 4,
-          "name": "Razor Bite",
+          "name": "Mordida Navaja",
           "kind": "Physical",
-          "description": "The Cavebound Leech strikes with its razor- sharp teeth, attempting to pierce the target's flesh. It makes a melee attack, dealing D8 Piercing damage on a hit. If the target is wearing armor, the Cavebound Leech gains Advantage on the attack roll due to its teeth's ability to gnaw through sturdy protection."
+          "description": "La Cavebound Leech ataca con sus dientes afilados como navajas intentando perforar la carne del objetivo. Realiza un ataque cuerpo a cuerpo que inflige D8 de daño Piercing si impacta. Si el objetivo lleva armadura, la Cavebound Leech obtiene Ventaja (Advantage) en la tirada de ataque gracias a la capacidad de sus dientes para roer protecciones resistentes."
         },
         {
           "roll": "5-6",
           "min": 5,
           "max": 6,
-          "name": "Engul[ing Devour",
+          "name": "Devorar Envolvente",
           "kind": "Physical",
-          "description": "The Cavebound Leech targets a creature it has Entangled with its Constricting Grasp ability. It opens its maw wide and attempts to engulf the creature, dealing 2D10 Acid damage. If no creature was affected by Constructing Grasp, the Cavebound Leech deals D10 Piercing damage, healing for half of the damage done."
+          "description": "La Cavebound Leech apunta a una criatura que tenga Entangled mediante su Agarre Constrictor. Abre ampliamente sus fauces e intenta engullirla, infligiendo 2D10 de daño Acid. Si ninguna criatura estaba atrapada por Agarre Constrictor, inflige D10 de daño Piercing y se cura la mitad del daño infligido."
         }
       ],
-      "pageRef": "PDF p. 131"
+      "pageRef": "p. 131"
     },
     {
       "id": "corpse_ants_p132",
@@ -490,7 +490,7 @@
         "Penetrating (1)",
         "Pack"
       ],
-      "spoils": "Resources table",
+      "spoils": "Tabla de Recursos (Resources)",
       "levelAdaptationRaw": "After level 5: +3 Health, +D4 damage, +10 Combat Skill After level 10: +D6 damage, +10 Combat Skill",
       "hpPerLevel": 0,
       "actions": [
@@ -498,28 +498,28 @@
           "roll": "1-2",
           "min": 1,
           "max": 2,
-          "name": "Chitinous Bite",
+          "name": "Mordida Quitinosa",
           "kind": "Physical",
-          "description": "The Corpse Ant lunges at a target, its chitinous jaws snapping shut with incredible force, dealing D6 Piercing damage on a hit."
+          "description": "La Corpse Ant se lanza sobre un objetivo cerrando sus mandíbulas quitinosas con una fuerza increíble, infligiendo D6 de daño Piercing si impacta."
         },
         {
           "roll": "3-4",
           "min": 3,
           "max": 4,
-          "name": "Acidic Spray",
+          "name": "Rociada Ácida",
           "kind": "Physical",
-          "description": "The Corpse Ant releases a spray of corrosive acid, affecting all characters in the room. Characters must make a Dodge check or receive D6 Acid damage. Additionally, a creature that fails the check has their armor reduced by 1 for D4 rounds, as the acid eats away at their armor."
+          "description": "La Corpse Ant libera una rociada de ácido corrosivo que afecta a todos los personajes en la sala. Deben superar una tirada de Dodge o recibir D6 de daño Acid. Además, quien falle la tirada ve reducida su armadura (Armor) en -1 durante D4 rondas mientras el ácido la corroe."
         },
         {
           "roll": "5-6",
           "min": 5,
           "max": 6,
-          "name": "Putrid Eruption",
+          "name": "Erupción Pútrida",
           "kind": "Physical",
-          "description": "The Corpse Ant suddenly bulges in a grotesque way, exploding in a burst of foul-smelling gas and necrotic energy. All creatures within the room must succeed on an Endurance check or take D8 Necrotic damage. On a successful check, they take half damage."
+          "description": "La Corpse Ant se hincha grotescamente de golpe y estalla en una nube de gas pestilente y energía necrótica. Todas las criaturas en la sala deben superar una tirada de Endurance o recibir D8 de daño Necrotic (si la superan, reciben la mitad del daño)."
         }
       ],
-      "pageRef": "PDF p. 132"
+      "pageRef": "p. 132"
     },
     {
       "id": "death_sage_p133",
@@ -538,7 +538,7 @@
         "Undead",
         "Horrifying"
       ],
-      "spoils": "Resources table",
+      "spoils": "Tabla de Recursos (Resources)",
       "levelAdaptationRaw": "After level 5: +3 Health, +D4 damage, +10 Combat Skill After level 10: +D6 damage, +10 Combat Skill",
       "hpPerLevel": 0,
       "actions": [
@@ -546,28 +546,28 @@
           "roll": "1-2",
           "min": 1,
           "max": 2,
-          "name": "Necrotic Bolt",
+          "name": "Descarga Necrótica",
           "kind": "Magical",
-          "description": "The Death Sage casts a bolt of necrotic energy at a target, dealing D8 Necrotic damage on a hit. The target must also succeed on an Endurance check or have their maximum Toughness reduced by an amount equal to the damage dealt until they finish a rest."
+          "description": "El Death Sage lanza un rayo de energía necrótica contra un objetivo, infligiendo D8 de daño Necrotic si impacta. Además, el objetivo debe superar una tirada de Endurance o ver reducido su Toughness máximo en una cantidad igual al daño sufrido hasta completar un descanso."
         },
         {
           "roll": "3-4",
           "min": 3,
           "max": 4,
-          "name": "Crippling Curse",
+          "name": "Maldición Incapacitante",
           "kind": "Magical",
-          "description": "The Death Sage points a bony finger at a target, unleashing a curse that weakens their movements. The target must succeed on an Endurance check or gain Disadvantage on combat- related checks for D4 rounds."
+          "description": "El Death Sage señala a un objetivo con un dedo huesudo y desata una maldición que debilita sus movimientos. El objetivo debe superar una tirada de Endurance o sufrir Desventaja (Disadvantage) en todas las tiradas relacionadas con el combate durante D4 rondas."
         },
         {
           "roll": "5-6",
           "min": 5,
           "max": 6,
-          "name": "Drain Life",
+          "name": "Drenar Vida",
           "kind": "Magical",
-          "description": "The Death Sage targets a creature and attempts to drain its life force. The target must make an endurance check or take D10 Necrotic damage and the Death Sage regains Health equal to half the damage dealt."
+          "description": "El Death Sage elige a una criatura e intenta drenar su fuerza vital. El objetivo debe superar una tirada de Endurance o recibir D10 de daño Necrotic, mientras el Death Sage recupera Health igual a la mitad del daño infligido."
         }
       ],
-      "pageRef": "PDF p. 133"
+      "pageRef": "p. 133"
     },
     {
       "id": "desiccated_cryptguards_p134",
@@ -585,7 +585,7 @@
       "traits": [
         "Undead"
       ],
-      "spoils": "Spoils table",
+      "spoils": "Tabla de Botín (Spoils)",
       "levelAdaptationRaw": "After level 5: +D4 damage, +10 Combat Skill, +1 Armor (all body parts except chest) After level 10: +D6 Health, +D6 damage",
       "hpPerLevel": 0,
       "actions": [
@@ -593,28 +593,28 @@
           "roll": "1-2",
           "min": 1,
           "max": 2,
-          "name": "Rusting Slash",
+          "name": "Tajo Oxidante",
           "kind": "Physical",
-          "description": "The Desiccated Cryptguard swings its corroded sword at a target, aiming to weaken their armor. It makes a melee attack, dealing D8 Slashing damage on a hit. If the attack hits, the target's armor is reduced by 1 until the end of their next turn as their armor begins to rust and deteriorate."
+          "description": "El Desiccated Cryptguard blande su espada corroída contra un objetivo buscando debilitar su armadura. Realiza un ataque cuerpo a cuerpo que inflige D8 de daño Slashing si impacta. Si acierta, la armadura (Armor) del objetivo se reduce en -1 hasta el final de su siguiente turno al comenzar a oxidarse y deteriorarse."
         },
         {
           "roll": "3-4",
           "min": 3,
           "max": 4,
-          "name": "Relentless Assault",
+          "name": "Asalto Implacable",
           "kind": "Physical",
-          "description": "The Desiccated Cryptguard moves forward with a determined stride, attempting to overwhelm a target with multiple strikes. It makes two melee attacks against the same target, dealing D6 Slashing damage for each hit."
+          "description": "El Desiccated Cryptguard avanza con paso decidido intentando abrumar a un objetivo con múltiples golpes. Realiza dos ataques cuerpo a cuerpo contra el mismo objetivo, infligiendo D6 de daño Slashing con cada impacto."
         },
         {
           "roll": "5-6",
           "min": 5,
           "max": 6,
-          "name": "Tomb Guardian's Wrath",
+          "name": "Ira del Guardián de la Tumba",
           "kind": "Physical",
-          "description": "The Desiccated Cryptguard channels its guardian spirit and delivers a powerful strike imbued with unholy energy. It makes a melee attack, dealing D10 Slashing damage. If the attack hits, the target must succeed on a Resolve check or become Frightened of the Desiccated Cryptguard until the end of their next turn."
+          "description": "El Desiccated Cryptguard canaliza su espíritu guardián y descarga un poderoso golpe imbuido de energía impía. Realiza un ataque cuerpo a cuerpo que inflige D10 de daño Slashing. Si impacta, el objetivo debe superar una tirada de Resolve o quedar Frightened del Desiccated Cryptguard hasta el final de su siguiente turno."
         }
       ],
-      "pageRef": "PDF p. 134"
+      "pageRef": "p. 134"
     },
     {
       "id": "dwerax_p135",
@@ -633,7 +633,7 @@
         "Frightening",
         "Alert"
       ],
-      "spoils": "Spoils table",
+      "spoils": "Tabla de Botín (Spoils)",
       "levelAdaptationRaw": "After level 5: +D4 damage, +10 Combat Skill After level 10: + D4 Health, +D6 damage, +10 Magic Resistance",
       "hpPerLevel": 0,
       "actions": [
@@ -641,28 +641,28 @@
           "roll": "1-2",
           "min": 1,
           "max": 2,
-          "name": "Claw Grasp",
+          "name": "Presa de Garras",
           "kind": "Physical",
-          "description": "The Dwerax lunges at a target, attempting to ensnare them in its wickedly clawed hands. It makes a melee attack, dealing D8 Slashing damage on a hit. If the attack hits, the target is grappled and Entangled by the Dwerax. The target takes D4 Slashing damage at the start of each of their turns while grappled."
+          "description": "El Dwerax se abalanza sobre un objetivo intentando atraparlo con sus manos de garras crueles. Realiza un ataque cuerpo a cuerpo que inflige D8 de daño Slashing si impacta. Si acierta, el objetivo queda apresado y Entangled por el Dwerax, sufriendo D4 de daño Slashing al inicio de cada uno de sus turnos mientras siga apresado."
         },
         {
           "roll": "3-4",
           "min": 3,
           "max": 4,
-          "name": "Abyssal Bite",
+          "name": "Mordida Abisal",
           "kind": "Physical",
-          "description": "The Dwerax lunges at a target with its gaping maw, attempting to tear through their defenses. It makes a melee attack, dealing D10 Piercing damage on a hit that ignores all armor."
+          "description": "El Dwerax se lanza contra un objetivo con sus fauces abiertas intentando destrozar sus defensas. Realiza un ataque cuerpo a cuerpo que inflige D10 de daño Piercing si impacta e ignora toda la armadura (Armor)."
         },
         {
           "roll": "5-6",
           "min": 5,
           "max": 6,
-          "name": "Tremor Strike",
+          "name": "Golpe Sísmico",
           "kind": "Physical",
-          "description": "The Dwerax strikes the ground with its massive clawed hands, creating a shockwave that radiates outward. All creatures within the room must succeed on an Acrobatics check or be knocked Prone and take D6 Bludgeoning damage."
+          "description": "El Dwerax golpea el suelo con sus enormes manos con garras generando una onda de choque que se expande por el entorno. Todas las criaturas en la sala deben superar una tirada de Acrobatics o caer Prone y sufrir D6 de daño Bludgeoning."
         }
       ],
-      "pageRef": "PDF p. 135"
+      "pageRef": "p. 135"
     },
     {
       "id": "fangvine_p136",
@@ -678,7 +678,7 @@
       "hitLocation": "Serpentoid (Head)",
       "armor": "1 (chest)",
       "traits": [],
-      "spoils": "Resources table",
+      "spoils": "Tabla de Recursos (Resources)",
       "levelAdaptationRaw": "+1 Health/level After level 5: +D4 damage, +10 Combat Skill After level 10: +D6 damage, +10 Magic Resistance",
       "hpPerLevel": 1,
       "actions": [
@@ -686,28 +686,28 @@
           "roll": "1-2",
           "min": 1,
           "max": 2,
-          "name": "Ensnaring Grasp",
+          "name": "Agarre Enredador",
           "kind": "Physical",
-          "description": "The Fangvine's tendrils lash out at a target within reach, attempting to ensnare them. It makes a melee attack, dealing D6 Bludgeoning damage on a hit. If the attack hits, the target is grappled and Entangled by the Fangvine."
+          "description": "Los zarcillos de la Fangvine azotan a un objetivo a su alcance intentando atraparlo. Realiza un ataque cuerpo a cuerpo que inflige D6 de daño Bludgeoning si impacta. Si acierta, el objetivo queda apresado y Entangled por la Fangvine."
         },
         {
           "roll": "3-4",
           "min": 3,
           "max": 4,
-          "name": "Thorned Assault",
+          "name": "Asalto de Espinas",
           "kind": "Physical",
-          "description": "The Fangvine rapidly sprouts rows of obsidian-like thorns from the ground around a target. The thorns strike at the target, dealing D8 Piercing damage on a hit. If the attack hits, the target must succeed on an Endurance check or be Paralyzed for 1 round."
+          "description": "La Fangvine hace brotar rápidamente hileras de espinas semejantes a obsidiana desde el suelo alrededor de un objetivo. Las espinas golpean e infligen D8 de daño Piercing si impactan. Si acierta, el objetivo debe superar una tirada de Endurance o quedar Paralyzed durante 1 ronda."
         },
         {
           "roll": "5-6",
           "min": 5,
           "max": 6,
-          "name": "Subterranean Ambush",
+          "name": "Emboscada Subterránea",
           "kind": "Physical",
-          "description": "The Fangvine hides beneath the ground, its tendrils stretched out just below the surface. On a creature’s turn, the Fangvine spends a Reaction to burst out from the earth with a surprise attack. The target must succeed on a dodge check or be Entangled by the Fangvine's tendrils. The target suffers D6 Bludgeoning damage per round while it remains Entangled."
+          "description": "La Fangvine se oculta bajo el suelo con sus zarcillos extendidos justo bajo la superficie. En el turno de una criatura, gasta una Reaction para emerger de la tierra con un ataque sorpresa. El objetivo debe superar una tirada de Dodge o quedar Entangled por sus zarcillos, sufriendo D6 de daño Bludgeoning por ronda mientras permanezca Entangled."
         }
       ],
-      "pageRef": "PDF p. 136"
+      "pageRef": "p. 136"
     },
     {
       "id": "flayed_knight_p137",
@@ -725,7 +725,7 @@
       "traits": [
         "Undead"
       ],
-      "spoils": "Spoils table",
+      "spoils": "Tabla de Botín (Spoils)",
       "levelAdaptationRaw": "After level 5: +D4 Health, +D4 damage, +10 Combat Skill After level 10: +D6 damage, +10 Combat Skill",
       "hpPerLevel": 0,
       "actions": [
@@ -733,28 +733,28 @@
           "roll": "1-2",
           "min": 1,
           "max": 2,
-          "name": "Spectral Strike",
+          "name": "Golpe Espectral",
           "kind": "Magical",
-          "description": "The Flayed Knight swings its spectral blade at a target, its ethereal form allowing the weapon to pass through armor and resistance. It makes a melee attack, dealing D8 Slashing damage on a hit that ignores all armor."
+          "description": "El Flayed Knight blande su hoja espectral contra un objetivo, aprovechando su forma etérea para atravesar armaduras y defensas. Realiza un ataque cuerpo a cuerpo que inflige D8 de daño Slashing e ignora toda la armadura (Armor)."
         },
         {
           "roll": "3-4",
           "min": 3,
           "max": 4,
-          "name": "Haunting Grasp",
+          "name": "Agarre Fantasmal",
           "kind": "Magical",
-          "description": "The Flayed Knight extends its ghostly hand toward a target, attempting to drain their life force. It deals D6 Necrotic damage on a hit and regains Health equal to half the damage dealt."
+          "description": "El Flayed Knight extiende su mano espectral hacia un objetivo intentando drenar su fuerza vital. Inflige D6 de daño Necrotic si impacta y recupera Health igual a la mitad del daño infligido."
         },
         {
           "roll": "5-6",
           "min": 5,
           "max": 6,
-          "name": "Vengeful Cleave",
+          "name": "Tajo Vengativo",
           "kind": "Physical",
-          "description": "The Flayed Knight swings its blade in a wide arc, attempting to cleave through multiple targets within its reach. It makes a melee attack against two creatures, dealing D6 Slashing damage to each target. If either attack hits and reduces a target to 0 Health, the Flayed Knight regains Health equal to half the damage dealt."
+          "description": "El Flayed Knight traza un amplio arco con su espada intentando cortar a múltiples objetivos a su alcance. Realiza un ataque cuerpo a cuerpo contra dos criaturas, infligiendo D6 de daño Slashing a cada una. Si cualquiera de los golpes impacta y reduce a un objetivo a 0 Health, el Flayed Knight recupera Health igual a la mitad del daño infligido."
         }
       ],
-      "pageRef": "PDF p. 137"
+      "pageRef": "p. 137"
     },
     {
       "id": "flesh_eater_p138",
@@ -772,7 +772,7 @@
       "traits": [
         "Frightening"
       ],
-      "spoils": "Spoils table",
+      "spoils": "Tabla de Botín (Spoils)",
       "levelAdaptationRaw": "–",
       "hpPerLevel": 0,
       "actions": [
@@ -780,28 +780,28 @@
           "roll": "1-2",
           "min": 1,
           "max": 2,
-          "name": "Rancid Claw",
+          "name": "Garra Rancia",
           "kind": "Physical",
-          "description": "The Flesh Eater slashes at a target with its grotesque claws, dealing D6 Slashing damage. If the target is a creature, it must succeed on an Endurance check or be afflicted with a festering wound. At the start of each of the target's turns, it takes an additional D4 Necrotic damage until it receives magical healing or the wound is otherwise treated."
+          "description": "El Flesh Eater araña a un objetivo con sus garras grotescas, infligiendo D6 de daño Slashing. Si el objetivo es una criatura, debe superar una tirada de Endurance o sufrir una herida infectada: al inicio de cada uno de sus turnos recibe D4 de daño Necrotic adicional hasta que reciba curación mágica o se trate la herida."
         },
         {
           "roll": "3-4",
           "min": 3,
           "max": 4,
-          "name": "Grasp",
+          "name": "Abrazo Putrefacto",
           "kind": "Physical",
-          "description": "The Flesh Eater lunges at a target, attempting to engulf it in its rotting embrace. The target must make an Athletics opposed check. On a failure, they are grappled and restrained by the Flesh Eater, taking D8 Bludgeoning damage at the start of their turns. The target can repeat the Athletics check at the end of each of its turns, escaping the grapple on a success."
+          "description": "El Flesh Eater se abalanza sobre un objetivo intentando envolverlo en su abrazo podrido. El objetivo debe superar una tirada enfrentada de Athletics; si falla, queda apresado e inmovilizado, sufriendo D8 de daño Bludgeoning al inicio de sus turnos. Puede repetir la tirada de Athletics al final de cada turno para liberarse."
         },
         {
           "roll": "5-6",
           "min": 5,
           "max": 6,
-          "name": "Slam",
+          "name": "Embestida Aplastante",
           "kind": "Physical",
-          "description": "The Flesh Eater raises itself on its hind limbs and then slams down with tremendous force onto a target, dealing D10 Bludgeoning damage."
+          "description": "El Flesh Eater se alza sobre sus patas traseras y se deja caer con una fuerza descomunal sobre un objetivo, infligiendo D10 de daño Bludgeoning."
         }
       ],
-      "pageRef": "PDF p. 138"
+      "pageRef": "p. 138"
     },
     {
       "id": "fleshmelt_slime_p139",
@@ -819,7 +819,7 @@
       "traits": [
         "Undead"
       ],
-      "spoils": "Resources table",
+      "spoils": "Tabla de Recursos (Resources)",
       "levelAdaptationRaw": "After level 5: +2 Health, +D4 damage, +10 Combat Skill After level 10: +2 Health, +D6 damage, +10 Combat Skill",
       "hpPerLevel": 0,
       "actions": [
@@ -827,28 +827,28 @@
           "roll": "1-2",
           "min": 1,
           "max": 2,
-          "name": "Corrosive Touch",
+          "name": "Toque Corrosivo",
           "kind": "Physical",
-          "description": "The Fleshmelt Slime extends a pseudopod towards a target, attempting to touch and dissolve their flesh. It makes a melee attack, dealing D6 Acid damage on a hit."
+          "description": "El Fleshmelt Slime extiende un pseudópodo hacia un objetivo intentando tocar y disolver su carne. Realiza un ataque cuerpo a cuerpo que inflige D6 de daño Acid si impacta."
         },
         {
           "roll": "3-4",
           "min": 3,
           "max": 4,
-          "name": "Putrid Eruption",
+          "name": "Erupción Pútrida",
           "kind": "Physical",
-          "description": "The Fleshmelt Slime violently erupts, releasing a burst of noxious fumes and corrosive fluids around it. Creatures caught in the area must succeed on an Endurance check or take D8 Acid damage and have their combat skill reduced by -5 until the end of combat."
+          "description": "El Fleshmelt Slime estalla violentamente liberando vapores nocivos y fluidos corrosivos a su alrededor. Las criaturas en el área deben superar una tirada de Endurance o recibir D8 de daño Acid y ver reducido su Combat Skill en -5 hasta el final del combate."
         },
         {
           "roll": "5-6",
           "min": 5,
           "max": 6,
-          "name": "Devour Essence",
+          "name": "Devorar Esencia",
           "kind": "Magical",
-          "description": "The Fleshmelt Slime extends a tendril towards a creature, attempting to drain their life force. The target must succeed on an Endurance check or take D8 Necrotic damage and have their Toughness maximum reduced by the same amount until they finish a rest. The Fleshmelt Slime regains Health equal to the damage dealt."
+          "description": "El Fleshmelt Slime extiende un zarcillo hacia una criatura intentando drenar su fuerza vital. El objetivo debe superar una tirada de Endurance o recibir D8 de daño Necrotic y ver reducido su Toughness máximo en la misma cantidad hasta completar un descanso. El Fleshmelt Slime recupera Health igual al daño infligido."
         }
       ],
-      "pageRef": "PDF p. 139"
+      "pageRef": "p. 139"
     },
     {
       "id": "giant_spider_p140",
@@ -867,7 +867,7 @@
         "Penetrating (1)",
         "Alert"
       ],
-      "spoils": "Resources table",
+      "spoils": "Tabla de Recursos (Resources)",
       "levelAdaptationRaw": "After level 5: +4 Health, +D4 damage, +10 Combat Skill After level 10: +D6 damage, +10 Combat Skill",
       "hpPerLevel": 0,
       "actions": [
@@ -875,28 +875,28 @@
           "roll": "1-2",
           "min": 1,
           "max": 2,
-          "name": "Venomous Bite",
+          "name": "Mordedura Venenosa",
           "kind": "Physical",
-          "description": "The Giant Spider lunges at a target, attempting to sink its serrated fangs into their flesh. It makes a melee attack, dealing D8 Piercing damage on a hit. If the attack hits, the target must succeed on an Endurance check or be Poisoned (1)."
+          "description": "La Giant Spider se abalanza sobre un objetivo intentando clavar sus colmillos aserrados en su carne. Realiza un ataque cuerpo a cuerpo que inflige D8 de daño Piercing si impacta. Si acierta, el objetivo debe superar una tirada de Endurance o quedar Poisoned (1)."
         },
         {
           "roll": "3-4",
           "min": 3,
           "max": 4,
-          "name": "Web Snare",
+          "name": "Trampa de Telaraña",
           "kind": "Physical",
-          "description": "The Giant Spider shoots sticky webbing at a target, attempting to restrain them. The target must succeed on a Dodge check or be Entangled by the webbing."
+          "description": "La Giant Spider dispara telaraña pegajosa contra un objetivo intentando inmovilizarlo. El objetivo debe superar una tirada de Dodge o quedar Entangled por la red."
         },
         {
           "roll": "5-6",
           "min": 5,
           "max": 6,
-          "name": "Terrifying Gaze",
+          "name": "Mirada Aterradora",
           "kind": "Magical",
-          "description": "The Giant Spider fixes its gaze on a target, who must succeed on a Resolve check or be Frightened for 2 rounds."
+          "description": "La Giant Spider fija su mirada en un objetivo, que debe superar una tirada de Resolve o quedar Frightened durante 2 rondas."
         }
       ],
-      "pageRef": "PDF p. 140"
+      "pageRef": "p. 140"
     },
     {
       "id": "hive_larvae_p141",
@@ -914,7 +914,7 @@
       "traits": [
         "Penetrating (1)"
       ],
-      "spoils": "Resources table",
+      "spoils": "Tabla de Recursos (Resources)",
       "levelAdaptationRaw": "After level 5: +D4 damage, +10 Combat Skill After level 10: +D6 damage, +20 Combat Skill",
       "hpPerLevel": 0,
       "actions": [
@@ -922,28 +922,28 @@
           "roll": "1-2",
           "min": 1,
           "max": 2,
-          "name": "Swarm Bite",
+          "name": "Mordida de Enjambre",
           "kind": "Physical",
-          "description": "The Hive Larvae surge forward in a seething mass, attempting to bite a target within reach. It makes a melee attack, dealing D4 Piercing damage on a hit. If the attack hits, the target must succeed on an Endurance check or take ongoing D4 Acid damage at the start of each of their turns until they receive magical healing or the combat ends."
+          "description": "Las Hive Larvae avanzan en una masa bulliciosa intentando morder a un objetivo a su alcance. Realizan un ataque cuerpo a cuerpo que inflige D4 de daño Piercing si impacta. Si aciertan, el objetivo debe superar una tirada de Endurance o sufrir D4 de daño Acid continuo al inicio de cada uno de sus turnos hasta recibir curación mágica o terminar el combate."
         },
         {
           "roll": "3-4",
           "min": 3,
           "max": 4,
-          "name": "Luminescent Distraction",
+          "name": "Distracción Luminiscente",
           "kind": "Magical",
-          "description": "The Hive Larvae emit a blinding burst of luminescence, attempting to disorient nearby creatures. All creatures within the room must succeed on an Endurance check or be Blinded until the end of their next turn as their vision is overwhelmed by the intense light."
+          "description": "Las Hive Larvae emiten un destello luminiscente cegador para desorientar a las criaturas cercanas. Todas las criaturas en la sala deben superar una tirada de Endurance o quedar Blinded hasta el final de su siguiente turno por la intensidad de la luz."
         },
         {
           "roll": "5-6",
           "min": 5,
           "max": 6,
-          "name": "Consume Essence",
+          "name": "Consumir Esencia",
           "kind": "Magical",
-          "description": "The Hive Larvae extend their proboscises toward a target, attempting to drain its life force. The target must succeed on an Endurance check or take D6 Necrotic damage and have their Toughness maximum reduced by the same amount until they finish a rest. The Hive Larvae gain temporary Health equal to half the damage dealt."
+          "description": "Las Hive Larvae extienden sus probóscides hacia un objetivo intentando drenar su fuerza vital. El objetivo debe superar una tirada de Endurance o recibir D6 de daño Necrotic y ver reducido su Toughness máximo en la misma cantidad hasta completar un descanso. Las Hive Larvae ganan Health temporal igual a la mitad del daño infligido."
         }
       ],
-      "pageRef": "PDF p. 141"
+      "pageRef": "p. 141"
     },
     {
       "id": "hive_warrior_p142",
@@ -959,7 +959,7 @@
       "hitLocation": "Humanoid (Head)",
       "armor": "–",
       "traits": [],
-      "spoils": "Spoils table",
+      "spoils": "Tabla de Botín (Spoils)",
       "levelAdaptationRaw": "After level 5: +2 Health, +D4 damage, +10 Combat Skill After level 10: +D4 Health, +D6 damage, +20 Combat Skill",
       "hpPerLevel": 0,
       "actions": [
@@ -967,28 +967,28 @@
           "roll": "1-2",
           "min": 1,
           "max": 2,
-          "name": "Rending Strike",
+          "name": "Golpe Desgarrador",
           "kind": "Physical",
-          "description": "The Hive Warrior lunges at a target, slashing with its elongated claws. It makes a melee attack, dealing D8 Slashing damage on a hit."
+          "description": "El Hive Warrior se abalanza sobre un objetivo cortándolo con sus largas garras. Realiza un ataque cuerpo a cuerpo que inflige D8 de daño Slashing si impacta."
         },
         {
           "roll": "3-4",
           "min": 3,
           "max": 4,
-          "name": "Venomous Spines",
+          "name": "Espinas Venenosas",
           "kind": "Physical",
-          "description": "The Hive Warrior hurls a volley of venomous spines at a target, dealing D6 Piercing damage on a hit. Additionally, the target must succeed on an endurance check or be Poisoned (1)."
+          "description": "El Hive Warrior lanza una descarga de espinas venenosas contra un objetivo, infligiendo D6 de daño Piercing si impacta. Además, el objetivo debe superar una tirada de Endurance o quedar Poisoned (1)."
         },
         {
           "roll": "5-6",
           "min": 5,
           "max": 6,
-          "name": "Unyielding Charge",
+          "name": "Carga Implacable",
           "kind": "Physical",
-          "description": "The Hive Warrior charges at a target, closing the distance with incredible speed. It makes a melee attack, dealing D10 Bludgeoning damage and knocking the target Prone."
+          "description": "El Hive Warrior embiste contra un objetivo acortando la distancia a una velocidad increíble. Realiza un ataque cuerpo a cuerpo que inflige D10 de daño Bludgeoning y derriba al objetivo dejándolo Prone."
         }
       ],
-      "pageRef": "PDF p. 142"
+      "pageRef": "p. 142"
     },
     {
       "id": "hollow_shamblers_p143",
@@ -1006,7 +1006,7 @@
       "traits": [
         "Undead"
       ],
-      "spoils": "Spoils table",
+      "spoils": "Tabla de Botín (Spoils)",
       "levelAdaptationRaw": "After level 5: +D4 Health, +D4 damage, +10 Combat Skill After level 10: +D4 Health, +D6 damage, +10 Combat Skill",
       "hpPerLevel": 0,
       "actions": [
@@ -1014,28 +1014,28 @@
           "roll": "1-2",
           "min": 1,
           "max": 2,
-          "name": "Soul Devour",
+          "name": "Devorar Alma",
           "kind": "Melee",
-          "description": "The Hollow Shambler lunges forward with its gaping chest maw, attempting to engulf a creature. The targeted creature must succeed on an Athletics check or be pulled into the Hollow Shambler's chest cavity. The creature takes 2D6 Piercing damage immediately, and D6 Necrotic damage at the start of each of its turns while inside the shambler, until it escapes. A creature can escape by using its action to make a successful Athletics check or by inflicting a total of 3 damage to the Hollow Shambler's chest maw."
+          "description": "El Hollow Shambler se lanza hacia adelante con las fauces abiertas de su pecho intentando engullir a una criatura. El objetivo debe superar una tirada de Athletics o ser arrastrado al interior de la cavidad torácica: sufre 2D6 de daño Piercing de inmediato y D6 de daño Necrotic al inicio de cada uno de sus turnos mientras siga adentro. Puede escapar gastando su acción para superar una tirada de Athletics o infligiendo un total de 3 de daño a las fauces del pecho."
         },
         {
           "roll": "3-4",
           "min": 3,
           "max": 4,
-          "name": "Distorted Lurch",
+          "name": "Vaivén Distorsionado",
           "kind": "",
-          "description": "The Hollow Shambler's disjointed limbs allow it to move in an unpredictable and unsettling manner, increasing its Combat Skill by 5 for D4 rounds."
+          "description": "Las extremidades dislocadas del Hollow Shambler le permiten moverse de forma impredecible e inquietante, aumentando su Combat Skill en +5 durante D4 rondas."
         },
         {
           "roll": "5-6",
           "min": 5,
           "max": 6,
-          "name": "Tormented Wail",
+          "name": "Lamento Atormentado",
           "kind": "Magical",
-          "description": "The Hollow Shambler releases a haunting wail that chills the souls of those who hear it. Each creature must make a Resolve check. On a failed roll, the creature is Frightened for 2 rounds and takes 2D6 Psychic damage."
+          "description": "El Hollow Shambler emite un lamento fantasmal que hiela el alma de quienes lo escuchan. Cada criatura debe hacer una tirada de Resolve: si falla, queda Frightened durante 2 rondas y sufre 2D6 de daño Psychic."
         }
       ],
-      "pageRef": "PDF p. 143"
+      "pageRef": "p. 143"
     },
     {
       "id": "living_moss_p144",
@@ -1053,7 +1053,7 @@
       "traits": [
         "Undead"
       ],
-      "spoils": "Resources table",
+      "spoils": "Tabla de Recursos (Resources)",
       "levelAdaptationRaw": "After level 5: +D4 Health, +D4 damage, +10 Combat Skill After level 10: +D4 Health, +D6 damage, +20 Combat Skill",
       "hpPerLevel": 0,
       "actions": [
@@ -1061,28 +1061,28 @@
           "roll": "1-2",
           "min": 1,
           "max": 2,
-          "name": "Necrotic Touch",
+          "name": "Toque Necrótico",
           "kind": "Physical",
-          "description": "The Living Moss reaches out with a necrotic-infused tendril, attempting to strike a target and dealing D6 Necrotic damage on a hit."
+          "description": "El Living Moss extiende un zarcillo imbuido de energía necrótica contra un objetivo, infligiendo D6 de daño Necrotic si impacta."
         },
         {
           "roll": "3-4",
           "min": 3,
           "max": 4,
-          "name": "Ensnaring Vines",
+          "name": "Enredaderas Atrapadoras",
           "kind": "Magical",
-          "description": "The Living Moss summons writhing thorny vines from the ground to ensnare a target. The target must succeed on a Dodge check or be Entangled by the vines."
+          "description": "El Living Moss invoca del suelo enredaderas espinosas que se retuercen para atrapar a un objetivo. El objetivo debe superar una tirada de Dodge o quedar Entangled por las enredaderas."
         },
         {
           "roll": "5-6",
           "min": 5,
           "max": 6,
-          "name": "End Life",
+          "name": "Extinguir Vida",
           "kind": "Magical",
-          "description": "The Living Moss extends a cluster of tendrils toward a creature forcing it to make an Endurance check or take D6 Necrotic damage that targets their Health directly, ignoring any remaining Toughness."
+          "description": "El Living Moss lanza un racimo de zarcillos hacia una criatura, obligándola a superar una tirada de Endurance o recibir D6 de daño Necrotic directo a su Health, ignorando cualquier Toughness restante."
         }
       ],
-      "pageRef": "PDF p. 144"
+      "pageRef": "p. 144"
     },
     {
       "id": "necropede_p145",
@@ -1101,7 +1101,7 @@
         "Venomous",
         "Undead"
       ],
-      "spoils": "Resources table",
+      "spoils": "Tabla de Recursos (Resources)",
       "levelAdaptationRaw": "After level 5: +D4 damage, +10 Combat Skill After level 10: +D6 damage, +10 Combat Skill",
       "hpPerLevel": 0,
       "actions": [
@@ -1109,28 +1109,28 @@
           "roll": "1-2",
           "min": 1,
           "max": 2,
-          "name": "Bone Slam",
+          "name": "Impacto Óseo",
           "kind": "Physical",
-          "description": "The Necropede slams its skeletal body onto a target, dealing D6 Bludgeoning damage."
+          "description": "El Necropede estrella su cuerpo esquelético contra un objetivo, infligiendo D6 de daño Bludgeoning."
         },
         {
           "roll": "3-4",
           "min": 3,
           "max": 4,
-          "name": "Soul Drain",
+          "name": "Drenaje de Alma",
           "kind": "Magical",
-          "description": "The Necropede emits a dark aura, attempting to drain the life force of a target. The target must succeed on an Endurance check or take D6 Necrotic damage and the Necropede gains temporary Health equal to the damage dealt."
+          "description": "El Necropede emana un aura oscura intentando drenar la fuerza vital de un objetivo. El objetivo debe superar una tirada de Endurance o recibir D6 de daño Necrotic, mientras el Necropede gana Health temporal igual al daño infligido."
         },
         {
           "roll": "5-6",
           "min": 5,
           "max": 6,
-          "name": "Spinal Whip",
+          "name": "Látigo Espinal",
           "kind": "Physical",
-          "description": "The Necropede lashes out with its inhuman tail spine, targeting all creatures in the room. Each target must make a Dodge check. Those who fail the check take D8 Piercing damage and are knocked Prone. On a success, they take half damage and are not knocked Prone."
+          "description": "El Necropede azota con su inhumana cola espinosa a todas las criaturas en la sala. Cada objetivo debe hacer una tirada de Dodge: quienes fallen reciben D8 de daño Piercing y caen Prone; quienes la superen reciben la mitad del daño y no caen Prone."
         }
       ],
-      "pageRef": "PDF p. 145"
+      "pageRef": "p. 145"
     },
     {
       "id": "netherfiend_p146",
@@ -1148,7 +1148,7 @@
       "traits": [
         "Frightening"
       ],
-      "spoils": "Spoils table",
+      "spoils": "Tabla de Botín (Spoils)",
       "levelAdaptationRaw": "After level 5: +D4 Health, +D4 damage, +20 Combat Skill After level 10: +D4 Health, +D6 damage, +10 Combat Skill",
       "hpPerLevel": 0,
       "actions": [
@@ -1156,28 +1156,28 @@
           "roll": "1-2",
           "min": 1,
           "max": 2,
-          "name": "Infernal Claw",
+          "name": "Garra Infernal",
           "kind": "Physical",
-          "description": "The Netherfiend slashes at a target with its sharp, obsidian claws. It makes a melee attack, dealing D6 Slashing damage on a hit. Additionally, the target must succeed on a Magic Resistance check or be affected by the Netherfiend's Infernal Mark for D4 rounds. The Netherfiend’s attacks deal an additional D4 Fire damage to creatures with the Infernal Mark."
+          "description": "El Netherfiend desgarra a un objetivo con sus afiladas garras de obsidiana en un ataque cuerpo a cuerpo que inflige D6 de daño Slashing si impacta. Además, el objetivo debe superar una tirada de Magic Resistance o quedar afectado por la Marca Infernal (Infernal Mark) durante D4 rondas; los ataques del Netherfiend infligen D4 de daño Fire adicional a criaturas con esta marca."
         },
         {
           "roll": "3-4",
           "min": 3,
           "max": 4,
-          "name": "Eldritch Flames",
+          "name": "Llamas Sobrenaturales",
           "kind": "Magical",
-          "description": "The Netherfiend conjures eldritch flames that streak toward a target, dealing D8 Fire damage on a hit. Additionally, the target must succeed on an Endurance check or receive the Burning condition."
+          "description": "El Netherfiend conjura llamas sobrenaturales que salen disparadas hacia un objetivo, infligiendo D8 de daño Fire si impactan. Además, el objetivo debe superar una tirada de Endurance o recibir la condición Burning."
         },
         {
           "roll": "5-6",
           "min": 5,
           "max": 6,
-          "name": "Corrupting Bind",
+          "name": "Atadura Corruptora",
           "kind": "Magical",
-          "description": "The Netherfiend weaves tendrils of corrupted magic that ensnare a target, who must succeed on an Athletics check or be Entangled by the tendrils."
+          "description": "El Netherfiend teje zarcillos de magia corrupta que envuelven a un objetivo, quien debe superar una tirada de Athletics o quedar Entangled por los zarcillos."
         }
       ],
-      "pageRef": "PDF p. 146"
+      "pageRef": "p. 146"
     },
     {
       "id": "plaguebringer_p147",
@@ -1197,7 +1197,7 @@
         "Undead",
         "Venomous"
       ],
-      "spoils": "Spoils table",
+      "spoils": "Tabla de Botín (Spoils)",
       "levelAdaptationRaw": "After level 5: +3 Health, +D4 damage, +1 Armor (all body parts except chest) After level 10: +D6 damage, +10 Combat Skill",
       "hpPerLevel": 0,
       "actions": [
@@ -1205,28 +1205,28 @@
           "roll": "1-2",
           "min": 1,
           "max": 2,
-          "name": "Corrosive Claws",
+          "name": "Garras Corrosivas",
           "kind": "Physical",
-          "description": "The Plaguebringer slashes at a target with its sharp, venom-coated claws. It makes a melee attack, dealing D6 Slashing damage on a hit."
+          "description": "El Plaguebringer golpea a un objetivo con sus afiladas garras cubiertas de veneno en un ataque cuerpo a cuerpo que inflige D6 de daño Slashing si impacta."
         },
         {
           "roll": "3-4",
           "min": 3,
           "max": 4,
-          "name": "Virulent Cloud",
+          "name": "Nube Virulenta",
           "kind": "Magical",
-          "description": "The Plaguebringer releases a cloud of virulent plague that spreads across the room. Creatures caught in the cloud must pass an Endurance check or take D8 Poison damage and have Disadvantage on attack rolls and skill checks for D4 rounds as they are afflicted by the debilitating sickness."
+          "description": "El Plaguebringer libera una nube de plaga virulenta que se extiende por la sala. Las criaturas atrapadas en ella deben superar una tirada de Endurance o recibir D8 de daño Poison y sufrir Desventaja (Disadvantage) en tiradas de ataque y habilidad durante D4 rondas por la enfermedad debilitante."
         },
         {
           "roll": "5-6",
           "min": 5,
           "max": 6,
-          "name": "Disease Spew",
+          "name": "Vómito Pestilente",
           "kind": "Magical",
-          "description": "The Plaguebringer regurgitates a vile spray of diseased matter that deals D8 Necrotic damage that reduces the target’s Health, bypassing Toughness."
+          "description": "El Plaguebringer regurgita una vil rociada de materia infecta que inflige D8 de daño Necrotic directamente al Health del objetivo, ignorando Toughness."
         }
       ],
-      "pageRef": "PDF p. 147"
+      "pageRef": "p. 147"
     },
     {
       "id": "pyreborn_p148",
@@ -1245,7 +1245,7 @@
         "Restored by Fire damage",
         "Vulnerable to Water damage"
       ],
-      "spoils": "Spoils table",
+      "spoils": "Tabla de Botín (Spoils)",
       "levelAdaptationRaw": "After level 5: +5 Health, +D4 damage After level 10: +D6 damage, +10 Combat Skill",
       "hpPerLevel": 0,
       "actions": [
@@ -1253,28 +1253,28 @@
           "roll": "1-2",
           "min": 1,
           "max": 2,
-          "name": "Ember Strike",
+          "name": "Golpe de Brasas",
           "kind": "Magical",
-          "description": "The Pyreborn extends a tendril of flames to a target, dealing D6 Fire damage on a hit. Additionally, the target must succeed on a Dodge check to avoid receiving the Burning condition."
+          "description": "El Pyreborn extiende un zarcillo de llamas hacia un objetivo, infligiendo D6 de daño Fire si impacta. Además, el objetivo debe superar una tirada de Dodge para evitar recibir la condición Burning."
         },
         {
           "roll": "3-4",
           "min": 3,
           "max": 4,
-          "name": "Inferno Burst",
+          "name": "Estallido Infernal",
           "kind": "",
-          "description": "The Pyreborn erupts in a burst of intense flames, forcing all creatures to succeed on a Dodge check or take D8 Fire damage. On a failed check, they also receive the Burning condition."
+          "description": "El Pyreborn estalla en una oleada de llamas intensas, obligando a todas las criaturas a superar una tirada de Dodge o recibir D8 de daño Fire y la condición Burning."
         },
         {
           "roll": "5-6",
           "min": 5,
           "max": 6,
-          "name": "Firestorm",
+          "name": "Tormenta de Fuego",
           "kind": "Magical",
-          "description": "The Pyreborn summons a firestorm. All creatures in the area must succeed on a Dodge check, taking D10 Fire damage and receiving the Burning condition on a failed check."
+          "description": "El Pyreborn invoca una tormenta de fuego. Todas las criaturas en el área deben superar una tirada de Dodge; si fallan, reciben D10 de daño Fire y la condición Burning."
         }
       ],
-      "pageRef": "PDF p. 148"
+      "pageRef": "p. 148"
     },
     {
       "id": "ratkin_marauders_p149",
@@ -1290,7 +1290,7 @@
       "hitLocation": "Humanoid (Head)",
       "armor": "1 (Head)",
       "traits": [],
-      "spoils": "Spoils table",
+      "spoils": "Tabla de Botín (Spoils)",
       "levelAdaptationRaw": "After level 5: +D6 Health, +D4 damage, +1 Armor (all body parts except chest) After level 10: +D6 damage, +20 Combat Skill",
       "hpPerLevel": 0,
       "actions": [
@@ -1298,28 +1298,28 @@
           "roll": "1-2",
           "min": 1,
           "max": 2,
-          "name": "Claw Slash",
+          "name": "Zarpazo Afilado",
           "kind": "Physical",
-          "description": "The Ratkin Marauder lunges forward, slashing at a target with its razor-sharp claws, dealing D6 Slashing damage on a hit."
+          "description": "El Ratkin Marauder se abalanza hacia adelante desgarrando a un objetivo con sus garras afiladas como navajas, infligiendo D6 de daño Slashing si impacta."
         },
         {
           "roll": "3-4",
           "min": 3,
           "max": 4,
-          "name": "Dirty Trick",
+          "name": "Truco Sucio",
           "kind": "Physical",
-          "description": "The Ratkin Marauder uses its cunning to throw dirt, debris, or a makeshift weapon into the eyes of a target, who must succeed on a Dodge check or be Blinded until the end of their next turn as they struggle to clear their vision."
+          "description": "El Ratkin Marauder usa su astucia para arrojar tierra, escombros o un arma improvisada a los ojos de un objetivo, quien debe superar una tirada de Dodge o quedar Blinded hasta el final de su siguiente turno mientras intenta despejarse la vista."
         },
         {
           "roll": "5-6",
           "min": 5,
           "max": 6,
-          "name": "Alarm",
+          "name": "Alarma",
           "kind": "",
-          "description": "The Ratkin Marauder takes out a strange horn, preparing itself to sound the alarm. You can attempt to interrupt the call by making a successful Thievery check. A failure means that the Ratkin has sounded the alarm, triggering a Tension Die check."
+          "description": "El Ratkin Marauder saca un extraño cuerno preparándose para dar la alarma. Puedes intentar interrumpir la llamada superando una tirada de Thievery; si fallas, hace sonar la alarma y activa una tirada de Dado de Tensión (Tension Die)."
         }
       ],
-      "pageRef": "PDF p. 149"
+      "pageRef": "p. 149"
     },
     {
       "id": "razorjaw_p150",
@@ -1337,7 +1337,7 @@
       "traits": [
         "Penetrating (2)"
       ],
-      "spoils": "Spoils table",
+      "spoils": "Tabla de Botín (Spoils)",
       "levelAdaptationRaw": "After level 5: +3 Health, +D4 damage, +1 Armor (all body parts except chest) After level 10: +D6 damage, +10 Combat Skill",
       "hpPerLevel": 0,
       "actions": [
@@ -1345,28 +1345,28 @@
           "roll": "1-2",
           "min": 1,
           "max": 2,
-          "name": "Vicious Bite",
+          "name": "Mordida Feroz",
           "kind": "Physical",
-          "description": "The Razorjaw lunges at a target with its massive maw, attempting to bite down with its deadly teeth and dealing D8 Piercing damage on a hit."
+          "description": "El Razorjaw se lanza contra un objetivo con sus enormes fauces intentando morder con sus dientes letales, infligiendo D8 de daño Piercing si impacta."
         },
         {
           "roll": "3-4",
           "min": 3,
           "max": 4,
-          "name": "Claw Swipe",
+          "name": "Barrido de Garras",
           "kind": "Physical",
-          "description": "The Razorjaw swipes at a target with its razor- sharp claws. It makes a melee attack, dealing D6 Slashing damage on a hit. Additionally, the target must succeed on a Dodge or take ongoing Bleeding (1) damage."
+          "description": "El Razorjaw lanza un zarpazo con sus garras afiladas en un ataque cuerpo a cuerpo que inflige D6 de daño Slashing si impacta. Además, el objetivo debe superar una tirada de Dodge o sufrir daño continuo por Bleeding (1)."
         },
         {
           "roll": "5-6",
           "min": 5,
           "max": 6,
-          "name": "Savage Pounce",
+          "name": "Abalanzarse Salvaje",
           "kind": "Physical",
-          "description": "The Razorjaw leaps toward a target, attempting to knock them to the ground. The target must succeed on an Athletics check or be knocked Prone. If the target is knocked Prone, the Razorjaw immediately follows up with a free bite attack, dealing D6 Piercing damage on a hit."
+          "description": "El Razorjaw salta sobre un objetivo intentando derribarlo al suelo. El objetivo debe superar una tirada de Athletics o caer Prone. Si cae Prone, el Razorjaw realiza de inmediato un ataque de mordida gratuito que inflige D6 de daño Piercing si impacta."
         }
       ],
-      "pageRef": "PDF p. 150"
+      "pageRef": "p. 150"
     },
     {
       "id": "reanimated_homunculus_p151",
@@ -1384,7 +1384,7 @@
       "traits": [
         "Undead"
       ],
-      "spoils": "Spoils table",
+      "spoils": "Tabla de Botín (Spoils)",
       "levelAdaptationRaw": "After level 5: +3 Health, +D4 damage, +1 Armor (all body parts except chest) After level 10: +D6 damage, +10 Combat Skill",
       "hpPerLevel": 0,
       "actions": [
@@ -1392,28 +1392,28 @@
           "roll": "1-2",
           "min": 1,
           "max": 2,
-          "name": "Slam",
+          "name": "Golpe Torpe",
           "kind": "Physical",
-          "description": "The Reanimated Homunculus staggers forward, attempting to slam a target with its stitched-together limbs. It makes a melee attack, dealing D4 Bludgeoning damage on a hit."
+          "description": "El Reanimated Homunculus avanza tambaleándose e intenta golpear a un objetivo con sus extremidades cosidas entre sí. Realiza un ataque cuerpo a cuerpo que inflige D4 de daño Bludgeoning si impacta."
         },
         {
           "roll": "3-4",
           "min": 3,
           "max": 4,
-          "name": "Necrotic Aura",
+          "name": "Aura Necrótica",
           "kind": "",
-          "description": "The Reanimated Homunculus emits an unstable necrotic aura around itself. Creatures within the aura must succeed on an Endurance check or take D6 Necrotic damage at the start of each of their turns. The aura lasts for 2 rounds or until the Reanimated Homunculus is destroyed."
+          "description": "El Reanimated Homunculus emite a su alrededor un aura necrótica inestable. Las criaturas dentro del aura deben superar una tirada de Endurance o sufrir D6 de daño Necrotic al inicio de cada uno de sus turnos. El aura dura 2 rondas o hasta que el Reanimated Homunculus sea destruido."
         },
         {
           "roll": "5-6",
           "min": 5,
           "max": 6,
-          "name": "Unstable Detonation",
+          "name": "Detonación Inestable",
           "kind": "Magical",
-          "description": "The Reanimated Homunculus suddenly freezes in place, its necromantic essence becoming increasingly volatile. At the start of its next turn, the Reanimated Homunculus explodes in a burst of necrotic energy. All creatures within the room must succeed on a Dodge check or take 2D10 Necrotic damage, half on a successful check. The Reanimated Homunculus is destroyed in the process."
+          "description": "El Reanimated Homunculus se queda inmóvil de golpe mientras su esencia nigromántica se vuelve cada vez más volátil. Al inicio de su siguiente turno estalla en una explosión de energía necrótica: todas las criaturas en la sala deben superar una tirada de Dodge o recibir 2D10 de daño Necrotic (mitad si la superan). El Reanimated Homunculus queda destruido en el proceso."
         }
       ],
-      "pageRef": "PDF p. 151"
+      "pageRef": "p. 151"
     },
     {
       "id": "rotwalkers_p152",
@@ -1432,7 +1432,7 @@
         "Undead",
         "Frightening"
       ],
-      "spoils": "Spoils table",
+      "spoils": "Tabla de Botín (Spoils)",
       "levelAdaptationRaw": "After level 5: +3 Health, +D4 damage After level 10: +D6 damage, +10 Combat Skill",
       "hpPerLevel": 0,
       "actions": [
@@ -1440,28 +1440,28 @@
           "roll": "1-2",
           "min": 1,
           "max": 2,
-          "name": "Grasping Claw",
+          "name": "Garra Aferradora",
           "kind": "Physical",
-          "description": "The Rotwalker extends its decaying arm, attempting to grasp a target with its skeletal hand, dealing D4 Necrotic damage on a hit. Additionally, the target must succeed on a Dodge check or be Entangled, as the Rotwalker's grip tightens."
+          "description": "El Rotwalker extiende su brazo putrefacto intentando atrapar a un objetivo con su mano esquelética, infligiendo D4 de daño Necrotic si impacta. Además, el objetivo debe superar una tirada de Dodge o quedar Entangled mientras el agarre se cierra sobre él."
         },
         {
           "roll": "3-4",
           "min": 3,
           "max": 4,
-          "name": "Festering Aura",
+          "name": "Aura Purulenta",
           "kind": "",
-          "description": "The Rotwalker emits a foul aura of decay around itself. Creatures within the aura must succeed on an Endurance check or take D6 Necrotic damage at the start of each of their turns. The aura lasts for 2 rounds or until the Rotwalker is destroyed."
+          "description": "El Rotwalker emana a su alrededor un aura fétida de podredumbre. Las criaturas dentro del aura deben superar una tirada de Endurance o sufrir D6 de daño Necrotic al inicio de cada uno de sus turnos. El aura dura 2 rondas o hasta que el Rotwalker sea destruido."
         },
         {
           "roll": "5-6",
           "min": 5,
           "max": 6,
-          "name": "Deathly Embrace",
+          "name": "Abrazo Mortal",
           "kind": "Physical",
-          "description": "The Rotwalker lunges at a target, attempting to pull them into a ghastly embrace. The target must succeed on an Athletics check or be grappled, becoming Entangled. While grappled, the target takes ongoing D4 Necrotic damage at the start of each of their turns until they break free or the Rotwalker is destroyed."
+          "description": "El Rotwalker se abalanza sobre un objetivo intentando arrastrarlo a un abrazo macabro. El objetivo debe superar una tirada de Athletics o quedar apresado y Entangled; mientras siga apresado sufre D4 de daño Necrotic continuo al inicio de cada uno de sus turnos hasta liberarse o destruir al Rotwalker."
         }
       ],
-      "pageRef": "PDF p. 152"
+      "pageRef": "p. 152"
     },
     {
       "id": "skeletal_horrors_p153",
@@ -1480,7 +1480,7 @@
         "Undead",
         "Frightening"
       ],
-      "spoils": "Spoils table",
+      "spoils": "Tabla de Botín (Spoils)",
       "levelAdaptationRaw": "–",
       "hpPerLevel": 0,
       "actions": [
@@ -1488,36 +1488,36 @@
           "roll": "1-2",
           "min": 1,
           "max": 2,
-          "name": "Cursed Slash",
+          "name": "Tajo Maldito",
           "kind": "Physical",
-          "description": "The Skeletal Horror swings its weapon with an eerie precision, dealing D8 Slashing damage."
+          "description": "El Skeletal Horror blande su arma con una precisión inquietante, infligiendo D8 de daño Slashing."
         },
         {
           "roll": "3-4",
           "min": 3,
           "max": 4,
-          "name": "Ethereal Grasp",
+          "name": "Agarre Etéreo",
           "kind": "Magical",
-          "description": "The Skeletal Horror reaches out with its hand, attempting to touch the essence of a target's life force. The target must make an Endurance check. On a failed check, they take D6 Necrotic damage, and the Skeletal Horror regains Health equal to half the damage dealt (rounding up). On a successful roll, the target takes half damage (rounding up), and the Skeletal Horror doesn't regain Health."
+          "description": "El Skeletal Horror extiende su mano intentando tocar la esencia vital de un objetivo, quien debe hacer una tirada de Endurance. Si falla, recibe D6 de daño Necrotic y el Skeletal Horror recupera Health igual a la mitad del daño infligido (redondeando hacia arriba). Si la supera, el objetivo recibe la mitad del daño (redondeando hacia arriba) y el Skeletal Horror no recupera Health."
         },
         {
           "roll": "5",
           "min": 5,
           "max": 5,
-          "name": "Haunting Wail",
+          "name": "Lamento Fantasmal",
           "kind": "Magical",
-          "description": "The Skeletal Horror lets out a haunting wail that reverberates through the air. All creatures must make a successful Resolve check to avoid becoming Stunned for 1 round."
+          "description": "El Skeletal Horror emite un lamento escalofriante que resuena en el aire. Todas las criaturas deben superar una tirada de Resolve para evitar quedar Stunned durante 1 ronda."
         },
         {
           "roll": "6",
           "min": 6,
           "max": 6,
-          "name": "Vengeful Onslaught",
+          "name": "Embestida Vengativa",
           "kind": "Physical",
-          "description": "The Skeletal Horror charges forward with relentless determination, targeting one creature. It makes a melee attack against the target, dealing D10 Piercing damage on a hit. If the attack hits, the Skeletal Horror immediately uses its Ethereal Grasp ability as a Free Action."
+          "description": "El Skeletal Horror carga hacia adelante con determinación implacable contra una criatura, realizando un ataque cuerpo a cuerpo que inflige D10 de daño Piercing si impacta. Si acierta, usa de inmediato su habilidad Agarre Etéreo (Ethereal Grasp) como Free Action."
         }
       ],
-      "pageRef": "PDF p. 153"
+      "pageRef": "p. 153"
     },
     {
       "id": "stone_warden_p154",
@@ -1536,7 +1536,7 @@
         "Restored by Earth damage",
         "Vulnerable to Air damage"
       ],
-      "spoils": "Spoils table",
+      "spoils": "Tabla de Botín (Spoils)",
       "levelAdaptationRaw": "After level 5: +5 Health, +D4 damage After level 10: +D6 damage, +10 Combat Skill",
       "hpPerLevel": 0,
       "actions": [
@@ -1544,28 +1544,28 @@
           "roll": "1-2",
           "min": 1,
           "max": 2,
-          "name": "Stone Spike",
+          "name": "Púa de Piedra",
           "kind": "Magical",
-          "description": "The Stone Warden raises its arm, causing a spike of stone to burst from the ground beneath a target, dealing D8 Earth damage. The target must also pass a dodge check or be Entangled as they are impaled on the spike."
+          "description": "El Stone Warden alza el brazo haciendo brotar del suelo una púa de piedra bajo un objetivo, infligiendo D8 de daño Earth. Además, el objetivo debe superar una tirada de Dodge o quedar Entangled al quedar empalado en la púa."
         },
         {
           "roll": "3-4",
           "min": 3,
           "max": 4,
-          "name": "Tremor Strike",
+          "name": "Golpe Sísmico",
           "kind": "Physical",
-          "description": "The Stone Warden delivers a powerful stomp, sending shockwaves through the ground. All creatures within the room must succeed on an Acrobatics check or take D6 Bludgeoning damage and be knocked Prone."
+          "description": "El Stone Warden da un pisotón brutal enviando ondas de choque por el suelo. Todas las criaturas en la sala deben superar una tirada de Acrobatics o sufrir D6 de daño Bludgeoning y caer Prone."
         },
         {
           "roll": "5-6",
           "min": 5,
           "max": 6,
-          "name": "Landslide",
+          "name": "Deslizamiento de Tierra",
           "kind": "Magical",
-          "description": "The Stone Warden raises its arms, causing the earth to shift and buckle. All creatures within the room must succeed on an Athletics check or be knocked Prone and take D8 Bludgeoning damage."
+          "description": "El Stone Warden levanta los brazos haciendo que el suelo se desplace y se agriete. Todas las criaturas en la sala deben superar una tirada de Athletics o caer Prone y sufrir D8 de daño Bludgeoning."
         }
       ],
-      "pageRef": "PDF p. 154"
+      "pageRef": "p. 154"
     },
     {
       "id": "swarmer_p155",
@@ -1584,7 +1584,7 @@
         "Penetrating (1)",
         "Venomous"
       ],
-      "spoils": "Resources table",
+      "spoils": "Tabla de Recursos (Resources)",
       "levelAdaptationRaw": "After level 5: +D4 Health, +D4 damage, +10 Combat Skill After level 10: +D6 damage, +20 Combat Skill",
       "hpPerLevel": 0,
       "actions": [
@@ -1592,28 +1592,28 @@
           "roll": "1-2",
           "min": 1,
           "max": 2,
-          "name": "Venomous Bite",
+          "name": "Mordida Venenosa",
           "kind": "Physical",
-          "description": "The Swarmer lunges forward, attempting to bite a target with its multitude of stingers and fangs. It makes a melee attack, dealing D4 Poison damage on a hit."
+          "description": "El Swarmer se lanza hacia adelante intentando morder a un objetivo con su multitud de aguijones y colmillos. Realiza un ataque cuerpo a cuerpo que inflige D4 de daño Poison si impacta."
         },
         {
           "roll": "3-4",
           "min": 3,
           "max": 4,
-          "name": "Acid Spray",
+          "name": "Rociada Ácida",
           "kind": "Magical",
-          "description": "The Swarmer releases a spray of corrosive acid in front of it. Creatures within the cone must succeed on a Dodge check or take D6 Acid damage and have their armor reduced by 1 until they can repair it back at camp."
+          "description": "El Swarmer libera una rociada de ácido corrosivo frente a sí. Las criaturas en el cono deben superar una tirada de Dodge o recibir D6 de daño Acid y ver reducida su armadura (Armor) en -1 hasta que puedan repararla en Camp."
         },
         {
           "roll": "5-6",
           "min": 5,
           "max": 6,
-          "name": "Swarm Assault",
+          "name": "Asalto de Enjambre",
           "kind": "Physical",
-          "description": "The Swarmer engulfs a target within its monstrous swarm, attacking from multiple angles and dealing D8 Piercing damage. The target must succeed on an Endurance check or be Blinded until their next turn as the swarm obscures their vision."
+          "description": "El Swarmer envuelve a un objetivo en su enjambre monstruoso atacando desde múltiples ángulos e infligiendo D8 de daño Piercing. El objetivo debe superar una tirada de Endurance o quedar Blinded hasta su siguiente turno mientras el enjambre le bloquea la visión."
         }
       ],
-      "pageRef": "PDF p. 155"
+      "pageRef": "p. 155"
     },
     {
       "id": "tomb_crawler_p156",
@@ -1631,7 +1631,7 @@
       "traits": [
         "Venomous"
       ],
-      "spoils": "Resources table",
+      "spoils": "Tabla de Recursos (Resources)",
       "levelAdaptationRaw": "After level 5: +D4 damage, +10 Combat Skill After level 10: +D6 damage, +10 Combat Skill",
       "hpPerLevel": 0,
       "actions": [
@@ -1639,28 +1639,28 @@
           "roll": "1-2",
           "min": 1,
           "max": 2,
-          "name": "Spine Strike",
+          "name": "Golpe de Espinas",
           "kind": "Physical",
-          "description": "The Tomb Crawler raises its segmented body and lashes out with its jagged spines, dealing D6 Piercing damage on a hit. Additionally, the target must succeed on an Endurance check or receive -10 to their next attack action."
+          "description": "El Tomb Crawler alza su cuerpo segmentado y azota con sus espinas dentadas, infligiendo D6 de daño Piercing si impacta. Además, el objetivo debe superar una tirada de Endurance o sufrir -10 en su siguiente acción de ataque."
         },
         {
           "roll": "3-4",
           "min": 3,
           "max": 4,
-          "name": "Paralyzing Bite",
+          "name": "Mordida Paralizante",
           "kind": "Physical",
-          "description": "The Tomb Crawler lunges forward, attempting to bite a target with its venomous fangs. It makes a melee attack, dealing D6 Piercing damage on a hit. Additionally, the target must succeed on an Endurance check or be Paralyzed for 1 round as the venom takes effect."
+          "description": "El Tomb Crawler se lanza hacia adelante intentando morder a un objetivo con sus colmillos venenosos. Realiza un ataque cuerpo a cuerpo que inflige D6 de daño Piercing si impacta; además, el objetivo debe superar una tirada de Endurance o quedar Paralyzed durante 1 ronda por efecto del veneno."
         },
         {
           "roll": "5-6",
           "min": 5,
           "max": 6,
-          "name": "Slash",
+          "name": "Tajo",
           "kind": "Physical",
-          "description": "The Tomb Crawler lashes, dealing D8 Slashing damage. The target is now Bleeding (1)."
+          "description": "El Tomb Crawler lanza un golpe cortante que inflige D8 de daño Slashing. El objetivo queda Bleeding (1)."
         }
       ],
-      "pageRef": "PDF p. 156"
+      "pageRef": "p. 156"
     },
     {
       "id": "umbra_fiend_p157",
@@ -1677,10 +1677,9 @@
       "armor": "–",
       "traits": [
         "Frightening",
-        "Resistant to all physical",
-        "non-magical damage"
+        "Resistant to all physical, non-magical damage"
       ],
-      "spoils": "Spoils table",
+      "spoils": "Tabla de Botín (Spoils)",
       "levelAdaptationRaw": "After level 5: +2 Health, +D4 damage, +10 Combat Skill After level 10: +D6 damage, +10 Magic Resistance",
       "hpPerLevel": 0,
       "actions": [
@@ -1688,28 +1687,28 @@
           "roll": "1-2",
           "min": 1,
           "max": 2,
-          "name": "Shadow Claw",
+          "name": "Garra Sombría",
           "kind": "Physical",
-          "description": "The Umbra Fiend materializes its jagged, obsidian claws and slashes at a target, dealing D6 Slashing damage on a hit."
+          "description": "El Umbra Fiend materializa sus garras dentadas de obsidiana y ataca a un objetivo, infligiendo D6 de daño Slashing si impacta."
         },
         {
           "roll": "3-4",
           "min": 3,
           "max": 4,
-          "name": "Darkness Pulse",
+          "name": "Pulso de Oscuridad",
           "kind": "Magical",
-          "description": "The Umbra Fiend releases a pulse of shadowy energy. Creatures within the room take D8 Necrotic damage and must succeed on an Endurance check or have their vision obscured by darkness, causing them to have Disadvantage on attack rolls for 1 round."
+          "description": "El Umbra Fiend libera un pulso de energía sombría. Las criaturas en la sala reciben D8 de daño Necrotic y deben superar una tirada de Endurance o ver oscurecida su visión, sufriendo Desventaja (Disadvantage) en sus tiradas de ataque durante 1 ronda."
         },
         {
           "roll": "5-6",
           "min": 5,
           "max": 6,
-          "name": "Evasive Shadows",
+          "name": "Sombras Evasivas",
           "kind": "",
-          "description": "The Umbra Fiend merges with the shadows, becoming incorporeal and difficult to target. Until the start of its next turn, attacks against the Umbra Fiend have Disadvantage."
+          "description": "El Umbra Fiend se funde con las sombras volviéndose incorpóreo y difícil de golpear. Hasta el inicio de su siguiente turno, los ataques contra el Umbra Fiend tienen Desventaja (Disadvantage)."
         }
       ],
-      "pageRef": "PDF p. 157"
+      "pageRef": "p. 157"
     },
     {
       "id": "unfettered_familiar_p158",
@@ -1725,10 +1724,9 @@
       "hitLocation": "Humanoid (Head)",
       "armor": "–",
       "traits": [
-        "Resistant to all physical",
-        "non-magical damage"
+        "Resistant to all physical, non-magical damage"
       ],
-      "spoils": "Spoils table",
+      "spoils": "Tabla de Botín (Spoils)",
       "levelAdaptationRaw": "After level 5: +2 Health, +D4 damage, +10 Combat Skill After level 10: +2 Health, +D6 damage, +10 Magic Resistance",
       "hpPerLevel": 0,
       "actions": [
@@ -1736,28 +1734,28 @@
           "roll": "1-2",
           "min": 1,
           "max": 2,
-          "name": "Arcane Burst",
+          "name": "Estallido Arcano",
           "kind": "Magical",
-          "description": "The Unfettered Familiar channels its residual arcane energy into a concentrated burst, dealing D6 Arcane damage on a hit."
+          "description": "El Unfettered Familiar canaliza su energía arcana residual en una descarga concentrada que inflige D6 de daño Arcane si impacta."
         },
         {
           "roll": "3-4",
           "min": 3,
           "max": 4,
-          "name": "Ethereal Grasp",
+          "name": "Agarre Etéreo",
           "kind": "Magical",
-          "description": "The Unfettered Familiar extends its incorporeal form to touch a target. The target must succeed on an Endurance check or be Blinded for 1 round."
+          "description": "El Unfettered Familiar extiende su forma incorpórea para tocar a un objetivo, quien debe superar una tirada de Endurance o quedar Blinded durante 1 ronda."
         },
         {
           "roll": "5-6",
           "min": 5,
           "max": 6,
-          "name": "Arcane Feedback",
+          "name": "Retroalimentación Arcana",
           "kind": "Magical",
-          "description": "the next time the Unfettered Familiar is attacked, it can trigger a magical backlash as a reaction. The attacking creature must succeed on a Resolve check or take D6 Astral damage and have its next magical Ability have a 50% chance of failing as the feedback disrupts its focus."
+          "description": "La próxima vez que el Unfettered Familiar sea atacado, puede desencadenar un contragolpe mágico como Reaction. La criatura atacante debe superar una tirada de Resolve o sufrir D6 de daño Astral y hacer que su siguiente habilidad mágica tenga un 50% de probabilidad de fallar al interrumpirse su concentración."
         }
       ],
-      "pageRef": "PDF p. 158"
+      "pageRef": "p. 158"
     },
     {
       "id": "vaelorian_magus_p159",
@@ -1775,7 +1773,7 @@
       "traits": [
         "Undead"
       ],
-      "spoils": "Spoils table",
+      "spoils": "Tabla de Botín (Spoils)",
       "levelAdaptationRaw": "After level 5: +D4 Health, +D4 damage, +10 Combat Skill After level 10: +D6 damage, +10 Combat Skill",
       "hpPerLevel": 0,
       "actions": [
@@ -1783,28 +1781,28 @@
           "roll": "1-2",
           "min": 1,
           "max": 2,
-          "name": "Death Bolt",
+          "name": "Rayo de Muerte",
           "kind": "Magical",
-          "description": "The Vaelorian Magus conjures a bolt of necrotic energy and hurls it at a target, dealing D8 Necrotic damage on a hit."
+          "description": "El Vaelorian Magus conjura un rayo de energía necrótica y lo lanza contra un objetivo, infligiendo D8 de daño Necrotic si impacta."
         },
         {
           "roll": "3-4",
           "min": 3,
           "max": 4,
-          "name": "Apparition Summoning",
+          "name": "Invocar Aparición",
           "kind": "Magical",
-          "description": "The Vaelorian Magus channels its dark powers to summon a ghastly apparition. All characters must make a Resolve check or become Frightened for D4 rounds."
+          "description": "El Vaelorian Magus canaliza sus poderes oscuros para invocar una aparición macabra. Todos los personajes deben superar una tirada de Resolve o quedar Frightened durante D4 rondas."
         },
         {
           "roll": "5-6",
           "min": 5,
           "max": 6,
-          "name": "Eldritch Enfeeblement",
+          "name": "Debilitamiento Sobrenatural",
           "kind": "Magical",
-          "description": "The Vaelorian Magus targets a creature and attempts to weaken its magical and physical capabilities. The target has Disadvantage on its next attack roll or skill check as its vitality is drained by the Magus's curse."
+          "description": "El Vaelorian Magus señala a una criatura intentando mermar sus capacidades físicas y mágicas. El objetivo sufre Desventaja (Disadvantage) en su siguiente tirada de ataque o habilidad mientras la maldición drena su vitalidad."
         }
       ],
-      "pageRef": "PDF p. 159"
+      "pageRef": "p. 159"
     },
     {
       "id": "vinekin_p160",
@@ -1820,7 +1818,7 @@
       "hitLocation": "Humanoid (Head)",
       "armor": "1 (All body parts)",
       "traits": [],
-      "spoils": "Spoils table",
+      "spoils": "Tabla de Botín (Spoils)",
       "levelAdaptationRaw": "After level 5: +D4 Health, +D4 damage, +10 Combat Skill After level 10: +D4 Health, +D6 damage, +10 Magic Resistance",
       "hpPerLevel": 0,
       "actions": [
@@ -1828,28 +1826,28 @@
           "roll": "1-2",
           "min": 1,
           "max": 2,
-          "name": "Thorn Lash",
+          "name": "Látigo de Espinas",
           "kind": "Physical",
-          "description": "The Vinekin extends its arm, summoning sharp thorny vines to lash out at a target, dealing D6 Piercing damage on a hit."
+          "description": "El Vinekin extiende su brazo invocando afiladas enredaderas espinosas que azotan a un objetivo, infligiendo D6 de daño Piercing si impactan."
         },
         {
           "roll": "3-4",
           "min": 3,
           "max": 4,
-          "name": "Entangling Roots",
+          "name": "Raíces Enredadoras",
           "kind": "Magical",
-          "description": "The Vinekin summons twisted roots from the ground to ensnare all creatures within the room. Each creature in that area must succeed on a Dodge check (Endurance for minions) or be Entangled."
+          "description": "El Vinekin hace brotar del suelo raíces retorcidas para atrapar a todas las criaturas en la sala. Cada criatura en el área debe superar una tirada de Dodge (Endurance para súbditos/minions) o quedar Entangled."
         },
         {
           "roll": "5-6",
           "min": 5,
           "max": 6,
-          "name": "Brutal Slam",
+          "name": "Embestida Brutal",
           "kind": "Physical",
-          "description": "The Vinekin charges at a target, dealing D8 Bludgeoning damage on a hit. Additionally, the target must succeed on an Athletics check or be knocked Prone as the Vinekin's brute force overpowers it."
+          "description": "El Vinekin carga contra un objetivo infligiendo D8 de daño Bludgeoning si impacta. Además, el objetivo debe superar una tirada de Athletics o caer Prone ante la fuerza bruta del Vinekin."
         }
       ],
-      "pageRef": "PDF p. 160"
+      "pageRef": "p. 160"
     },
     {
       "id": "voidweaver_p161",
@@ -1865,10 +1863,9 @@
       "hitLocation": "Humanoid (Head)",
       "armor": "–",
       "traits": [
-        "Resistant to all physical",
-        "non-magical damage"
+        "Resistant to all physical, non-magical damage"
       ],
-      "spoils": "Spoils table",
+      "spoils": "Tabla de Botín (Spoils)",
       "levelAdaptationRaw": "After level 5: +2 Health, +D4 damage, +10 Combat Skill After level 10: +2 Health, +D6 damage, +10 Magic Resistance",
       "hpPerLevel": 0,
       "actions": [
@@ -1876,28 +1873,28 @@
           "roll": "1-2",
           "min": 1,
           "max": 2,
-          "name": "Void Ray",
+          "name": "Rayo del Vacío",
           "kind": "Magical",
-          "description": "The Voidweaver channels the power of the void through its form, firing a beam of dark energy that deals D10 Arcane damage on a hit."
+          "description": "El Voidweaver canaliza el poder del vacío a través de su cuerpo y dispara un haz de energía oscura que inflige D10 de daño Arcane si impacta."
         },
         {
           "roll": "3-4",
           "min": 3,
           "max": 4,
-          "name": "Cosmic Distortion",
+          "name": "Distorsión Cósmica",
           "kind": "Magical",
-          "description": "The Voidweaver manipulates the fabric of reality, creating a zone of cosmic distortion. Creatures within the room have Disadvantage on attack rolls and Dodge checks, as the void's unpredictable energies disrupt their movements and perception. The zone lasts for 2 rounds."
+          "description": "El Voidweaver manipula el tejido de la realidad creando una zona de distorsión cósmica durante 2 rondas. Las criaturas en la sala sufren Desventaja (Disadvantage) en tiradas de ataque y de Dodge mientras las energías impredecibles del vacío alteran sus movimientos y percepción."
         },
         {
           "roll": "5-6",
           "min": 5,
           "max": 6,
-          "name": "Void Nova",
+          "name": "Nova del Vacío",
           "kind": "Magical",
-          "description": "The Voidweaver harnesses the chaotic power of the void within itself, causing a violent burst of energy. All creatures within the room take D8 Arcane damage. Additionally, creatures that fail an Athletics check are pushed down to their knees, becoming Prone."
+          "description": "El Voidweaver concentra el poder caótico del vacío en su interior y libera una explosión violenta. Todas las criaturas en la sala reciben D8 de daño Arcane; además, quienes fallen una tirada de Athletics son derribados de rodillas y quedan Prone."
         }
       ],
-      "pageRef": "PDF p. 161"
+      "pageRef": "p. 161"
     },
     {
       "id": "vorleg_p162",
@@ -1917,7 +1914,7 @@
         "Alert",
         "Venomous"
       ],
-      "spoils": "Spoils table",
+      "spoils": "Tabla de Botín (Spoils)",
       "levelAdaptationRaw": "After level 5: +5 Health, +D4 damage, +10 Combat Skill After level 10: +D6 damage, +10 Combat Skill",
       "hpPerLevel": 0,
       "actions": [
@@ -1925,28 +1922,28 @@
           "roll": "1-2",
           "min": 1,
           "max": 2,
-          "name": "Venomous Bite",
+          "name": "Mordedura Venenosa",
           "kind": "Physical",
-          "description": "The Vorleg lunges forward, attempting to sink its sharp fangs into a target, dealing D6 Piercing damage on a hit."
+          "description": "El Vorleg se lanza hacia adelante intentando clavar sus afilados colmillos en un objetivo, infligiendo D6 de daño Piercing si impacta."
         },
         {
           "roll": "3-4",
           "min": 3,
           "max": 4,
-          "name": "Ensnaring Tentacles",
+          "name": "Tentáculos Atrapadores",
           "kind": "Physical",
-          "description": "The Vorleg unfurls its tentacles and lashes out at a target, dealing D6 Bludgeoning damage on a hit. Additionally, if the attack hits, the target must succeed on an Athletics check or be grappled by the Vorleg's tentacles, becoming Entangled."
+          "description": "El Vorleg despliega sus tentáculos y azota a un objetivo, infligiendo D6 de daño Bludgeoning si impacta. Además, si acierta, el objetivo debe superar una tirada de Athletics o quedar apresado y Entangled por los tentáculos."
         },
         {
           "roll": "5-6",
           "min": 5,
           "max": 6,
-          "name": "Paralyzing Grasp",
+          "name": "Agarre Paralizante",
           "kind": "Physical",
-          "description": "The Vorleg's tentacles close tighter around a creature it has grappled. The target must succeed on an Endurance check or receive 2D10 Bludgeoning damage. If no target has been grappled by the Vorleg’s tentacles, this ability Entangles the target instead."
+          "description": "Los tentáculos del Vorleg aprietan con fuerza a una criatura que ya tenga apresada: el objetivo debe superar una tirada de Endurance o recibir 2D10 de daño Bludgeoning. Si no había ningún objetivo apresado por los tentáculos, esta habilidad deja Entangled al objetivo en su lugar."
         }
       ],
-      "pageRef": "PDF p. 162"
+      "pageRef": "p. 162"
     },
     {
       "id": "wraithskull_p163",
@@ -1965,7 +1962,7 @@
         "Undead",
         "Frightening"
       ],
-      "spoils": "Spoils table",
+      "spoils": "Tabla de Botín (Spoils)",
       "levelAdaptationRaw": "After level 5: +5 Health, +D4 damage, +10 Combat Skill After level 10: +D6 damage, +10 Combat Skill",
       "hpPerLevel": 0,
       "actions": [
@@ -1973,28 +1970,28 @@
           "roll": "1-2",
           "min": 1,
           "max": 2,
-          "name": "Soul Drain",
+          "name": "Drenaje de Alma",
           "kind": "Magical",
-          "description": "The Wraithskull targets a creature and attempts to drain its life force. The target takes D6 Necrotic damage and the Wraithskull gains temporary Health equal to half the damage dealt."
+          "description": "El Wraithskull elige a una criatura e intenta drenar su fuerza vital. El objetivo recibe D6 de daño Necrotic y el Wraithskull gana Health temporal igual a la mitad del daño infligido."
         },
         {
           "roll": "3-4",
           "min": 3,
           "max": 4,
-          "name": "Ethereal Phantasm",
+          "name": "Fantasma Etéreo",
           "kind": "",
-          "description": "The Wraithskull momentarily fades into the ethereal plane, becoming incorporeal until its next turn. While in this state, it becomes Immune to non-magical damage and effects."
+          "description": "El Wraithskull se desvanece momentáneamente hacia el plano etéreo, volviéndose incorpóreo hasta su siguiente turno. Mientras permanezca en este estado es Inmune (Immune) a todo daño y efecto no mágico."
         },
         {
           "roll": "5-6",
           "min": 5,
           "max": 6,
-          "name": "Wail of Torment",
+          "name": "Lamento de Tormento",
           "kind": "Magical",
-          "description": "The Wraithskull releases a bone-chilling wail that echoes through the air, striking terror into the hearts of its enemies. Each creature must succeed on a Resolve check or become Frightened for 2 rounds."
+          "description": "El Wraithskull lanza un alarido helador que resuena en el aire e infunde terror en sus enemigos. Cada criatura debe superar una tirada de Resolve o quedar Frightened durante 2 rondas."
         }
       ],
-      "pageRef": "PDF p. 163"
+      "pageRef": "p. 163"
     },
     {
       "id": "wrath_elemental_p164",
@@ -2012,7 +2009,7 @@
       "traits": [
         "Swift"
       ],
-      "spoils": "Spoils table",
+      "spoils": "Tabla de Botín (Spoils)",
       "levelAdaptationRaw": "After level 5: +3 Health, +D4 damage, +10 Magic Resistance After level 10: +D6 damage, +10 Combat Skill",
       "hpPerLevel": 0,
       "actions": [
@@ -2020,28 +2017,28 @@
           "roll": "1-2",
           "min": 1,
           "max": 2,
-          "name": "Elemental Fury",
+          "name": "Furia Elemental",
           "kind": "Magical",
-          "description": "The Wrath Elemental channels its inner turmoil of elements, choosing one of them to unleash upon its foes. Roll D6: It can either create a cone of fire (1-2), a line of lightning (3-4), or a river of crashing water (5-6). Each creature in the room takes D8 damage of the chosen elemental type."
+          "description": "El Wrath Elemental canaliza su tormenta interna de elementos y desata uno sobre sus enemigos. Tira 1D6: cono de fuego (1–2, Fire), línea de relámpago (3–4, Air) o torrente de agua (5–6, Water). Cada criatura en la sala recibe D8 de daño del tipo elemental resultante."
         },
         {
           "roll": "3-4",
           "min": 3,
           "max": 4,
-          "name": "Infernal Resilience",
+          "name": "Resiliencia Infernal",
           "kind": "",
-          "description": "The Wrath Elemental taps into its demonic nature, gaining temporary Health equal to half its current Health."
+          "description": "El Wrath Elemental recurre a su naturaleza demoníaca y gana Health temporal igual a la mitad de su Health actual."
         },
         {
           "roll": "5-6",
           "min": 5,
           "max": 6,
-          "name": "Chaotic Eruption",
+          "name": "Erupción Caótica",
           "kind": "Magical",
-          "description": "The Wrath Elemental releases a burst of unstable energy, causing a chaotic disturbance in the area around it. Each creature within the room is Blinded for 1 round and knocked Prone."
+          "description": "El Wrath Elemental libera una explosión de energía inestable que sacude toda el área. Cada criatura en la sala queda Blinded durante 1 ronda y cae Prone."
         }
       ],
-      "pageRef": "PDF p. 164"
+      "pageRef": "p. 164"
     },
     {
       "id": "infernal_tormentor_p166",
@@ -2062,7 +2059,7 @@
         "Ruthlessness (1)",
         "Swift"
       ],
-      "spoils": "1 roll on the Valuable table, 1 roll on the Precious table",
+      "spoils": "1 tirada en la tabla Valuable y 1 tirada en la tabla Precious",
       "levelAdaptationRaw": "After level 5: +D6 damage, +1 Armor (all body parts) After level 10: +D6 damage, +10 Combat Skill",
       "hpPerLevel": 0,
       "actions": [
@@ -2070,52 +2067,52 @@
           "roll": "1",
           "min": 1,
           "max": 1,
-          "name": "Inferno Rain",
+          "name": "Lluvia Infernal",
           "kind": "Magical",
-          "description": "The Infernal Tormentor conjures a storm of molten projectiles that rain down upon all characters. Each creature in the room must make a Dodge check, taking 2D10 Infernal damage on a failed check, or half as much on a successful one."
+          "description": "El Infernal Tormentor conjura una tormenta de proyectiles fundidos que caen sobre todos los personajes. Cada criatura en la sala debe hacer una tirada de Dodge: recibe 2D10 de daño Infernal si falla, o la mitad si la supera."
         },
         {
           "roll": "2",
           "min": 2,
           "max": 2,
-          "name": "Burning Grasp",
+          "name": "Agarre Ardiente",
           "kind": "Physical",
-          "description": "The Infernal Tormentor reaches out with its fiery claws, making a melee attack that deals D8 Infernal damage. The target must make an Athletics check or be grappled by the Tormentor's burning grasp, becoming Entangled. The target takes D6 Fire damage at the start of each of its turns while grappled."
+          "description": "El Infernal Tormentor extiende sus garras en llamas en un ataque cuerpo a cuerpo que inflige D8 de daño Infernal. El objetivo debe superar una tirada de Athletics o quedar apresado y Entangled por el agarre ardiente, sufriendo D6 de daño Fire al inicio de cada uno de sus turnos mientras siga apresado."
         },
         {
           "roll": "3",
           "min": 3,
           "max": 3,
-          "name": "Infernal Shapechange",
+          "name": "Cambio de Forma Infernal",
           "kind": "",
-          "description": "The Infernal Tormentor shifts its form, becoming Immune to Fire damage and Resistant to Bludgeoning, Piercing, and Slashing damage for 2 rounds."
+          "description": "El Infernal Tormentor altera su forma, volviéndose Inmune (Immune) al daño Fire y Resistente (Resistant) al daño Bludgeoning, Piercing y Slashing durante 2 rondas."
         },
         {
           "roll": "4",
           "min": 4,
           "max": 4,
-          "name": "Fiery Eruption",
+          "name": "Erupción Ígnea",
           "kind": "Magical",
-          "description": "The Infernal Tormentor releases a burst of fiery energy, creating a cone of searing flames in front of it. Each creature in the room must make a Dodge check, taking 3D6 Fire damage on a failed check, or half as much on a successful one."
+          "description": "El Infernal Tormentor libera una explosión de energía ígnea en un cono de llamas abrasadoras frente a sí. Cada criatura en la sala debe hacer una tirada de Dodge: recibe 3D6 de daño Fire si falla, o la mitad si la supera."
         },
         {
           "roll": "5",
           "min": 5,
           "max": 5,
-          "name": "Infernal Wrath",
+          "name": "Ira Infernal",
           "kind": "Physical",
-          "description": "The Infernal Tormentor channels its rage into a single devastating attack. On a hit, the target takes 2D10 Infernal damage and is knocked Prone."
+          "description": "El Infernal Tormentor canaliza su furia en un único ataque devastador. Si impacta, el objetivo recibe 2D10 de daño Infernal y cae Prone."
         },
         {
           "roll": "6",
           "min": 6,
           "max": 6,
-          "name": "Hell[ire Nova",
+          "name": "Nova de Fuego Infernal",
           "kind": "Magical",
-          "description": "The Infernal Tormentor unleashes a nova of hellfire, engulfing everything within the room. Each creature must make a Dodge check, taking D8 Fire damage and D8 Infernal damage on a failed check, or half as much on a successful one."
+          "description": "El Infernal Tormentor desata una nova de fuego infernal que envuelve toda la sala. Cada criatura debe hacer una tirada de Dodge: recibe D8 de daño Fire y D8 de daño Infernal si falla, o la mitad si la supera."
         }
       ],
-      "pageRef": "PDF p. 166-167"
+      "pageRef": "p. 166-167"
     },
     {
       "id": "zephyrous_shadow_p168",
@@ -2136,7 +2133,7 @@
         "Ruthlessness (1)",
         "Swift"
       ],
-      "spoils": "1 roll on the Valuable table, 1 roll on the Precious table",
+      "spoils": "1 tirada en la tabla Valuable y 1 tirada en la tabla Precious",
       "levelAdaptationRaw": "After level 5: +D10 damage After level 10: +D10 Health, +D6 damage, +10 Combat Skill",
       "hpPerLevel": 0,
       "actions": [
@@ -2144,52 +2141,52 @@
           "roll": "1",
           "min": 1,
           "max": 1,
-          "name": "Thunderbolt Barrage",
+          "name": "Descarga de Relámpagos",
           "kind": "Magical",
-          "description": "The Zephyrous Shadow calls upon the power of lightning to unleash a barrage of electrifying bolts. Each creature in the room must make a Dodge check, taking 2D8 Air damage on a failed check, or half as much on a successful one."
+          "description": "El Zephyrous Shadow invoca el poder del rayo para desatar una salva de descargas eléctricas. Cada criatura en la sala debe hacer una tirada de Dodge: recibe 2D8 de daño Air si falla, o la mitad si la supera."
         },
         {
           "roll": "2",
           "min": 2,
           "max": 2,
-          "name": "Shadow Cloak",
+          "name": "Manto Sombrío",
           "kind": "",
-          "description": "The Zephyrous Shadow melds into the shadows, becoming nearly invisible until the start of its next turn. Attacks made against it have Disadvantage, and it gains resistance to all damage except Arcane damage."
+          "description": "El Zephyrous Shadow se funde con las sombras volviéndose casi invisible hasta el inicio de su siguiente turno. Los ataques contra él tienen Desventaja (Disadvantage) y obtiene Resistencia (Resistant) a todo daño excepto Arcane."
         },
         {
           "roll": "3",
           "min": 3,
           "max": 3,
-          "name": "Stormstride",
+          "name": "Paso de Tormenta",
           "kind": "",
-          "description": "The Zephyrous Shadow moves with the swiftness of a storm, receiving +2 Standard Actions this turn."
+          "description": "El Zephyrous Shadow se mueve con la velocidad de una tempestad y recibe +2 Standard Actions este turno."
         },
         {
           "roll": "4",
           "min": 4,
           "max": 4,
-          "name": "Disruptive Curse",
+          "name": "Maldición Disruptiva",
           "kind": "Magical",
-          "description": "The Zephyrous Shadow casts a disruptive curse upon a target within 60 feet. The target must succeed on a Magic Resistance check or be shrouded in disorienting darkness. On their next attack roll, they roll with Disadvantage."
+          "description": "El Zephyrous Shadow lanza una maldición perturbadora sobre un objetivo a hasta 60 pies. El objetivo debe superar una tirada de Magic Resistance o quedar envuelto en oscuridad desorientadora, sufriendo Desventaja (Disadvantage) en su siguiente tirada de ataque."
         },
         {
           "roll": "5",
           "min": 5,
           "max": 5,
-          "name": "Tempestuous Assault",
+          "name": "Asalto Tempestuoso",
           "kind": "Physical",
-          "description": "The Zephyrous Shadow charges with electrified momentum, making a melee attack against a target that deals D10+2 Air damage on a hit."
+          "description": "El Zephyrous Shadow embiste con impulso electrificado realizando un ataque cuerpo a cuerpo que inflige D10+2 de daño Air si impacta."
         },
         {
           "roll": "6",
           "min": 6,
           "max": 6,
-          "name": "Galeforce Surge",
+          "name": "Oleada Huracanada",
           "kind": "Magical",
-          "description": "The Zephyrous Shadow channels the winds and lightning into a devastating surge. Each creature in the room must make a Dodge check, taking 3D6 Air damage on a failed check, or half as much on a successful one."
+          "description": "El Zephyrous Shadow canaliza el viento y el rayo en una oleada devastadora. Cada criatura en la sala debe hacer una tirada de Dodge: recibe 3D6 de daño Air si falla, o la mitad si la supera."
         }
       ],
-      "pageRef": "PDF p. 168-169"
+      "pageRef": "p. 168-169"
     },
     {
       "id": "carnage_devourer_p170",
@@ -2209,7 +2206,7 @@
         "Savage",
         "Ruthlessness (1)"
       ],
-      "spoils": "1 roll on the Valuable table, 1 roll on the Precious table",
+      "spoils": "1 tirada en la tabla Valuable y 1 tirada en la tabla Precious",
       "levelAdaptationRaw": "After level 5: +D10+2 damage After level 10: +D10 Health, +D6 damage, +10 Combat Skill",
       "hpPerLevel": 0,
       "actions": [
@@ -2217,52 +2214,52 @@
           "roll": "1",
           "min": 1,
           "max": 1,
-          "name": "Rampaging Charge",
+          "name": "Carga Desenfrenada",
           "kind": "Physical",
-          "description": "The Carnage Devourer charges forward in a straight line, trampling everything in its path. Each creature engaged with it in combat must make a Dodge check or receive 2D10 Bludgeoning damage and be knocked Prone."
+          "description": "El Carnage Devourer carga hacia adelante en línea recta arrollando todo a su paso. Cada criatura trabada en combate con él debe superar una tirada de Dodge o recibir 2D10 de daño Bludgeoning y caer Prone."
         },
         {
           "roll": "2",
           "min": 2,
           "max": 2,
-          "name": "Flamebrand Cleave",
+          "name": "Tajo de Filo Ardiente",
           "kind": "Physical",
-          "description": "The Carnage Devourer brings down its massive cleaver in a sweeping arc, targeting all creatures in the room and dealing D8 Slashing damage. Targets hit by this attack must also pass an Endurance check or receive the Burning condition."
+          "description": "El Carnage Devourer descarga su enorme cuchilla en un amplio arco alcanzando a todas las criaturas en la sala e infligiendo D8 de daño Slashing. Los objetivos impactados también deben superar una tirada de Endurance o recibir la condición Burning."
         },
         {
           "roll": "3",
           "min": 3,
           "max": 3,
-          "name": "Earthshaker Slam",
+          "name": "Golpe Estremecedor",
           "kind": "Physical",
-          "description": "The Carnage Devourer slams its cleaver into the ground with tremendous force, creating a shockwave of splintered earth. All creatures must make an Acrobatics check or be knocked Prone and takeD8 Bludgeoning damage."
+          "description": "El Carnage Devourer clava su cuchilla en el suelo con una fuerza descomunal creando una onda de choque de tierra astillada. Todas las criaturas deben superar una tirada de Acrobatics o caer Prone y recibir D8 de daño Bludgeoning."
         },
         {
           "roll": "4",
           "min": 4,
           "max": 4,
-          "name": "Rage Unleashed",
+          "name": "Furia Desatada",
           "kind": "",
-          "description": "The Carnage Devourer's fury intensifies, granting it Advantage on all attack rolls and increasing its damage by D6 for 2 rounds. During this time, it cannot be Frightened or Charmed."
+          "description": "La furia del Carnage Devourer se intensifica, otorgándole Ventaja (Advantage) en todas sus tiradas de ataque y +D6 de daño adicional durante 2 rondas. Durante este tiempo no puede quedar Frightened ni Charmed."
         },
         {
           "roll": "5",
           "min": 5,
           "max": 5,
-          "name": "Annihilation Roar",
+          "name": "Rugido de Aniquilación",
           "kind": "Magical",
-          "description": "The Carnage Devourer releases a deafening roar that chills the hearts of its foes. All creatures must make a Resolve check or suffer from the Frightened condition for D4 rounds."
+          "description": "El Carnage Devourer lanza un rugido ensordecedor que hiela el corazón de sus enemigos. Todas las criaturas deben superar una tirada de Resolve o sufrir la condición Frightened durante D4 rondas."
         },
         {
           "roll": "6",
           "min": 6,
           "max": 6,
-          "name": "Devouring Blaze",
+          "name": "Llamarada Devoradora",
           "kind": "Magical",
-          "description": "The Carnage Devourer summons forth a torrent of flames in a cone originating from itself. All creatures must make a Dodge check or take D10 fire damage and be set ablaze, suffering from the Burning condition."
+          "description": "El Carnage Devourer conjura un torrente de llamas en un cono desde su posición. Todas las criaturas deben superar una tirada de Dodge o recibir D10 de daño Fire y prenderse fuego, sufriendo la condición Burning."
         }
       ],
-      "pageRef": "PDF p. 170-171"
+      "pageRef": "p. 170-171"
     },
     {
       "id": "venomcloud_siren_p172",
@@ -2282,7 +2279,7 @@
         "Ruthlessness (1)",
         "Immune to Poison damage"
       ],
-      "spoils": "1 roll on the Valuable table, 1 roll on the Precious table",
+      "spoils": "1 tirada en la tabla Valuable y 1 tirada en la tabla Precious",
       "levelAdaptationRaw": "After level 5: +D10 damage, +1 Armor (all body parts) After level 10: +D10 Health, +D6 damage, +10 Combat Skill",
       "hpPerLevel": 0,
       "actions": [
@@ -2290,52 +2287,52 @@
           "roll": "1",
           "min": 1,
           "max": 1,
-          "name": "Toxic Cloud",
+          "name": "Nube Tóxica",
           "kind": "Physical",
-          "description": "The Venompulse Siren releases a cloud of toxic gas, forcing all creatures in the room to make an Endurance check or take 2D6 Poison damage."
+          "description": "La Venomcloud Siren libera una nube de gas tóxico, obligando a todas las criaturas en la sala a superar una tirada de Endurance o recibir 2D6 de daño Poison."
         },
         {
           "roll": "2",
           "min": 2,
           "max": 2,
-          "name": "Serpentine Strike",
+          "name": "Golpe Serpentino",
           "kind": "Physical",
-          "description": "The Venompulse Siren's serpentine body lashes out, targeting a single creature and dealing D10 Piercing damage to them. The target must pass an Endurance check or become Poisoned (2)."
+          "description": "El cuerpo serpentino de la Venomcloud Siren azota contra una sola criatura infligiendo D10 de daño Piercing. El objetivo debe superar una tirada de Endurance o quedar Poisoned (2)."
         },
         {
           "roll": "3",
           "min": 3,
           "max": 3,
-          "name": "Venomous Projectiles",
+          "name": "Proyectiles Venenosos",
           "kind": "Magical",
-          "description": "The Venompulse Siren conjures venomous projectiles and launches them at up to three targets. Each hit target takes 2D6 Poison damage."
+          "description": "La Venomcloud Siren conjura proyectiles venenosos y los lanza contra hasta tres objetivos. Cada objetivo impactado recibe 2D6 de daño Poison."
         },
         {
           "roll": "4",
           "min": 4,
           "max": 4,
-          "name": "Ensnaring Thorns",
+          "name": "Espinas Atrapadoras",
           "kind": "Magical",
-          "description": "The Venompulse Siren gestures, causing thorny vines to erupt from the ground. Creatures in the area must make an Athletics check or be restrained by the thorns, becoming Entangled."
+          "description": "La Venomcloud Siren hace un gesto que provoca el brote de enredaderas espinosas desde el suelo. Las criaturas en el área deben superar una tirada de Athletics o quedar apresadas por las espinas en estado Entangled."
         },
         {
           "roll": "5",
           "min": 5,
           "max": 5,
-          "name": "Dreadful Siren Song",
+          "name": "Canto Aterrador de Sirena",
           "kind": "Magical",
-          "description": "The Venompulse Siren sings a haunting melody that fills the hearts of her enemies with dread. All creatures within the room must make a Resolve check or suffer from the Frightened condition for 2 rounds."
+          "description": "La Venomcloud Siren entona una melodía fantasmal que llena de pavor a sus enemigos. Todas las criaturas en la sala deben superar una tirada de Resolve o sufrir la condición Frightened durante 2 rondas."
         },
         {
           "roll": "6",
           "min": 6,
           "max": 6,
-          "name": "Toxic Infusion",
+          "name": "Infusión Tóxica",
           "kind": "",
-          "description": "The Venompulse Siren empowers herself with toxic magic. Her next successful attack deals an extra 2D6 Poison damage."
+          "description": "La Venomcloud Siren se potencia con magia tóxica. Su próximo ataque que impacte inflige 2D6 de daño Poison adicional."
         }
       ],
-      "pageRef": "PDF p. 172-173"
+      "pageRef": "p. 172-173"
     },
     {
       "id": "glacial_burrower_p174",
@@ -2355,7 +2352,7 @@
         "Ruthlessness (1)",
         "Immune to Cold damage"
       ],
-      "spoils": "1 roll on the Valuable table, 1 roll on the Precious table",
+      "spoils": "1 tirada en la tabla Valuable y 1 tirada en la tabla Precious",
       "levelAdaptationRaw": "After level 5: +D10 damage, +1 Armor (all body parts) After level 10: +D10 Health, +D6 damage, +10 Combat Skill",
       "hpPerLevel": 0,
       "actions": [
@@ -2363,52 +2360,52 @@
           "roll": "1",
           "min": 1,
           "max": 1,
-          "name": "Blizzard Gust",
+          "name": "Ráfaga de Ventisca",
           "kind": "Magical",
-          "description": "The Glacial Burrower releases a blast of freezing air in a cone, dealing 2D6 Cold damage to all characters."
+          "description": "El Glacial Burrower libera una ráfaga de aire helado en cono, infligiendo 2D6 de daño Cold a todos los personajes."
         },
         {
           "roll": "2",
           "min": 2,
           "max": 2,
-          "name": "Bone-Chilling Strike",
+          "name": "Golpe Helador",
           "kind": "Physical",
-          "description": "The Glacial Burrower strikes with its massive frozen limbs, targeting a single creature and dealing D10+2 Bludgeoning damage."
+          "description": "El Glacial Burrower golpea con sus enormes extremidades congeladas a una sola criatura, infligiendo D10+2 de daño Bludgeoning."
         },
         {
           "roll": "3",
           "min": 3,
           "max": 3,
-          "name": "Burrow Assault",
+          "name": "Asalto Subterráneo",
           "kind": "Physical",
-          "description": "The Glacial Burrower disappears beneath the ground and reemerges with violence. Creatures must make an Acrobatics check or take 2D8 Bludgeoning damage and be knocked Prone."
+          "description": "El Glacial Burrower desaparece bajo tierra y emerge violentamente. Las criaturas deben superar una tirada de Acrobatics o recibir 2D8 de daño Bludgeoning y caer Prone."
         },
         {
           "roll": "4",
           "min": 4,
           "max": 4,
-          "name": "Icy Hailstones",
+          "name": "Granizo Helado",
           "kind": "Magical",
-          "description": "The Glacial Burrower conjures hailstones of ice and hurls them at up to three targets. Each hit target takes 2D6 Cold damage and must make an Athletics check or be knocked Prone."
+          "description": "El Glacial Burrower conjura piedras de granizo y las arroja contra hasta tres objetivos. Cada objetivo impactado recibe 2D6 de daño Cold y debe superar una tirada de Athletics o caer Prone."
         },
         {
           "roll": "5",
           "min": 5,
           "max": 5,
-          "name": "Frozen Rampage",
+          "name": "Arremetida Congelada",
           "kind": "Physical",
-          "description": "The Glacial Burrower charges forward in a straight line. Creatures must make a Dodge check or take 2D6 Bludgeoning damage and be knocked Prone."
+          "description": "El Glacial Burrower carga hacia adelante en línea recta. Las criaturas deben superar una tirada de Dodge o recibir 2D6 de daño Bludgeoning y caer Prone."
         },
         {
           "roll": "6",
           "min": 6,
           "max": 6,
-          "name": "Glacial Fury",
+          "name": "Furia Glacial",
           "kind": "",
-          "description": "The Glacial Burrower channels its frozen rage, causing a chilling aura to emanate from it. Enemies within the aura take 2D4 Cold damage at the start of their turn for the next 2 rounds."
+          "description": "El Glacial Burrower canaliza su ira helada haciendo emanar un aura gélida a su alrededor. Los enemigos dentro del aura reciben 2D4 de daño Cold al inicio de su turno durante las próximas 2 rondas."
         }
       ],
-      "pageRef": "PDF p. 174-175"
+      "pageRef": "p. 174-175"
     },
     {
       "id": "gorehoof_p176",
@@ -2428,7 +2425,7 @@
         "Ruthlessness (2)",
         "Frightening"
       ],
-      "spoils": "1 roll on the Valuable table, 1 roll on the Precious table",
+      "spoils": "1 tirada en la tabla Valuable y 1 tirada en la tabla Precious",
       "levelAdaptationRaw": "After level 5: +D10 damage, +1 Armor (all body parts) After level 10: +D10 Health, +D6 damage, +10 Combat Skill",
       "hpPerLevel": 0,
       "actions": [
@@ -2436,52 +2433,52 @@
           "roll": "1",
           "min": 1,
           "max": 1,
-          "name": "Cleaver Cleave",
+          "name": "Tajo de Carnicero",
           "kind": "Physical",
-          "description": "Gorehoof swings his massive cleaver in a wide arc, targeting all creatures within the room. Each target must make a Dodge check or take D10 Slashing damage."
+          "description": "Gorehoof blande su enorme cuchilla en un amplio arco alcanzando a todas las criaturas en la sala. Cada objetivo debe superar una tirada de Dodge o recibir D10 de daño Slashing."
         },
         {
           "roll": "2",
           "min": 2,
           "max": 2,
-          "name": "Savage Charge",
+          "name": "Carga Salvaje",
           "kind": "Physical",
-          "description": "Gorehoof charges forward in a straight line, trampling over any obstacles. He then makes a melee attack against a single target at the end of the charge, dealing 3D6 Bludgeoning damage."
+          "description": "Gorehoof carga en línea recta arrollando cualquier obstáculo y remata con un ataque cuerpo a cuerpo contra un único objetivo, infligiendo 3D6 de daño Bludgeoning."
         },
         {
           "roll": "3",
           "min": 3,
           "max": 3,
-          "name": "Bloodlust Frenzy",
+          "name": "Frenesí Sanguinario",
           "kind": "",
-          "description": "Gorehoof enters a frenzied state, gaining Advantage on melee attack rolls. He deals an additional D6 damage with his attacks, but he also becomes Vulnerable to all damage until the start of his next turn."
+          "description": "Gorehoof entra en estado de frenesí, obteniendo Ventaja (Advantage) en sus tiradas de ataque cuerpo a cuerpo y +D6 de daño adicional, pero se vuelve Vulnerable a todo tipo de daño hasta el inicio de su siguiente turno."
         },
         {
           "roll": "4",
           "min": 4,
           "max": 4,
-          "name": "Rallying Roar",
+          "name": "Rugido Revitalizante",
           "kind": "",
-          "description": "Gorehoof lets out a thunderous roar, increasing his rage and ignoring his wounds. He regains 2D4 Health."
+          "description": "Gorehoof lanza un rugido atronador que alimenta su furia y le hace ignorar sus heridas, recuperando 2D4 Health."
         },
         {
           "roll": "5",
           "min": 5,
           "max": 5,
-          "name": "Endurance Surge",
+          "name": "Oleada de Aguante",
           "kind": "",
-          "description": "Gorehoof's unwavering endurance allows him to shrug off pain and injuries. He gains Resistance to Bludgeoning, Piercing, and Slashing damage for 2 rounds."
+          "description": "La resistencia inquebrantable de Gorehoof le permite soportar el dolor y las heridas. Obtiene Resistencia (Resistant) al daño Bludgeoning, Piercing y Slashing durante 2 rondas."
         },
         {
           "roll": "6",
           "min": 6,
           "max": 6,
-          "name": "Dominating Presence",
+          "name": "Presencia Dominante",
           "kind": "Magical",
-          "description": "Gorehoof exudes an aura of dominance. All characters within the room must succeed on a Resolve check or be Frightened for D4 rounds."
+          "description": "Gorehoof irradia un aura de dominio absoluto. Todos los personajes en la sala deben superar una tirada de Resolve o quedar Frightened durante D4 rondas."
         }
       ],
-      "pageRef": "PDF p. 176-177"
+      "pageRef": "p. 176-177"
     },
     {
       "id": "veilshifter_p178",
@@ -2500,7 +2497,7 @@
         "Ruthlessness (2)",
         "Swift"
       ],
-      "spoils": "1 roll on the Valuable table, 1 roll on the Precious table",
+      "spoils": "1 tirada en la tabla Valuable y 1 tirada en la tabla Precious",
       "levelAdaptationRaw": "After level 5: +D4 Health, +D6 damage After level 10: +D4 Health, +D6 damage, +10 Combat Skill",
       "hpPerLevel": 0,
       "actions": [
@@ -2508,52 +2505,52 @@
           "roll": "1",
           "min": 1,
           "max": 1,
-          "name": "Illusory Mirage",
+          "name": "Espejismo Ilusorio",
           "kind": "",
-          "description": "Veilshifter creates illusory duplicates of itself and its surroundings. It becomes heavily obscured, and all attacks targeting it have Disadvantage until the end of its next turn."
+          "description": "Veilshifter crea duplicados ilusorios de sí mismo y del entorno. Queda fuertemente oculto y todos los ataques dirigidos contra él tienen Desventaja (Disadvantage) hasta el final de su siguiente turno."
         },
         {
           "roll": "2",
           "min": 2,
           "max": 2,
-          "name": "Ethereal Distortion",
+          "name": "Distorsión Etérea",
           "kind": "Magical",
-          "description": "Veilshifter distorts reality around it, creating a shifting landscape of illusions. Creatures in the area must succeed on a Magic Resistance check or become Blinded and Entangled for 2 rounds."
+          "description": "Veilshifter distorsiona la realidad a su alrededor creando un paisaje cambiante de ilusiones. Las criaturas en el área deben superar una tirada de Magic Resistance o quedar Blinded y Entangled durante 2 rondas."
         },
         {
           "roll": "3",
           "min": 3,
           "max": 3,
-          "name": "Reality Flux",
+          "name": "Flujo de Realidad",
           "kind": "Magical",
-          "description": "Veilshifter manipulates reality, causing a torrent of illusions to clash upon a target, dealing 2D6 Arcane damage."
+          "description": "Veilshifter manipula la realidad haciendo estrellarse un torrente de ilusiones contra un objetivo, infligiendo 2D6 de daño Arcane."
         },
         {
           "roll": "4",
           "min": 4,
           "max": 4,
-          "name": "Doppelganger Surge",
+          "name": "Oleada de Dobles",
           "kind": "",
-          "description": "Veilshifter summons illusory doppelgangers that mirror its abilities. Two illusory doppelgangers appear near Veilshifter and use its Illusory Mirage action immediately. These doppelgangers last until they’ve been struck once."
+          "description": "Veilshifter invoca dos dobles ilusorios (doppelgangers) que reflejan sus habilidades; aparecen cerca de él y usan de inmediato Espejismo Ilusorio (Illusory Mirage). Los dobles duran hasta recibir 1 impacto."
         },
         {
           "roll": "5",
           "min": 5,
           "max": 5,
-          "name": "Dreamscape Shift",
+          "name": "Cambio Onírico",
           "kind": "Magical",
-          "description": "Veilshifter warps the battlefield into an illusory dreamscape, altering the terrain All creatures in the area must succeed on an Athletics check or fall Prone."
+          "description": "Veilshifter deforma el campo de batalla en un paisaje onírico ilusorio que altera el terreno. Todas las criaturas en el área deben superar una tirada de Athletics o caer Prone."
         },
         {
           "roll": "6",
           "min": 6,
           "max": 6,
-          "name": "Mystic Gaze",
+          "name": "Mirada Mística",
           "kind": "Magical",
-          "description": "Veilshifter gazes at a target, causing it to perceive illusory but very harmful threats. The target must succeed on a Magic Resistance check or suffer 4D4 Arcane damage."
+          "description": "Veilshifter clava su mirada en un objetivo haciéndole percibir amenazas ilusorias muy dañinas. El objetivo debe superar una tirada de Magic Resistance o sufrir 4D4 de daño Arcane."
         }
       ],
-      "pageRef": "PDF p. 178-179"
+      "pageRef": "p. 178-179"
     },
     {
       "id": "infernal_archon_p180",
@@ -2571,7 +2568,7 @@
       "traits": [
         "Ruthlessness (2)"
       ],
-      "spoils": "1 roll on the Valuable table, 1 roll on the Precious table",
+      "spoils": "1 tirada en la tabla Valuable y 1 tirada en la tabla Precious",
       "levelAdaptationRaw": "After level 5: +D4 Health, +D6 damage, +10 Combat Skill After level 10: +D4 Health, +D6 damage, +10 Combat Skill",
       "hpPerLevel": 0,
       "actions": [
@@ -2579,52 +2576,52 @@
           "roll": "1",
           "min": 1,
           "max": 1,
-          "name": "Inferno Eruption",
+          "name": "Erupción Infernal",
           "kind": "Magical",
-          "description": "The Infernal Archon calls upon its mastery of fire, causing flames to erupt. Creatures must make a Dodge check, taking 2D8 Fire damage on a failed check, or half as much damage on a successful one."
+          "description": "El Infernal Archon invoca su dominio del fuego haciendo brotar llamaradas. Las criaturas deben hacer una tirada de Dodge: reciben 2D8 de daño Fire si fallan, o la mitad si la superan."
         },
         {
           "roll": "2",
           "min": 2,
           "max": 2,
-          "name": "Shadow Veil",
+          "name": "Velo Sombrío",
           "kind": "",
-          "description": "The Infernal Archon shrouds itself in shifting shadows, rendering it heavily obscured and granting it Advantage on any defensive checks until the end of its next turn."
+          "description": "El Infernal Archon se envuelve en sombras cambiantes quedando fuertemente oculto y obteniendo Ventaja (Advantage) en cualquier tirada defensiva hasta el final de su siguiente turno."
         },
         {
           "roll": "3",
           "min": 3,
           "max": 3,
-          "name": "Demonic Conjuration",
+          "name": "Conjuración Demoníaca",
           "kind": "Magical",
-          "description": "The Infernal Archon summons D4 Lesser Demons to aid in battle. They act immediately after it in initiative order. Only a maximum of 4 Lesser Demons can be present at any given time."
+          "description": "El Infernal Archon invoca D4 Lesser Demons para ayudarle en combate. Actúan justo después de él en el orden de iniciativa. Solo puede haber un máximo de 4 Lesser Demons activos a la vez."
         },
         {
           "roll": "4",
           "min": 4,
           "max": 4,
-          "name": "Infernal Barrage",
+          "name": "Descarga Infernal",
           "kind": "Magical",
-          "description": "The Infernal Archon conjures molten projectiles and hurls them at a target, who must make a successful Dodge check or take D10+2 Fire damage."
+          "description": "El Infernal Archon conjura proyectiles fundidos y los lanza contra un objetivo, quien debe superar una tirada de Dodge o recibir D10+2 de daño Fire."
         },
         {
           "roll": "5",
           "min": 5,
           "max": 5,
-          "name": "Shadow Rift",
+          "name": "Grieta Sombría",
           "kind": "Magical",
-          "description": "The Infernal Archon opens a rift to a realm of shadow and fire, spreading dark flames across the area. All characters must make a Dodge check or receive 3D4 Fire damage."
+          "description": "El Infernal Archon abre una grieta hacia un reino de sombra y fuego, extendiendo llamas oscuras por el área. Todos los personajes deben superar una tirada de Dodge o recibir 3D4 de daño Fire."
         },
         {
           "roll": "6",
           "min": 6,
           "max": 6,
-          "name": "Vortex of Annihilation",
+          "name": "Vórtice de Aniquilación",
           "kind": "Magical",
-          "description": "The Infernal Archon combines fire and shadow to create a swirling vortex of destruction. A sphere of chaotic energy appears, forcing all characters to make a Magic Resistance check or suffer 2D8 Fire damage."
+          "description": "El Infernal Archon combina fuego y sombra creando un vórtice arremolinado de destrucción. Aparece una esfera de energía caótica que obliga a todos los personajes a superar una tirada de Magic Resistance o sufrir 2D8 de daño Fire."
         }
       ],
-      "pageRef": "PDF p. 180-181"
+      "pageRef": "p. 180-181"
     },
     {
       "id": "lesser_demon_p181",
@@ -2646,7 +2643,7 @@
       "levelAdaptationRaw": "After level 5: +5 Health, +D4 damage After level 10: +D6 damage, +10 Combat Skill",
       "hpPerLevel": 0,
       "actions": [],
-      "pageRef": "PDF p. 181"
+      "pageRef": "p. 181"
     },
     {
       "id": "pyroclasmic_possessor_p182",
@@ -2664,7 +2661,7 @@
       "traits": [
         "Ruthlessness (2)"
       ],
-      "spoils": "1 roll on the Valuable table, 1 roll on the Precious table",
+      "spoils": "1 tirada en la tabla Valuable y 1 tirada en la tabla Precious",
       "levelAdaptationRaw": "After level 5: +D4 Health, +D6 damage, +10 Combat Skill After level 10: +D4 Health, +D6 damage, +10 Combat Skill",
       "hpPerLevel": 0,
       "actions": [
@@ -2672,52 +2669,52 @@
           "roll": "1",
           "min": 1,
           "max": 1,
-          "name": "Infernal Possession",
+          "name": "Posesión Infernal",
           "kind": "Magical",
-          "description": "The Pyroclasmic Possessor targets a creature, who must succeed on a Resolve check or be possessed by the Pyroclasmic Possessor for 2 rounds. While possessed, the creature's actions are controlled by the Pyroclasmic Possessor, who will force the creature to attack its allies, or itself if there aren’t any. The creature can repeat the Resolve check at the end of each of its turns, ending the possession on a success."
+          "description": "El Pyroclasmic Possessor señala a una criatura, quien debe superar una tirada de Resolve o quedar poseída durante 2 rondas. Mientras esté poseída, sus acciones son controladas por el Pyroclasmic Possessor, que la obligará a atacar a sus aliados (o a sí misma si no hay aliados). Puede repetir la tirada de Resolve al final de cada turno para liberarse."
         },
         {
           "roll": "2",
           "min": 2,
           "max": 2,
-          "name": "Eruption of Flame",
+          "name": "Erupción de Llamas",
           "kind": "Magical",
-          "description": "The Pyroclasmic Possessor conjures a burst of flame that erupts. Creatures in the area must make a Dodge check, taking D10 Fire damage on a failed check, or half as much damage on a successful one."
+          "description": "El Pyroclasmic Possessor conjura una explosión de fuego. Las criaturas en el área deben hacer una tirada de Dodge: reciben D10 de daño Fire si fallan, o la mitad si la superan."
         },
         {
           "roll": "3",
           "min": 3,
           "max": 3,
-          "name": "Molten Projectiles",
+          "name": "Proyectiles Fundidos",
           "kind": "Magical",
-          "description": "The Pyroclasmic Possessor hurls molten projectiles at up to three targets. Each target must make a Dodge check or suffer 2D6 Fire damage."
+          "description": "El Pyroclasmic Possessor lanza proyectiles fundidos contra hasta tres objetivos. Cada objetivo debe superar una tirada de Dodge o sufrir 2D6 de daño Fire."
         },
         {
           "roll": "4",
           "min": 4,
           "max": 4,
-          "name": "Possessed Blaze",
+          "name": "Llamarada Poseída",
           "kind": "",
-          "description": "The Pyroclasmic Possessor envelops itself in a swirling aura of fire for 2 rounds. Creatures that are engaged in combat with it gain the Burning condition."
+          "description": "El Pyroclasmic Possessor se envuelve en un aura arremolinada de fuego durante 2 rondas. Las criaturas trabadas en combate con él reciben la condición Burning."
         },
         {
           "roll": "5",
           "min": 5,
           "max": 5,
-          "name": "Burning Urge",
+          "name": "Impulso Ardiente",
           "kind": "",
-          "description": "The Pyroclasmic Possessor ushes a fiery command that reverberates across the necropolis. Make a Tension die check."
+          "description": "El Pyroclasmic Possessor emite una orden ígnea que retumba por toda la necrópolis. Realiza una tirada de Dado de Tensión (Tension Die)."
         },
         {
           "roll": "6",
           "min": 6,
           "max": 6,
-          "name": "Inferno's Grasp",
+          "name": "Agarre del Infierno",
           "kind": "Physical",
-          "description": "The Pyroclasmic Possessor reaches out with its fiery spectral form to grasp a target. The target must make an Athletics check or take 2D10 Fire damage and be Entangled by the Pyroclasmic Possessor until the end of its next turn."
+          "description": "El Pyroclasmic Possessor extiende su forma espectral ardiente para atrapar a un objetivo. El objetivo debe superar una tirada de Athletics o recibir 2D10 de daño Fire y quedar Entangled hasta el final de su siguiente turno."
         }
       ],
-      "pageRef": "PDF p. 182-183"
+      "pageRef": "p. 182-183"
     },
     {
       "id": "dreadlord_p184",
@@ -2735,7 +2732,7 @@
       "traits": [
         "Ruthlessness (2)"
       ],
-      "spoils": "1 roll on the Valuable table, 1 roll on the Precious table",
+      "spoils": "1 tirada en la tabla Valuable y 1 tirada en la tabla Precious",
       "levelAdaptationRaw": "After level 5: +D4 Health, +D6 damage, +10 Combat Skill After level 10: +D4 Health, +D6 damage, +10 Combat Skill",
       "hpPerLevel": 0,
       "actions": [
@@ -2743,52 +2740,52 @@
           "roll": "1",
           "min": 1,
           "max": 1,
-          "name": "Shadow Reapers",
+          "name": "Segadores Sombríos",
           "kind": "Magical",
-          "description": "The Dreadlord summons D4 Shadow Reapers to fight on its behalf. These shadowy minions attack immediately after the Dreadlord's turn, each making a scythe attack (Combat Skill 40, D6 Cold damage) against a creature, disappearing immediately after."
+          "description": "El Dreadlord invoca D4 Shadow Reapers para luchar por él. Estos súbditos sombríos atacan inmediatamente después del turno del Dreadlord: cada uno realiza un ataque con guadaña (Combat Skill 40, D6 de daño Cold) contra una criatura y desaparece justo después."
         },
         {
           "roll": "2",
           "min": 2,
           "max": 2,
-          "name": "Aura of Despair",
+          "name": "Aura de Desesperación",
           "kind": "Magical",
-          "description": "The Dreadlord radiates an aura of despair for D4 rounds. Creatures that start their turn near the Dreadlord must make a Resolve check or be Frightened for 2 rounds."
+          "description": "El Dreadlord irradia un aura de desesperación durante D4 rondas. Las criaturas que inicien su turno cerca del Dreadlord deben superar una tirada de Resolve o quedar Frightened durante 2 rondas."
         },
         {
           "roll": "3",
           "min": 3,
           "max": 3,
-          "name": "Ethereal Scythe",
+          "name": "Guadaña Etérea",
           "kind": "Physical",
-          "description": "The Dreadlord swings its spectral scythe at a target, dealing D10 Slashing damage on a hit. If the target is a PC, they must succeed on an Endurance check or have its maximum Toughness reduced by the amount of damage taken. This reduction lasts until the character finishes a rest."
+          "description": "El Dreadlord blande su guadaña espectral contra un objetivo infligiendo D10 de daño Slashing si impacta. Si el objetivo es un personaje jugador (PJ), debe superar una tirada de Endurance o ver reducido su Toughness máximo en la cantidad de daño recibido hasta completar un descanso."
         },
         {
           "roll": "4",
           "min": 4,
           "max": 4,
-          "name": "Shroud of Darkness",
+          "name": "Sudario de Oscuridad",
           "kind": "Magical",
-          "description": "The Dreadlord wraps itself in a shroud of darkness, becoming heavily obscured and becoming Resistant to all damage except Holy damage until the start of its next turn."
+          "description": "El Dreadlord se envuelve en un manto de oscuridad, quedando fuertemente oculto y volviéndose Resistente (Resistant) a todo daño excepto Holy hasta el inicio de su siguiente turno."
         },
         {
           "roll": "5",
           "min": 5,
           "max": 5,
-          "name": "Weakening Gaze",
+          "name": "Mirada Debilitadora",
           "kind": "Magical",
-          "description": "The Dreadlord fixates its gaze upon a creature, consuming the target’s physical condition. The target must pass an Endurance check or become infected with the Rot (see page 74)."
+          "description": "El Dreadlord fija su mirada en una criatura consumiendo su vigor físico. El objetivo debe superar una tirada de Endurance o quedar infectado con la Putrefacción (The Rot; p. 74)."
         },
         {
           "roll": "6",
           "min": 6,
           "max": 6,
-          "name": "Abyssal Projectiles",
+          "name": "Proyectiles Abisales",
           "kind": "Magical",
-          "description": "The Dreadlord hurls abyssal projectiles at up to three targets. Each target must make a Magic Resistance check, taking D10+2 Necrotic damage on a failed check."
+          "description": "El Dreadlord lanza proyectiles abisales contra hasta tres objetivos. Cada objetivo debe superar una tirada de Magic Resistance o recibir D10+2 de daño Necrotic."
         }
       ],
-      "pageRef": "PDF p. 184-185"
+      "pageRef": "p. 184-185"
     }
   ]
 }

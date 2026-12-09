@@ -35,12 +35,11 @@ data class MapCell(
 
 @Serializable
 data class DungeonMapState(
-    val domainName: String = "Domain 1",
+    val domainName: String = "Dominio 1",
     val gridSize: Int = 15,
     val playerRow: Int = 7,
     val playerCol: Int = 7,
-    val cells: Map<String, MapCell> = mapOf("7,7" to MapCell(TileType.ROOM, "Start"))
-) {
+    val cells: Map<String, MapCell> = mapOf("7,7" to MapCell(TileType.ROOM, "Inicio"))) {
     companion object {
         fun key(row: Int, col: Int): String = "$row,$col"
     }
@@ -67,7 +66,7 @@ data class CampSupplies(
 
 @Serializable
 data class CharacterState(
-    val name: String = "Survivor",
+    val name: String = "Sobreviviente",
     val level: Int = 1,
     val xp: Int = 0,
 

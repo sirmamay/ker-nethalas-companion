@@ -1,0 +1,2171 @@
+{
+  "tables": [
+    {
+      "id": "camp_check",
+      "name": "Camp Check Reference",
+      "dieType": "D20",
+      "maxRoll": 20,
+      "pageRef": "p. 109",
+      "entries": [
+        {
+          "min": 1,
+          "max": 9,
+          "title": "Failed Camp Check",
+          "effect": "Triggers a roll on the Encounter table (p. 119) and reduces all camping benefits by half (rounding down)."
+        },
+        {
+          "min": 10,
+          "max": 20,
+          "title": "Safe Rest",
+          "effect": "Everything is fine and you have rested safely. Apply full camping benefits (halved only if you lacked 1x Ration)."
+        }
+      ]
+    },
+    {
+      "id": "growing_darkness",
+      "name": "Growing Darkness",
+      "dieType": "D100",
+      "maxRoll": 100,
+      "pageRef": "PDF p. 106-108",
+      "entries": [
+        {
+          "min": 1,
+          "max": 2,
+          "title": "",
+          "effect": ", the Tension die drops down in value, as explained on the Usage Die rules on page 64. D8→D6→D4 The Tension Die always starts at D8, and resets back to D8 after rolling 1-2 on the D4, which triggers a roll on the Growing Darkness table. Growing Darkness events only affect a single Domain, but remain in play for that Domain, so keep that in mind if you return at a later date. Once you enter a new Domain for the Eirst time, reset the Tension Die back to D8. The following circumstances will trigger a Tension Die check: \u0001Moving from one room (or corridor) to the next one. \u0001Making noise. \u0001SpeciEic circumstances, triggered by certain events or creatures. D100 GROWING DARKNESS"
+        },
+        {
+          "min": 1,
+          "max": 2,
+          "title": "",
+          "effect": "A choir of howls Eills the air. All Animal opponents receive +10 Combat Skill."
+        },
+        {
+          "min": 3,
+          "max": 4,
+          "title": "",
+          "effect": "The shadows grow longer around you. Make a Resolve check. If you fail, you lose 1 Sanity per each active Event."
+        },
+        {
+          "min": 5,
+          "max": 6,
+          "title": "",
+          "effect": "The gravity of your wounds resonates within your very being. If you aren’t fully healed, you receive D6 Psychic damage."
+        },
+        {
+          "min": 7,
+          "max": 8,
+          "title": "",
+          "effect": "You’re slowly losing your grip over your own mind. If your Sanity is not at its maximum, you automatically lose 1 Sanity."
+        },
+        {
+          "min": 9,
+          "max": 10,
+          "title": "",
+          "effect": "You feel your spirit drained. Reduce your max Aether by D4."
+        },
+        {
+          "min": 11,
+          "max": 12,
+          "title": "",
+          "effect": "The very air you breathe is conspiring against your survival. Reduce your max Toughness by D6."
+        },
+        {
+          "min": 13,
+          "max": 14,
+          "title": "",
+          "effect": "You hear a distant rumbling and feel a chilling gust of wind. All elemental opponents receive +10 Combat Skill."
+        },
+        {
+          "min": 15,
+          "max": 16,
+          "title": "",
+          "effect": "Did you hear that? They’re coming for you. Whenever you Take a Breather you not only reduce the Tension Die by one stage, you must also immediately make a Tension Die check. 107 D100 GROWING DARKNESS (CONT.)"
+        },
+        {
+          "min": 17,
+          "max": 18,
+          "title": "",
+          "effect": "Your hands are shaking too much. Reduce your Camp check roll by 1."
+        },
+        {
+          "min": 19,
+          "max": 20,
+          "title": "",
+          "effect": "Regardless of how hard you try to concentrate, you just can’t. You can no longer Attune at camp."
+        },
+        {
+          "min": 21,
+          "max": 22,
+          "title": "",
+          "effect": "Your spirit feels weaker. Reduce your Magic Resistance by 5."
+        },
+        {
+          "min": 23,
+          "max": 24,
+          "title": "",
+          "effect": "There’s a shift in the astral currents. All Astral opponents receive +10 Combat Skill."
+        },
+        {
+          "min": 25,
+          "max": 26,
+          "title": "",
+          "effect": "You turned too suddenly and smashed your hip against a corner. Make a Belt check."
+        },
+        {
+          "min": 27,
+          "max": 28,
+          "title": "",
+          "effect": "This place… it knows, and it watches you. Make a Resolve check. If you fail, you lose D4 Sanity."
+        },
+        {
+          "min": 29,
+          "max": 30,
+          "title": "",
+          "effect": "You need a break. You can barely keep your eyes open. The next time you are attacked, your opponent surprises you."
+        },
+        {
+          "min": 31,
+          "max": 32,
+          "title": "",
+          "effect": "An oppressive, dark will sets its sights upon your party. Roll D6 for each Companion you have. A result of 1 means they are destroyed. If you have no Companions you suffer D20 Psychic damage."
+        },
+        {
+          "min": 33,
+          "max": 34,
+          "title": "",
+          "effect": "A crescendo of cries and screams suddenly Eills the halls. Dismiss all other effects in play caused by Growing Darkness. For each effect dismissed this way you lose 1 Sanity and 1 Health."
+        },
+        {
+          "min": 35,
+          "max": 36,
+          "title": "",
+          "effect": "Vines and roots seem to suddenly grow all around you. All Plant opponents receive +10 Combat Skill."
+        },
+        {
+          "min": 37,
+          "max": 50,
+          "title": "",
+          "effect": "You are ambushed! Roll on the Combat Encounter table. Your opponents surprise you."
+        },
+        {
+          "min": 51,
+          "max": 52,
+          "title": "",
+          "effect": "All Demon opponents receive +10 Combat Skill."
+        },
+        {
+          "min": 53,
+          "max": 54,
+          "title": "",
+          "effect": "A suffocating mist surrounds you. Make an Endurance check to avoid receiving 3D4 Poison damage."
+        },
+        {
+          "min": 55,
+          "max": 56,
+          "title": "",
+          "effect": "A weakness seems to seep into your very bones. Whenever you receive damage from any source, you receive +1 damage."
+        },
+        {
+          "min": 57,
+          "max": 58,
+          "title": "",
+          "effect": "Confusion suddenly Eills your mind, and you have trouble remembering your actions these last few days. Reduce a skill of your choosing by 10."
+        },
+        {
+          "min": 59,
+          "max": 60,
+          "title": "",
+          "effect": "The ever-present chill of the grave becomes even more tangible. All Undead opponents receive +10 Combat Skill."
+        },
+        {
+          "min": 61,
+          "max": 62,
+          "title": "",
+          "effect": "Your mental wounds are starting to leave physical marks. Anytime you lose Sanity, make an Endurance check. If you fail, you suffer D6 Psychic damage."
+        },
+        {
+          "min": 63,
+          "max": 64,
+          "title": "Swarm of Hellbats",
+          "effect": "A swarm of hellbats surrounds you. Make a successful combat check, if you pass it you receive 10 XP, if you fail you suffer D10 Slashing damage. Ker Nethalas 108 D100 GROWING DARKNESS (CONT.)",
+          "quickAction": "XP_10"
+        },
+        {
+          "min": 65,
+          "max": 66,
+          "title": "",
+          "effect": "You hear the faint sound of orders being shouted in the distance. All Humanoid opponents receive +10 Combat Skill."
+        },
+        {
+          "min": 67,
+          "max": 68,
+          "title": "",
+          "effect": "You blink a few times, snapping out of it; how long have you been staring at nothing? Reduce your Lightsource by D4."
+        },
+        {
+          "min": 69,
+          "max": 70,
+          "title": "Thick Darkness",
+          "effect": "The darkness seems to grow thicker and denser. Reduce your lightsource by 2 instead of 1 each time you enter a room.",
+          "quickAction": "THICK_DARKNESS"
+        },
+        {
+          "min": 71,
+          "max": 72,
+          "title": "Angry Dead",
+          "effect": "You are swarmed by the spirits of the angry dead. Make a Resolve check, if you pass it you earn 20 XP. If you fail you lose D4 Sanity.",
+          "quickAction": "XP_20"
+        },
+        {
+          "min": 73,
+          "max": 74,
+          "title": "",
+          "effect": "Your mind becomes dull and you have problems recalling things. All non-combat skill checks increase their difEiculty and are considered Demanding (-10)."
+        },
+        {
+          "min": 75,
+          "max": 76,
+          "title": "",
+          "effect": "Your mind is suddenly assaulted from within. You suffer D6 Psychic damage per each Madness you have."
+        },
+        {
+          "min": 77,
+          "max": 78,
+          "title": "",
+          "effect": "The ground trembles, and it feels like each step you take is heavier. All Construct opponents receive +10 Combat Skill."
+        },
+        {
+          "min": 79,
+          "max": 80,
+          "title": "",
+          "effect": "The ground shakes and debris falls from above. Make a successful Dodge check or receive 3D6 Bludgeoning damage."
+        },
+        {
+          "min": 81,
+          "max": 100,
+          "title": "",
+          "effect": "An inhuman voice screams, whispers and yells; somehow, you know that’s an Overseer. Roll on the Overseer InEluence table. All opponents from this Domain beneEit from the result, but they also grant +10 XP."
+        }
+      ]
+    },
+    {
+      "id": "potion_aging",
+      "name": "Potion Aging",
+      "dieType": "D20",
+      "maxRoll": 20,
+      "pageRef": "PDF p. 111",
+      "entries": [
+        {
+          "min": 1,
+          "max": 2,
+          "title": "Turned to Poison",
+          "effect": "The potion has turned into a poison. Make a successful Endurance check or become Poisoned.",
+          "quickAction": "ADD_POISONED"
+        },
+        {
+          "min": 3,
+          "max": 4,
+          "title": "",
+          "effect": "The potion has become extremely unstable, and it explodes the second you open it. You suffer 2D4 Bludgeoning damage."
+        },
+        {
+          "min": 5,
+          "max": 6,
+          "title": "",
+          "effect": "The potion has lost all its potency. No effect after drinking it."
+        },
+        {
+          "min": 7,
+          "max": 10,
+          "title": "",
+          "effect": "The potion has lost some potency. Its effects only last 50% of what they’re supposed to, and have their efficacy halved."
+        },
+        {
+          "min": 11,
+          "max": 17,
+          "title": "",
+          "effect": "The potion works as intended."
+        },
+        {
+          "min": 18,
+          "max": 19,
+          "title": "",
+          "effect": "The potion has been refined by time. Its effects last 50% longer and have their efficacy doubled."
+        },
+        {
+          "min": 20,
+          "max": 20,
+          "title": "",
+          "effect": "The potion has been completely enhanced, making its effects permanent."
+        }
+      ]
+    },
+    {
+      "id": "fumbles",
+      "name": "Fumbles",
+      "dieType": "D10",
+      "maxRoll": 10,
+      "pageRef": "PDF p. 73",
+      "entries": [
+        {
+          "min": 1,
+          "max": 1,
+          "title": "",
+          "effect": "You drop your weapon and must spend your next turn recovering it. If you are not wielding a weapon, your next attack suffers -20."
+        },
+        {
+          "min": 2,
+          "max": 2,
+          "title": "",
+          "effect": "You hurl your weapon with such strength that it gets stuck very deep on a wall or ground. As a Standard Action, you must perform a successful Athletics check to retrieve it. If you are not wielding a weapon, your next attack suffers -20."
+        },
+        {
+          "min": 3,
+          "max": 3,
+          "title": "",
+          "effect": "You hurl your weapon with such strength that it smashes against a stone, breaking in half. You must repair it before you can wield it again. If you are not wielding a weapon, your next attack suffers -20."
+        },
+        {
+          "min": 4,
+          "max": 4,
+          "title": "",
+          "effect": "A random item from your belt breaks: make a belt check."
+        },
+        {
+          "min": 5,
+          "max": 5,
+          "title": "",
+          "effect": "You are suddenly feeling drained and lose D8 Aether."
+        },
+        {
+          "min": 6,
+          "max": 6,
+          "title": "",
+          "effect": "You trip and fall, wasting this action. You are Prone and must use a Standard Action to get back up next round."
+        },
+        {
+          "min": 7,
+          "max": 7,
+          "title": "",
+          "effect": "In the process of executing your attack you trip and slam your head. You are Dazed for 2 rounds."
+        },
+        {
+          "min": 8,
+          "max": 8,
+          "title": "",
+          "effect": "Your attack hits a random ally instead of the intended target. If there are no allies, you strike yourself."
+        },
+        {
+          "min": 9,
+          "max": 9,
+          "title": "",
+          "effect": "You manage to strike yourself with a normal attack."
+        },
+        {
+          "min": 10,
+          "max": 10,
+          "title": "",
+          "effect": "You somehow manage to hurt yourself badly with your own weapon. You receive a critical hit. The first round of combat starts, with Erthos attacking the necropede. He is attacking with a dagger and his skill with Bladed Weapons is 73. Since he is the one initiating the attack he receives +10 to his attack skill, as well as +20 because of surprising his opponent, for a total of 103. The necropede’s Combat skill is 60. Both Erthos and the necropede roll, with Erthos obtaining a 12 (a success) against his opponent’s 45 (also a success). Since both combatants have succeeded, but the necrovore’s roll is higher than Erthos’, the necropede wins and gets to roll on the Defensive Move table. Fortunately for Erthos, the roll is not as bad as it could have been: a 4, which means that the necropede’s next attack has a +10. It is now the creature’s turn to attack. First, Erthos’ player rolls on the necropede’s Combat Action table to learn what the creature does, resulting in a Spinal Whip attack that deals D8 Bludgeoning damage. This is a physical attack, so combat proceeds as usual. The necropede rolls 45, which is a win against Erthos’ 89. Next, Erthos rolls to see where the creature strikes him, and it seems it’s just a hit to his left arm. He rolls the necropede’s damage and compares the D8 roll (a 6) to the Damage Dealt table, resulting in 2 damage. Erthos has 1 Armor on that body part, but since the necropede’s attack deals Bludgeoning damage, it ignores 1 Armor, which means that Erthos receives the full 2 damage. This is going to be a tough fight…"
+        }
+      ]
+    },
+    {
+      "id": "corridor_description",
+      "name": "Corridor Description",
+      "dieType": "D20",
+      "maxRoll": 20,
+      "pageRef": "PDF p. 87-88",
+      "entries": [
+        {
+          "min": 1,
+          "max": 1,
+          "title": "",
+          "effect": "The air is heavy with ancient dust, and the walls are lined with cobwebs. The faint echoes of distant footsteps can be heard."
+        },
+        {
+          "min": 2,
+          "max": 2,
+          "title": "",
+          "effect": "Flickering torches cast eerie shadows on the stone walls. The air is damp, and the occasional drip of water can be heard."
+        },
+        {
+          "min": 3,
+          "max": 3,
+          "title": "",
+          "effect": "The tunnel is barely wide enough for a single person to pass through. The walls are lined with ancient burial niches, some of which have been disturbed. You’re not sure if from within or without…"
+        },
+        {
+          "min": 4,
+          "max": 4,
+          "title": "",
+          "effect": "Thick moss covers the damp stone walls, giving the corridor an eerie green glow. The sound of water dripping echoes throughout."
+        },
+        {
+          "min": 5,
+          "max": 5,
+          "title": "",
+          "effect": "The passage is partially blocked by a cave-in, with rubble and debris scattered across the floor. Dim light filters through cracks in the ceiling."
+        },
+        {
+          "min": 6,
+          "max": 6,
+          "title": "",
+          "effect": "The walls are adorned with elaborate tomb reliefs and carved epitaphs. The air feels heavy with the presence of the long-departed."
+        },
+        {
+          "min": 7,
+          "max": 7,
+          "title": "",
+          "effect": "The narrow stone hall twists and turns, disappearing into darkness. The hall seems to have a slight downwards inclination, and it feels worn and slippery."
+        },
+        {
+          "min": 8,
+          "max": 8,
+          "title": "",
+          "effect": "The air here is stale, and the sound of rats scurrying can be heard in the distance."
+        },
+        {
+          "min": 9,
+          "max": 9,
+          "title": "",
+          "effect": "An eerie silence fills this corridor, broken only by the faint whispers of long-dead spirits. The air is heavy with an otherworldly stillness."
+        },
+        {
+          "min": 10,
+          "max": 10,
+          "title": "",
+          "effect": "Strange luminescent fungi cover the walls, casting an ethereal glow. The tunnel twists and turns, creating an unsettling sense of disorientation."
+        },
+        {
+          "min": 11,
+          "max": 11,
+          "title": "",
+          "effect": "This wide corridor is lined with towering statues and ornate sarcophagi. Faded tapestries hang from the ceiling, telling stories of ancient rulers."
+        },
+        {
+          "min": 12,
+          "max": 12,
+          "title": "",
+          "effect": "The tunnel is partially submerged in water, with small ripples disturbing its still surface. The faint odor of decay permeates the air."
+        },
+        {
+          "min": 13,
+          "max": 13,
+          "title": "",
+          "effect": "A hidden alcove branches off from the main passage, housing a forgotten altar or a small shrine. Dust-covered offerings lie undisturbed."
+        },
+        {
+          "min": 14,
+          "max": 14,
+          "title": "",
+          "effect": "Strange symbols are etched onto the walls of this hall, possibly indicating directions."
+        },
+        {
+          "min": 15,
+          "max": 15,
+          "title": "",
+          "effect": "The walls of this tunnel bear scorch marks, evidence of past fire or magical explosions. The air carries a faint smell of burnt wood and stone."
+        },
+        {
+          "min": 16,
+          "max": 16,
+          "title": "",
+          "effect": "Time and decay have taken their toll on this corridor, with crumbling walls and ceilings. It feels unstable and prone to collapse."
+        },
+        {
+          "min": 17,
+          "max": 17,
+          "title": "",
+          "effect": "Faint whispers and hushed voices fill the air, voices carried through time."
+        },
+        {
+          "min": 18,
+          "max": 18,
+          "title": "",
+          "effect": "The stench of decay is overpowering in this tunnel, infested with ravenous vermin that lurk in the shadows."
+        },
+        {
+          "min": 19,
+          "max": 19,
+          "title": "",
+          "effect": "Intricate carvings adorn the walls, depicting scenes of ancient rituals and funerary rites. The air is heavy with a sense of solemnity and reverence."
+        },
+        {
+          "min": 20,
+          "max": 20,
+          "title": "",
+          "effect": "The corridor seems to shimmer with an otherworldly glow. Transparent figures of long-dead souls can be seen drifting through the walls, oblivious to the living."
+        }
+      ]
+    },
+    {
+      "id": "room_description",
+      "name": "Room Description",
+      "dieType": "D100",
+      "maxRoll": 100,
+      "pageRef": "PDF p. 89-94",
+      "entries": [
+        {
+          "min": 1,
+          "max": 1,
+          "title": "",
+          "effect": "Rusty iron shackles hang from the walls, and the floor is littered with the remains of those who suffered unspeakable agony."
+        },
+        {
+          "min": 2,
+          "max": 2,
+          "title": "",
+          "effect": "This regal hall is filled with shattered marble thrones, a stark reminder of the empire's fallen rulers and the broken legacy they left behind."
+        },
+        {
+          "min": 3,
+          "max": 3,
+          "title": "",
+          "effect": "Eerie whispers fill the air in this dimly lit crypt, where the tormented spirits of the empire's cursed rulers still roam in eternal restlessness."
+        },
+        {
+          "min": 4,
+          "max": 4,
+          "title": "",
+          "effect": "The stone altar in the center of the room is covered in dried blood, a chilling testament to the dark rituals that once took place here."
+        },
+        {
+          "min": 5,
+          "max": 5,
+          "title": "",
+          "effect": "A vast network of burial niches houses the remains of countless forgotten souls, their existence erased from history."
+        },
+        {
+          "min": 6,
+          "max": 6,
+          "title": "",
+          "effect": "Chains of all sizes hang from the ceiling, the clinking sound echoing like a haunting melody in this hall of imprisonment."
+        },
+        {
+          "min": 7,
+          "max": 7,
+          "title": "",
+          "effect": "Sculptures of mournful figures adorn the walls, each seemingly caught in an eternal state of sorrow and despair."
+        },
+        {
+          "min": 8,
+          "max": 8,
+          "title": "",
+          "effect": "The room is perpetually shrouded in darkness, where even torches struggle to dispel the oppressive gloom."
+        },
+        {
+          "min": 9,
+          "max": 9,
+          "title": "",
+          "effect": "Tombstones and coffins line the walls, bearing the names of lovers separated by death, forever longing for each other's embrace."
+        },
+        {
+          "min": 10,
+          "max": 10,
+          "title": "",
+          "effect": "Useless trinkets and baubles lie scattered about, remnants of the once-great Vaelorian Ascendancy now reduced to forgotten relics."
+        },
+        {
+          "min": 11,
+          "max": 11,
+          "title": "",
+          "effect": "This room seems to have been blasted by a source of water for millenia, since all the surfaces are smooth and slippery."
+        },
+        {
+          "min": 12,
+          "max": 12,
+          "title": "",
+          "effect": "An opulent throne sits empty in the center of this chamber, surrounded by dust and decay, a symbol of the empire's fallen glory."
+        },
+        {
+          "min": 13,
+          "max": 13,
+          "title": "",
+          "effect": "Echoes of anguished cries reverberate through this room, as if the walls themselves are weeping for the tragedies that unfolded within."
+        },
+        {
+          "min": 14,
+          "max": 14,
+          "title": "",
+          "effect": "Foul, withered plants and skeletal trees twist and reach for sunlight that will never touch them."
+        },
+        {
+          "min": 15,
+          "max": 15,
+          "title": "",
+          "effect": "A pitch-black room that gives the illusion of extending infinitely downward, leaving those who enter with an overwhelming sense of dread."
+        },
+        {
+          "min": 16,
+          "max": 16,
+          "title": "",
+          "effect": "This crypt room holds the remains of those cursed to eternal damnation, their souls forever trapped in this unholy place."
+        },
+        {
+          "min": 17,
+          "max": 17,
+          "title": "",
+          "effect": "A massive, ominous statue looms over the room, depicting a malevolent deity once worshiped by the empire's rulers."
+        },
+        {
+          "min": 18,
+          "max": 18,
+          "title": "",
+          "effect": "Ghostly apparitions drift through these halls, their faint whispers offering cryptic warnings and messages."
+        },
+        {
+          "min": 19,
+          "max": 19,
+          "title": "",
+          "effect": "An ancient stone altar dominates the room, surrounded by blood- stained grooves where countless offerings met their end."
+        },
+        {
+          "min": 20,
+          "max": 20,
+          "title": "",
+          "effect": "This room houses the remains of traitors and turncoats, eternally damned for their betrayal of the empire."
+        },
+        {
+          "min": 21,
+          "max": 21,
+          "title": "",
+          "effect": "Dark, arcane symbols cover the walls, hinting at the dark rituals once conducted within these unhallowed grounds."
+        },
+        {
+          "min": 22,
+          "max": 22,
+          "title": "",
+          "effect": "The bones of the empire's most wicked are piled high in this macabre display of death's inevitability."
+        },
+        {
+          "min": 23,
+          "max": 23,
+          "title": "",
+          "effect": "An eerie ticking fills the air as an ancient, enchanted clock counts down the minutes to oblivion."
+        },
+        {
+          "min": 24,
+          "max": 24,
+          "title": "",
+          "effect": "Any sound uttered within this hall fades into nothingness, as if the room devours all noise."
+        },
+        {
+          "min": 25,
+          "max": 25,
+          "title": "",
+          "effect": "Broken vials, shattered beakers, and rotting experiments reveal an alchemist's ill-fated pursuit of forbidden knowledge."
+        },
+        {
+          "min": 26,
+          "max": 26,
+          "title": "",
+          "effect": "Ancient scrolls and tomes rest on dust-covered shelves. Touching any of them quickly turns them into piles of dust."
+        },
+        {
+          "min": 27,
+          "max": 27,
+          "title": "",
+          "effect": "The stench of death hangs heavy in this room. Judging by some carvings, the Vaelorians disposed of their enemies in mass graves right here."
+        },
+        {
+          "min": 28,
+          "max": 28,
+          "title": "",
+          "effect": "A morbid altar stands before a statue of a martyr who endured unimaginable pain in the name of faith."
+        },
+        {
+          "min": 29,
+          "max": 29,
+          "title": "",
+          "effect": "The remains of a once-grand spire lie in ruin, a monument to a forgotten hero of the Vaelorian Ascendancy."
+        },
+        {
+          "min": 30,
+          "max": 30,
+          "title": "",
+          "effect": "As you enter this room, haunting visions and terrifying illusions assault you."
+        },
+        {
+          "min": 31,
+          "max": 31,
+          "title": "",
+          "effect": "Dark rituals once performed here have left an indelible mark on the walls, perpetually tainted by the essence of necromancy."
+        },
+        {
+          "min": 32,
+          "max": 32,
+          "title": "",
+          "effect": "The shadows of tormented souls replay their darkest moments in an eternal loop, forever haunted by their past actions."
+        },
+        {
+          "min": 33,
+          "max": 33,
+          "title": "",
+          "effect": "Ancient weapons and armor line the walls, too old and brittle to be of any use to you."
+        },
+        {
+          "min": 34,
+          "max": 34,
+          "title": "",
+          "effect": "The walls bear ghostly imprints of anguished faces, as if the room captures the final moments of those who met a tragic end."
+        },
+        {
+          "min": 35,
+          "max": 35,
+          "title": "",
+          "effect": "Shadows move independently from their sources, dancing across the walls like malevolent spirits."
+        },
+        {
+          "min": 36,
+          "max": 36,
+          "title": "",
+          "effect": "A still, black pool reflects the darkest aspects of one's soul, showing the horrors hidden within."
+        },
+        {
+          "min": 37,
+          "max": 37,
+          "title": "",
+          "effect": "Mirrors shattered into jagged pieces create a disorienting effect, distorting reality and reflecting haunting images."
+        },
+        {
+          "min": 38,
+          "max": 38,
+          "title": "",
+          "effect": "An eerie aura permeates this room, where the empire once sought answers from a cryptic and enigmatic oracle."
+        },
+        {
+          "min": 39,
+          "max": 39,
+          "title": "",
+          "effect": "Statues of macabre figures surround a central platform, where dark ceremonies once called upon malevolent powers."
+        },
+        {
+          "min": 40,
+          "max": 40,
+          "title": "",
+          "effect": "A large crack in the room’s floor reveals a deep, dark abysm."
+        },
+        {
+          "min": 41,
+          "max": 41,
+          "title": "",
+          "effect": "This room holds within it an unholy shrine dedicated to dark forces."
+        },
+        {
+          "min": 42,
+          "max": 42,
+          "title": "",
+          "effect": "No sound can be heard in this room, not even the slightest whisper, creating an unsettling atmosphere of absolute quiet."
+        },
+        {
+          "min": 43,
+          "max": 43,
+          "title": "",
+          "effect": "This seems to be the final resting place of an emperor who history has forgotten, his name erased from all records."
+        },
+        {
+          "min": 44,
+          "max": 44,
+          "title": "",
+          "effect": "Broken chandeliers hang from the ceiling, and tattered banners once heralded celebrations now lay in ruin."
+        },
+        {
+          "min": 45,
+          "max": 45,
+          "title": "",
+          "effect": "Heat emanates from this room, and you can see the glow of lava in a corner, the viscous material dripping from a crack on the wall."
+        },
+        {
+          "min": 46,
+          "max": 46,
+          "title": "",
+          "effect": "An eerie, dim light filters through an enchanted glass ceiling, casting an otherworldly twilight over the room."
+        },
+        {
+          "min": 47,
+          "max": 47,
+          "title": "",
+          "effect": "Mirrors made from dark, reflective obsidian distort your reflection, your lightsource casting haunting shadows."
+        },
+        {
+          "min": 48,
+          "max": 48,
+          "title": "",
+          "effect": "Shrines to deities long abandoned by worshippers now stand in silence, their names etched into forgotten prayer tablets."
+        },
+        {
+          "min": 49,
+          "max": 49,
+          "title": "",
+          "effect": "Ancient telescopes and stargazing instruments remain untouched, though the stars they once observed have long changed."
+        },
+        {
+          "min": 50,
+          "max": 50,
+          "title": "",
+          "effect": "A once-powerful empress was buried here, her empty sarcophagus adorned with gilded glyphs."
+        },
+        {
+          "min": 51,
+          "max": 51,
+          "title": "",
+          "effect": "The room is plagued by an unnatural, freezing chill that numbs the bones as soon as you enter."
+        },
+        {
+          "min": 52,
+          "max": 52,
+          "title": "",
+          "effect": "Broken vials and failed experiments litter the room, reminders of the desperate and deadly alchemical pursuits."
+        },
+        {
+          "min": 53,
+          "max": 53,
+          "title": "",
+          "effect": "An overgrown courtyard now serves as a graveyard, with tombstones dotting the landscape where once joyous celebrations took place."
+        },
+        {
+          "min": 54,
+          "max": 54,
+          "title": "",
+          "effect": "Twisted and grotesque sculptures rest on pedestals, each representing the artist's descent into madness."
+        },
+        {
+          "min": 55,
+          "max": 55,
+          "title": "",
+          "effect": "The apparitions of those who died seeking revenge are trapped in this room, their anger seething for eternity."
+        },
+        {
+          "min": 56,
+          "max": 56,
+          "title": "",
+          "effect": "Taxidermy displays of long-extinct creatures and monstrous beasts line the walls, their glass eyes seemingly alive."
+        },
+        {
+          "min": 57,
+          "max": 57,
+          "title": "",
+          "effect": "The faint sounds of mournful music fill the air, emanating from unseen instruments in this haunted room."
+        },
+        {
+          "min": 58,
+          "max": 58,
+          "title": "",
+          "effect": "This chamber once housed the living quarters of a family of servants. Faint children’s drawings can be seen of the walls."
+        },
+        {
+          "min": 59,
+          "max": 59,
+          "title": "",
+          "effect": "This room houses a shrine dedicated to a lunar deity. Its worshipers once performed heinous acts under the cursed moon's glow."
+        },
+        {
+          "min": 60,
+          "max": 60,
+          "title": "",
+          "effect": "A large crypt, where the sound of mourning and weeping echoes endlessly."
+        },
+        {
+          "min": 61,
+          "max": 61,
+          "title": "",
+          "effect": "A chamber once dedicated to studying the stars, now abandoned and covered in dust."
+        },
+        {
+          "min": 62,
+          "max": 62,
+          "title": "",
+          "effect": "Phantom weapons float in the air, suspended in an unsettling display of ethereal power."
+        },
+        {
+          "min": 63,
+          "max": 63,
+          "title": "",
+          "effect": "Plans for grand structures, some never built, while others bore terrible secrets, now rest here with the remains of their creator."
+        },
+        {
+          "min": 64,
+          "max": 64,
+          "title": "",
+          "effect": "Statues of once-lovely nymphs are now twisted and grotesque, surrounded by thorns and brambles."
+        },
+        {
+          "min": 65,
+          "max": 65,
+          "title": "",
+          "effect": "This once-imposing chamber is now decayed and crumbling, a symbol of the empire's decline."
+        },
+        {
+          "min": 66,
+          "max": 66,
+          "title": "",
+          "effect": "A series of arcane symbols that you’ve never encountered before cover the walls of this chamber."
+        },
+        {
+          "min": 67,
+          "max": 67,
+          "title": "",
+          "effect": "Phantom wails fill the air, as the spirits of wronged women lament their tragic fates."
+        },
+        {
+          "min": 68,
+          "max": 68,
+          "title": "",
+          "effect": "An ancient, corrupted forge where weapons were crafted from the souls of the fallen."
+        },
+        {
+          "min": 69,
+          "max": 69,
+          "title": "",
+          "effect": "The statues of weeping angels line this hall, their faces eternally frozen in grief."
+        },
+        {
+          "min": 70,
+          "max": 70,
+          "title": "",
+          "effect": "The resting place of an heir to the empire, whose lineage has been lost to history."
+        },
+        {
+          "min": 71,
+          "max": 71,
+          "title": "",
+          "effect": "The walls are adorned with eerie petrified faces that seem to whisper secrets to those who listen."
+        },
+        {
+          "min": 72,
+          "max": 72,
+          "title": "",
+          "effect": "This chamber is made entirely of black stone, and any light that enters is quickly swallowed by its darkness."
+        },
+        {
+          "min": 73,
+          "max": 73,
+          "title": "",
+          "effect": "An ornate stone chalice sits on an altar. It appears to have been fused to it by some extreme heat."
+        },
+        {
+          "min": 74,
+          "max": 74,
+          "title": "",
+          "effect": "This room’s walls are covered with the tattered remains of ancient heraldic banners."
+        },
+        {
+          "min": 75,
+          "max": 75,
+          "title": "",
+          "effect": "At the center of this room, a seemingly bottomless pit drops into the darkness, its true depth a mystery that strikes fear into your heart."
+        },
+        {
+          "min": 76,
+          "max": 76,
+          "title": "",
+          "effect": "An otherworldly mist fills the room, giving glimpses of fleeting, forgotten dreams from the past."
+        },
+        {
+          "min": 77,
+          "max": 77,
+          "title": "",
+          "effect": "A cursed oracle once dwelt here, their prophecies leading to doom and despair for those who sought answers."
+        },
+        {
+          "min": 78,
+          "max": 78,
+          "title": "",
+          "effect": "A dark and foreboding courtyard where twisted shadows play tricks on the mind."
+        },
+        {
+          "min": 79,
+          "max": 79,
+          "title": "",
+          "effect": "The room is filled with the remains of lovers forever entwined in death, their skeletal hands locked in an eternal embrace."
+        },
+        {
+          "min": 80,
+          "max": 80,
+          "title": "",
+          "effect": "An otherworldly chamber where the boundaries between dimensions blur, allowing glimpses into distant realms."
+        },
+        {
+          "min": 81,
+          "max": 81,
+          "title": "",
+          "effect": "Horrifying paintings and sculptures depict scenes of unimaginable suffering and torment."
+        },
+        {
+          "min": 82,
+          "max": 82,
+          "title": "",
+          "effect": "This room has a well on a corner, but the water within it is clearly tainted with an eerie glow."
+        },
+        {
+          "min": 83,
+          "max": 83,
+          "title": "",
+          "effect": "This chamber is completely covered in fungi and mold of all kinds, making every step feel as if you’re walking on a thick rug."
+        },
+        {
+          "min": 84,
+          "max": 84,
+          "title": "",
+          "effect": "Small, empty cells line the walls of this room."
+        },
+        {
+          "min": 85,
+          "max": 85,
+          "title": "",
+          "effect": "The walls are adorned with macabre paintings depicting brutal executions and violent sacrifices."
+        },
+        {
+          "min": 86,
+          "max": 86,
+          "title": "",
+          "effect": "Sealed off for centuries, this room contains unspeakable horrors that were best left undisturbed."
+        },
+        {
+          "min": 87,
+          "max": 87,
+          "title": "",
+          "effect": "An eerie fountain still trickling water is at the center of the room, a peaceful, almost out of place view."
+        },
+        {
+          "min": 88,
+          "max": 88,
+          "title": "",
+          "effect": "Disorienting illusions assault you momentarily as you step into this room, showing you images of your past."
+        },
+        {
+          "min": 89,
+          "max": 89,
+          "title": "",
+          "effect": "This room was once a treasure vault filled with riches, but it has long since been ransacked."
+        },
+        {
+          "min": 90,
+          "max": 90,
+          "title": "",
+          "effect": "A once-lavish parlor now lies in ruin, its grandeur replaced by decay and the stench of death."
+        },
+        {
+          "min": 91,
+          "max": 91,
+          "title": "",
+          "effect": "Rotten piles of furniture and rusted utensils are all you can see in this room."
+        },
+        {
+          "min": 92,
+          "max": 92,
+          "title": "",
+          "effect": "The walls are covered in soot and fire marks, clearly indicating that a great fire took place here."
+        },
+        {
+          "min": 93,
+          "max": 93,
+          "title": "",
+          "effect": "This room is completely empty, except for a thick layer of dust. A set of human footprints can be seen across the room. As you enter this hall you feel an overwhelming sense of hopelessness, as if all optimism is slowly being drained from your heart."
+        },
+        {
+          "min": 95,
+          "max": 95,
+          "title": "",
+          "effect": "A chamber adorned with gold and jewels. A closer look reveals them to be just paint and glass."
+        },
+        {
+          "min": 96,
+          "max": 96,
+          "title": "",
+          "effect": "A once-revered shrine now stands in darkness, forgotten by all but malevolent entities."
+        },
+        {
+          "min": 97,
+          "max": 97,
+          "title": "",
+          "effect": "Statues of ancient warriors stand guard, their once-pristine surfaces now marred by crimson stains."
+        },
+        {
+          "min": 98,
+          "max": 98,
+          "title": "",
+          "effect": "Old iron ingots are piled on a corner of this room, each one of them marked with the seal of an ancient house."
+        },
+        {
+          "min": 99,
+          "max": 99,
+          "title": "",
+          "effect": "An unnatural wind seems to be constantly coming out of this room, violently flapping your clothes and gear around you."
+        },
+        {
+          "min": 100,
+          "max": 100,
+          "title": "",
+          "effect": "An unquenchable, ghostly flame flickers and dances, casting eerie shadows on the walls, forever burning but never consuming."
+        }
+      ]
+    },
+    {
+      "id": "events",
+      "name": "Events",
+      "dieType": "D100",
+      "maxRoll": 100,
+      "pageRef": "PDF p. 95-102",
+      "entries": [
+        {
+          "min": 1,
+          "max": 10,
+          "title": "",
+          "effect": "There’s a trap in this room. Roll on the Traps table and follow the usual procedures."
+        },
+        {
+          "min": 11,
+          "max": 20,
+          "title": "",
+          "effect": "There’s something of value here. Roll on the Spoils table."
+        },
+        {
+          "min": 21,
+          "max": 30,
+          "title": "",
+          "effect": "You’ve found a trader. Check page 221 to learn more about them."
+        },
+        {
+          "min": 31,
+          "max": 31,
+          "title": "",
+          "effect": "Altar of Sacrifice - Dyxemis. This altar is dedicated to the Vaelorian god of Pain. Sacrifice 1 Health to gain +5 max Toughness for the next D10+2 rooms/corridors."
+        },
+        {
+          "min": 32,
+          "max": 32,
+          "title": "",
+          "effect": "Altar of Sacrifice - Voteus. This altar is dedicated to the Vaelorian goddess of War. Sacrifice 1 Health to gain +10 to all attack rolls for the next D10+2 rooms/corridors."
+        },
+        {
+          "min": 33,
+          "max": 33,
+          "title": "",
+          "effect": "Altar of Sacrifice - Udall. This altar is dedicated to the Vaelorian goddess of Fury. Sacrifice 1 Health to gain +D4 Fire damage for the next D10+2 rooms/corridors."
+        },
+        {
+          "min": 34,
+          "max": 34,
+          "title": "",
+          "effect": "Altar of Sacrifice - Koias. This altar is dedicated to the Vaelorian god of Magic. Sacrifice 1 Health to gain +5 max Aether for the next D10+2 rooms/corridors."
+        },
+        {
+          "min": 35,
+          "max": 35,
+          "title": "",
+          "effect": "Altar of Sacrifice - Keasis. This altar is dedicated to the Valerian goddess of Peace. Sacrifice 1 Health to recover D4 Sanity."
+        },
+        {
+          "min": 36,
+          "max": 36,
+          "title": "",
+          "effect": "The ground and ceiling above you shake and tremble, and you are showered in dust and pebbles. Make a successful Endurance check to avoid gaining 1 Exhaustion."
+        },
+        {
+          "min": 37,
+          "max": 37,
+          "title": "",
+          "effect": "A voice rises within you, making you question why are you bothering carrying all those coins when you have no use for them down here. Make a successful Resolve check or lose D100₵."
+        },
+        {
+          "min": 38,
+          "max": 38,
+          "title": "",
+          "effect": "You enter a room completely full of human bones, a veritable wall of femurs and skulls. Make a Resolve check to avoid losing 1 Sanity. Unfortunately, the pile seems to be much more unstable than you initially thought: make a Dodge check. If you pass it, you gain 10 XP and can make a roll on the Spoils table, as you uncover something of value beneath the bones. If you fail, you receive 2D6 Bludgeoning damage."
+        },
+        {
+          "min": 39,
+          "max": 39,
+          "title": "",
+          "effect": "You find strange markings on the walls and floors. Make a Reason check: if you pass it you gain 10 XP, as you understand better the nature of this place and its inhabitants. If you fail, you’re so distracted by the markings that you fail to realize that you’re being attacked. Roll on the Combat Encounter table, the enemy has surprised you!"
+        },
+        {
+          "min": 40,
+          "max": 40,
+          "title": "",
+          "effect": "It seems like a massacre took place here very recently, as the mangled remains of several people can be seen spread across the room. Each time you enter this room you must make a Resolve check to avoid losing 2 Sanity, but you can attempt to scavenge it twice."
+        },
+        {
+          "min": 41,
+          "max": 41,
+          "title": "",
+          "effect": "Much to your surprise, you find an old man sitting inside this room. He seems to be a beggar that has probably fallen into Ker Nethalas by accident. Make a Reason check: if you pass it, you manage to give some indications to the man that will hopefully help him, and he thanks you by giving you something of value –roll on the Spoils table. If you fail, you didn’t notice his strange behavior and the weird bulge on his chest. The man explodes in front of your eyes as a necropede bursts out of him and attacks you!"
+        },
+        {
+          "min": 42,
+          "max": 42,
+          "title": "",
+          "effect": "This seems to be some old smuggler’s hideout, as the room is full of boxes, most of them empty. Make an Athletics check to attempt to open one of the boxes, if you pass it you can make a roll on the Spoils table."
+        },
+        {
+          "min": 43,
+          "max": 43,
+          "title": "",
+          "effect": "A mangled body sits against one of the room’s walls. Make a Perception check: if you pass it, you find a charm among what’s left of the body. The charm allows you to deal +D4 Fire damage when attached to your weapon, but its effects only last a single room."
+        },
+        {
+          "min": 44,
+          "max": 44,
+          "title": "",
+          "effect": "A constant stream of blood pours from one of the walls in this room. As you attempt to learn what’s going on, make a Reason check: if you pass it, you don’t really understand it any better but you earn 10 XP. If you fail you’ve managed to accidentally touch the blood, which seems to be extremely acidic. You receive 3D4 Acid damage."
+        },
+        {
+          "min": 45,
+          "max": 45,
+          "title": "",
+          "effect": "You find a body that has been clearly drained of blood slumped against the wall. Make a Perception check as you examine the body: you find something of value, roll on the Spoils table. Unfortunately, you must also make a Dodge check, as the body suddenly lurches at you, before darting into the dark. If you fail, you are scratched and are Bleeding."
+        },
+        {
+          "min": 46,
+          "max": 46,
+          "title": "",
+          "effect": "You come across a terribly wounded and mutilated man, somehow still alive. If you choose to help him, make a Medicine check and remove 1xBandage. If you succeed the check you earn 20 XP. If you decide to ignore the man and move on you lose 1 Sanity."
+        },
+        {
+          "min": 47,
+          "max": 47,
+          "title": "",
+          "effect": "A terrible sigil is painted in blood across the room’s floor. Your vision swims even by simply glancing at it, but you still feel curious about it. If you insist on deciphering the sigil, make a Reason check: if you pass it you earn 20 XP, but if you fail you automatically lose D4 Sanity, without a Resolve check."
+        },
+        {
+          "min": 48,
+          "max": 48,
+          "title": "",
+          "effect": "A dark, ominous pool of water is at the center of this room. You think you see a glimmer at the bottom… If you attempt to reach down and see what you find, make an Acrobatics check, as you carefully balance on the pool’s edge. If you pass it, you manage to pull out something of value: roll on the Spoils table. If you fail, you slip and fall inside. Roll on the Growing Darkness table."
+        },
+        {
+          "min": 49,
+          "max": 49,
+          "title": "",
+          "effect": "A large hole on one of the room’s walls seems to be almost inviting you to take a look inside it… If you choose to do so, make an Athletics check, as you stretch your arm as deep inside as you can. If you pass it, you manage to pull out something interesting: make a roll on the Spoils table. If you fail, something attempts to pull you in! You receive 2D6 Slashing damage before you manage to free yourself."
+        },
+        {
+          "min": 50,
+          "max": 50,
+          "title": "",
+          "effect": "The sudden toll of a bell fills the room and your mind. With a scream, you cover your ears and attempt to resist the psychic assault of the bell, which is nowhere to be seen. Make a Resolve check: if you pass, you gain 20 XP, as you manage to control the attack. If you fail choose one: roll on the Growing Darkness table, or roll on the Madness table."
+        },
+        {
+          "min": 51,
+          "max": 51,
+          "title": "",
+          "effect": "This room has been turned into a makeshift mausoleum, and it was relatively recently. At the center of it, a sarcophagus has clearly been dragged here, covered with melted candles. If you choose to desecrate the tomb, you lose 1 Sanity but can make a roll on the Spoils table. If you choose to take a moment of respite and say a quick prayer for whoever is buried here, you regain D4 Sanity."
+        },
+        {
+          "min": 52,
+          "max": 52,
+          "title": "",
+          "effect": "A twisted effigy made from the remains of countless people has been erected here. A dark energy draws you closer to it, but you can try to resist. Make a Resolve check, if successful you earn 10 XP, if you fail you feel the urge to somehow contribute to this monument of death, deeply cutting your arm and pouring blood over it. You receive 3D4 Slashing damage."
+        },
+        {
+          "min": 53,
+          "max": 53,
+          "title": "",
+          "effect": "As you enter the room, the smell of death invades your nostrils, making you choke. A trio of recently killed men hang from chains, their faces purple and bloated. If you spend time taking them down and trying to give their bodies the rest they deserve, you gain 2 Exhaustion but recover D4 Sanity. If you ignore the corpses and move on, roll on the Growing Darkness table."
+        },
+        {
+          "min": 54,
+          "max": 54,
+          "title": "",
+          "effect": "You hear voices whispering in your ear, ghosts from the Vaelorian Ascendancy sharing forbidden secrets. Make a Reason check: if you pass it, you earn 10 XP, if you fail you lose 1 Sanity, as your mind cannot handle their dark secrets."
+        },
+        {
+          "min": 55,
+          "max": 55,
+          "title": "",
+          "effect": "The room is littered with funerary vases. You can scavenge up to 3 times here."
+        },
+        {
+          "min": 56,
+          "max": 56,
+          "title": "",
+          "effect": "As you step into this chamber, you are trapped in reverie. You see your own death, clear as day, and a wave of anguish assaults you. You must pass a Resolve check or lose D6 Sanity, but the next time your Health reaches 0 you can ignore the source of damage instead."
+        },
+        {
+          "min": 57,
+          "max": 57,
+          "title": "",
+          "effect": "In front of you a terrible statue depicting what must have been a member of the Vaelorian nobility appears to intensely stare at you, judging your worthiness. You feel repulsed by it instantly. If you accept its judgment, you must pass a Resolve check. If you do so, you are rewarded: roll twice on the Spoils table. If you decide to bash the statue you can remove the effects of a single active Event."
+        },
+        {
+          "min": 58,
+          "max": 58,
+          "title": "",
+          "effect": "A quiet, seemingly out of place fountain still pours water into a stone vase in a corner of this chamber. You sit for a few minutes, and take a moment to refresh yourself. You lose D4 Exhaustion."
+        },
+        {
+          "min": 59,
+          "max": 59,
+          "title": "",
+          "effect": "Strange, ghostly flames seem to move randomly across this room. Each time you enter it, you must pass a Dodge check or be struck by the flames, losing 1 Sanity."
+        },
+        {
+          "min": 60,
+          "max": 60,
+          "title": "",
+          "effect": "This room has a pile of scrolls that seem to have survived the pass of time. If you sit a while and read them you can make a Reason check. If you pass it, you learn a weakness of this Domain’s Overseer, allowing you to Stun them in the first round of combat against them."
+        },
+        {
+          "min": 61,
+          "max": 61,
+          "title": "",
+          "effect": "The room is covered in mosaics depicting fencing stances and techniques. Maybe there’s something to learn here… Make a Reason check, if you pass it, increase your Bladed Weapons skill by 1."
+        },
+        {
+          "min": 62,
+          "max": 62,
+          "title": "",
+          "effect": "A furious specter appears in front of you, cursing you in the ancient Vaelorian tongue. Make a Resolve check, if you pass you earn 10 XP, as you learn from the harrowing experience. If you fail, you lose 1 Sanity and gain 1 Exhaustion."
+        },
+        {
+          "min": 63,
+          "max": 63,
+          "title": "",
+          "effect": "This room seems to be the remains of a tomb robber’s camp. Make a Perception check: if you pass it, you find D4 torches and D10 Crafting Supplies."
+        },
+        {
+          "min": 64,
+          "max": 64,
+          "title": "",
+          "effect": "You come across a terrible altar to a nameless deity. If you choose to defile it, make an Athletics check: if you pass it, you can eliminate the effects of an active Event. If you fail, you’ve made too much noise, attracting trouble! Make a roll on the Combat Encounters table."
+        },
+        {
+          "min": 65,
+          "max": 65,
+          "title": "",
+          "effect": "As you are about to enter the room, you hear the rustling on feet being dragged, growls echoing in the halls: the undead, hundreds of them! There’s no way you can defeat this many… Make a Stealth check: if you pass, you hide in the shadows as they move along, and you earn 20 XP. If you fail, you’ve made some noise and attracted the attention of a few of them. You must discard an item from your belt and throw it to distract them away. If you have no belt, you must throw whatever you’re carrying in your hand (i.e. weapon, torch, lamp, etc.)."
+        },
+        {
+          "min": 66,
+          "max": 66,
+          "title": "",
+          "effect": "A feel of holiness pervades this chamber, emanating from a single sigil embedded on the wall. Reset the Tension Die back to D8."
+        },
+        {
+          "min": 67,
+          "max": 67,
+          "title": "",
+          "effect": "This chamber is set up as a meditation spot. If you choose, you can kneel and try to settle your mind. Make a Resolve check: if you pass it, you recover D4 Sanity, if you fail you lose 1 Sanity."
+        },
+        {
+          "min": 68,
+          "max": 68,
+          "title": "",
+          "effect": "As you enter the room, you are confronted with an angry spirit. “Give me what you stole from me!”, it hisses at you. Make a Resolve check: if you pass it, you gain 10 XP, as you manage to resist the spirit’s demands. If you fail, the spirit passes through you, stealing D100₵."
+        },
+        {
+          "min": 69,
+          "max": 69,
+          "title": "",
+          "effect": "The moment you enter this chamber, you are assaulted by a spirit of darkness, trying to possess you. Make a Resolve check: if you succeed, you manage to fend off the entity and you gain 20 XP in the process. If you fail, the spirit corrupts you and you feel overwhelmed by misery. Each time you enter a new room you lose 1 Sanity, unless you sacrifice (i.e. destroy) a magic item in your possession."
+        },
+        {
+          "min": 70,
+          "max": 70,
+          "title": "",
+          "effect": "Strange devices you don’t really understand are firmly planted around this room. Unfortunately, they seem to form some sort of magical circuit, since each time you cross between them you suffer a shock. Perform an Acrobatics check to skip above them to avoid receiving 2D6 Air damage each time you enter this room."
+        },
+        {
+          "min": 71,
+          "max": 71,
+          "title": "",
+          "effect": "A pile of refuse covers the corner of the room. There might be something useful there? Make a Perception check, if successful you find something interesting: roll on the Spoils table."
+        },
+        {
+          "min": 72,
+          "max": 72,
+          "title": "",
+          "effect": "You have walked into some sort of summoning, as a lone warlock performs a forbidden ritual within a circle. Everything inside of you is screaming at you to interrupt the ritual… Perform a Stealth check to sneak behind the warlock and take them out. If you succeed, you manage to eliminate them before they can even realize what’s going on; you recover D4 Sanity. If you fail, the warlock hears you and quickly casts some sort of spell on you. You wake up hours later, alive but confused. Increase your Exhaustion by 2 and roll on the Growing Darkness table."
+        },
+        {
+          "min": 73,
+          "max": 73,
+          "title": "",
+          "effect": "The room is full of broken glass vials and flasks containing all sorts of alchemical substances, as well as the tools and equipment usually found in an alchemy lab. Make a Perception check: if you pass it, you find D4 Potions. If you fail, you only find a single one that you can still drink."
+        },
+        {
+          "min": 74,
+          "max": 74,
+          "title": "",
+          "effect": "Sprawled across the room’s floor you can see what seems to be the contents of someone’s bag. Huddled in a corner, you find the very recent corpse of the bag’s owner. Make a Perception check: if you pass it, roll on the Spoils table. If you fail, you don’t realize that whatever killed the person in this room has come back! Roll on the Combat Encounters table."
+        },
+        {
+          "min": 75,
+          "max": 75,
+          "title": "",
+          "effect": "A section of one of the walls in this room seems to be made of moving pieces. Each piece has a different diagram, and you could swear they form a pattern, but they’re not correctly placed… Make a Reason check, if you manage you solve the puzzle, revealing a small section of the wall that contains 2D100₵."
+        },
+        {
+          "min": 76,
+          "max": 76,
+          "title": "",
+          "effect": "A hole in the floor’s room is completely filled with viscera. You can stick your arm into it and search for something of value. Make a Perception check: if you pass it you can make a roll on the Spoils table. If you fail, you don’t find anything and lose 1 sanity."
+        },
+        {
+          "min": 77,
+          "max": 77,
+          "title": "",
+          "effect": "This large room appears to have been some sort of holding cell at some point. A rusty metal gate still blocks a corner of the room, and you can see some remains on the other side. If you attempt to open the gate make an Athletics check: if you succeed you find the desiccated corpse of a forgotten prisoner, and something of value. Make a roll on the Spoils table."
+        },
+        {
+          "min": 78,
+          "max": 78,
+          "title": "",
+          "effect": "Some strange herbs grow from the corner of this dilapidated room. Make a Medicine check to determine if they have any medicinal properties: if you pass, you gain a dose of herbs that when consumed heal you 2D6 Wounds."
+        },
+        {
+          "min": 79,
+          "max": 79,
+          "title": "",
+          "effect": "The room is covered in thick mud, and you immediately sink down to your knees. You must make an Athletics check to cross it: for each time you fail, you gain 1 Exhaustion."
+        },
+        {
+          "min": 80,
+          "max": 80,
+          "title": "",
+          "effect": "A strange set of sigils cover the floor of this room. Convinced of the fact that they must hold some sort of key to understanding this place, you start stuffing them. Make a Reason check: if you pass, you can ignore the next roll on the Growing Darkness table. If you fail, you trigger some sort of failsafe and suffer 2D6 Arcane damage."
+        },
+        {
+          "min": 81,
+          "max": 81,
+          "title": "",
+          "effect": "A swarm of small but ravenous vampire bats rush at you the second you enter this chamber. Make a successful Dodge check to avoid being bitten and scratched. If you fail you receive 2D4 Slashing damage. You must also pass an Endurance check or contract the Rot (see page 74 for more details on the Rot)."
+        },
+        {
+          "min": 82,
+          "max": 82,
+          "title": "",
+          "effect": "When you enter this room, you feel the recognizable presence of a deity, forcing you to fall to your knees due to the spiritual pressure. As a hammer falling upon you, you hear a voice in your head, saying “You’ve done well, my son. Be cleansed”. You are sure about it, that was Hesie, Goddess of Purity. You recover D6 Sanity."
+        },
+        {
+          "min": 83,
+          "max": 83,
+          "title": "",
+          "effect": "The second you step in this room you are assaulted by an invisible force that slams against you. Make a combat check with your weapon of choice, if you succeed, you manage to fend off the assault and earn 10 XP. If you fail, you suffer D12 Bludgeoning damage."
+        },
+        {
+          "min": 84,
+          "max": 84,
+          "title": "",
+          "effect": "A fountain with the shape of a demonic head pours water into a hole in the ground. If you choose to drink from it, you suffer 2D6 Infernal damage, but recover D6 Sanity."
+        },
+        {
+          "min": 85,
+          "max": 85,
+          "title": "",
+          "effect": "This room has two doors, one to the left and one to the right (aside from the one you just entered through), despite what you rolled on the Room & Corridor Shape table. The door to the left takes you directly to a confrontation with the most difficult type of combat encounter you can face for your level. The one on the right automatically triggers a roll on the Growing Darkness table."
+        },
+        {
+          "min": 86,
+          "max": 86,
+          "title": "",
+          "effect": "A pond that seems to have formed naturally after centuries of water dipping down from one of the sides fills this room. Inside it, you could swear you see something shining… Make an Athletics check: if you pass it, you manage to stretch enough without falling inside the pond, recovering 3D20₵. If you fail, you suddenly see your own reflection on the dark surface of the water twist into a hideous creature. You lose 1 Sanity."
+        },
+        {
+          "min": 87,
+          "max": 87,
+          "title": "",
+          "effect": "A waterfall is furiously roaring in this chamber, water falling from up high in the darkness above. Make a Perception check: if you pass it, you manage to scurry out of the room before a group of enemies sneak up on you under the cover of the waterfall’s noise. If you fail, you’re attacked by surprise: roll on the Combat Encounters table."
+        },
+        {
+          "min": 88,
+          "max": 88,
+          "title": "",
+          "effect": "A strange vine grows between the cracks in this room. Hanging from it are a few dark and plumb berries. If you decide to eat them, roll D6: 1-3 you recover 5 Exhaustion, 4-6 you are poisoned, receiving 3D4 Poison damage."
+        },
+        {
+          "min": 89,
+          "max": 89,
+          "title": "",
+          "effect": "As you step into this room you feel the crunch of broken bones beneath your feet. The place is completely littered with human remains, piled all around you. Make an Acrobatics check: if you fail, you’ve slipped on a femur and crashed into a pile of skulls, receiving D10 Bludgeoning damage. If you pass, you uncover something of value: roll on the Spoils table."
+        },
+        {
+          "min": 90,
+          "max": 90,
+          "title": "",
+          "effect": "A strange, clearly arcane artifact vibrates and shakes at the center of this room. The size of a cart, it emits heat and light and feels and looks highly unstable, as if it were about to blow up. If you attempt to somehow deactivate it, make a Reason check: if you pass, the artifact stops shaking and emitting heat until it becomes inert; you earn 10 XP. If you fail or ignore the device, the next time a Growing Darkness event is triggered, ignore the result. Instead, the whole necropolis shakes as you can hear a loud explosion and debris falls on you, dealing 5D4 Bludgeoning damage."
+        },
+        {
+          "min": 91,
+          "max": 91,
+          "title": "",
+          "effect": "Among the rubble and filth that covers this room, you find what looks like some sort of journal. It appears to belong to someone who was trapped down here as well, many decades ago. Maybe you can learn something about this place by studying it… Make a Reason check: if you succeed, you can ignore the next Growing Darkness event."
+        },
+        {
+          "min": 92,
+          "max": 92,
+          "title": "",
+          "effect": "A crude map has been drawn on the wall of this room. Make a Reason check: if you pass, you can fully generate the next three rooms now, without having to directly walk into them."
+        },
+        {
+          "min": 93,
+          "max": 93,
+          "title": "",
+          "effect": "A glowing sphere of what looks like aether-infused blood floats atop a pedestal in the center of this chamber. It calmly levitates there, and it doesn’t feel dangerous… If you touch it, the blood seeps into you: you gain D10 temporary Aether, but immediately lose the initiative in your next combat."
+        },
+        {
+          "min": 94,
+          "max": 94,
+          "title": "",
+          "effect": "Dancing flames float around you as you enter the room, threatening to burn you. Make a Resolve check: if you pass it, you earn 10 XP and the insight of what threats are to come. You can roll now to determine what your next 3 Combat Encounters will be. If you fail, the flames overwhelm you, and you gain the Burning condition."
+        },
+        {
+          "min": 95,
+          "max": 95,
+          "title": "",
+          "effect": "A large bronze chain hangs from the ceiling of this room. On a closer look, it looks like it disappears into a small orifice, both up in the ceiling and on the floor, making you think that this is some sort of pulling contraption. If you decide to pull the chain, make an Athletics check: if you pass, you gain 20 XP, as you slowly but surely manage to make the chain move. If you fail, a cackling laughter is heard booming in the room… The next combat encounter has its Combat Skill increased by 20."
+        },
+        {
+          "min": 96,
+          "max": 96,
+          "title": "",
+          "effect": "A skeletal figure is slumped against the wall, and seems to have scribbled something on it. Make a Reason check: if you pass it, you manage to decipher the message. It’s a warning of what comes ahead, allowing you to start the next combat encounter with +20 Initiative."
+        },
+        {
+          "min": 97,
+          "max": 97,
+          "title": "",
+          "effect": "As you’re crossing this empty room, you feel something grabbing at your ankle. Before you can react violently, you look down and see a human hand sticking out from a slit of the stone floor. There’s someone down there… and they want to propose something to you. If you accept their strange deal, you lose D4 maximum Sanity but gain D4 maximum Toughness."
+        },
+        {
+          "min": 98,
+          "max": 98,
+          "title": "",
+          "effect": "This narrow chamber is filled with sharp iron pieces that stick from all surfaces, their purpose completely unknown to you. In order to cross the room safely, you must pass an Acrobatics check: if you fail, you are Bleeding."
+        },
+        {
+          "min": 99,
+          "max": 99,
+          "title": "",
+          "effect": "The room must be passing near some sort of volcanic chamber, because the heat here is completely unbearable. You gain D6 Exhaustion."
+        },
+        {
+          "min": 100,
+          "max": 100,
+          "title": "",
+          "effect": "The ancient spirit of a Vaelorian necrolord appears in front of you, rushing towards you as it grabs your head from both sides. Make a Resolve check: if you pass it, you gain 100 XP, as it fills your mind with forbidden knowledge. If you fail, your mind can’t take it, and you must roll on the Madness table."
+        }
+      ]
+    },
+    {
+      "id": "scavenging",
+      "name": "Scavenging",
+      "dieType": "D20",
+      "maxRoll": 20,
+      "pageRef": "PDF p. 103",
+      "entries": [
+        {
+          "min": 1,
+          "max": 1,
+          "title": "",
+          "effect": "You uncover some grisly remains. Make a successful Resolve check or lose 1 Sanity"
+        },
+        {
+          "min": 2,
+          "max": 2,
+          "title": "",
+          "effect": "You find nothing of interest"
+        },
+        {
+          "min": 3,
+          "max": 3,
+          "title": "",
+          "effect": "You discover D20₵"
+        },
+        {
+          "min": 4,
+          "max": 11,
+          "title": "",
+          "effect": "You find Crafting Supplies"
+        },
+        {
+          "min": 12,
+          "max": 12,
+          "title": "",
+          "effect": "You discover 2D20₵"
+        },
+        {
+          "min": 13,
+          "max": 18,
+          "title": "",
+          "effect": "You find Cooking Supplies"
+        },
+        {
+          "min": 19,
+          "max": 19,
+          "title": "",
+          "effect": "You discover D100₵"
+        },
+        {
+          "min": 20,
+          "max": 20,
+          "title": "",
+          "effect": "Roll on the Spoils table"
+        }
+      ]
+    },
+    {
+      "id": "traps",
+      "name": "Traps",
+      "dieType": "D10",
+      "maxRoll": 10,
+      "pageRef": "PDF p. 105",
+      "entries": [
+        {
+          "min": 1,
+          "max": 1,
+          "title": "",
+          "effect": "Dodge Arrows shoot from a hidden spot, dealing 2D10 Piercing damage to the character who triggered it."
+        },
+        {
+          "min": 2,
+          "max": 2,
+          "title": "",
+          "effect": "Dodge The character steps on a hidden bear trap. They suffer 3D6 Piercing damage."
+        },
+        {
+          "min": 3,
+          "max": 3,
+          "title": "",
+          "effect": "Dodge A net trap suddenly traps the character, who becomes Entangled. Each attempt at liberating themself (a Demanding task) increases their Exhaustion by 1, unless helped by another character."
+        },
+        {
+          "min": 4,
+          "max": 4,
+          "title": "",
+          "effect": "Dodge A salvo of small, poisoned darts strike the character, who becomes Poisoned unless they pass an Endurance check. The darts deal 2D4 Piercing damage."
+        },
+        {
+          "min": 5,
+          "max": 5,
+          "title": "",
+          "effect": "Acrobatics The character falls into a hole, disguised by a trap door. The hole is full of spikes, dealing 3D4 Piercing damage."
+        },
+        {
+          "min": 6,
+          "max": 6,
+          "title": "",
+          "effect": "Dodge A swinging blade strikes the character, Dealing D20 Slashing damage."
+        },
+        {
+          "min": 7,
+          "max": 7,
+          "title": "",
+          "effect": "Athletics Noxious gas is released, filling the chamber. All characters must pass an Endurance check or immediately receive 2D4 Poison Damage."
+        },
+        {
+          "min": 8,
+          "max": 8,
+          "title": "",
+          "effect": "Acrobatics A ball of fire fills the room, dealing 2D6 Fire damage to all characters."
+        },
+        {
+          "min": 9,
+          "max": 9,
+          "title": "",
+          "effect": "Dodge An alarm of some sort (mechanical, magical, other) attracts the attention of one of the place’s inhabitants. Roll on the appropriate Combat Encounter table."
+        },
+        {
+          "min": 10,
+          "max": 10,
+          "title": "",
+          "effect": "Athletics A rush of water fills the room, threatening to drag the characters and slam them against the walls, dealing 3D4 Bludgeoning damage."
+        }
+      ]
+    },
+    {
+      "id": "combat_encounters_a",
+      "name": "Combat Encounters A",
+      "dieType": "D20",
+      "maxRoll": 20,
+      "pageRef": "PDF p. 120",
+      "entries": [
+        {
+          "min": 1,
+          "max": 1,
+          "title": "",
+          "effect": "Abyssal Vexator"
+        },
+        {
+          "min": 2,
+          "max": 2,
+          "title": "",
+          "effect": "Amalgam"
+        },
+        {
+          "min": 3,
+          "max": 3,
+          "title": "",
+          "effect": "Armor Construct"
+        },
+        {
+          "min": 4,
+          "max": 4,
+          "title": "",
+          "effect": "Astral Beast"
+        },
+        {
+          "min": 5,
+          "max": 5,
+          "title": "",
+          "effect": "Bladewings"
+        },
+        {
+          "min": 6,
+          "max": 6,
+          "title": "",
+          "effect": "Blood Stalker"
+        },
+        {
+          "min": 7,
+          "max": 7,
+          "title": "",
+          "effect": "Bone Golem"
+        },
+        {
+          "min": 8,
+          "max": 8,
+          "title": "",
+          "effect": "Bone Spiders"
+        },
+        {
+          "min": 9,
+          "max": 9,
+          "title": "",
+          "effect": "Cavebound Leech"
+        },
+        {
+          "min": 10,
+          "max": 10,
+          "title": "",
+          "effect": "Corpse Ants"
+        },
+        {
+          "min": 11,
+          "max": 11,
+          "title": "",
+          "effect": "Death Sage"
+        },
+        {
+          "min": 12,
+          "max": 12,
+          "title": "",
+          "effect": "Desiccated Cryptguards"
+        },
+        {
+          "min": 13,
+          "max": 13,
+          "title": "",
+          "effect": "Dwerax"
+        },
+        {
+          "min": 14,
+          "max": 14,
+          "title": "",
+          "effect": "Fangvine"
+        },
+        {
+          "min": 15,
+          "max": 15,
+          "title": "",
+          "effect": "Flayed Knight"
+        },
+        {
+          "min": 16,
+          "max": 16,
+          "title": "",
+          "effect": "Fleshmelt Slime"
+        },
+        {
+          "min": 17,
+          "max": 17,
+          "title": "",
+          "effect": "Giant Spider"
+        },
+        {
+          "min": 18,
+          "max": 18,
+          "title": "",
+          "effect": "Hive Larvae"
+        },
+        {
+          "min": 19,
+          "max": 19,
+          "title": "",
+          "effect": "Hive Warrior"
+        },
+        {
+          "min": 20,
+          "max": 20,
+          "title": "",
+          "effect": "Hollow Shamblers"
+        }
+      ]
+    },
+    {
+      "id": "combat_encounters_b",
+      "name": "Combat Encounters B",
+      "dieType": "D20",
+      "maxRoll": 20,
+      "pageRef": "PDF p. 121",
+      "entries": [
+        {
+          "min": 1,
+          "max": 1,
+          "title": "",
+          "effect": "Living Moss"
+        },
+        {
+          "min": 2,
+          "max": 2,
+          "title": "",
+          "effect": "Necropede"
+        },
+        {
+          "min": 3,
+          "max": 3,
+          "title": "",
+          "effect": "Netherfiend"
+        },
+        {
+          "min": 4,
+          "max": 4,
+          "title": "",
+          "effect": "Plaguebringer"
+        },
+        {
+          "min": 5,
+          "max": 5,
+          "title": "",
+          "effect": "Pyreborn"
+        },
+        {
+          "min": 6,
+          "max": 6,
+          "title": "",
+          "effect": "Ratkin Marauders"
+        },
+        {
+          "min": 7,
+          "max": 7,
+          "title": "",
+          "effect": "Razorjaw"
+        },
+        {
+          "min": 8,
+          "max": 8,
+          "title": "",
+          "effect": "Reanimated Homunculus"
+        },
+        {
+          "min": 9,
+          "max": 9,
+          "title": "",
+          "effect": "Rotwalkers"
+        },
+        {
+          "min": 10,
+          "max": 10,
+          "title": "",
+          "effect": "Stone Warden"
+        },
+        {
+          "min": 11,
+          "max": 11,
+          "title": "",
+          "effect": "Swarmer"
+        },
+        {
+          "min": 12,
+          "max": 12,
+          "title": "",
+          "effect": "Tomb Crawler"
+        },
+        {
+          "min": 13,
+          "max": 13,
+          "title": "",
+          "effect": "Umbra Fiend"
+        },
+        {
+          "min": 14,
+          "max": 14,
+          "title": "",
+          "effect": "Unfettered Familiar"
+        },
+        {
+          "min": 15,
+          "max": 15,
+          "title": "",
+          "effect": "Vaelorian Magus"
+        },
+        {
+          "min": 16,
+          "max": 16,
+          "title": "",
+          "effect": "Vinekin"
+        },
+        {
+          "min": 17,
+          "max": 17,
+          "title": "",
+          "effect": "Voidweaver"
+        },
+        {
+          "min": 18,
+          "max": 18,
+          "title": "",
+          "effect": "Vorleg"
+        },
+        {
+          "min": 19,
+          "max": 19,
+          "title": "",
+          "effect": "Wraithskull"
+        },
+        {
+          "min": 20,
+          "max": 20,
+          "title": "",
+          "effect": "Wrath Elemental"
+        }
+      ]
+    },
+    {
+      "id": "spoils",
+      "name": "Spoils",
+      "dieType": "D6",
+      "maxRoll": 6,
+      "pageRef": "PDF p. 196",
+      "entries": [
+        {
+          "min": 1,
+          "max": 3,
+          "title": "",
+          "effect": "Roll on the Mundane Items table"
+        },
+        {
+          "min": 4,
+          "max": 5,
+          "title": "",
+          "effect": "Roll on the"
+        }
+      ]
+    },
+    {
+      "id": "precious_items",
+      "name": "Precious Items",
+      "dieType": "D20",
+      "maxRoll": 20,
+      "pageRef": "PDF p. 196",
+      "entries": [
+        {
+          "min": 1,
+          "max": 5,
+          "title": "",
+          "effect": "Random Potion"
+        },
+        {
+          "min": 6,
+          "max": 12,
+          "title": "",
+          "effect": "Attunement Crystal"
+        },
+        {
+          "min": 13,
+          "max": 16,
+          "title": "",
+          "effect": "Fragment"
+        },
+        {
+          "min": 17,
+          "max": 20,
+          "title": "",
+          "effect": "Magic Item PRECIOUS ITEMS 1-15 Magic item 16-20 Relic"
+        }
+      ]
+    },
+    {
+      "id": "potions",
+      "name": "Potions",
+      "dieType": "D20",
+      "maxRoll": 20,
+      "pageRef": "PDF p. 203",
+      "entries": [
+        {
+          "min": 1,
+          "max": 1,
+          "title": "",
+          "effect": "Aether. You immediately recover 5 Aether."
+        },
+        {
+          "min": 2,
+          "max": 2,
+          "title": "",
+          "effect": "Antidote. Immediately removes the Poisoned condition."
+        },
+        {
+          "min": 3,
+          "max": 3,
+          "title": "",
+          "effect": "Coagulate. Immediately removes the Bleeding condition."
+        },
+        {
+          "min": 4,
+          "max": 4,
+          "title": "",
+          "effect": "Courage. Immediately removes the Frightened condition."
+        },
+        {
+          "min": 5,
+          "max": 5,
+          "title": "",
+          "effect": "Flaming. When applied to a weapon, it deals +D4 Fire damage during 5 rounds."
+        },
+        {
+          "min": 6,
+          "max": 6,
+          "title": "",
+          "effect": "Frenzy. For the next D6 rounds you deal +2D10 damage, but you’re unable to defend in any way."
+        },
+        {
+          "min": 7,
+          "max": 8,
+          "title": "",
+          "effect": "Heal. You immediately heal D6+2 Wounds."
+        },
+        {
+          "min": 9,
+          "max": 9,
+          "title": "",
+          "effect": "Regeneration. Heal D10+5 Wounds, at a rate of 1 Wound/round."
+        },
+        {
+          "min": 10,
+          "max": 10,
+          "title": "",
+          "effect": "Poison. When applied to a weapon, the next successful attack applies the Poisoned (1) condition."
+        },
+        {
+          "min": 11,
+          "max": 11,
+          "title": "",
+          "effect": "Purge. Immediately removes the Cursed condition."
+        },
+        {
+          "min": 12,
+          "max": 13,
+          "title": "",
+          "effect": "Rest. Reduce your Exhaustion by D4."
+        },
+        {
+          "min": 14,
+          "max": 14,
+          "title": "",
+          "effect": "Satiation. Counts as a ration."
+        },
+        {
+          "min": 15,
+          "max": 15,
+          "title": "",
+          "effect": "Recovery. Heal 1 Sanity."
+        },
+        {
+          "min": 16,
+          "max": 17,
+          "title": "",
+          "effect": "Speed. Grants 1 free Standard Action."
+        },
+        {
+          "min": 18,
+          "max": 18,
+          "title": "",
+          "effect": "Stoneskin. For the next D10 rooms you have +1 Armor, but your Dodge and Acrobatics skills are reduced by 10."
+        },
+        {
+          "min": 19,
+          "max": 19,
+          "title": "",
+          "effect": "Strength. Increase your Resilience and Athletics by +10 for the next D10 rooms."
+        },
+        {
+          "min": 20,
+          "max": 20,
+          "title": "",
+          "effect": "Vitality. Increase your max Toughness by D10. Taking more than one of these while still under its effects causes D10 damage."
+        }
+      ]
+    },
+    {
+      "id": "resources",
+      "name": "Resources",
+      "dieType": "D10",
+      "maxRoll": 10,
+      "pageRef": "PDF p. 204",
+      "entries": [
+        {
+          "min": 1,
+          "max": 2,
+          "title": "",
+          "effect": "You find nothing of value"
+        },
+        {
+          "min": 3,
+          "max": 6,
+          "title": "",
+          "effect": "You find 1xCooking Supplies"
+        },
+        {
+          "min": 7,
+          "max": 10,
+          "title": "",
+          "effect": "You find 1xCrafting Supplies"
+        }
+      ]
+    }
+  ],
+  "creatureTraits": [
+    {
+      "name": "Alert",
+      "description": "This creature cannot be surprised in any way."
+    },
+    {
+      "name": "Frightening",
+      "description": "Requires a Resolve check at the start of each of your turns while alive in your room. Failure causes the loss of 1 Sanity (max 1 check per round)."
+    },
+    {
+      "name": "Horrifying",
+      "description": "Requires a Resolve check at the start of each of your turns while alive in your room. Failure causes the loss of 2 Sanity (max 1 check per round)."
+    },
+    {
+      "name": "Pack",
+      "description": "Receives +5 Combat Skill for each other Pack creature still alive in the room."
+    },
+    {
+      "name": "Penetrating (X)",
+      "description": "This creature's attacks ignore an amount of armor points equal to X."
+    },
+    {
+      "name": "Ruthlessness (X)",
+      "description": "Overseer-only Trait. Grants X additional Standard Actions per round."
+    },
+    {
+      "name": "Savage",
+      "description": "Overseer-only Trait. Characters cannot parry (use weapon skill) the Overseer's attacks; they can only use Dodge."
+    },
+    {
+      "name": "Swift",
+      "description": "This creature ignores all Reaction negative modifiers."
+    },
+    {
+      "name": "Undead",
+      "description": "Immune to Charm, Poison and Disease. Restored by Necrotic Damage. Vulnerable to Holy damage."
+    },
+    {
+      "name": "Venomous",
+      "description": "When damaged by this creature, pass an Endurance check or receive the Poisoned (1) condition."
+    }
+  ]
+}

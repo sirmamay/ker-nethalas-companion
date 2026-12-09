@@ -13,10 +13,10 @@ enum class ItemWeight {
 
 @Serializable
 enum class ArmorZone(val label: String) {
-    HEAD("Head"),
+    HEAD("Cabeza"),
     TORSO("Torso"),
-    ARMS("Arms"),
-    LEGS("Legs")
+    ARMS("Brazos"),
+    LEGS("Piernas")
 }
 
 @Serializable
@@ -109,7 +109,8 @@ data class WeaponTemplate(
     val notes: String
 ) {
     val twoHanded: Boolean
-        get() = notes.contains("Two-Handed", ignoreCase = true)
+        get() = notes.contains("Dos manos", ignoreCase = true) ||
+                notes.contains("Two-Handed", ignoreCase = true)
 }
 
 data class ArmorTemplate(
@@ -134,86 +135,86 @@ data class ShieldTemplate(
 
 object GearCatalog {
     val weapons: List<WeaponTemplate> = listOf(
-        WeaponTemplate("Bardiche", 15, "Slashing", "Shafted Weapons", 0, "Two-Handed"),
-        WeaponTemplate("Bastard Sword", 30, "Slashing", "Bladed Weapons", 5, "Versatile, Parrying"),
-        WeaponTemplate("Billhook", 10, "Slashing", "Shafted Weapons", 0, "Two-Handed"),
-        WeaponTemplate("Claw", 20, "Slashing", "Unarmed & Fist Weapons", 10, "Parrying, Quick"),
-        WeaponTemplate("Club", 5, "Bludgeoning", "Bludgeoning Weapons", 5, "Simple"),
-        WeaponTemplate("Dagger", 5, "Piercing", "Bladed Weapons", 10, "Quick"),
-        WeaponTemplate("Flail", 30, "Bludgeoning", "Bludgeoning Weapons", 5, "–"),
-        WeaponTemplate("Glaive", 15, "Slashing", "Shafted Weapons", 0, "Two-Handed"),
-        WeaponTemplate("Great Axe", 50, "Slashing", "Bladed Weapons", -10, "Two-Handed"),
-        WeaponTemplate("Greatclub", 20, "Bludgeoning", "Bludgeoning Weapons", -10, "Two-Handed, Powerful"),
-        WeaponTemplate("Great Sword", 80, "Slashing", "Bladed Weapons", -5, "Two-Handed, Powerful"),
-        WeaponTemplate("Halberd", 15, "Slashing", "Shafted Weapons", 0, "Two-Handed"),
-        WeaponTemplate("Hatchet", 5, "Slashing", "Bladed Weapons", 5, "Simple"),
-        WeaponTemplate("Harpoon", 10, "Piercing", "Shafted Weapons", 5, "–"),
-        WeaponTemplate("Improvised Weapon", 1, "Bludgeoning", "Shafted Weapons", -10, "Two-Handed"),
-        WeaponTemplate("Knuckles", 5, "Bludgeoning", "Unarmed & Fist Weapons", 10, "Simple, Quick"),
-        WeaponTemplate("Light Hammer", 5, "Bludgeoning", "Bludgeoning Weapons", 5, "Quick"),
-        WeaponTemplate("Longsword", 20, "Slashing", "Bladed Weapons", 0, "Parrying, Versatile"),
-        WeaponTemplate("Maul", 20, "Bludgeoning", "Bludgeoning Weapons", 0, "–"),
-        WeaponTemplate("Mace", 15, "Bludgeoning", "Bludgeoning Weapons", 0, "–"),
-        WeaponTemplate("Morningstar", 15, "Bludgeoning", "Bludgeoning Weapons", 0, "Powerful"),
-        WeaponTemplate("Pike", 10, "Piercing", "Shafted Weapons", 0, "Two-Handed"),
-        WeaponTemplate("Pilum", 10, "Piercing", "Shafted Weapons", 0, "Defensive"),
-        WeaponTemplate("Quarterstaff", 5, "Bludgeoning", "Shafted Weapons", 5, "Two-Handed"),
-        WeaponTemplate("Rapier", 30, "Piercing", "Bladed Weapons", 10, "Quick"),
-        WeaponTemplate("Saber", 20, "Slashing", "Bladed Weapons", 5, "Parrying"),
-        WeaponTemplate("Scimitar", 15, "Slashing", "Bladed Weapons", 5, "Parrying"),
-        WeaponTemplate("Shiv", 5, "Piercing", "Bladed Weapons", 10, "Simple, Quick"),
-        WeaponTemplate("Shortsword", 15, "Slashing", "Bladed Weapons", 5, "Defensive"),
-        WeaponTemplate("Spear", 10, "Piercing", "Shafted Weapons", 5, "Defensive, Versatile"),
-        WeaponTemplate("Warhammer", 25, "Bludgeoning", "Bludgeoning Weapons", -10, "Two-Handed, Powerful"),
-        WeaponTemplate("War Pick", 15, "Bludgeoning", "Bludgeoning Weapons", 0, "Powerful")
+        WeaponTemplate("Bardiche", 15, "Slashing", "Shafted Weapons", 0, "Dos manos"),
+        WeaponTemplate("Espada Bastarda", 30, "Slashing", "Bladed Weapons", 5, "Versátil, Parada"),
+        WeaponTemplate("Guja de Gancho", 10, "Slashing", "Shafted Weapons", 0, "Dos manos"),
+        WeaponTemplate("Garra", 20, "Slashing", "Unarmed & Fist Weapons", 10, "Parada, Rápida"),
+        WeaponTemplate("Garrote", 5, "Bludgeoning", "Bludgeoning Weapons", 5, "Simple"),
+        WeaponTemplate("Daga", 5, "Piercing", "Bladed Weapons", 10, "Rápida"),
+        WeaponTemplate("Mangual", 30, "Bludgeoning", "Bludgeoning Weapons", 5, "–"),
+        WeaponTemplate("Guja", 15, "Slashing", "Shafted Weapons", 0, "Dos manos"),
+        WeaponTemplate("Gran Hacha", 50, "Slashing", "Bladed Weapons", -10, "Dos manos"),
+        WeaponTemplate("Gran Garrote", 20, "Bludgeoning", "Bludgeoning Weapons", -10, "Dos manos, Poderosa"),
+        WeaponTemplate("Mandoble", 80, "Slashing", "Bladed Weapons", -5, "Dos manos, Poderosa"),
+        WeaponTemplate("Alabarda", 15, "Slashing", "Shafted Weapons", 0, "Dos manos"),
+        WeaponTemplate("Hacha de Mano", 5, "Slashing", "Bladed Weapons", 5, "Simple"),
+        WeaponTemplate("Arpón", 10, "Piercing", "Shafted Weapons", 5, "–"),
+        WeaponTemplate("Arma Improvisada", 1, "Bludgeoning", "Shafted Weapons", -10, "Dos manos"),
+        WeaponTemplate("Puño Americano", 5, "Bludgeoning", "Unarmed & Fist Weapons", 10, "Simple, Rápida"),
+        WeaponTemplate("Martillo Ligero", 5, "Bludgeoning", "Bludgeoning Weapons", 5, "Rápida"),
+        WeaponTemplate("Espada Larga", 20, "Slashing", "Bladed Weapons", 0, "Parada, Versátil"),
+        WeaponTemplate("Mazo Pesado", 20, "Bludgeoning", "Bludgeoning Weapons", 0, "–"),
+        WeaponTemplate("Maza", 15, "Bludgeoning", "Bludgeoning Weapons", 0, "–"),
+        WeaponTemplate("Lucero del Alba", 15, "Bludgeoning", "Bludgeoning Weapons", 0, "Poderosa"),
+        WeaponTemplate("Pica", 10, "Piercing", "Shafted Weapons", 0, "Dos manos"),
+        WeaponTemplate("Pilum", 10, "Piercing", "Shafted Weapons", 0, "Defensiva"),
+        WeaponTemplate("Bastón", 5, "Bludgeoning", "Shafted Weapons", 5, "Dos manos"),
+        WeaponTemplate("Estoque", 30, "Piercing", "Bladed Weapons", 10, "Rápida"),
+        WeaponTemplate("Sable", 20, "Slashing", "Bladed Weapons", 5, "Parada"),
+        WeaponTemplate("Cimitarra", 15, "Slashing", "Bladed Weapons", 5, "Parada"),
+        WeaponTemplate("Puñal Improvisado", 5, "Piercing", "Bladed Weapons", 10, "Simple, Rápida"),
+        WeaponTemplate("Espada Corta", 15, "Slashing", "Bladed Weapons", 5, "Defensiva"),
+        WeaponTemplate("Lanza", 10, "Piercing", "Shafted Weapons", 5, "Defensiva, Versátil"),
+        WeaponTemplate("Martillo de Guerra", 25, "Bludgeoning", "Bludgeoning Weapons", -10, "Dos manos, Poderosa"),
+        WeaponTemplate("Pico de Guerra", 15, "Bludgeoning", "Bludgeoning Weapons", 0, "Poderosa")
     )
 
     val shields: List<ShieldTemplate> = listOf(
-        ShieldTemplate("Target Shield", 20, 5, "D6", 6),
-        ShieldTemplate("Normal Shield", 40, 10, "D8", 8),
-        ShieldTemplate("Full Shield", 60, 15, "D8", 8),
-        ShieldTemplate("Wall Shield", 100, 20, "D8", 8)
+        ShieldTemplate("Rodela (Escudo Pequeño)", 20, 5, "D6", 6),
+        ShieldTemplate("Escudo Normal", 40, 10, "D8", 8),
+        ShieldTemplate("Escudo Completo", 60, 15, "D8", 8),
+        ShieldTemplate("Escudo Torre", 100, 20, "D8", 8)
     )
 
     val helmets: List<ArmorTemplate> = listOf(
-        ArmorTemplate("Light Helmet", 20, 1, "D6", 6, perceptionPenalty = 5, zones = listOf(ArmorZone.HEAD)),
-        ArmorTemplate("Medium Helmet", 40, 2, "D8", 8, perceptionPenalty = 10, zones = listOf(ArmorZone.HEAD)),
-        ArmorTemplate("Heavy Helmet", 60, 3, "D10", 10, perceptionPenalty = 15, zones = listOf(ArmorZone.HEAD))
+        ArmorTemplate("Yelmo Ligero", 20, 1, "D6", 6, perceptionPenalty = 5, zones = listOf(ArmorZone.HEAD)),
+        ArmorTemplate("Yelmo Mediano", 40, 2, "D8", 8, perceptionPenalty = 10, zones = listOf(ArmorZone.HEAD)),
+        ArmorTemplate("Yelmo Pesado", 60, 3, "D10", 10, perceptionPenalty = 15, zones = listOf(ArmorZone.HEAD))
     )
 
     val fullSuits: List<ArmorTemplate> = listOf(
-        ArmorTemplate("Heavy Cloth Suit", 80, 1, "D6", 6, maneuverabilityPenalty = 10, zones = ArmorZone.entries, isFullSuit = true),
-        ArmorTemplate("Soft Leather Suit", 120, 1, "D8", 8, maneuverabilityPenalty = 15, zones = ArmorZone.entries, isFullSuit = true),
-        ArmorTemplate("Hide Scale Suit", 150, 2, "D8", 8, maneuverabilityPenalty = 15, zones = ArmorZone.entries, isFullSuit = true),
-        ArmorTemplate("Laminar Suit", 200, 2, "D8", 8, maneuverabilityPenalty = 20, zones = ArmorZone.entries, isFullSuit = true),
-        ArmorTemplate("Rigid Leather Suit", 250, 2, "D8", 8, maneuverabilityPenalty = 20, zones = ArmorZone.entries, isFullSuit = true),
-        ArmorTemplate("Metal Scale Suit", 300, 2, "D10", 10, maneuverabilityPenalty = 25, zones = ArmorZone.entries, isFullSuit = true),
-        ArmorTemplate("Mail Suit", 300, 2, "D8", 8, maneuverabilityPenalty = 20, zones = ArmorZone.entries, isFullSuit = true),
-        ArmorTemplate("Brigandine Suit", 350, 3, "D10", 10, maneuverabilityPenalty = 25, zones = ArmorZone.entries, isFullSuit = true),
-        ArmorTemplate("Plate Suit", 400, 3, "D12", 12, maneuverabilityPenalty = 30, zones = ArmorZone.entries, isFullSuit = true)
+        ArmorTemplate("Armadura Completa de Tela Gruesa", 80, 1, "D6", 6, maneuverabilityPenalty = 10, zones = ArmorZone.entries, isFullSuit = true),
+        ArmorTemplate("Armadura Completa de Cuero Blando", 120, 1, "D8", 8, maneuverabilityPenalty = 15, zones = ArmorZone.entries, isFullSuit = true),
+        ArmorTemplate("Armadura Completa de Escamas de Piel", 150, 2, "D8", 8, maneuverabilityPenalty = 15, zones = ArmorZone.entries, isFullSuit = true),
+        ArmorTemplate("Armadura Completa Laminar", 200, 2, "D8", 8, maneuverabilityPenalty = 20, zones = ArmorZone.entries, isFullSuit = true),
+        ArmorTemplate("Armadura Completa de Cuero Rígido", 250, 2, "D8", 8, maneuverabilityPenalty = 20, zones = ArmorZone.entries, isFullSuit = true),
+        ArmorTemplate("Armadura Completa de Escamas de Metal", 300, 2, "D10", 10, maneuverabilityPenalty = 25, zones = ArmorZone.entries, isFullSuit = true),
+        ArmorTemplate("Armadura Completa de Cota de Malla", 300, 2, "D8", 8, maneuverabilityPenalty = 20, zones = ArmorZone.entries, isFullSuit = true),
+        ArmorTemplate("Armadura Completa de Brigantina", 350, 3, "D10", 10, maneuverabilityPenalty = 25, zones = ArmorZone.entries, isFullSuit = true),
+        ArmorTemplate("Armadura Completa de Placas", 400, 3, "D12", 12, maneuverabilityPenalty = 30, zones = ArmorZone.entries, isFullSuit = true)
     )
 
     val torsoArmors: List<ArmorTemplate> = listOf(
-        ArmorTemplate("Heavy Cloth Torso", 40, 1, "D6", 6, maneuverabilityPenalty = 5, zones = listOf(ArmorZone.TORSO)),
-        ArmorTemplate("Soft Leather Torso", 60, 1, "D8", 8, maneuverabilityPenalty = 5, zones = listOf(ArmorZone.TORSO)),
-        ArmorTemplate("Hide Scale Torso", 75, 2, "D8", 8, maneuverabilityPenalty = 10, zones = listOf(ArmorZone.TORSO)),
-        ArmorTemplate("Laminar Torso", 100, 2, "D8", 8, maneuverabilityPenalty = 15, zones = listOf(ArmorZone.TORSO)),
-        ArmorTemplate("Rigid Leather Torso", 125, 2, "D8", 8, maneuverabilityPenalty = 15, zones = listOf(ArmorZone.TORSO)),
-        ArmorTemplate("Metal Scale Torso", 150, 2, "D10", 10, maneuverabilityPenalty = 20, zones = listOf(ArmorZone.TORSO)),
-        ArmorTemplate("Mail Torso", 150, 2, "D8", 8, maneuverabilityPenalty = 15, zones = listOf(ArmorZone.TORSO)),
-        ArmorTemplate("Brigandine Torso", 175, 3, "D10", 10, maneuverabilityPenalty = 20, zones = listOf(ArmorZone.TORSO)),
-        ArmorTemplate("Plate Torso", 200, 3, "D12", 12, maneuverabilityPenalty = 20, zones = listOf(ArmorZone.TORSO))
+        ArmorTemplate("Peto de Tela Gruesa", 40, 1, "D6", 6, maneuverabilityPenalty = 5, zones = listOf(ArmorZone.TORSO)),
+        ArmorTemplate("Peto de Cuero Blando", 60, 1, "D8", 8, maneuverabilityPenalty = 5, zones = listOf(ArmorZone.TORSO)),
+        ArmorTemplate("Peto de Escamas de Piel", 75, 2, "D8", 8, maneuverabilityPenalty = 10, zones = listOf(ArmorZone.TORSO)),
+        ArmorTemplate("Peto Laminar", 100, 2, "D8", 8, maneuverabilityPenalty = 15, zones = listOf(ArmorZone.TORSO)),
+        ArmorTemplate("Peto de Cuero Rígido", 125, 2, "D8", 8, maneuverabilityPenalty = 15, zones = listOf(ArmorZone.TORSO)),
+        ArmorTemplate("Peto de Escamas de Metal", 150, 2, "D10", 10, maneuverabilityPenalty = 20, zones = listOf(ArmorZone.TORSO)),
+        ArmorTemplate("Cota de Malla (Torso)", 150, 2, "D8", 8, maneuverabilityPenalty = 15, zones = listOf(ArmorZone.TORSO)),
+        ArmorTemplate("Brigantina (Torso)", 175, 3, "D10", 10, maneuverabilityPenalty = 20, zones = listOf(ArmorZone.TORSO)),
+        ArmorTemplate("Coraza de Placas (Torso)", 200, 3, "D12", 12, maneuverabilityPenalty = 20, zones = listOf(ArmorZone.TORSO))
     )
 
     val vambraces: List<ArmorTemplate> = listOf(
-        ArmorTemplate("Light Vambraces", 20, 1, "D6", 6, maneuverabilityPenalty = 5, zones = listOf(ArmorZone.ARMS)),
-        ArmorTemplate("Medium Vambraces", 40, 2, "D8", 8, maneuverabilityPenalty = 5, zones = listOf(ArmorZone.ARMS)),
-        ArmorTemplate("Heavy Vambraces", 60, 3, "D10", 10, maneuverabilityPenalty = 5, zones = listOf(ArmorZone.ARMS))
+        ArmorTemplate("Brazales Ligeros", 20, 1, "D6", 6, maneuverabilityPenalty = 5, zones = listOf(ArmorZone.ARMS)),
+        ArmorTemplate("Brazales Medianos", 40, 2, "D8", 8, maneuverabilityPenalty = 5, zones = listOf(ArmorZone.ARMS)),
+        ArmorTemplate("Brazales Pesados", 60, 3, "D10", 10, maneuverabilityPenalty = 5, zones = listOf(ArmorZone.ARMS))
     )
 
     val greaves: List<ArmorTemplate> = listOf(
-        ArmorTemplate("Light Greaves", 20, 1, "D6", 6, maneuverabilityPenalty = 5, zones = listOf(ArmorZone.LEGS)),
-        ArmorTemplate("Medium Greaves", 40, 2, "D8", 8, maneuverabilityPenalty = 5, zones = listOf(ArmorZone.LEGS)),
-        ArmorTemplate("Heavy Greaves", 60, 3, "D10", 10, maneuverabilityPenalty = 5, zones = listOf(ArmorZone.LEGS))
+        ArmorTemplate("Grebas Ligeras", 20, 1, "D6", 6, maneuverabilityPenalty = 5, zones = listOf(ArmorZone.LEGS)),
+        ArmorTemplate("Grebas Medianas", 40, 2, "D8", 8, maneuverabilityPenalty = 5, zones = listOf(ArmorZone.LEGS)),
+        ArmorTemplate("Grebas Pesadas", 60, 3, "D10", 10, maneuverabilityPenalty = 5, zones = listOf(ArmorZone.LEGS))
     )
 }

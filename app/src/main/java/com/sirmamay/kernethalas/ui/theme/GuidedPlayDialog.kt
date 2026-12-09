@@ -25,6 +25,24 @@ private data class GuideStep(
 
 private val weaponSkillIds = setOf("bladed", "bludgeoning", "shafted", "unarmed")
 
+private val skillDescriptionsEs = mapOf(
+    "acrobatics" to "Equilibrio, saltos, esquivar trampas y moverse en terreno difícil.",
+    "athletics" to "Fuerza física, trepar, forzar puertas y esfuerzos corporales.",
+    "bladed" to "Atacar y parar con espadas, dagas, hachas y armas cortantes.",
+    "bludgeoning" to "Atacar y parar con mazas, martillos, bastones y armas contundentes.",
+    "dodge" to "Esquivar ataques enemigos usando tu reacción defensiva.",
+    "endurance" to "Resistir venenos, enfermedades, fatiga y desgaste físico.",
+    "medicine" to "Curar heridas, tratar condiciones negativas y usar vendas.",
+    "perception" to "Detectar trampas, puertas secretas y peligros ocultos.",
+    "reason" to "Descifrar runas, enigmas, mecanismos y conocimiento arcano.",
+    "resolve" to "Fuerza mental para resistir miedo, horror y pérdida de Sanity.",
+    "scavenging" to "Buscar suministros, materiales de crafteo y botín en salas.",
+    "shafted" to "Atacar y parar con lanzas, alabardas y armas de asta.",
+    "stealth" to "Moverte en silencio y evitar alertar a las criaturas.",
+    "thievery" to "Forzar cerraduras, desactivar trampas y abrir cofres.",
+    "unarmed" to "Combate cuerpo a cuerpo sin armas o con armas de puño."
+)
+
 private val bonusCaps = linkedMapOf(
     60 to 1,
     40 to 1,
@@ -51,14 +69,14 @@ private val suggestedBonuses = mapOf(
 private val turnSteps = listOf(
     GuideStep(
         title = "Paso 1: Entrar a una nueva sala",
-        summary = "Cada vez que cruzas una puerta hacia una zona nueva, consumes luz y recuperas tu Aether disponible.",
+        summary = "Cada vez que cruzas una puerta hacia una zona nueva, consumes 1 punto de luz (2 en Oscuridad Densa) y recuperas tu Aether disponible.",
         appActionHint = "En Estado, presiona 'Nueva Sala' (marca Oscuridad Densa si aplica).",
         actionLabel = "Ir a Estado",
         targetKey = "STATUS"
     ),
     GuideStep(
         title = "Paso 2: Generar la sala y mapearla",
-        summary = "Determina la forma de la sala, puertas y eventos usando las tablas de referencia del dominio.",
+        summary = "Determina la forma de la sala, salidas y eventos usando las tablas de referencia del dominio.",
         appActionHint = "Consulta las tablas y luego dibuja la sala y mueve tu posición en el Mapa.",
         actionLabel = "Ir a Mapa",
         targetKey = "MAP"
@@ -72,7 +90,7 @@ private val turnSteps = listOf(
     ),
     GuideStep(
         title = "Paso 4: Fin de combate, botín y XP",
-        summary = "Al derrotar enemigos, recuperas D4 de Toughness, tiras en la tabla de botín (Spoils) y sumas experiencia.",
+        summary = "Al derrotar enemigos, recuperas 1D4 de Toughness, tiras en la tabla de botín (Spoils) y sumas experiencia.",
         appActionHint = "Usa 'Fin de combate' en Estado/Combate y anota tu equipo nuevo en la pestaña Equipo.",
         actionLabel = "Abrir Tablas",
         targetKey = "TABLES"
@@ -115,7 +133,6 @@ fun GuidedPlayDialog(
     var wizardStep by remember { mutableIntStateOf(0) } // 0..3
     var currentTurnStep by remember { mutableIntStateOf(0) }
 
-    // Estado del creador de personaje
     var charName by remember { mutableStateOf(state.name) }
     var createNewSlot by remember { mutableStateOf(false) }
     var resetGearForIntro by remember { mutableStateOf(false) }
@@ -143,6 +160,31 @@ fun GuidedPlayDialog(
             if (currentMap.values.count { it == bonus } < cap) return bonus
         }
         return 10
+    }
+
+    val orderedSkills = remember(baseSkills, selectedBonus) {
+        if (selectedBonus >= 40) {
+            baseSkills.sortedByDescending { it.id in weaponSkillIds }
+        } else {
+            baseSkills
+        }
+    }
+
+    val activeSkillInstruction = remember(skillBonuses, selectedBonus) {
+        val remCurrent = remainingFor(selectedBonus)
+        when {
+            skillBonuses.size >= 12 -> "¡Listo! Ya repartiste las 12 mejoras. Toca 'Guardar atributos y skills' abajo."
+            selectedBonus == 60 && remCurrent > 0 ->
+                "Ahora toca 1 habilidad de [Arma] (las primeras 4 de la lista) para darle +60."
+            selectedBonus == 40 && remCurrent > 0 ->
+                "Ahora toca otra habilidad de [Arma] para darle +40 (será tu arma secundaria)."
+            remCurrent > 0 ->
+                "Ahora toca $remCurrent habilidad(es) libre(s) para darle(s) +$selectedBonus."
+            else -> {
+                val next = nextAvailableBonus(skillBonuses)
+                "Ya completaste los bonos de +$selectedBonus. Selecciona +$next arriba para seguir."
+            }
+        }
     }
 
     AlertDialog(
@@ -173,7 +215,7 @@ fun GuidedPlayDialog(
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .heightIn(max = 420.dp)
+                    .heightIn(max = 440.dp)
                     .verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
@@ -184,8 +226,8 @@ fun GuidedPlayDialog(
                     )
                     Text(
                         text = when (wizardStep) {
-                            0 -> "Paso 1 de 4: Nombre y tirada de Atributos"
-                            1 -> "Paso 2 de 4: Reparto de bonos en Skills (${skillBonuses.size}/12)"
+                            0 -> "Paso 1 de 4: Nombre y Atributos iniciales"
+                            1 -> "Paso 2 de 4: Repartir 12 mejoras en Skills (${skillBonuses.size}/12)"
                             2 -> "Paso 3 de 4: Elegir 2 Maestrías iniciales"
                             else -> "Paso 4 de 4: Equipo inicial y arranque"
                         },
@@ -231,38 +273,38 @@ fun GuidedPlayDialog(
                             }
 
                             Text(
-                                text = "Usa el dado para tirar digital o - / + para anotar tus dados físicos:",
+                                text = "Toca el dado para tirar digital, o usa - / + para anotar tus dados físicos:",
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.secondary
                             )
 
                             AttributeRollRow(
-                                label = "Health",
-                                formula = "1D6 + 8",
+                                label = "Health (Vida)",
+                                formula = "1D6 + 8 · Si llega a 0 mueres",
                                 value = hpRoll,
                                 onRoll = { hpRoll = Random.nextInt(1, 7) + 8; creationSaved = false },
                                 onMinus = { hpRoll = (hpRoll - 1).coerceAtLeast(1); creationSaved = false },
                                 onPlus = { hpRoll = (hpRoll + 1).coerceAtMost(30); creationSaved = false }
                             )
                             AttributeRollRow(
-                                label = "Toughness",
-                                formula = "2D6 + 10",
+                                label = "Toughness (Aguante)",
+                                formula = "2D6 + 10 · Recibe daño antes que Health",
                                 value = toughRoll,
                                 onRoll = { toughRoll = Random.nextInt(1, 7) + Random.nextInt(1, 7) + 10; creationSaved = false },
                                 onMinus = { toughRoll = (toughRoll - 1).coerceAtLeast(1); creationSaved = false },
                                 onPlus = { toughRoll = (toughRoll + 1).coerceAtMost(40); creationSaved = false }
                             )
                             AttributeRollRow(
-                                label = "Aether",
-                                formula = "1D6 + 8",
+                                label = "Aether (Magia)",
+                                formula = "1D6 + 8 · Se gasta en habilidades de Maestrías",
                                 value = aetherRoll,
                                 onRoll = { aetherRoll = Random.nextInt(1, 7) + 8; creationSaved = false },
                                 onMinus = { aetherRoll = (aetherRoll - 1).coerceAtLeast(0); creationSaved = false },
                                 onPlus = { aetherRoll = (aetherRoll + 1).coerceAtMost(30); creationSaved = false }
                             )
                             AttributeRollRow(
-                                label = "Sanity",
-                                formula = "1D6 + 8",
+                                label = "Sanity (Cordura)",
+                                formula = "1D6 + 8 · Estabilidad mental ante el horror",
                                 value = sanityRoll,
                                 onRoll = { sanityRoll = Random.nextInt(1, 7) + 8; creationSaved = false },
                                 onMinus = { sanityRoll = (sanityRoll - 1).coerceAtLeast(1); creationSaved = false },
@@ -270,7 +312,7 @@ fun GuidedPlayDialog(
                             )
 
                             Text(
-                                text = "Fijos a Nivel 1: Magic Resistance = 20 · Exhaustion Resistance = 0",
+                                text = "Valores fijos a Nivel 1: Magic Resistance = 20 · Exhaustion Resistance = 0",
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.secondary
                             )
@@ -278,10 +320,25 @@ fun GuidedPlayDialog(
 
                         1 -> {
                             Text(
-                                text = "Elige un bono arriba y toca una skill abajo para asignarlo (toca de nuevo para quitarlo). +60 y +40 solo aplican a habilidades de [Arma].",
+                                text = "Regla de Skills: el manual te da exactamente 12 bonos para repartir en 12 habilidades distintas (no se pueden acumular en la misma): 1 de +60 (Arma), 1 de +40 (Arma), 3 de +30, 3 de +20 y 4 de +10.",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.secondary
                             )
+
+                            // Tarjeta guía dinámica que dice qué toca en este momento
+                            Surface(
+                                shape = MaterialTheme.shapes.small,
+                                color = MaterialTheme.colorScheme.secondaryContainer,
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
+                                Text(
+                                    text = activeSkillInstruction,
+                                    style = MaterialTheme.typography.bodySmall,
+                                    fontWeight = FontWeight.SemiBold,
+                                    color = MaterialTheme.colorScheme.onSecondaryContainer,
+                                    modifier = Modifier.padding(10.dp)
+                                )
+                            }
 
                             Row(
                                 modifier = Modifier.fillMaxWidth(),
@@ -294,7 +351,7 @@ fun GuidedPlayDialog(
                                     },
                                     modifier = Modifier.weight(1f)
                                 ) {
-                                    Text("Reparto sugerido", maxLines = 1)
+                                    Text("Usar reparto sugerido", maxLines = 1)
                                 }
                                 OutlinedButton(
                                     onClick = {
@@ -303,7 +360,7 @@ fun GuidedPlayDialog(
                                         creationSaved = false
                                     }
                                 ) {
-                                    Icon(Icons.Default.Refresh, contentDescription = "Limpiar", modifier = Modifier.size(16.dp))
+                                    Icon(Icons.Default.Refresh, contentDescription = "Reiniciar", modifier = Modifier.size(16.dp))
                                 }
                             }
 
@@ -313,29 +370,37 @@ fun GuidedPlayDialog(
                             ) {
                                 bonusCaps.keys.forEach { bonus ->
                                     val rem = remainingFor(bonus)
-                                    val tag = if (bonus >= 40) "+$bonus Arma ($rem)" else "+$bonus ($rem)"
+                                    val statusText = if (rem == 0) "✓" else "faltan $rem"
+                                    val label = if (bonus >= 40) "+$bonus Arma ($statusText)" else "+$bonus ($statusText)"
                                     FilterChip(
                                         selected = selectedBonus == bonus,
                                         onClick = { selectedBonus = bonus },
-                                        label = { Text(tag, style = MaterialTheme.typography.labelSmall) }
+                                        label = { Text(label, style = MaterialTheme.typography.labelSmall) }
                                     )
                                 }
                             }
 
-                            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                                baseSkills.forEach { skill ->
+                            Text(
+                                text = "Toca una habilidad para asignar el bono elegido (o tócala de nuevo para quitarlo):",
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.secondary
+                            )
+
+                            Column(verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                                orderedSkills.forEach { skill ->
                                     val isWeapon = skill.id in weaponSkillIds
                                     val assigned = skillBonuses[skill.id]
+                                    val needsWeapon = selectedBonus >= 40 && !isWeapon
                                     val canAssign = assigned == null &&
                                             remainingFor(selectedBonus) > 0 &&
-                                            (selectedBonus < 40 || isWeapon)
+                                            !needsWeapon
 
                                     Surface(
                                         shape = MaterialTheme.shapes.small,
                                         color = when {
                                             assigned != null -> MaterialTheme.colorScheme.primaryContainer
                                             canAssign -> MaterialTheme.colorScheme.surfaceVariant
-                                            else -> MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f)
+                                            else -> MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.42f)
                                         },
                                         modifier = Modifier
                                             .fillMaxWidth()
@@ -358,21 +423,31 @@ fun GuidedPlayDialog(
                                         Row(
                                             modifier = Modifier
                                                 .fillMaxWidth()
-                                                .padding(horizontal = 10.dp, vertical = 7.dp),
+                                                .padding(horizontal = 10.dp, vertical = 8.dp),
                                             verticalAlignment = Alignment.CenterVertically,
                                             horizontalArrangement = Arrangement.SpaceBetween
                                         ) {
-                                            Column(modifier = Modifier.weight(1f)) {
+                                            Column(
+                                                modifier = Modifier.weight(1f),
+                                                verticalArrangement = Arrangement.spacedBy(2.dp)
+                                            ) {
                                                 Text(
                                                     text = if (isWeapon) "${skill.name} [Arma]" else skill.name,
                                                     style = MaterialTheme.typography.bodySmall,
-                                                    fontWeight = if (assigned != null) FontWeight.Bold else FontWeight.Normal
+                                                    fontWeight = if (assigned != null || (selectedBonus >= 40 && isWeapon)) FontWeight.Bold else FontWeight.Medium
                                                 )
+                                                skillDescriptionsEs[skill.id]?.let { desc ->
+                                                    Text(
+                                                        text = desc,
+                                                        style = MaterialTheme.typography.labelSmall,
+                                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                                    )
+                                                }
                                                 Text(
-                                                    text = if (assigned != null) {
-                                                        "Base ${skill.value} + $assigned = ${(skill.value + assigned).coerceAtMost(80)}"
-                                                    } else {
-                                                        "Base ${skill.value}"
+                                                    text = when {
+                                                        assigned != null -> "Base ${skill.value} + $assigned = ${(skill.value + assigned).coerceAtMost(80)}%"
+                                                        needsWeapon -> "Base ${skill.value}% · Disponible cuando elijas +30, +20 o +10"
+                                                        else -> "Base ${skill.value}%"
                                                     },
                                                     style = MaterialTheme.typography.labelSmall,
                                                     color = MaterialTheme.colorScheme.secondary
@@ -381,9 +456,10 @@ fun GuidedPlayDialog(
                                             if (assigned != null) {
                                                 Text(
                                                     text = "+$assigned",
-                                                    style = MaterialTheme.typography.labelMedium,
+                                                    style = MaterialTheme.typography.titleSmall,
                                                     fontWeight = FontWeight.Bold,
-                                                    color = MaterialTheme.colorScheme.primary
+                                                    color = MaterialTheme.colorScheme.primary,
+                                                    modifier = Modifier.padding(start = 8.dp)
                                                 )
                                             }
                                         }

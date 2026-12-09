@@ -13,7 +13,7 @@ data class BestiaryDatabase(
 data class CreatureData(
     val id: String = "",
     val name: String = "",
-    val type: String = "Unknown",
+    val type: String = "Desconocido",
     val health: Int = 1,
     val combatSkill: Int = 0,
     val awareness: Int = 0,
@@ -128,46 +128,72 @@ data class CombatUiState(
 object HitLocationTables {
     private val weakSpotRegex = Regex("""\(([^)]+)\)""")
 
+    private data class BodyZone(
+        val range: IntRange,
+        val englishKey: String,
+        val spanishLabel: String
+    )
+
     private val arachnid = listOf(
-        1..2 to "Right Rear Leg", 3..4 to "Left Rear Leg",
-        5..6 to "Mid Right Leg", 7..8 to "Mid Left Leg",
-        9..10 to "Fore Right Leg", 11..12 to "Fore Left Leg",
-        13..14 to "Abdomen", 15..16 to "Front Right Leg",
-        17..18 to "Front Left Leg", 19..20 to "Cephalothorax"
+        BodyZone(1..2, "Right Rear Leg", "Pata trasera derecha"),
+        BodyZone(3..4, "Left Rear Leg", "Pata trasera izquierda"),
+        BodyZone(5..6, "Mid Right Leg", "Pata media derecha"),
+        BodyZone(7..8, "Mid Left Leg", "Pata media izquierda"),
+        BodyZone(9..10, "Fore Right Leg", "Pata delantera media derecha"),
+        BodyZone(11..12, "Fore Left Leg", "Pata delantera media izquierda"),
+        BodyZone(13..14, "Abdomen", "Abdomen"),
+        BodyZone(15..16, "Front Right Leg", "Pata frontal derecha"),
+        BodyZone(17..18, "Front Left Leg", "Pata frontal izquierda"),
+        BodyZone(19..20, "Cephalothorax", "Cefalotórax")
     )
 
     private val wingedBiped = listOf(
-        1..1 to "Right Leg", 2..2 to "Left Leg",
-        3..3 to "Abdomen", 4..4 to "Chest",
-        5..9 to "Right Wing", 10..13 to "Left Wing",
-        14..14 to "Right Arm", 15..15 to "Left Arm",
-        16..20 to "Head"
+        BodyZone(1..1, "Right Leg", "Pierna derecha"),
+        BodyZone(2..2, "Left Leg", "Pierna izquierda"),
+        BodyZone(3..3, "Abdomen", "Abdomen"),
+        BodyZone(4..4, "Chest", "Pecho"),
+        BodyZone(5..9, "Right Wing", "Ala derecha"),
+        BodyZone(10..13, "Left Wing", "Ala izquierda"),
+        BodyZone(14..14, "Right Arm", "Brazo derecho"),
+        BodyZone(15..15, "Left Arm", "Brazo izquierdo"),
+        BodyZone(16..20, "Head", "Cabeza")
     )
 
     private val insectoid = listOf(
-        1..1 to "Right Rear Leg", 2..2 to "Left Rear Leg",
-        3..3 to "Right Middle Leg", 4..4 to "Left Middle Leg",
-        5..9 to "Abdomen", 10..13 to "Thorax",
-        14..14 to "Right Front Leg", 15..15 to "Left Front Leg",
-        16..20 to "Head"
+        BodyZone(1..1, "Right Rear Leg", "Pata trasera derecha"),
+        BodyZone(2..2, "Left Rear Leg", "Pata trasera izquierda"),
+        BodyZone(3..3, "Right Middle Leg", "Pata media derecha"),
+        BodyZone(4..4, "Left Middle Leg", "Pata media izquierda"),
+        BodyZone(5..9, "Abdomen", "Abdomen"),
+        BodyZone(10..13, "Thorax", "Tórax"),
+        BodyZone(14..14, "Right Front Leg", "Pata frontal derecha"),
+        BodyZone(15..15, "Left Front Leg", "Pata frontal izquierda"),
+        BodyZone(16..20, "Head", "Cabeza")
     )
 
     private val quadruped = listOf(
-        1..3 to "Right Hind Leg", 4..6 to "Left Hind Leg",
-        7..9 to "Hindquarters", 10..12 to "Forequarters",
-        13..15 to "Right Front Leg", 16..18 to "Left Front Leg",
-        19..20 to "Head"
+        BodyZone(1..3, "Right Hind Leg", "Pata trasera derecha"),
+        BodyZone(4..6, "Left Hind Leg", "Pata trasera izquierda"),
+        BodyZone(7..9, "Hindquarters", "Cuartos traseros"),
+        BodyZone(10..12, "Forequarters", "Cuartos delanteros"),
+        BodyZone(13..15, "Right Front Leg", "Pata delantera derecha"),
+        BodyZone(16..18, "Left Front Leg", "Pata delantera izquierda"),
+        BodyZone(19..20, "Head", "Cabeza")
     )
 
     private val serpentoid = listOf(
-        1..17 to "Body", 18..20 to "Head"
+        BodyZone(1..17, "Body", "Cuerpo"),
+        BodyZone(18..20, "Head", "Cabeza")
     )
 
     private val humanoid = listOf(
-        1..3 to "Right Leg", 4..6 to "Left Leg",
-        7..9 to "Abdomen", 10..12 to "Chest",
-        13..15 to "Left Arm", 16..18 to "Right Arm",
-        19..20 to "Head"
+        BodyZone(1..3, "Right Leg", "Pierna derecha"),
+        BodyZone(4..6, "Left Leg", "Pierna izquierda"),
+        BodyZone(7..9, "Abdomen", "Abdomen"),
+        BodyZone(10..12, "Chest", "Pecho"),
+        BodyZone(13..15, "Left Arm", "Brazo izquierdo"),
+        BodyZone(16..18, "Right Arm", "Brazo derecho"),
+        BodyZone(19..20, "Head", "Cabeza")
     )
 
     fun rollFor(hitLocationSpec: String): HitLocationResult {
@@ -180,9 +206,13 @@ object HitLocationTables {
             hitLocationSpec.contains("Serpentoid", ignoreCase = true) -> serpentoid
             else -> humanoid
         }
-        val bodyPart = table.firstOrNull { roll in it.first }?.second ?: "Body"
+        val zone = table.firstOrNull { roll in it.range }
+        val bodyPart = zone?.spanishLabel ?: "Cuerpo"
         val weakSpot = weakSpotRegex.find(hitLocationSpec)?.groupValues?.getOrNull(1)?.trim()
-        val isWeakSpot = !weakSpot.isNullOrBlank() && bodyPart.equals(weakSpot, ignoreCase = true)
+        val isWeakSpot = !weakSpot.isNullOrBlank() && (
+                zone?.englishKey.equals(weakSpot, ignoreCase = true) ||
+                        bodyPart.equals(weakSpot, ignoreCase = true)
+                )
         return HitLocationResult(dieRoll = roll, bodyPart = bodyPart, isWeakSpot = isWeakSpot)
     }
 }
