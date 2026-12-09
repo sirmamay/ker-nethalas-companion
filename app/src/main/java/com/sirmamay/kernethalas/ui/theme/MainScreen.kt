@@ -602,6 +602,22 @@ fun MainScreen(viewModel: KerNethalasViewModel) {
     }
     if (showGuidedPlayDialog) {
         GuidedPlayDialog(
+            state = state,
+            onApplyCreation = { name, hp, tough, aether, sanity, skillBonuses, resetGear, createNewSlot ->
+                viewModel.applyCharacterCreation(
+                    name = name,
+                    health = hp,
+                    toughness = tough,
+                    aether = aether,
+                    sanity = sanity,
+                    skillBonuses = skillBonuses,
+                    resetGearForIntro = resetGear,
+                    createNewSlot = createNewSlot
+                )
+                scope.launch {
+                    snackbarHostState.showSnackbar("Personaje \"$name\" creado con sus tiradas y skills")
+                }
+            },
             onNavigate = { target ->
                 showGuidedPlayDialog = false
                 when (target) {

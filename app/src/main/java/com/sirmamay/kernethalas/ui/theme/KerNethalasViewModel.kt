@@ -729,4 +729,80 @@ class KerNethalasViewModel(application: Application) : AndroidViewModel(applicat
     fun updateCampaignNotes(notes: String) = updateAndSave { current ->
         current.copy(campaignNotes = notes)
     }
+    fun applyCharacterCreation(
+        name: String,
+        health: Int,
+        toughness: Int,
+        aether: Int,
+        sanity: Int,
+        skillBonuses: Map<String, Int>,
+        resetGearForIntro: Boolean,
+        createNewSlot: Boolean
+    ) {
+        val cleanName = name.trim().ifBlank { "Survivor" }
+        val baseSkills = CharacterState.defaultSkills().map { skill ->
+            val bonus = skillBonuses[skill.id] ?: 0
+            skill.copy(
+                value = (skill.value + bonus).coerceAtMost(80),
+                markedForImprovement = false
+            )
+        }
+        val safeHp = health.coerceAtLeast(1)
+        val safeTough = toughness.coerceAtLeast(1)
+        val safeAether = aether.coerceAtLeast(0)
+        val safeSanity = sanity.coerceAtLeast(1)
+
+        if (createNewSlot) {
+            val fresh = CharacterState(
+                name = cleanName,
+                level = 1,
+                xp = 0,
+                health = safeHp,
+                maxHealth = safeHp,
+                toughness = safeTough,
+                maxToughness = safeTough,
+                aether = safeAether,
+                maxAether = safeAether,
+                sustainedAether = 0,
+                sanity = safeSanity,
+                maxSanity = safeSanity,
+                magicResistance = 20,
+                exhaustion = 0,
+                exhaustionResistance = 0,
+                skills = baseSkills,
+                gear = com.sirmamay.kernethalas.model.GearState()
+            )
+            val newSlot = CharacterSlot(id = UUID.randomUUID().toString(), state = fresh)
+            val nextRoster = _roster.value.copy(
+                activeId = newSlot.id,
+                slots = _roster.value.slots + newSlot
+            )
+            _roster.value = nextRoster
+            _state.value = fresh
+            _campPlan.value = CampPlan()
+            storage.saveRoster(nextRoster)
+        } else {
+            updateAndSave { current ->
+                current.copy(
+                    name = cleanName,
+                    level = 1,
+                    xp = 0,
+                    health = safeHp,
+                    maxHealth = safeHp,
+                    toughness = safeTough,
+                    maxToughness = safeTough,
+                    aether = safeAether,
+                    maxAether = safeAether,
+                    sustainedAether = 0,
+                    sanity = safeSanity,
+                    maxSanity = safeSanity,
+                    magicResistance = 20,
+                    exhaustion = 0,
+                    exhaustionResistance = 0,
+                    skills = baseSkills,
+                    gear = if (resetGearForIntro) com.sirmamay.kernethalas.model.GearState() else current.gear
+                )
+            }
+        }
+    }
 }
