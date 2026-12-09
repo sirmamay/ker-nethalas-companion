@@ -17,3 +17,4 @@ local.properties
 *.pdf
 tools/output/
 tools/__pycache__/
+app/release/

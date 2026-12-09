@@ -4,6 +4,8 @@ import android.app.LocaleManager
 import android.content.Context
 import android.os.Build
 import android.os.LocaleList
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -26,9 +28,9 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.sirmamay.kernethalas.BuildConfig
 import com.sirmamay.kernethalas.R
+import com.sirmamay.kernethalas.data.CharacterSlot
 import com.sirmamay.kernethalas.data.ReleaseUpdateInfo
 import com.sirmamay.kernethalas.data.UpdateChecker
-import com.sirmamay.kernethalas.model.CampPlan
 import com.sirmamay.kernethalas.model.CharacterState
 import com.sirmamay.kernethalas.ui.theme.*
 import kotlinx.coroutines.launch
@@ -39,6 +41,7 @@ private enum class SectionTab { STATUS, COMBAT, GEAR, PROGRESSION, MASTERIES, MA
 @Composable
 fun MainScreen(viewModel: KerNethalasViewModel) {
     val state by viewModel.state.collectAsState()
+    val roster by viewModel.roster.collectAsState()
     val campPlan by viewModel.campPlan.collectAsState()
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -52,10 +55,53 @@ fun MainScreen(viewModel: KerNethalasViewModel) {
     var showEndFightDialog by remember { mutableStateOf(false) }
     var showBreatherDialog by remember { mutableStateOf(false) }
     var showEditCharDialog by remember { mutableStateOf(false) }
+    var showCharactersDialog by remember { mutableStateOf(false) }
 
     var pendingUpdate by remember { mutableStateOf<ReleaseUpdateInfo?>(null) }
     var isDownloadingUpdate by remember { mutableStateOf(false) }
     var updateStatusMessage by remember { mutableStateOf<String?>(null) }
+    var isCheckingUpdate by remember { mutableStateOf(false) }
+    val snackbarHostState = remember { SnackbarHostState() }
+    var showMoreMenu by remember { mutableStateOf(false) }
+
+    val exportJsonLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.CreateDocument("application/json")
+    ) { uri ->
+        if (uri != null) {
+            val result = runCatching {
+                val jsonText = viewModel.exportCharacterJson()
+                context.contentResolver.openOutputStream(uri)?.use { out ->
+                    out.write(jsonText.toByteArray(Charsets.UTF_8))
+                } ?: error("No se pudo abrir el archivo de destino")
+            }
+            scope.launch {
+                snackbarHostState.showSnackbar(
+                    if (result.isSuccess) "Respaldo JSON guardado"
+                    else "Error al exportar: ${result.exceptionOrNull()?.localizedMessage}"
+                )
+            }
+        }
+    }
+
+    val importJsonLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.OpenDocument()
+    ) { uri ->
+        if (uri != null) {
+            val result = runCatching {
+                val raw = context.contentResolver.openInputStream(uri)?.bufferedReader()?.use { it.readText() }
+                    ?: error("No se pudo leer el archivo")
+                viewModel.importCharacterJson(raw).getOrThrow()
+            }
+            scope.launch {
+                snackbarHostState.showSnackbar(
+                    result.fold(
+                        onSuccess = { name -> "Personaje \"$name\" importado" },
+                        onFailure = { err -> "JSON inválido: ${err.localizedMessage}" }
+                    )
+                )
+            }
+        }
+    }
 
     LaunchedEffect(Unit) {
         val info = UpdateChecker.checkForUpdate(BuildConfig.VERSION_NAME)
@@ -66,11 +112,6 @@ fun MainScreen(viewModel: KerNethalasViewModel) {
 
     BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
         val isFoldOpen = maxWidth >= 600.dp
-
-        val openPotionAgingTable = {
-            selectedTableId = "potion_aging"
-            if (isFoldOpen) rightPaneTab = SectionTab.TABLES else selectedTab = SectionTab.TABLES
-        }
 
         val openGrowingDarknessTable = {
             selectedTableId = "growing_darkness"
@@ -86,34 +127,19 @@ fun MainScreen(viewModel: KerNethalasViewModel) {
             selectedTableId = "potion_aging"
             if (isFoldOpen) rightPaneTab = SectionTab.TABLES else selectedTab = SectionTab.TABLES
         }
-        val equippedGearSummary = buildList {
-            state.gear.mainHand?.let { w ->
-                add("Arma: ${w.name} (${w.damageDie} ${w.damageType})")
-            }
-            if (!state.gear.offHandShieldName.isNullOrBlank() || state.gear.offHandShieldIntegrity > 0) {
-                val shieldLabel = state.gear.offHandShieldName ?: "Escudo"
-                add("$shieldLabel [INT ${state.gear.offHandShieldIntegrity}, Parry +${state.gear.offHandShieldParry}]")
-            }
-            if (state.gear.armorPieces.isNotEmpty()) {
-                val zones = state.gear.armorPieces.joinToString(", ") { piece ->
-                    "${piece.zone.label} +${piece.protection} (${piece.currentIntegrity}/${piece.maxIntegrity})"
-                }
-                add("Armadura: $zones")
-            }
-            if (state.gear.beltQuickslots.isNotEmpty()) {
-                add("Cinturón: ${state.gear.beltQuickslots.joinToString(", ")}")
-            }
-        }.joinToString(" · ").ifBlank { "Sin arma, escudo ni armadura equipados" }
 
         Scaffold(
+            snackbarHost = { SnackbarHost(snackbarHostState) },
             topBar = {
                 TopAppBar(
                     title = {
                         Column {
                             Text(
-                                text = "${state.name} • Lvl ${state.level}",
+                                text = "${state.name} • Lvl ${state.level} (v${BuildConfig.VERSION_NAME})",
                                 style = MaterialTheme.typography.titleMedium,
-                                fontWeight = FontWeight.Bold
+                                fontWeight = FontWeight.Bold,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
                             )
                             Text(
                                 text = "XP: ${state.xp} / 1000  •  MR: ${state.magicResistance}  •  ER: ${state.exhaustionResistance}",
@@ -123,6 +149,23 @@ fun MainScreen(viewModel: KerNethalasViewModel) {
                         }
                     },
                     actions = {
+                        IconButton(
+                            enabled = !isCheckingUpdate,
+                            onClick = {
+                                isCheckingUpdate = true
+                                scope.launch {
+                                    val info = UpdateChecker.checkForUpdate(BuildConfig.VERSION_NAME)
+                                    isCheckingUpdate = false
+                                    if (info != null) {
+                                        pendingUpdate = info
+                                    } else {
+                                        snackbarHostState.showSnackbar("Ya tienes la última versión (v${BuildConfig.VERSION_NAME})")
+                                    }
+                                }
+                            }
+                        ) {
+                            Icon(Icons.Default.SystemUpdate, contentDescription = "Buscar actualización")
+                        }
                         IconButton(onClick = { showEditCharDialog = true }) {
                             Icon(Icons.Default.Edit, contentDescription = stringResource(R.string.edit_character))
                         }
@@ -130,6 +173,45 @@ fun MainScreen(viewModel: KerNethalasViewModel) {
                             Icon(Icons.Default.Translate, contentDescription = "Language", modifier = Modifier.size(18.dp))
                             Spacer(Modifier.width(4.dp))
                             Text("ES/EN")
+                        }
+                        Box {
+                            IconButton(onClick = { showMoreMenu = true }) {
+                                Icon(Icons.Default.MoreVert, contentDescription = "Más opciones")
+                            }
+                            DropdownMenu(
+                                expanded = showMoreMenu,
+                                onDismissRequest = { showMoreMenu = false }
+                            ) {
+                                DropdownMenuItem(
+                                    text = { Text("Personajes (${roster.slots.size})") },
+                                    leadingIcon = { Icon(Icons.Default.Group, contentDescription = null) },
+                                    onClick = {
+                                        showMoreMenu = false
+                                        showCharactersDialog = true
+                                    }
+                                )
+                                DropdownMenuItem(
+                                    text = { Text("Exportar respaldo (.json)") },
+                                    leadingIcon = { Icon(Icons.Default.UploadFile, contentDescription = null) },
+                                    onClick = {
+                                        showMoreMenu = false
+                                        val safeName = state.name
+                                            .lowercase()
+                                            .replace(Regex("[^a-z0-9]+"), "_")
+                                            .trim('_')
+                                            .ifBlank { "personaje" }
+                                        exportJsonLauncher.launch("kernethalas_${safeName}.json")
+                                    }
+                                )
+                                DropdownMenuItem(
+                                    text = { Text("Importar respaldo (.json)") },
+                                    leadingIcon = { Icon(Icons.Default.Download, contentDescription = null) },
+                                    onClick = {
+                                        showMoreMenu = false
+                                        importJsonLauncher.launch(arrayOf("application/json", "text/plain", "*/*"))
+                                    }
+                                )
+                            }
                         }
                     }
                 )
@@ -249,7 +331,14 @@ fun MainScreen(viewModel: KerNethalasViewModel) {
                                 traitsReference = viewModel.referenceDb.creatureTraits,
                                 onOpenEndFight = { showEndFightDialog = true },
                                 onOpenSpoilsTable = openSpoilsTable,
-                                equippedGearSummary = equippedGearSummary
+                                mainHandLabel = state.gear.mainHand?.let { "${it.name} (${it.damageDie} ${it.damageType})" },
+                                shieldName = state.gear.offHandShieldName,
+                                shieldIntegrity = state.gear.offHandShieldIntegrity,
+                                shieldParry = state.gear.offHandShieldParry,
+                                armorPieces = state.gear.armorPieces,
+                                beltQuickslots = state.gear.beltQuickslots,
+                                onAdjustShieldIntegrity = { delta -> viewModel.adjustShieldIntegrity(delta) },
+                                onAdjustArmorIntegrity = { zone, delta -> viewModel.adjustArmorIntegrity(zone, delta) }
                             )
                             SectionTab.GEAR -> GearPane(
                                 state = state,
@@ -290,7 +379,14 @@ fun MainScreen(viewModel: KerNethalasViewModel) {
                             traitsReference = viewModel.referenceDb.creatureTraits,
                             onOpenEndFight = { showEndFightDialog = true },
                             onOpenSpoilsTable = openSpoilsTable,
-                            equippedGearSummary = equippedGearSummary
+                            mainHandLabel = state.gear.mainHand?.let { "${it.name} (${it.damageDie} ${it.damageType})" },
+                            shieldName = state.gear.offHandShieldName,
+                            shieldIntegrity = state.gear.offHandShieldIntegrity,
+                            shieldParry = state.gear.offHandShieldParry,
+                            armorPieces = state.gear.armorPieces,
+                            beltQuickslots = state.gear.beltQuickslots,
+                            onAdjustShieldIntegrity = { delta -> viewModel.adjustShieldIntegrity(delta) },
+                            onAdjustArmorIntegrity = { zone, delta -> viewModel.adjustArmorIntegrity(zone, delta) }
                         )
                         SectionTab.GEAR -> GearPane(
                             state = state,
@@ -426,6 +522,25 @@ fun MainScreen(viewModel: KerNethalasViewModel) {
                 viewModel.updateCharacterProfile(name, level, maxHp, maxTough, maxAether, maxSanity, mr, er)
                 showEditCharDialog = false
             }
+        )
+    }
+
+    if (showCharactersDialog) {
+        CharacterSlotsDialog(
+            slots = roster.slots,
+            activeId = roster.activeId,
+            onSelect = { slotId ->
+                viewModel.selectCharacter(slotId)
+                showCharactersDialog = false
+            },
+            onCreate = { newName ->
+                viewModel.createCharacter(newName)
+                showCharactersDialog = false
+            },
+            onDelete = { slotId ->
+                viewModel.deleteCharacter(slotId)
+            },
+            onDismiss = { showCharactersDialog = false }
         )
     }
 }
@@ -655,117 +770,6 @@ private fun SkillsPane(state: CharacterState, vm: KerNethalasViewModel) {
 }
 
 @Composable
-private fun CampPane(state: CharacterState, plan: CampPlan, vm: KerNethalasViewModel) {
-    var sanityRoll by remember { mutableIntStateOf(2) }
-    val modText = if (plan.checkModifier >= 0) "+${plan.checkModifier}" else "${plan.checkModifier}"
-    val exhText = if (plan.exhaustionDelta >= 0) "+${plan.exhaustionDelta}" else "${plan.exhaustionDelta}"
-
-    LazyColumn(
-        verticalArrangement = Arrangement.spacedBy(10.dp),
-        contentPadding = PaddingValues(vertical = 8.dp)
-    ) {
-        item {
-            Card(modifier = Modifier.fillMaxWidth()) {
-                Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Text(stringResource(R.string.camp_supplies_title), fontWeight = FontWeight.Bold)
-                    SupplyRow("Rations", state.supplies.rations, { vm.adjustSupplies(rations = -1) }, { vm.adjustSupplies(rations = 1) })
-                    SupplyRow("Crafting Supplies", state.supplies.craftingSupplies, { vm.adjustSupplies(crafting = -1) }, { vm.adjustSupplies(crafting = 1) })
-                    SupplyRow("Cooking Ingredients", state.supplies.cookingIngredients, { vm.adjustSupplies(cooking = -1) }, { vm.adjustSupplies(cooking = 1) })
-                    SupplyRow("Bandages", state.supplies.bandages, { vm.adjustSupplies(bandages = -1) }, { vm.adjustSupplies(bandages = 1) })
-                    SupplyRow("Torches", state.supplies.torches,
-                        { vm.adjustSupplies(torches = -1) },
-                        { vm.adjustSupplies(torches = 1) }
-                    )
-                    SupplyRow("Lamp Oil", state.supplies.lampOil,
-                        { vm.adjustSupplies(lampOil = -1) },
-                        { vm.adjustSupplies(lampOil = 1) }
-                    )
-                    SupplyRow("Ritual Ingredients", state.supplies.ritualIngredients,
-                        { vm.adjustSupplies(ritual = -1) },
-                        { vm.adjustSupplies(ritual = 1) }
-                    )
-                }
-            }
-        }
-
-        item {
-            Card(modifier = Modifier.fillMaxWidth()) {
-                Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Checkbox(checked = plan.spendRation, onCheckedChange = { v -> vm.updateCampPlan { it.copy(spendRation = v) } })
-                        Text(stringResource(R.string.camp_has_ration), style = MaterialTheme.typography.bodySmall)
-                    }
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Checkbox(checked = plan.restOnly, onCheckedChange = { v -> vm.updateCampPlan { it.copy(restOnly = v) } })
-                        Text(stringResource(R.string.camp_rest_only), style = MaterialTheme.typography.bodySmall)
-                    }
-
-                    if (!plan.restOnly) {
-                        HorizontalDivider()
-                        SupplyRow("Barricade (+5 Check, +1 Exh, 1 Sup)", plan.barricadeCount,
-                            { vm.updateCampPlan { it.copy(barricadeCount = (it.barricadeCount - 1).coerceAtLeast(0)) } },
-                            { vm.updateCampPlan { it.copy(barricadeCount = it.barricadeCount + 1) } })
-                        SupplyRow("Cooking (-1 Check, +1 Exh)", plan.cookCount,
-                            { vm.updateCampPlan { it.copy(cookCount = (it.cookCount - 1).coerceAtLeast(0)) } },
-                            { vm.updateCampPlan { it.copy(cookCount = it.cookCount + 1) } })
-                        SupplyRow("Craft Bandages (-1 Check, +1 Exh)", plan.craftBandagesCount,
-                            { vm.updateCampPlan { it.copy(craftBandagesCount = (it.craftBandagesCount - 1).coerceAtLeast(0)) } },
-                            { vm.updateCampPlan { it.copy(craftBandagesCount = it.craftBandagesCount + 1) } })
-                        SupplyRow("Craft Lamp Oil (-2 Check, +1 Exh, 2 Sup)", plan.craftLampOilCount,
-                            { vm.updateCampPlan { it.copy(craftLampOilCount = (it.craftLampOilCount - 1).coerceAtLeast(0)) } },
-                            { vm.updateCampPlan { it.copy(craftLampOilCount = it.craftLampOilCount + 1) } })
-                        SupplyRow("Craft Torches (-2 Check, +1 Exh)", plan.craftTorchesCount,
-                            { vm.updateCampPlan { it.copy(craftTorchesCount = (it.craftTorchesCount - 1).coerceAtLeast(0)) } },
-                            { vm.updateCampPlan { it.copy(craftTorchesCount = it.craftTorchesCount + 1) } })
-                        SupplyRow("Craft Ritual (-2 Check, +1 Exh, 5 Sup)", plan.craftRitualCount,
-                            { vm.updateCampPlan { it.copy(craftRitualCount = (it.craftRitualCount - 1).coerceAtLeast(0)) } },
-                            { vm.updateCampPlan { it.copy(craftRitualCount = it.craftRitualCount + 1) } })
-                        SupplyRow("Repair Gear (-2 Check, +2 Exh, 2 Sup)", plan.repairCount,
-                            { vm.updateCampPlan { it.copy(repairCount = (it.repairCount - 1).coerceAtLeast(0)) } },
-                            { vm.updateCampPlan { it.copy(repairCount = it.repairCount + 1) } })
-                        SupplyRow("Heal Condition (+1 Exh, 1 Bandage)", plan.healConditionsCount,
-                            { vm.updateCampPlan { it.copy(healConditionsCount = (it.healConditionsCount - 1).coerceAtLeast(0)) } },
-                            { vm.updateCampPlan { it.copy(healConditionsCount = it.healConditionsCount + 1) } })
-                        SupplyRow("Attune (+1 Exh)", plan.attuneCount,
-                            { vm.updateCampPlan { it.copy(attuneCount = (it.attuneCount - 1).coerceAtLeast(0)) } },
-                            { vm.updateCampPlan { it.copy(attuneCount = it.attuneCount + 1) } })
-                    }
-                }
-            }
-        }
-
-        item {
-            Card(colors = CardDefaults.cardColors(containerColor = CryptVariant)) {
-                Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text(stringResource(R.string.camp_check_summary, modText), fontWeight = FontWeight.Bold)
-                    Text(stringResource(R.string.camp_exhaustion_preview, exhText), style = MaterialTheme.typography.bodySmall)
-                    SupplyRow(
-                        label = stringResource(R.string.camp_sanity_roll),
-                        value = sanityRoll,
-                        onMinus = { sanityRoll = (sanityRoll - 1).coerceAtLeast(1) },
-                        onPlus = { sanityRoll = (sanityRoll + 1).coerceAtMost(4) }
-                    )
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Button(
-                            onClick = { vm.resolveCamp(checkPassed = true, d4SanityPhysicalRoll = sanityRoll) },
-                            modifier = Modifier.weight(1f)
-                        ) {
-                            Text(stringResource(R.string.camp_success))
-                        }
-                        OutlinedButton(
-                            onClick = { vm.resolveCamp(checkPassed = false, d4SanityPhysicalRoll = sanityRoll) },
-                            modifier = Modifier.weight(1f)
-                        ) {
-                            Text(stringResource(R.string.camp_fail))
-                        }
-                    }
-                }
-            }
-        }
-    }
-}
-
-@Composable
 private fun EditCharacterDialog(
     state: CharacterState,
     onDismiss: () -> Unit,
@@ -826,6 +830,119 @@ private fun EditCharacterDialog(
         },
         dismissButton = {
             TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) }
+        }
+    )
+}
+
+@Composable
+private fun CharacterSlotsDialog(
+    slots: List<CharacterSlot>,
+    activeId: String,
+    onSelect: (String) -> Unit,
+    onCreate: (String) -> Unit,
+    onDelete: (String) -> Unit,
+    onDismiss: () -> Unit
+) {
+    var newCharName by remember { mutableStateOf("") }
+    var pendingDeleteId by remember { mutableStateOf<String?>(null) }
+
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text("Personajes (${slots.size})") },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .heightIn(max = 260.dp)
+                        .verticalScroll(rememberScrollState()),
+                    verticalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    slots.forEach { slot ->
+                        val isActive = slot.id == activeId
+                        Surface(
+                            onClick = { onSelect(slot.id) },
+                            shape = MaterialTheme.shapes.small,
+                            color = if (isActive) {
+                                MaterialTheme.colorScheme.primaryContainer
+                            } else {
+                                MaterialTheme.colorScheme.surfaceVariant
+                            }
+                        ) {
+                            Row(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(horizontal = 10.dp, vertical = 8.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.SpaceBetween
+                            ) {
+                                Column(modifier = Modifier.weight(1f)) {
+                                    Text(
+                                        text = slot.state.name,
+                                        style = MaterialTheme.typography.bodyMedium,
+                                        fontWeight = if (isActive) FontWeight.Bold else FontWeight.Medium
+                                    )
+                                    Text(
+                                        text = "Lvl ${slot.state.level} • HP ${slot.state.health}/${slot.state.maxHealth} • XP ${slot.state.xp}",
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = MaterialTheme.colorScheme.secondary
+                                    )
+                                }
+                                if (isActive) {
+                                    Icon(
+                                        imageVector = Icons.Default.Check,
+                                        contentDescription = "Activo",
+                                        modifier = Modifier.padding(end = 4.dp)
+                                    )
+                                }
+                                if (slots.size > 1) {
+                                    if (pendingDeleteId == slot.id) {
+                                        TextButton(
+                                            onClick = {
+                                                onDelete(slot.id)
+                                                pendingDeleteId = null
+                                            }
+                                        ) {
+                                            Text("Borrar", color = MaterialTheme.colorScheme.error)
+                                        }
+                                    } else {
+                                        IconButton(onClick = { pendingDeleteId = slot.id }) {
+                                            Icon(Icons.Default.Delete, contentDescription = "Eliminar")
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    OutlinedTextField(
+                        value = newCharName,
+                        onValueChange = { newCharName = it },
+                        label = { Text("Nuevo personaje") },
+                        singleLine = true,
+                        modifier = Modifier.weight(1f)
+                    )
+                    Button(
+                        onClick = {
+                            onCreate(newCharName)
+                            newCharName = ""
+                        }
+                    ) {
+                        Text("Crear")
+                    }
+                }
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = onDismiss) {
+                Text("Cerrar")
+            }
         }
     )
 }
@@ -894,16 +1011,6 @@ private fun CompactCounterCard(
                 IconButton(onClick = onPlus) { Icon(Icons.Default.Add, null) }
             }
         }
-    }
-}
-
-@Composable
-private fun SupplyRow(label: String, value: Int, onMinus: () -> Unit, onPlus: () -> Unit) {
-    Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-        Text(label, modifier = Modifier.weight(1f), style = MaterialTheme.typography.bodySmall)
-        IconButton(onClick = onMinus, modifier = Modifier.size(32.dp)) { Icon(Icons.Default.Remove, null) }
-        Text("$value", fontWeight = FontWeight.Bold, modifier = Modifier.padding(horizontal = 6.dp))
-        IconButton(onClick = onPlus, modifier = Modifier.size(32.dp)) { Icon(Icons.Default.Add, null) }
     }
 }
 

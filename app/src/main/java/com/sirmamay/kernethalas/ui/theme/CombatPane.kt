@@ -1,5 +1,9 @@
 package com.sirmamay.kernethalas.ui.theme
 
+import androidx.compose.foundation.rememberScrollState
+import com.sirmamay.kernethalas.model.EquippedArmorPiece
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -61,6 +65,7 @@ import com.sirmamay.kernethalas.model.ActiveEnemy
 import com.sirmamay.kernethalas.model.CombatLogEntry
 import com.sirmamay.kernethalas.model.CreatureData
 import com.sirmamay.kernethalas.model.TraitReference
+import com.sirmamay.kernethalas.model.ArmorZone
 
 private val TYPE_FILTERS = listOf("Todos", "Overseers", "Demon", "Undead", "Animal", "Humanoid")
 
@@ -73,7 +78,14 @@ fun CombatPane(
     traitsReference: List<TraitReference> = emptyList(),
     onOpenEndFight: (() -> Unit)? = null,
     onOpenSpoilsTable: (() -> Unit)? = null,
-    equippedGearSummary: String? = null
+    mainHandLabel: String? = null,
+    shieldName: String? = null,
+    shieldIntegrity: Int = 0,
+    shieldParry: Int = 0,
+    armorPieces: List<EquippedArmorPiece> = emptyList(),
+    beltQuickslots: List<String> = emptyList(),
+    onAdjustShieldIntegrity: (Int) -> Unit = {},
+    onAdjustArmorIntegrity: (ArmorZone, Int) -> Unit = { _, _ -> }
 ) {
     val state by combatViewModel.uiState.collectAsState()
     var showBestiarySheet by remember { mutableStateOf(false) }
@@ -116,18 +128,16 @@ fun CombatPane(
             onNextRound = combatViewModel::nextRound,
             onClear = combatViewModel::clearEncounter
         )
-        if (!equippedGearSummary.isNullOrBlank()) {
-            Card(
-                modifier = Modifier.fillMaxWidth(),
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
-            ) {
-                Text(
-                    text = equippedGearSummary,
-                    style = MaterialTheme.typography.labelMedium,
-                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)
-                )
-            }
-        }
+        CombatGearQuickCard(
+            mainHandLabel = mainHandLabel,
+            shieldName = shieldName,
+            shieldIntegrity = shieldIntegrity,
+            shieldParry = shieldParry,
+            armorPieces = armorPieces,
+            beltQuickslots = beltQuickslots,
+            onAdjustShieldIntegrity = onAdjustShieldIntegrity,
+            onAdjustArmorIntegrity = onAdjustArmorIntegrity
+        )
 
         if (state.loadError != null) {
             Text(
@@ -736,7 +746,120 @@ private fun EmptyEncounterCard(
         }
     }
 }
+@Composable
+private fun CombatGearQuickCard(
+    mainHandLabel: String?,
+    shieldName: String?,
+    shieldIntegrity: Int,
+    shieldParry: Int,
+    armorPieces: List<EquippedArmorPiece>,
+    beltQuickslots: List<String>,
+    onAdjustShieldIntegrity: (Int) -> Unit,
+    onAdjustArmorIntegrity: (ArmorZone, Int) -> Unit
+) {
+    val hasShield = !shieldName.isNullOrBlank() || shieldIntegrity > 0
+    val headerText = buildList {
+        mainHandLabel?.let { add("Arma: $it") }
+        if (beltQuickslots.isNotEmpty()) {
+            add("Cinturón: ${beltQuickslots.joinToString(", ")}")
+        }
+    }.joinToString(" · ")
 
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
+    ) {
+        Column(
+            modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            Text(
+                text = headerText.ifBlank {
+                    if (hasShield || armorPieces.isNotEmpty()) "Defensa equipada (usa - / + al recibir golpes)"
+                    else "Sin arma, escudo ni armadura equipados"
+                },
+                style = MaterialTheme.typography.labelMedium,
+                fontWeight = FontWeight.Medium
+            )
+
+            if (hasShield || armorPieces.isNotEmpty()) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .horizontalScroll(rememberScrollState()),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    if (hasShield) {
+                        GearIntegrityChip(
+                            title = "${shieldName ?: "Escudo"} (P+$shieldParry)",
+                            valueText = "INT $shieldIntegrity",
+                            isBroken = shieldIntegrity <= 0,
+                            onMinus = { onAdjustShieldIntegrity(-1) },
+                            onPlus = { onAdjustShieldIntegrity(1) }
+                        )
+                    }
+                    armorPieces.forEach { piece ->
+                        GearIntegrityChip(
+                            title = "${piece.zone.label} +${piece.protection}",
+                            valueText = "${piece.currentIntegrity}/${piece.maxIntegrity}",
+                            isBroken = piece.currentIntegrity <= 0,
+                            onMinus = { onAdjustArmorIntegrity(piece.zone, -1) },
+                            onPlus = { onAdjustArmorIntegrity(piece.zone, 1) }
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun GearIntegrityChip(
+    title: String,
+    valueText: String,
+    isBroken: Boolean,
+    onMinus: () -> Unit,
+    onPlus: () -> Unit
+) {
+    Surface(
+        shape = MaterialTheme.shapes.small,
+        color = if (isBroken) MaterialTheme.colorScheme.errorContainer else MaterialTheme.colorScheme.surface,
+        tonalElevation = 1.dp
+    ) {
+        Row(
+            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(6.dp)
+        ) {
+            Column {
+                Text(
+                    text = title,
+                    style = MaterialTheme.typography.labelSmall,
+                    fontWeight = FontWeight.SemiBold
+                )
+                Text(
+                    text = valueText,
+                    style = MaterialTheme.typography.labelSmall,
+                    color = if (isBroken) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.secondary
+                )
+            }
+            FilledTonalButton(
+                onClick = onMinus,
+                contentPadding = PaddingValues(0.dp),
+                modifier = Modifier.size(32.dp)
+            ) {
+                Text("-")
+            }
+            FilledTonalButton(
+                onClick = onPlus,
+                contentPadding = PaddingValues(0.dp),
+                modifier = Modifier.size(32.dp)
+            ) {
+                Text("+")
+            }
+        }
+    }
+}
 @Composable
 private fun BestiaryPickerSheet(
     creatures: List<CreatureData>,

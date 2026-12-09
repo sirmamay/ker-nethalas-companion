@@ -2,6 +2,8 @@ package com.sirmamay.kernethalas.ui
 
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
+import com.sirmamay.kernethalas.data.CharacterRoster
+import com.sirmamay.kernethalas.data.CharacterSlot
 import com.sirmamay.kernethalas.data.CharacterStorage
 import com.sirmamay.kernethalas.data.TableRepository
 import com.sirmamay.kernethalas.model.CampPlan
@@ -20,6 +22,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.serialization.json.Json
+import java.util.UUID
 import kotlin.random.Random
 
 class KerNethalasViewModel(application: Application) : AndroidViewModel(application) {
@@ -28,18 +31,29 @@ class KerNethalasViewModel(application: Application) : AndroidViewModel(applicat
 
     val referenceDb: ReferenceDatabase = tableRepository.loadDatabase()
 
-    private val _state = MutableStateFlow(storage.load())
+    private val initialRoster = storage.loadRoster()
+
+    private val _roster = MutableStateFlow(initialRoster)
+    val roster: StateFlow<CharacterRoster> = _roster.asStateFlow()
+
+    private val _state = MutableStateFlow(
+        initialRoster.slots.firstOrNull { it.id == initialRoster.activeId }?.state ?: CharacterState()
+    )
     val state: StateFlow<CharacterState> = _state.asStateFlow()
 
     private val _campPlan = MutableStateFlow(CampPlan())
     val campPlan: StateFlow<CampPlan> = _campPlan.asStateFlow()
 
     private fun updateAndSave(transform: (CharacterState) -> CharacterState) {
-        _state.update { current ->
-            val updated = transform(current)
-            storage.save(updated)
-            updated
+        val currentRoster = _roster.value
+        val updated = transform(_state.value)
+        val updatedSlots = currentRoster.slots.map { slot ->
+            if (slot.id == currentRoster.activeId) slot.copy(state = updated) else slot
         }
+        val nextRoster = currentRoster.copy(slots = updatedSlots)
+        _roster.value = nextRoster
+        _state.value = updated
+        storage.saveRoster(nextRoster)
     }
 
     fun updateCharacterProfile(
@@ -433,7 +447,6 @@ class KerNethalasViewModel(application: Application) : AndroidViewModel(applicat
         _campPlan.update(transform)
     }
 
-    // En KerNethalasViewModel.kt — asegúrate de que adjustSupplies cubra todos los suministros:
     fun adjustSupplies(
         rations: Int = 0,
         crafting: Int = 0,
@@ -498,6 +511,7 @@ class KerNethalasViewModel(application: Application) : AndroidViewModel(applicat
         }
         _campPlan.value = CampPlan()
     }
+
     fun adjustGold(delta: Int) = updateAndSave { current ->
         current.copy(gear = current.gear.copy(gold = (current.gear.gold + delta).coerceAtLeast(0)))
     }
@@ -579,11 +593,7 @@ class KerNethalasViewModel(application: Application) : AndroidViewModel(applicat
     }
 
     fun equipArmorTemplate(template: com.sirmamay.kernethalas.model.ArmorTemplate) = updateAndSave { current ->
-        val existingFiltered = if (template.isFullSuit) {
-            current.gear.armorPieces.filterNot { it.zone in template.zones || it.isFullSuit }
-        } else {
-            current.gear.armorPieces.filterNot { it.zone in template.zones || it.isFullSuit }
-        }
+        val existingFiltered = current.gear.armorPieces.filterNot { it.zone in template.zones || it.isFullSuit }
         val newPieces = template.zones.map { zone ->
             com.sirmamay.kernethalas.model.EquippedArmorPiece(
                 zone = zone,
@@ -655,5 +665,65 @@ class KerNethalasViewModel(application: Application) : AndroidViewModel(applicat
             }
         }
         current.copy(gear = current.gear.copy(bagItems = nextList))
+    }
+
+    private val backupJson = Json {
+        prettyPrint = true
+        ignoreUnknownKeys = true
+        encodeDefaults = true
+    }
+
+    fun exportCharacterJson(): String =
+        backupJson.encodeToString(CharacterState.serializer(), _state.value)
+
+    fun importCharacterJson(rawJson: String): Result<String> = runCatching {
+        val imported = backupJson.decodeFromString(CharacterState.serializer(), rawJson)
+        updateAndSave { imported }
+        imported.name
+    }
+
+    fun selectCharacter(slotId: String) {
+        val currentRoster = _roster.value
+        val target = currentRoster.slots.firstOrNull { it.id == slotId } ?: return
+        if (slotId == currentRoster.activeId) return
+        val nextRoster = currentRoster.copy(activeId = slotId)
+        _roster.value = nextRoster
+        _state.value = target.state
+        _campPlan.value = CampPlan()
+        storage.saveRoster(nextRoster)
+    }
+
+    fun createCharacter(name: String) {
+        val cleanName = name.trim().ifBlank { "Survivor ${_roster.value.slots.size + 1}" }
+        val newSlot = CharacterSlot(
+            id = UUID.randomUUID().toString(),
+            state = CharacterState().copy(name = cleanName)
+        )
+        val nextRoster = _roster.value.copy(
+            activeId = newSlot.id,
+            slots = _roster.value.slots + newSlot
+        )
+        _roster.value = nextRoster
+        _state.value = newSlot.state
+        _campPlan.value = CampPlan()
+        storage.saveRoster(nextRoster)
+    }
+
+    fun deleteCharacter(slotId: String): Boolean {
+        val currentRoster = _roster.value
+        if (currentRoster.slots.size <= 1) return false
+        val remaining = currentRoster.slots.filterNot { it.id == slotId }
+        if (remaining.size == currentRoster.slots.size) return false
+        val nextActive = if (currentRoster.activeId == slotId) {
+            remaining.first()
+        } else {
+            remaining.firstOrNull { it.id == currentRoster.activeId } ?: remaining.first()
+        }
+        val nextRoster = CharacterRoster(activeId = nextActive.id, slots = remaining)
+        _roster.value = nextRoster
+        _state.value = nextActive.state
+        _campPlan.value = CampPlan()
+        storage.saveRoster(nextRoster)
+        return true
     }
 }
