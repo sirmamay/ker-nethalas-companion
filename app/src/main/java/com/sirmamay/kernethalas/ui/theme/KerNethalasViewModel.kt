@@ -887,4 +887,22 @@ class KerNethalasViewModel(application: Application) : AndroidViewModel(applicat
             }
         }
     }
+
+    fun applyCoopSharedDomain(
+        dungeonMap: DungeonMapState,
+        tensionDie: UsageDie,
+        defaultTensionDie: UsageDie,
+        domainDie: UsageDie,
+        thickDarknessActive: Boolean,
+        growingDarknessAlert: Boolean
+    ) = updateAndSave { current ->
+        current.copy(
+            dungeonMap = dungeonMap,
+            tensionDie = tensionDie,
+            defaultTensionDie = defaultTensionDie,
+            domainDie = domainDie,
+            thickDarknessActive = thickDarknessActive,
+            growingDarknessAlert = growingDarknessAlert
+        )
+    }
 }

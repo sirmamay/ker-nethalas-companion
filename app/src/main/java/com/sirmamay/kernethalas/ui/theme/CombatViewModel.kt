@@ -247,4 +247,14 @@ class CombatViewModel(application: Application) : AndroidViewModel(application) 
     private fun prependLog(state: CombatUiState, message: String): List<CombatLogEntry> {
         return (listOf(CombatLogEntry(round = state.round, message = message)) + state.combatLog).take(40)
     }
+
+    fun applyCoopCombatState(saved: CombatSavedState) {
+        updateAndPersist { current ->
+            current.copy(
+                activeEnemies = saved.activeEnemies,
+                round = saved.round.coerceAtLeast(1),
+                combatLog = saved.combatLog
+            )
+        }
+    }
 }

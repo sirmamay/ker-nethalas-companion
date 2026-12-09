@@ -19,8 +19,10 @@ import com.sirmamay.kernethalas.model.CharacterState
 import com.sirmamay.kernethalas.model.ReferenceDatabase
 import com.sirmamay.kernethalas.model.TableEntry
 import com.sirmamay.kernethalas.ui.KerNethalasViewModel
+import kotlinx.serialization.Serializable
 import kotlin.random.Random
 
+@Serializable
 enum class StoryStage(val title: String) {
     START("Inicio de partida"),
     DOOR_ENTRY("1. Cruzar puerta"),
@@ -36,6 +38,7 @@ enum class StoryStage(val title: String) {
     CAMP_GUIDE("Campamento")
 }
 
+@Serializable
 data class StoryGuideSession(
     val stage: StoryStage = StoryStage.START,
     val roomNumber: Int = 1,

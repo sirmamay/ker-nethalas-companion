@@ -35,6 +35,9 @@ import com.sirmamay.kernethalas.data.UpdateChecker
 import com.sirmamay.kernethalas.model.CharacterState
 import com.sirmamay.kernethalas.ui.theme.*
 import kotlinx.coroutines.launch
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.sirmamay.kernethalas.model.CombatSavedState
+import kotlinx.coroutines.delay
 
 private enum class SectionTab { STATUS, COMBAT, GEAR, PROGRESSION, MASTERIES, MAP, TABLES, SKILLS, CAMP }
 
@@ -83,6 +86,81 @@ fun MainScreen(viewModel: KerNethalasViewModel) {
     var isStoryGuideMode by remember { mutableStateOf(false) }
     var returnToStoryGuideBanner by remember { mutableStateOf(false) }
     var storyGuideSession by remember { mutableStateOf(StoryGuideSession()) }
+    val coopContext = LocalContext.current
+    val combatViewModel: CombatViewModel = viewModel()
+    val coopManager = remember(coopContext) { CoopSyncManager(coopContext.applicationContext) }
+    val coopState by coopManager.uiState.collectAsState()
+    val incomingCoopPayload by coopManager.incomingPayload.collectAsState()
+    val combatUiForCoop by combatViewModel.uiState.collectAsState()
+    var showCoopDialog by remember { mutableStateOf(false) }
+
+    DisposableEffect(Unit) {
+        onDispose { coopManager.disconnect() }
+    }
+
+    LaunchedEffect(incomingCoopPayload) {
+        val remote = incomingCoopPayload ?: return@LaunchedEffect
+        viewModel.applyCoopSharedDomain(
+            dungeonMap = remote.dungeonMap,
+            tensionDie = remote.tensionDie,
+            defaultTensionDie = remote.defaultTensionDie,
+            domainDie = remote.domainDie,
+            thickDarknessActive = remote.thickDarknessActive,
+            growingDarknessAlert = remote.growingDarknessAlert
+        )
+        combatViewModel.applyCoopCombatState(remote.combat)
+        storyGuideSession = remote.storyGuide
+        coopManager.consumeIncomingPayload()
+    }
+
+    LaunchedEffect(
+        coopState.isConnected,
+        state.dungeonMap,
+        state.tensionDie,
+        state.defaultTensionDie,
+        state.domainDie,
+        state.thickDarknessActive,
+        state.growingDarknessAlert,
+        combatUiForCoop.activeEnemies,
+        combatUiForCoop.round,
+        combatUiForCoop.combatLog,
+        storyGuideSession
+    ) {
+        if (!coopState.isConnected) return@LaunchedEffect
+        delay(200)
+        coopManager.pushSharedPayload(
+            CoopSharedPayload(
+                dungeonMap = state.dungeonMap,
+                tensionDie = state.tensionDie,
+                defaultTensionDie = state.defaultTensionDie,
+                domainDie = state.domainDie,
+                thickDarknessActive = state.thickDarknessActive,
+                growingDarknessAlert = state.growingDarknessAlert,
+                combat = CombatSavedState(
+                    activeEnemies = combatUiForCoop.activeEnemies,
+                    round = combatUiForCoop.round,
+                    combatLog = combatUiForCoop.combatLog
+                ),
+                storyGuide = storyGuideSession
+            )
+        )
+    }
+
+    LaunchedEffect(
+        coopState.isConnected,
+        state.name,
+        state.level,
+        state.health,
+        state.maxHealth,
+        state.toughness,
+        state.maxToughness,
+        state.lightsource,
+        state.maxLightsource
+    ) {
+        if (!coopState.isConnected) return@LaunchedEffect
+        delay(200)
+        coopManager.pushLocalPlayer(state)
+    }
 
     val exportJsonLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.CreateDocument("application/json")
@@ -202,6 +280,14 @@ fun MainScreen(viewModel: KerNethalasViewModel) {
                                 expanded = showMoreMenu,
                                 onDismissRequest = { showMoreMenu = false }
                             ) {
+                                DropdownMenuItem(
+                                    text = { Text(if (coopState.isConnected) "Sala Co-op (${coopState.roomCode})" else "Sala Co-op (Conectar)") },
+                                    leadingIcon = { Icon(Icons.Default.Group, contentDescription = null) },
+                                    onClick = {
+                                        showMoreMenu = false
+                                        showCoopDialog = true
+                                    }
+                                )
                                 DropdownMenuItem(
                                     text = { Text(if (isStoryGuideMode) "Salir a Modo Completo" else "Modo Guía (Paso a paso)") },
                                     leadingIcon = { Icon(Icons.Default.MenuBook, contentDescription = null) },
@@ -348,6 +434,40 @@ fun MainScreen(viewModel: KerNethalasViewModel) {
                                     modifier = Modifier.size(16.dp)
                                 )
                             }
+                        }
+                    }
+                }
+                if (coopState.isConnected) {
+                    val partner = coopState.partners.firstOrNull()
+                    Surface(
+                        color = CryptVariant,
+                        tonalElevation = 2.dp,
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clickable { showCoopDialog = true }
+                                .padding(horizontal = 12.dp, vertical = 5.dp)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.Group,
+                                contentDescription = null,
+                                tint = AmberToughness,
+                                modifier = Modifier.size(16.dp)
+                            )
+                            Spacer(Modifier.width(6.dp))
+                            Text(
+                                text = if (partner != null) {
+                                    "Co-op ${coopState.roomCode} · ${partner.name}: HP ${partner.health}/${partner.maxHealth} · Ag ${partner.toughness}/${partner.maxToughness}"
+                                } else {
+                                    "Co-op ${coopState.roomCode} · Esperando compañero..."
+                                },
+                                style = MaterialTheme.typography.labelMedium,
+                                color = AmberToughness,
+                                modifier = Modifier.weight(1f)
+                            )
                         }
                     }
                 }
@@ -502,6 +622,7 @@ fun MainScreen(viewModel: KerNethalasViewModel) {
                         Spacer(Modifier.height(8.dp))
                         when (rightPaneTab) {
                             SectionTab.COMBAT -> CombatPane(
+                            combatViewModel = combatViewModel,
                                 heroLevelExternal = state.level,
                                 activePenaltiesSummary = activePenaltiesSummary,
                                 traitsReference = viewModel.referenceDb.creatureTraits,
@@ -551,6 +672,7 @@ fun MainScreen(viewModel: KerNethalasViewModel) {
                             onOpenGrowingDarkness = openGrowingDarknessTable
                         )
                         SectionTab.COMBAT -> CombatPane(
+                            combatViewModel = combatViewModel,
                             heroLevelExternal = state.level,
                             activePenaltiesSummary = activePenaltiesSummary,
                             traitsReference = viewModel.referenceDb.creatureTraits,
@@ -736,6 +858,35 @@ fun MainScreen(viewModel: KerNethalasViewModel) {
     if (showManualAiDialog) {
         ManualAssistantDialog(onDismiss = { showManualAiDialog = false })
     }
+    if (showCoopDialog) {
+        CoopRoomDialog(
+            coopState = coopState,
+            onCreateRoom = {
+                val initial = CoopSharedPayload(
+                    dungeonMap = state.dungeonMap,
+                    tensionDie = state.tensionDie,
+                    defaultTensionDie = state.defaultTensionDie,
+                    domainDie = state.domainDie,
+                    thickDarknessActive = state.thickDarknessActive,
+                    growingDarknessAlert = state.growingDarknessAlert,
+                    combat = CombatSavedState(
+                        activeEnemies = combatUiForCoop.activeEnemies,
+                        round = combatUiForCoop.round,
+                        combatLog = combatUiForCoop.combatLog
+                    ),
+                    storyGuide = storyGuideSession
+                )
+                coopManager.createRoom(initial, state)
+            },
+            onJoinRoom = { code -> coopManager.joinRoom(code, state) },
+            onLeaveRoom = { coopManager.disconnect() },
+            onDismiss = {
+                coopManager.clearError()
+                showCoopDialog = false
+            }
+        )
+    }
+
     if (guideProgress.isDialogOpen) {
         GuidedPlayDialog(
             state = state,
