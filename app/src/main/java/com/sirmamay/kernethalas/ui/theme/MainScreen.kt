@@ -80,6 +80,9 @@ fun MainScreen(viewModel: KerNethalasViewModel) {
     var isCheckingUpdate by remember { mutableStateOf(false) }
     val snackbarHostState = remember { SnackbarHostState() }
     var showMoreMenu by remember { mutableStateOf(false) }
+    var isStoryGuideMode by remember { mutableStateOf(false) }
+    var returnToStoryGuideBanner by remember { mutableStateOf(false) }
+    var storyGuideSession by remember { mutableStateOf(StoryGuideSession()) }
 
     val exportJsonLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.CreateDocument("application/json")
@@ -200,6 +203,15 @@ fun MainScreen(viewModel: KerNethalasViewModel) {
                                 onDismissRequest = { showMoreMenu = false }
                             ) {
                                 DropdownMenuItem(
+                                    text = { Text(if (isStoryGuideMode) "Salir a Modo Completo" else "Modo Guía (Paso a paso)") },
+                                    leadingIcon = { Icon(Icons.Default.MenuBook, contentDescription = null) },
+                                    onClick = {
+                                        showMoreMenu = false
+                                        isStoryGuideMode = !isStoryGuideMode
+                                        returnToStoryGuideBanner = false
+                                    }
+                                )
+                                DropdownMenuItem(
                                     text = { Text("Juego guiado (Cómo empezar)") },
                                     leadingIcon = { Icon(Icons.Default.Explore, contentDescription = null) },
                                     onClick = {
@@ -258,7 +270,7 @@ fun MainScreen(viewModel: KerNethalasViewModel) {
                 )
             },
             bottomBar = {
-                if (!isFoldOpen) {
+                if (!isFoldOpen && !isStoryGuideMode) {
                     val bottomTabs = listOf(
                         Triple(SectionTab.STATUS, Icons.Default.Favorite, stringResource(R.string.tab_status)),
                         Triple(SectionTab.COMBAT, Icons.Default.Shield, stringResource(R.string.tab_combat)),
@@ -295,6 +307,50 @@ fun MainScreen(viewModel: KerNethalasViewModel) {
                     .fillMaxSize()
                     .padding(padding)
             ) {
+                if (returnToStoryGuideBanner && !isStoryGuideMode) {
+                    Surface(
+                        color = MaterialTheme.colorScheme.tertiaryContainer,
+                        tonalElevation = 4.dp,
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clickable {
+                                    isStoryGuideMode = true
+                                    returnToStoryGuideBanner = false
+                                }
+                                .padding(horizontal = 12.dp, vertical = 6.dp)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.ArrowBack,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.onTertiaryContainer,
+                                modifier = Modifier.size(18.dp)
+                            )
+                            Spacer(Modifier.width(8.dp))
+                            Text(
+                                text = "Volver a Modo Guía · Sala #${storyGuideSession.roomNumber} (${storyGuideSession.stage.title})",
+                                style = MaterialTheme.typography.labelLarge,
+                                fontWeight = FontWeight.SemiBold,
+                                color = MaterialTheme.colorScheme.onTertiaryContainer,
+                                modifier = Modifier.weight(1f)
+                            )
+                            IconButton(
+                                onClick = { returnToStoryGuideBanner = false },
+                                modifier = Modifier.size(28.dp)
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Default.Close,
+                                    contentDescription = "Ocultar",
+                                    tint = MaterialTheme.colorScheme.onTertiaryContainer,
+                                    modifier = Modifier.size(16.dp)
+                                )
+                            }
+                        }
+                    }
+                }
                 /* TOP_GUIDE_RETURN_BANNER */
                 if (guideProgress.returnBannerVisible && !guideProgress.isDialogOpen) {
                     Surface(
@@ -338,7 +394,37 @@ fun MainScreen(viewModel: KerNethalasViewModel) {
                     }
                 }
                 Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
-            if (isFoldOpen) {
+            if (isStoryGuideMode) {
+                StoryGuideScreen(
+                    state = state,
+                    db = viewModel.referenceDb,
+                    vm = viewModel,
+                    session = storyGuideSession,
+                    onSessionChange = { storyGuideSession = it },
+                    onJumpToTab = { target ->
+                        isStoryGuideMode = false
+                        returnToStoryGuideBanner = true
+                        when (target) {
+                            "MAP" -> { selectedTab = SectionTab.MAP; rightPaneTab = SectionTab.MAP }
+                            "COMBAT" -> { selectedTab = SectionTab.COMBAT; rightPaneTab = SectionTab.COMBAT }
+                            "CAMP" -> { selectedTab = SectionTab.CAMP; rightPaneTab = SectionTab.CAMP }
+                            "GEAR" -> { selectedTab = SectionTab.GEAR; rightPaneTab = SectionTab.GEAR }
+                            "TABLES" -> { selectedTab = SectionTab.TABLES; rightPaneTab = SectionTab.TABLES }
+                            else -> selectedTab = SectionTab.STATUS
+                        }
+                    },
+                    onOpenBreather = { showBreatherDialog = true },
+                    onOpenCreateWizard = {
+                        viewModel.setGuideMode(0)
+                        viewModel.openGuide()
+                    },
+                    onOpenManualAi = { showManualAiDialog = true },
+                    onExitGuideMode = {
+                        isStoryGuideMode = false
+                        returnToStoryGuideBanner = false
+                    }
+                )
+            } else if (isFoldOpen) {
                 Row(
                     modifier = Modifier
                         .fillMaxSize()
