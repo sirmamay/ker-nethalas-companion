@@ -1,6 +1,7 @@
 {
   "project_info": {
     "project_number": "533279263344",
+    "firebase_url": "https://kernethalascoop-default-rtdb.firebaseio.com",
     "project_id": "kernethalascoop",
     "storage_bucket": "kernethalascoop.firebasestorage.app"
   },
