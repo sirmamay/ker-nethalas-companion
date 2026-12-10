@@ -197,6 +197,8 @@ fun StoryGuideScreen(
             }
         }
 
+        GuidedQuickDiceBar()
+
         // Alerta de Oscuridad Creciente si se disparó
         if (state.growingDarknessAlert) {
             Card(
@@ -363,6 +365,12 @@ fun StoryGuideScreen(
                                 style = MaterialTheme.typography.bodySmall
                             )
                         }
+                        GuidedDoorChestCard(
+                            state = state,
+                            defaultTitle = "¿La puerta está cerrada o con trampa?",
+                            onGoToLoot = { onSessionChange(session.copy(stage = StoryStage.POST_COMBAT)) },
+                            onGoToTrap = { onSessionChange(session.copy(detailRoll = "", stage = StoryStage.TRAP)) }
+                        )
                         Button(
                             onClick = {
                                 if (!session.entryApplied) {
@@ -575,8 +583,18 @@ fun StoryGuideScreen(
                             )
                         }
                         Text(
-                            text = "No hay enemigos a la vista. Puedes intentar Rebuscar tirando 1D100 físico y sacando ≤ $scavSkill% (tu habilidad actual de Rebuscar). Si aciertas, tira 1D20 aquí:",
+                            text = "Paso 1: Haz tu tirada de Rebuscar (Scavenging). Si aciertas, pasa al Paso 2 y tira 1D20.",
                             style = MaterialTheme.typography.bodyMedium
+                        )
+                        GuidedSkillCheckBox(
+                            title = "1) Chequeo de Rebuscar (Scavenging)",
+                            targetPercent = scavSkill,
+                            resetKey = session.detailRoll
+                        )
+                        Text(
+                            text = "Paso 2: Si acertaste el D100, tira 1D20 aquí:",
+                            style = MaterialTheme.typography.labelMedium,
+                            color = MaterialTheme.colorScheme.secondary
                         )
                         StoryDiceInput(
                             label = "Resultado D20 físico (1–20)",
@@ -590,6 +608,20 @@ fun StoryGuideScreen(
                                 onApplyAction = { vm.applyQuickAction(it) }
                             )
                         }
+                        if (session.detailRoll.isNotBlank()) {
+                            FilledTonalButton(
+                                onClick = { onSessionChange(session.copy(detailRoll = "")) },
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
+                                Text("Hacer otro intento de Rebuscar en esta sala")
+                            }
+                        }
+                        GuidedDoorChestCard(
+                            state = state,
+                            defaultTitle = "¿Encontraste un Cofre cerrado?",
+                            onGoToLoot = { onSessionChange(session.copy(stage = StoryStage.POST_COMBAT)) },
+                            onGoToTrap = { onSessionChange(session.copy(detailRoll = "", stage = StoryStage.TRAP)) }
+                        )
                         OutlinedButton(
                             onClick = {
                                 onSessionChange(
@@ -688,8 +720,21 @@ fun StoryGuideScreen(
                         pageHint = pageRefFor(db, "traps", "Manual p. 105")
                     ) {
                         Text(
-                            text = "Tus habilidades útiles aquí:\n• Percepción: $perc%  ·  Acrobacias: $acro%  ·  Latrocinio: $thiev%\n\nTira tu D10 físico para saber qué trampa es:",
-                            style = MaterialTheme.typography.bodyMedium
+                            text = "Paso 1: Intenta detectar la trampa antes de pisarla.",
+                            style = MaterialTheme.typography.bodySmall
+                        )
+                        GuidedSkillCheckBox(title = "1) Detectar trampa (Percepción)", targetPercent = perc)
+                        Text(
+                            text = "Paso 2: Si la detectaste, intenta desactivarla o esquivarla:",
+                            style = MaterialTheme.typography.bodySmall
+                        )
+                        GuidedSkillCheckBox(title = "2A) Desactivar (Latrocinio)", targetPercent = thiev)
+                        GuidedSkillCheckBox(title = "2B) Esquivar (Acrobacias)", targetPercent = acro)
+                        HorizontalDivider()
+                        Text(
+                            text = "Paso 3: Si se activó la trampa, tira 1D10 para saber qué efecto sufres:",
+                            style = MaterialTheme.typography.bodySmall,
+                            fontWeight = FontWeight.SemiBold
                         )
                         StoryDiceInput(
                             label = "Resultado D10 físico (1–10)",
@@ -1048,6 +1093,7 @@ fun StoryGuideScreen(
                                     text = "• Tienes 2 Acciones (atacar, moverte, usar habilidad/poción).\n• Arma: ${weapon?.let { "${it.name} (${it.damageDie} ${it.damageType}, Habilidad ${weaponSkillVal ?: "—"}%)" } ?: "Sin arma equipada (revisa Equipo)"}.\n• Tira 1D100 físico ≤ tu habilidad de arma. Si sacas dobles (11, 22, 33…), márcala para subirla.\n• Si impactas: usa el botón D20 Zona de Impacto del enemigo abajo, tira daño y resta su Armadura.",
                                     style = MaterialTheme.typography.bodySmall
                                 )
+                                GuidedCombatAttackHelper(state = state, round = activeRound)
                                 StoryDiceInput(
                                     label = "¿Pifia (96–100)? Tira D10 (p. 73)",
                                     value = session.fumbleRoll,
@@ -1102,6 +1148,7 @@ fun StoryGuideScreen(
                                     }
                                 }
 
+                                GuidedCombatDefenseHelper(state = state, round = activeRound)
                                 Row(
                                     modifier = Modifier.fillMaxWidth(),
                                     horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -1330,23 +1377,18 @@ fun StoryGuideScreen(
                             text = "Cuando una regla o evento lo indique, degrada el Dado de Tensión (al agotarse dispara Oscuridad Creciente, p. 106) o el Dado de Dominio (te acerca al Overseer).",
                             style = MaterialTheme.typography.bodyMedium
                         )
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(8.dp)
-                        ) {
-                            OutlinedButton(
-                                onClick = { vm.stepDownTensionDie() },
-                                modifier = Modifier.weight(1f)
-                            ) {
-                                Text("Bajar Tensión (${state.tensionDie.label})", maxLines = 1)
-                            }
-                            OutlinedButton(
-                                onClick = { vm.stepDownDomainDie() },
-                                modifier = Modifier.weight(1f)
-                            ) {
-                                Text("Bajar Dominio (${state.domainDie.label})", maxLines = 1)
-                            }
-                        }
+                        GuidedUsageDieCard(
+                            title = "Dado de Tensión",
+                            die = state.tensionDie,
+                            description = "Tíralo cuando una regla o evento lo indique. Con 1–2 baja de nivel; al agotarse dispara Oscuridad Creciente.",
+                            onStepDown = { vm.stepDownTensionDie() }
+                        )
+                        GuidedUsageDieCard(
+                            title = "Dado de Dominio",
+                            die = state.domainDie,
+                            description = "Tíralo al despejar salas clave. Con 1–2 baja de nivel hasta revelar la Guarida del Overseer.",
+                            onStepDown = { vm.stepDownDomainDie() }
+                        )
 
                         HorizontalDivider()
 
