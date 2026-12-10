@@ -6,6 +6,9 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.ArrowForward
+import androidx.compose.material.icons.automirrored.filled.OpenInNew
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -15,7 +18,10 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.sirmamay.kernethalas.model.ActiveEnemy
 import com.sirmamay.kernethalas.model.CharacterState
+import com.sirmamay.kernethalas.model.CreatureData
 import com.sirmamay.kernethalas.model.ReferenceDatabase
 import com.sirmamay.kernethalas.model.TableEntry
 import com.sirmamay.kernethalas.ui.KerNethalasViewModel
@@ -77,6 +83,46 @@ private fun skillValueOf(state: CharacterState, skillId: String): Int {
     return state.skills.firstOrNull { it.id == skillId }?.value ?: 0
 }
 
+private fun matchCreatureFromEntry(catalog: List<CreatureData>, entry: TableEntry?): CreatureData? {
+    if (entry == null || catalog.isEmpty()) return null
+    val haystack = "${entry.title} ${entry.effect}".lowercase()
+    return catalog
+        .sortedByDescending { it.name.length }
+        .firstOrNull { c ->
+            val name = c.name.trim().lowercase()
+            name.length >= 3 && haystack.contains(name)
+        }
+}
+
+private fun analyzeEnemyTraitHints(enemies: List<ActiveEnemy>): List<String> {
+    val allTraits = enemies.flatMap { it.creature.traits }.map { it.trim() }.distinct()
+    val hints = mutableListOf<String>()
+    fun hasTrait(vararg keys: String) = allTraits.any { t -> keys.any { k -> t.contains(k, ignoreCase = true) } }
+
+    if (hasTrait("Swift")) {
+        hints.add("⚡ SWIFT: El enemigo actúa PRIMERO en la ronda (antes que tú). Resuelve primero su ataque.")
+    }
+    if (hasTrait("Flying", "Flight")) {
+        hints.add("🪽 FLYING: Puede dificultar ataques cuerpo a cuerpo o cambiar alcance; revisa su ficha.")
+    }
+    if (hasTrait("Undead")) {
+        hints.add("💀 UNDEAD: No-muerto (revisa inmunidades a veneno/miedo o debilidad a daño sagrado/fuego).")
+    }
+    if (hasTrait("Poison", "Venom", "Toxic")) {
+        hints.add("☠ VENENO: Si el daño llega a tu Salud, comprueba si te aplica condición Poisoned.")
+    }
+    if (hasTrait("Ethereal", "Incorporeal")) {
+        hints.add("👻 ETHEREAL: Armas mundanas pueden ver su daño reducido; magia y plata ayudan.")
+    }
+    if (hasTrait("Terror", "Fear", "Horrifying")) {
+        hints.add("👁 TERROR: Puede exigir chequeo de Resolve/Cordura al iniciar la pelea.")
+    }
+    if (hasTrait("Pack", "Swarm", "Horde")) {
+        hints.add("🐺 MANADA/ENJAMBRE: Varios enemigos juntos pueden ganar bonos de combate.")
+    }
+    return hints
+}
+
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun StoryGuideScreen(
@@ -89,9 +135,15 @@ fun StoryGuideScreen(
     onOpenBreather: () -> Unit,
     onOpenCreateWizard: () -> Unit,
     onOpenManualAi: () -> Unit,
-    onExitGuideMode: () -> Unit
+    onExitGuideMode: () -> Unit,
+    combatViewModel: CombatViewModel = viewModel()
 ) {
     val scrollState = rememberScrollState()
+    val combatState by combatViewModel.uiState.collectAsState()
+
+    LaunchedEffect(state.level) {
+        combatViewModel.setHeroLevel(state.level)
+    }
 
     Column(
         modifier = Modifier
@@ -190,7 +242,7 @@ fun StoryGuideScreen(
             }
         }
 
-        // Contenido principal: UNA SOLA TARJETA por paso
+        // Contenido principal
         Column(
             modifier = Modifier
                 .weight(1f)
@@ -206,7 +258,7 @@ fun StoryGuideScreen(
                         pageHint = "Pensado para dados físicos"
                     ) {
                         Text(
-                            text = "Este modo te lleva de la mano sala por sala: tiras tus dados físicos, anotas el número aquí y la app te dice exactamente qué ocurre y en qué página del libro viene cada regla.",
+                            text = "Este modo te lleva de la mano sala por sala: tiras tus dados físicos, anotas el número aquí y la app te dice exactamente qué ocurre y cómo jugar cada combate.",
                             style = MaterialTheme.typography.bodyMedium
                         )
                         Button(
@@ -638,6 +690,19 @@ fun StoryGuideScreen(
 
                 StoryStage.ENCOUNTER_ROLL -> {
                     val encounterEntry = findEntry(db, session.combatTableId, session.detailRoll.toIntOrNull()?.coerceIn(1, 20))
+                    val autoMatchedCreature = remember(encounterEntry, combatState.catalog) {
+                        matchCreatureFromEntry(combatState.catalog, encounterEntry)
+                    }
+                    var manualSearch by remember { mutableStateOf("") }
+                    val manualMatches = remember(manualSearch, combatState.catalog) {
+                        val q = manualSearch.trim()
+                        if (q.length < 2) emptyList()
+                        else combatState.catalog.filter {
+                            it.name.contains(q, ignoreCase = true) ||
+                                    it.traits.any { tr -> tr.contains(q, ignoreCase = true) }
+                        }.take(5)
+                    }
+
                     val pRef = pageRefFor(db, session.combatTableId, "Manual p. 120-121")
                     StoryCard(
                         badge = "¡ENCUENTRO!",
@@ -653,7 +718,7 @@ fun StoryGuideScreen(
                             )
                         }
                         Text(
-                            text = "El manual divide a los 40 enemigos comunes en 2 tablas de D20: Tabla A (p. 120) y Tabla B (p. 121). Tira 1D6 físico (1–3 = A, 4–6 = B) o elige al azar:",
+                            text = "Elige Tabla A (p. 120) o Tabla B (p. 121) con 1D6 físico (1–3 = A, 4–6 = B) y anota tu D20. La app cargará automáticamente al monstruo del bestiario para guiarte en sus reglas.",
                             style = MaterialTheme.typography.bodySmall
                         )
                         Row(
@@ -708,23 +773,148 @@ fun StoryGuideScreen(
                             } else {
                                 encounterEntry.effect
                             }
-                            Button(
+
+                            if (autoMatchedCreature != null) {
+                                Surface(
+                                    shape = MaterialTheme.shapes.small,
+                                    color = MaterialTheme.colorScheme.primaryContainer,
+                                    modifier = Modifier.fillMaxWidth()
+                                ) {
+                                    Column(
+                                        modifier = Modifier.padding(10.dp),
+                                        verticalArrangement = Arrangement.spacedBy(4.dp)
+                                    ) {
+                                        Text(
+                                            text = "Detectado en Bestiario: ${autoMatchedCreature.name}",
+                                            style = MaterialTheme.typography.titleSmall,
+                                            fontWeight = FontWeight.Bold,
+                                            color = MaterialTheme.colorScheme.onPrimaryContainer
+                                        )
+                                        Text(
+                                            text = "Cant: ${autoMatchedCreature.number} · HP: ${autoMatchedCreature.scaledBaseHp(state.level)} · CS: ${autoMatchedCreature.combatSkill} · Armadura: ${autoMatchedCreature.armor}",
+                                            style = MaterialTheme.typography.labelSmall,
+                                            color = MaterialTheme.colorScheme.onPrimaryContainer
+                                        )
+                                        if (autoMatchedCreature.traits.isNotEmpty()) {
+                                            Text(
+                                                text = "Rasgos: ${autoMatchedCreature.traits.joinToString(", ")}",
+                                                style = MaterialTheme.typography.labelSmall,
+                                                fontWeight = FontWeight.SemiBold,
+                                                color = MaterialTheme.colorScheme.onPrimaryContainer
+                                            )
+                                        }
+                                    }
+                                }
+                                Button(
+                                    onClick = {
+                                        combatViewModel.clearEncounter()
+                                        combatViewModel.addCreatureRollingNumber(autoMatchedCreature)
+                                        onSessionChange(
+                                            session.copy(
+                                                enemySummary = autoMatchedCreature.name,
+                                                combatRound = 1,
+                                                hitLocRoll = "",
+                                                fumbleRoll = "",
+                                                stage = StoryStage.COMBAT_FLOW
+                                            )
+                                        )
+                                    },
+                                    modifier = Modifier.fillMaxWidth()
+                                ) {
+                                    Icon(Icons.Default.Shield, contentDescription = null, modifier = Modifier.size(18.dp))
+                                    Spacer(Modifier.width(6.dp))
+                                    Text("Cargar ${autoMatchedCreature.name} y guiar batalla →")
+                                }
+                            } else {
+                                Button(
+                                    onClick = {
+                                        onSessionChange(
+                                            session.copy(
+                                                enemySummary = enemyText,
+                                                combatRound = 1,
+                                                hitLocRoll = "",
+                                                fumbleRoll = "",
+                                                stage = StoryStage.COMBAT_FLOW
+                                            )
+                                        )
+                                    },
+                                    modifier = Modifier.fillMaxWidth()
+                                ) {
+                                    Icon(Icons.Default.Shield, contentDescription = null, modifier = Modifier.size(18.dp))
+                                    Spacer(Modifier.width(6.dp))
+                                    Text("Empezar Combate paso a paso →")
+                                }
+                            }
+                        }
+
+                        HorizontalDivider()
+                        Text(
+                            text = "O busca cualquier enemigo del Bestiario (ej. Bladewings):",
+                            style = MaterialTheme.typography.labelMedium,
+                            color = MaterialTheme.colorScheme.secondary
+                        )
+                        OutlinedTextField(
+                            value = manualSearch,
+                            onValueChange = { manualSearch = it },
+                            label = { Text("Buscar enemigo por nombre o rasgo") },
+                            singleLine = true,
+                            modifier = Modifier.fillMaxWidth()
+                        )
+                        manualMatches.forEach { creature ->
+                            Surface(
+                                shape = MaterialTheme.shapes.small,
+                                color = CryptVariant,
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
+                                Row(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .padding(horizontal = 10.dp, vertical = 6.dp),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.SpaceBetween
+                                ) {
+                                    Column(modifier = Modifier.weight(1f)) {
+                                        Text(creature.name, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold)
+                                        Text(
+                                            text = "Cant ${creature.number} · HP ${creature.scaledBaseHp(state.level)} · ${creature.traits.joinToString(", ").ifBlank { creature.type }}",
+                                            style = MaterialTheme.typography.labelSmall,
+                                            color = MaterialTheme.colorScheme.secondary
+                                        )
+                                    }
+                                    FilledTonalButton(
+                                        onClick = {
+                                            combatViewModel.clearEncounter()
+                                            combatViewModel.addCreatureRollingNumber(creature)
+                                            onSessionChange(
+                                                session.copy(
+                                                    enemySummary = creature.name,
+                                                    combatRound = 1,
+                                                    hitLocRoll = "",
+                                                    fumbleRoll = "",
+                                                    stage = StoryStage.COMBAT_FLOW
+                                                )
+                                            )
+                                        }
+                                    ) {
+                                        Text("Elegir")
+                                    }
+                                }
+                            }
+                        }
+
+                        if (combatState.activeEnemies.isNotEmpty()) {
+                            FilledTonalButton(
                                 onClick = {
                                     onSessionChange(
                                         session.copy(
-                                            enemySummary = enemyText,
-                                            combatRound = 1,
-                                            hitLocRoll = "",
-                                            fumbleRoll = "",
+                                            combatRound = combatState.round,
                                             stage = StoryStage.COMBAT_FLOW
                                         )
                                     )
                                 },
                                 modifier = Modifier.fillMaxWidth()
                             ) {
-                                Icon(Icons.Default.Shield, contentDescription = null, modifier = Modifier.size(18.dp))
-                                Spacer(Modifier.width(6.dp))
-                                Text("Empezar Combate paso a paso →")
+                                Text("Continuar combate activo (${combatState.activeEnemies.count { it.isAlive }} vivos) →")
                             }
                         }
 
@@ -732,7 +922,7 @@ fun StoryGuideScreen(
                             onClick = { onJumpToTab("COMBAT") },
                             modifier = Modifier.fillMaxWidth()
                         ) {
-                            Icon(Icons.Default.OpenInNew, contentDescription = null, modifier = Modifier.size(16.dp))
+                            Icon(Icons.AutoMirrored.Filled.OpenInNew, contentDescription = null, modifier = Modifier.size(16.dp))
                             Spacer(Modifier.width(6.dp))
                             Text("Abrir pestaña Combate (Bestiario completo)")
                         }
@@ -741,106 +931,179 @@ fun StoryGuideScreen(
 
                 StoryStage.COMBAT_FLOW -> {
                     val weapon = state.gear.mainHand
+                    val weaponSkillVal = weapon?.let { w ->
+                        state.skills.firstOrNull { it.name.equals(w.skillName, ignoreCase = true) }?.value
+                    }
                     val dodgeVal = skillValueOf(state, "dodge")
                     val percVal = skillValueOf(state, "perception")
                     val stealthVal = skillValueOf(state, "stealth")
                     val fumbleEntry = findEntry(db, "fumbles", session.fumbleRoll.toIntOrNull()?.coerceIn(1, 10))
 
+                    val aliveEnemies = combatState.activeEnemies.filter { it.isAlive }
+                    val hasSwiftEnemy = aliveEnemies.any { enemy ->
+                        enemy.creature.traits.any { it.contains("Swift", ignoreCase = true) }
+                    }
+                    val traitHints = remember(aliveEnemies) { analyzeEnemyTraitHints(aliveEnemies) }
+                    val activeRound = maxOf(session.combatRound, combatState.round)
+
                     StoryCard(
-                        badge = "COMBATE · RONDA ${session.combatRound}",
-                        title = "Combate paso a paso",
+                        badge = "COMBATE · RONDA $activeRound",
+                        title = if (hasSwiftEnemy) "Orden: ¡Enemigo primero (Swift)!" else "Orden: Tú vas primero",
                         pageHint = "Manual p. 66-76"
                     ) {
-                        if (session.enemySummary.isNotBlank()) {
-                            Surface(
-                                shape = MaterialTheme.shapes.small,
-                                color = CrimsonAccent.copy(alpha = 0.2f),
-                                modifier = Modifier.fillMaxWidth()
+                        // Resumen de iniciativa y rasgos activos
+                        Surface(
+                            shape = MaterialTheme.shapes.small,
+                            color = if (hasSwiftEnemy) CrimsonAccent.copy(alpha = 0.22f) else MaterialTheme.colorScheme.primaryContainer,
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Column(
+                                modifier = Modifier.padding(10.dp),
+                                verticalArrangement = Arrangement.spacedBy(4.dp)
                             ) {
                                 Text(
-                                    text = "Enemigo: ${session.enemySummary}",
+                                    text = if (hasSwiftEnemy) {
+                                        "⚡ INICIATIVA: Al menos un enemigo tiene SWIFT → actúa ANTES que tú cada ronda."
+                                    } else {
+                                        "🗡 INICIATIVA: Empiezas tú (salvo sorpresa en Ronda 1: compara Percepción $percVal% / Sigilo $stealthVal% vs Awareness enemiga)."
+                                    },
                                     style = MaterialTheme.typography.bodySmall,
-                                    fontWeight = FontWeight.SemiBold,
-                                    modifier = Modifier.padding(10.dp)
+                                    fontWeight = FontWeight.Bold
                                 )
+                                traitHints.forEach { hint ->
+                                    Text(
+                                        text = "• $hint",
+                                        style = MaterialTheme.typography.labelSmall
+                                    )
+                                }
                             }
                         }
 
-                        if (session.combatRound == 1) {
-                            Text(
-                                text = "1) ¿Quién empieza? (Sorpresa): Compara tu Percepción ($percVal%) o Sigilo ($stealthVal%) con la Awareness del enemigo. En combate normal empiezas tú, salvo sorpresa o rasgo Swift.",
-                                style = MaterialTheme.typography.bodySmall
-                            )
+                        // Bloque de turno del jugador
+                        val playerTurnBlock: @Composable (String) -> Unit = { stepTitle ->
+                            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                                Text(
+                                    text = stepTitle,
+                                    style = MaterialTheme.typography.titleSmall,
+                                    fontWeight = FontWeight.Bold,
+                                    color = AmberToughness
+                                )
+                                Text(
+                                    text = "• Tienes 2 Acciones (atacar, moverte, usar habilidad/poción).\n• Arma: ${weapon?.let { "${it.name} (${it.damageDie} ${it.damageType}, Habilidad ${weaponSkillVal ?: "—"}%)" } ?: "Sin arma equipada (revisa Equipo)"}.\n• Tira 1D100 físico ≤ tu habilidad de arma. Si sacas dobles (11, 22, 33…), márcala para subirla.\n• Si impactas: usa el botón D20 Zona de Impacto del enemigo abajo, tira daño y resta su Armadura.",
+                                    style = MaterialTheme.typography.bodySmall
+                                )
+                                StoryDiceInput(
+                                    label = "¿Pifia (96–100)? Tira D10 (p. 73)",
+                                    value = session.fumbleRoll,
+                                    max = 10,
+                                    onValueChange = { onSessionChange(session.copy(fumbleRoll = it)) }
+                                )
+                                if (fumbleEntry != null) {
+                                    StoryTableResultBox(
+                                        entry = fumbleEntry,
+                                        onApplyAction = { vm.applyQuickAction(it) }
+                                    )
+                                }
+                            }
                         }
 
-                        Text(
-                            text = "2) Tu turno (2 Acciones):\n• Arma actual: ${weapon?.let { "${it.name} (${it.damageDie} ${it.damageType})" } ?: "Sin arma equipada (revisa Equipo)"}\n• Tira 1D100 físico ≤ tu Habilidad de arma. Si sacas dobles (11, 22, 33…), márcala en Habilidades.\n• Si aciertas: tira D20 de Zona de Impacto, tira daño y resta la Armadura enemiga.",
-                            style = MaterialTheme.typography.bodySmall
-                        )
+                        // Bloque de turno enemigo con tarjetas interactivas
+                        val enemyTurnBlock: @Composable (String) -> Unit = { stepTitle ->
+                            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                Text(
+                                    text = stepTitle,
+                                    style = MaterialTheme.typography.titleSmall,
+                                    fontWeight = FontWeight.Bold,
+                                    color = CrimsonAccent
+                                )
+                                Text(
+                                    text = "• Para cada enemigo vivo, tira 1D6 de acción abajo.\n• Cuando te ataque, puedes usar 1 Reacción tirando 1D100 de Esquivar ($dodgeVal%) o Parar${state.gear.offHandShieldName?.let { " (+${state.gear.offHandShieldParry}% con $it)" } ?: ""}.\n• El daño entra primero a Aguante y luego a Salud:",
+                                    style = MaterialTheme.typography.bodySmall
+                                )
 
-                        StoryDiceInput(
-                            label = "¿Sacaste Pifia (96–100)? Tira D10 (p. 73)",
-                            value = session.fumbleRoll,
-                            max = 10,
-                            onValueChange = { onSessionChange(session.copy(fumbleRoll = it)) }
-                        )
-                        if (fumbleEntry != null) {
-                            StoryTableResultBox(
-                                entry = fumbleEntry,
-                                onApplyAction = { vm.applyQuickAction(it) }
-                            )
+                                if (combatState.activeEnemies.isEmpty()) {
+                                    if (session.enemySummary.isNotBlank()) {
+                                        Text(
+                                            text = "Enemigo anotado: ${session.enemySummary}",
+                                            style = MaterialTheme.typography.bodySmall,
+                                            fontWeight = FontWeight.SemiBold
+                                        )
+                                    }
+                                    OutlinedButton(
+                                        onClick = { onSessionChange(session.copy(stage = StoryStage.ENCOUNTER_ROLL)) },
+                                        modifier = Modifier.fillMaxWidth()
+                                    ) {
+                                        Text("Elegir enemigo del Bestiario para controlar HP y D6 aquí")
+                                    }
+                                } else {
+                                    combatState.activeEnemies.forEach { enemy ->
+                                        GuidedEnemyCard(
+                                            enemy = enemy,
+                                            onAdjustHp = { delta -> combatViewModel.adjustEnemyHp(enemy.instanceId, delta) },
+                                            onRollHitLoc = { combatViewModel.rollHitLocationForEnemy(enemy.instanceId) },
+                                            onRollD6 = { combatViewModel.rollActionForEnemy(enemy.instanceId) }
+                                        )
+                                    }
+                                }
+
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                                ) {
+                                    QuickAdjustPill(
+                                        label = "Aguante: ${state.toughness}",
+                                        onMinus = { vm.adjustToughness(-1) },
+                                        onPlus = { vm.adjustToughness(1) },
+                                        modifier = Modifier.weight(1f)
+                                    )
+                                    QuickAdjustPill(
+                                        label = "Salud: ${state.health}",
+                                        onMinus = { vm.adjustHealth(-1) },
+                                        onPlus = { vm.adjustHealth(1) },
+                                        modifier = Modifier.weight(1f)
+                                    )
+                                }
+                            }
                         }
 
-                        HorizontalDivider()
-
-                        Text(
-                            text = "3) Turno enemigo:\n• Tira 1D6 en la ficha del enemigo (en el Bestiario o libro) para ver qué acción hace.\n• Cuando te ataque, puedes usar 1 Reacción tirando 1D100 de Esquivar ($dodgeVal%) o Parar.\n• El daño entra primero a Aguante; si llega a 0 pasa a Salud:",
-                            style = MaterialTheme.typography.bodySmall
-                        )
-
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(8.dp)
-                        ) {
-                            QuickAdjustPill(
-                                label = "Aguante: ${state.toughness}",
-                                onMinus = { vm.adjustToughness(-1) },
-                                onPlus = { vm.adjustToughness(1) },
-                                modifier = Modifier.weight(1f)
-                            )
-                            QuickAdjustPill(
-                                label = "Salud: ${state.health}",
-                                onMinus = { vm.adjustHealth(-1) },
-                                onPlus = { vm.adjustHealth(1) },
-                                modifier = Modifier.weight(1f)
-                            )
+                        // Orden dinámico según Swift
+                        if (hasSwiftEnemy) {
+                            enemyTurnBlock("1) Turno Enemigo (Va primero por Swift)")
+                            HorizontalDivider()
+                            playerTurnBlock("2) Tu Turno (2 Acciones)")
+                        } else {
+                            playerTurnBlock("1) Tu Turno (2 Acciones)")
+                            HorizontalDivider()
+                            enemyTurnBlock("2) Turno Enemigo y tu Defensa")
                         }
 
                         OutlinedButton(
                             onClick = { onJumpToTab("COMBAT") },
                             modifier = Modifier.fillMaxWidth()
                         ) {
-                            Icon(Icons.Default.OpenInNew, contentDescription = null, modifier = Modifier.size(16.dp))
+                            Icon(Icons.AutoMirrored.Filled.OpenInNew, contentDescription = null, modifier = Modifier.size(16.dp))
                             Spacer(Modifier.width(6.dp))
-                            Text("Ver ficha completa y D6 en pestaña Combate")
+                            Text("Abrir pestaña Combate completa")
                         }
 
+                        val allDefeated = combatState.activeEnemies.isNotEmpty() && aliveEnemies.isEmpty()
                         Row(
                             modifier = Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
                             FilledTonalButton(
                                 onClick = {
+                                    combatViewModel.nextRound()
                                     onSessionChange(
                                         session.copy(
-                                            combatRound = session.combatRound + 1,
+                                            combatRound = activeRound + 1,
                                             fumbleRoll = ""
                                         )
                                     )
                                 },
                                 modifier = Modifier.weight(1f)
                             ) {
-                                Text("Ronda ${session.combatRound + 1} →")
+                                Text("Ronda ${activeRound + 1} →")
                             }
                             Button(
                                 onClick = {
@@ -855,7 +1118,7 @@ fun StoryGuideScreen(
                                 },
                                 modifier = Modifier.weight(1f)
                             ) {
-                                Text("¡Victoria! →")
+                                Text(if (allDefeated) "¡Todos vencidos! →" else "¡Victoria! →")
                             }
                         }
                     }
@@ -871,6 +1134,28 @@ fun StoryGuideScreen(
                         title = "Recuperar Aguante, XP y Botín",
                         pageHint = pageRefFor(db, "spoils", "Manual p. 196")
                     ) {
+                        if (combatState.defeatedSpoils.isNotEmpty()) {
+                            Surface(
+                                shape = MaterialTheme.shapes.small,
+                                color = MaterialTheme.colorScheme.secondaryContainer,
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
+                                Column(
+                                    modifier = Modifier.padding(10.dp),
+                                    verticalArrangement = Arrangement.spacedBy(4.dp)
+                                ) {
+                                    Text(
+                                        text = "Botín propio de los enemigos derrotados:",
+                                        style = MaterialTheme.typography.labelMedium,
+                                        fontWeight = FontWeight.Bold
+                                    )
+                                    combatState.defeatedSpoils.forEach { (name, spoils) ->
+                                        Text("• $name: $spoils", style = MaterialTheme.typography.bodySmall)
+                                    }
+                                }
+                            }
+                        }
+
                         Text(
                             text = "1) Recupera 1D4 de Aguante (Toughness):",
                             style = MaterialTheme.typography.labelLarge,
@@ -968,10 +1253,13 @@ fun StoryGuideScreen(
                         }
 
                         Button(
-                            onClick = { onSessionChange(session.copy(stage = StoryStage.END_ROOM)) },
+                            onClick = {
+                                combatViewModel.clearEncounter()
+                                onSessionChange(session.copy(stage = StoryStage.END_ROOM))
+                            },
                             modifier = Modifier.fillMaxWidth()
                         ) {
-                            Text("Continuar al Cierre de sala →")
+                            Text("Limpiar encuentro y cerrar sala →")
                         }
                     }
                 }
@@ -1017,7 +1305,7 @@ fun StoryGuideScreen(
                             },
                             modifier = Modifier.fillMaxWidth()
                         ) {
-                            Icon(Icons.Default.ArrowForward, contentDescription = null, modifier = Modifier.size(18.dp))
+                            Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = null, modifier = Modifier.size(18.dp))
                             Spacer(Modifier.width(6.dp))
                             Text("Abrir siguiente puerta (Sala #${session.roomNumber + 1})")
                         }
@@ -1079,7 +1367,6 @@ fun StoryGuideScreen(
                 }
             }
 
-            // Botón de duda rápida con IA al final
             OutlinedButton(
                 onClick = onOpenManualAi,
                 modifier = Modifier.fillMaxWidth()
@@ -1091,7 +1378,6 @@ fun StoryGuideScreen(
             Spacer(Modifier.height(8.dp))
         }
 
-        // Navegación inferior fija de 2 botones (Atrás / Inicio)
         if (session.stage != StoryStage.START) {
             Row(
                 modifier = Modifier
@@ -1115,7 +1401,7 @@ fun StoryGuideScreen(
                         onSessionChange(session.copy(stage = prev))
                     }
                 ) {
-                    Icon(Icons.Default.ArrowBack, contentDescription = null, modifier = Modifier.size(16.dp))
+                    Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(Modifier.width(4.dp))
                     Text("Paso anterior")
                 }
@@ -1123,6 +1409,135 @@ fun StoryGuideScreen(
                     onClick = { onSessionChange(session.copy(stage = StoryStage.START)) }
                 ) {
                     Text("Menú de Guía")
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun GuidedEnemyCard(
+    enemy: ActiveEnemy,
+    onAdjustHp: (Int) -> Unit,
+    onRollHitLoc: () -> Unit,
+    onRollD6: () -> Unit
+) {
+    Surface(
+        shape = MaterialTheme.shapes.small,
+        color = if (enemy.isAlive) CryptVariant else CryptVariant.copy(alpha = 0.45f),
+        border = BorderStroke(1.dp, if (enemy.isAlive) CrimsonAccent.copy(alpha = 0.45f) else MaterialTheme.colorScheme.outlineVariant),
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        Column(
+            modifier = Modifier.padding(10.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp)
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = if (enemy.isAlive) enemy.label else "${enemy.label} (Derrotado)",
+                        style = MaterialTheme.typography.titleSmall,
+                        fontWeight = FontWeight.Bold
+                    )
+                    Text(
+                        text = "CS ${enemy.creature.combatSkill} · Armadura ${enemy.creature.armor} · ${enemy.creature.hitLocation}",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.secondary
+                    )
+                }
+                Text(
+                    text = "${enemy.currentHp}/${enemy.maxHp} HP",
+                    style = MaterialTheme.typography.titleSmall,
+                    fontWeight = FontWeight.Bold,
+                    color = if (enemy.isAlive) CrimsonAccent else MaterialTheme.colorScheme.secondary
+                )
+            }
+
+            if (enemy.creature.traits.isNotEmpty()) {
+                Text(
+                    text = "Rasgos: ${enemy.creature.traits.joinToString(", ")}",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = AmberToughness
+                )
+            }
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                OutlinedButton(
+                    onClick = { onAdjustHp(-5) },
+                    contentPadding = PaddingValues(horizontal = 8.dp, vertical = 2.dp),
+                    modifier = Modifier.weight(1f)
+                ) { Text("-5 HP") }
+                OutlinedButton(
+                    onClick = { onAdjustHp(-1) },
+                    contentPadding = PaddingValues(horizontal = 8.dp, vertical = 2.dp),
+                    modifier = Modifier.weight(1f)
+                ) { Text("-1 HP") }
+                OutlinedButton(
+                    onClick = { onAdjustHp(1) },
+                    contentPadding = PaddingValues(horizontal = 8.dp, vertical = 2.dp),
+                    modifier = Modifier.weight(1f)
+                ) { Text("+1 HP") }
+            }
+
+            if (enemy.isAlive) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    FilledTonalButton(
+                        onClick = onRollHitLoc,
+                        contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp),
+                        modifier = Modifier.weight(1f)
+                    ) { Text("Zona D20", style = MaterialTheme.typography.labelMedium) }
+                    Button(
+                        onClick = onRollD6,
+                        contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp),
+                        modifier = Modifier.weight(1f)
+                    ) { Text("Acción D6", style = MaterialTheme.typography.labelMedium) }
+                }
+            }
+
+            enemy.lastHitLocation?.let { hit ->
+                val crit = if (hit.isWeakSpot) " · ¡CRÍTICO (Punto Débil)!" else ""
+                Text(
+                    text = "🎯 Impacto [D20=${hit.dieRoll}]: ${hit.bodyPart}$crit (resta Armadura ${enemy.creature.armor})",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = CyanSanity,
+                    fontWeight = FontWeight.SemiBold
+                )
+            }
+
+            enemy.lastRoll?.let { rolled ->
+                val act = rolled.action
+                Surface(
+                    shape = MaterialTheme.shapes.extraSmall,
+                    color = MaterialTheme.colorScheme.surfaceVariant,
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Column(modifier = Modifier.padding(8.dp)) {
+                        Text(
+                            text = if (act != null) {
+                                "🎲 D6=${rolled.dieRoll} → ${act.name} (${act.kind.ifBlank { "Acción" }})"
+                            } else {
+                                "🎲 D6=${rolled.dieRoll} → Ataque base (CS ${enemy.creature.combatSkill})"
+                            },
+                            style = MaterialTheme.typography.labelMedium,
+                            fontWeight = FontWeight.Bold
+                        )
+                        if (act != null && act.description.isNotBlank()) {
+                            Text(
+                                text = act.description,
+                                style = MaterialTheme.typography.bodySmall
+                            )
+                        }
+                    }
                 }
             }
         }

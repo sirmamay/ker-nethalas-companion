@@ -28,7 +28,10 @@ data class CoopSharedPayload(
     val thickDarknessActive: Boolean = false,
     val growingDarknessAlert: Boolean = false,
     val combat: CombatSavedState = CombatSavedState(),
-    val storyGuide: StoryGuideSession = StoryGuideSession()
+    val storyGuide: StoryGuideSession = StoryGuideSession(),
+    val activeTurnPlayerId: String? = null,
+    val turnSequence: Long = 0L,
+    val lastTurnMessage: String = ""
 )
 
 @Serializable
@@ -50,14 +53,19 @@ data class CoopUiState(
     val isConnecting: Boolean = false,
     val errorMessage: String? = null,
     val localPlayerId: String = "",
-    val players: List<CoopPlayerStatus> = emptyList()
+    val players: List<CoopPlayerStatus> = emptyList(),
+    val activeTurnPlayerId: String? = null,
+    val turnSequence: Long = 0L,
+    val lastTurnMessage: String = ""
 ) {
     val isConnected: Boolean get() = !roomCode.isNullOrBlank()
     val partners: List<CoopPlayerStatus> get() = players.filter { it.playerId != localPlayerId }
+    val isMyTurn: Boolean get() = isConnected && !activeTurnPlayerId.isNullOrBlank() && activeTurnPlayerId == localPlayerId
 }
 
 class CoopSyncManager(context: Context) {
-    private val prefs = context.getSharedPreferences("ker_nethalas_coop", Context.MODE_PRIVATE)
+    private val appContext = context.applicationContext
+    private val prefs = appContext.getSharedPreferences("ker_nethalas_coop", Context.MODE_PRIVATE)
     private val json = Json {
         ignoreUnknownKeys = true
         encodeDefaults = true
@@ -78,6 +86,7 @@ class CoopSyncManager(context: Context) {
     private var roomListener: ValueEventListener? = null
     private var lastSyncedPayloadJson: String? = null
     private var lastPushedPlayerJson: String? = null
+    private var lastNotifiedTurnSeq: Long = 0L
 
     private fun roomsRoot(): DatabaseReference {
         return FirebaseDatabase.getInstance().reference.child("rooms")
@@ -95,7 +104,12 @@ class CoopSyncManager(context: Context) {
 
         runCatching {
             val ref = roomsRoot().child(code)
-            val payloadJson = json.encodeToString(initialPayload)
+            val seededPayload = initialPayload.copy(
+                activeTurnPlayerId = localPlayerId,
+                turnSequence = 0L,
+                lastTurnMessage = ""
+            )
+            val payloadJson = json.encodeToString(seededPayload)
             val playerJson = json.encodeToString(localChar.toPlayerStatus(localPlayerId))
             val initialData = mapOf(
                 "createdAt" to System.currentTimeMillis(),
@@ -105,9 +119,11 @@ class CoopSyncManager(context: Context) {
             )
             lastSyncedPayloadJson = payloadJson
             lastPushedPlayerJson = playerJson
+            lastNotifiedTurnSeq = 0L
 
             ref.setValue(initialData)
                 .addOnSuccessListener {
+                    _uiState.update { it.copy(activeTurnPlayerId = localPlayerId, turnSequence = 0L, lastTurnMessage = "") }
                     attachToRoom(code, ref)
                 }
                 .addOnFailureListener { err ->
@@ -182,14 +198,33 @@ class CoopSyncManager(context: Context) {
                 val remotePayloadJson = snapshot.child("payloadJson").getValue(String::class.java)
                 val updatedBy = snapshot.child("updatedBy").getValue(String::class.java)
 
-                if (!remotePayloadJson.isNullOrBlank() &&
-                    remotePayloadJson != lastSyncedPayloadJson &&
-                    updatedBy != localPlayerId
-                ) {
+                var nextTurnPlayer = _uiState.value.activeTurnPlayerId
+                var nextTurnSeq = _uiState.value.turnSequence
+                var nextTurnMsg = _uiState.value.lastTurnMessage
+
+                if (!remotePayloadJson.isNullOrBlank()) {
                     runCatching { json.decodeFromString<CoopSharedPayload>(remotePayloadJson) }
                         .onSuccess { decoded ->
-                            lastSyncedPayloadJson = remotePayloadJson
-                            _incomingPayload.value = decoded
+                            nextTurnPlayer = decoded.activeTurnPlayerId
+                            nextTurnSeq = decoded.turnSequence
+                            nextTurnMsg = decoded.lastTurnMessage
+
+                            if (updatedBy != localPlayerId &&
+                                decoded.turnSequence > lastNotifiedTurnSeq &&
+                                decoded.activeTurnPlayerId == localPlayerId
+                            ) {
+                                lastNotifiedTurnSeq = decoded.turnSequence
+                                CoopTurnNotifier.notifyTurn(
+                                    context = appContext,
+                                    title = "¡Es tu turno en Ker Nethalas!",
+                                    message = decoded.lastTurnMessage.ifBlank { "Tu compañero terminó su parte." }
+                                )
+                            }
+
+                            if (remotePayloadJson != lastSyncedPayloadJson && updatedBy != localPlayerId) {
+                                lastSyncedPayloadJson = remotePayloadJson
+                                _incomingPayload.value = decoded
+                            }
                         }
                 }
 
@@ -205,7 +240,10 @@ class CoopSyncManager(context: Context) {
                         roomCode = code,
                         isConnecting = false,
                         errorMessage = null,
-                        players = parsedPlayers.sortedBy { p -> p.name }
+                        players = parsedPlayers.sortedBy { p -> p.name },
+                        activeTurnPlayerId = nextTurnPlayer,
+                        turnSequence = nextTurnSeq,
+                        lastTurnMessage = nextTurnMsg
                     )
                 }
             }
@@ -226,6 +264,31 @@ class CoopSyncManager(context: Context) {
 
     fun consumeIncomingPayload() {
         _incomingPayload.value = null
+    }
+
+    fun passTurnToPartner(
+        senderName: String,
+        basePayload: CoopSharedPayload,
+        customMessage: String = ""
+    ) {
+        val partner = _uiState.value.partners.firstOrNull()
+        val targetId = partner?.playerId ?: return
+        val nextSeq = maxOf(_uiState.value.turnSequence, basePayload.turnSequence) + 1L
+        val msg = customMessage.ifBlank { "$senderName terminó su parte. ¡Te toca!" }
+
+        val updated = basePayload.copy(
+            activeTurnPlayerId = targetId,
+            turnSequence = nextSeq,
+            lastTurnMessage = msg
+        )
+        _uiState.update {
+            it.copy(
+                activeTurnPlayerId = targetId,
+                turnSequence = nextSeq,
+                lastTurnMessage = msg
+            )
+        }
+        pushSharedPayload(updated)
     }
 
     fun pushSharedPayload(payload: CoopSharedPayload) {
@@ -266,12 +329,16 @@ class CoopSyncManager(context: Context) {
         roomListener = null
         lastSyncedPayloadJson = null
         lastPushedPlayerJson = null
+        lastNotifiedTurnSeq = 0L
         _incomingPayload.value = null
         _uiState.update {
             it.copy(
                 roomCode = null,
                 isConnecting = false,
-                players = emptyList()
+                players = emptyList(),
+                activeTurnPlayerId = null,
+                turnSequence = 0L,
+                lastTurnMessage = ""
             )
         }
     }

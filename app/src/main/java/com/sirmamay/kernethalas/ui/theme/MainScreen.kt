@@ -38,6 +38,7 @@ import kotlinx.coroutines.launch
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.sirmamay.kernethalas.model.CombatSavedState
 import kotlinx.coroutines.delay
+import android.Manifest
 
 private enum class SectionTab { STATUS, COMBAT, GEAR, PROGRESSION, MASTERIES, MAP, TABLES, SKILLS, CAMP }
 
@@ -94,6 +95,20 @@ fun MainScreen(viewModel: KerNethalasViewModel) {
     val combatUiForCoop by combatViewModel.uiState.collectAsState()
     var showCoopDialog by remember { mutableStateOf(false) }
 
+    val notifPermissionLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.RequestPermission(),
+        onResult = {}
+    )
+
+    LaunchedEffect(coopState.isConnected) {
+        if (coopState.isConnected &&
+            Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+            !CoopTurnNotifier.hasNotificationPermission(coopContext)
+        ) {
+            notifPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+        }
+    }
+
     DisposableEffect(Unit) {
         onDispose { coopManager.disconnect() }
     }
@@ -141,7 +156,10 @@ fun MainScreen(viewModel: KerNethalasViewModel) {
                     round = combatUiForCoop.round,
                     combatLog = combatUiForCoop.combatLog
                 ),
-                storyGuide = storyGuideSession
+                storyGuide = storyGuideSession,
+                activeTurnPlayerId = coopState.activeTurnPlayerId,
+                turnSequence = coopState.turnSequence,
+                lastTurnMessage = coopState.lastTurnMessage
             )
         )
     }
@@ -440,7 +458,7 @@ fun MainScreen(viewModel: KerNethalasViewModel) {
                 if (coopState.isConnected) {
                     val partner = coopState.partners.firstOrNull()
                     Surface(
-                        color = CryptVariant,
+                        color = if (coopState.isMyTurn) CrimsonAccent.copy(alpha = 0.28f) else CryptVariant,
                         tonalElevation = 2.dp,
                         modifier = Modifier.fillMaxWidth()
                     ) {
@@ -449,29 +467,60 @@ fun MainScreen(viewModel: KerNethalasViewModel) {
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .clickable { showCoopDialog = true }
-                                .padding(horizontal = 12.dp, vertical = 5.dp)
+                                .padding(horizontal = 10.dp, vertical = 4.dp),
+                            horizontalArrangement = Arrangement.spacedBy(6.dp)
                         ) {
                             Icon(
-                                imageVector = Icons.Default.Group,
+                                imageVector = if (coopState.isMyTurn) Icons.Default.NotificationsActive else Icons.Default.Group,
                                 contentDescription = null,
                                 tint = AmberToughness,
                                 modifier = Modifier.size(16.dp)
                             )
-                            Spacer(Modifier.width(6.dp))
                             Text(
-                                text = if (partner != null) {
-                                    "Co-op ${coopState.roomCode} · ${partner.name}: HP ${partner.health}/${partner.maxHealth} · Ag ${partner.toughness}/${partner.maxToughness}"
-                                } else {
-                                    "Co-op ${coopState.roomCode} · Esperando compañero..."
+                                text = when {
+                                    coopState.isMyTurn && partner != null ->
+                                        "¡TU TURNO! · ${partner.name}: HP ${partner.health}/${partner.maxHealth}"
+                                    partner != null ->
+                                        "Co-op ${coopState.roomCode} · ${partner.name}: HP ${partner.health}/${partner.maxHealth} · Ag ${partner.toughness}/${partner.maxToughness}"
+                                    else ->
+                                        "Co-op ${coopState.roomCode} · Esperando compañero..."
                                 },
                                 style = MaterialTheme.typography.labelMedium,
                                 color = AmberToughness,
                                 modifier = Modifier.weight(1f)
                             )
+                            if (partner != null) {
+                                FilledTonalButton(
+                                    onClick = {
+                                        val payload = CoopSharedPayload(
+                                            dungeonMap = state.dungeonMap,
+                                            tensionDie = state.tensionDie,
+                                            defaultTensionDie = state.defaultTensionDie,
+                                            domainDie = state.domainDie,
+                                            thickDarknessActive = state.thickDarknessActive,
+                                            growingDarknessAlert = state.growingDarknessAlert,
+                                            combat = CombatSavedState(
+                                                activeEnemies = combatUiForCoop.activeEnemies,
+                                                round = combatUiForCoop.round,
+                                                combatLog = combatUiForCoop.combatLog
+                                            ),
+                                            storyGuide = storyGuideSession,
+                                            activeTurnPlayerId = coopState.activeTurnPlayerId,
+                                            turnSequence = coopState.turnSequence,
+                                            lastTurnMessage = coopState.lastTurnMessage
+                                        )
+                                        coopManager.passTurnToPartner(state.name, payload)
+                                    },
+                                    contentPadding = PaddingValues(horizontal = 8.dp, vertical = 2.dp),
+                                    modifier = Modifier.height(28.dp)
+                                ) {
+                                    Text("Pasar turno", style = MaterialTheme.typography.labelSmall)
+                                }
+                            }
                         }
                     }
                 }
-                /* TOP_GUIDE_RETURN_BANNER */
+                                /* TOP_GUIDE_RETURN_BANNER */
                 if (guideProgress.returnBannerVisible && !guideProgress.isDialogOpen) {
                     Surface(
                         color = MaterialTheme.colorScheme.primaryContainer,
@@ -516,6 +565,7 @@ fun MainScreen(viewModel: KerNethalasViewModel) {
                 Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
             if (isStoryGuideMode) {
                 StoryGuideScreen(
+                            combatViewModel = combatViewModel,
                     state = state,
                     db = viewModel.referenceDb,
                     vm = viewModel,
