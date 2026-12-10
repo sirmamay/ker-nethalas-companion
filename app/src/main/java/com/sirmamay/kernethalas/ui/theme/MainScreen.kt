@@ -87,6 +87,14 @@ fun MainScreen(viewModel: KerNethalasViewModel) {
     var isStoryGuideMode by remember { mutableStateOf(false) }
     var returnToStoryGuideBanner by remember { mutableStateOf(false) }
     var storyGuideSession by remember { mutableStateOf(StoryGuideSession()) }
+    val welcomeContext = LocalContext.current
+    val uxPrefs = remember(welcomeContext) {
+        welcomeContext.getSharedPreferences("ker_nethalas_ux_prefs", Context.MODE_PRIVATE)
+    }
+    var showWelcomeDialog by remember {
+        mutableStateOf(!uxPrefs.getBoolean("hide_first_run_welcome", false))
+    }
+    var dontShowWelcomeAgain by remember { mutableStateOf(false) }
     val coopContext = LocalContext.current
     val combatViewModel: CombatViewModel = viewModel()
     val coopManager = remember(coopContext) { CoopSyncManager(coopContext.applicationContext) }
@@ -933,6 +941,84 @@ fun MainScreen(viewModel: KerNethalasViewModel) {
             onDismiss = {
                 coopManager.clearError()
                 showCoopDialog = false
+            }
+        )
+    }
+
+    if (showWelcomeDialog) {
+        AlertDialog(
+            onDismissRequest = {
+                if (dontShowWelcomeAgain) {
+                    uxPrefs.edit().putBoolean("hide_first_run_welcome", true).apply()
+                }
+                showWelcomeDialog = false
+            },
+            icon = {
+                Icon(
+                    imageVector = Icons.Default.Explore,
+                    contentDescription = null,
+                    tint = AmberToughness
+                )
+            },
+            title = {
+                Text(
+                    text = "¿Es tu primera partida?",
+                    fontWeight = FontWeight.Bold
+                )
+            },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Text(
+                        text = "Si estás aprendiendo Ker Nethalas, te recomendamos empezar en el Modo Guía: te lleva sala por sala y te explica los combates paso a paso.",
+                        style = MaterialTheme.typography.bodyMedium
+                    )
+                    Text(
+                        text = "Siempre puedes cambiar entre Modo Guía y Modo Completo desde el menú ⋮ arriba a la derecha.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.secondary
+                    )
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clickable { dontShowWelcomeAgain = !dontShowWelcomeAgain }
+                            .padding(vertical = 2.dp)
+                    ) {
+                        Checkbox(
+                            checked = dontShowWelcomeAgain,
+                            onCheckedChange = { dontShowWelcomeAgain = it }
+                        )
+                        Text(
+                            text = "No volver a mostrar este aviso",
+                            style = MaterialTheme.typography.bodySmall
+                        )
+                    }
+                }
+            },
+            confirmButton = {
+                Button(
+                    onClick = {
+                        if (dontShowWelcomeAgain) {
+                            uxPrefs.edit().putBoolean("hide_first_run_welcome", true).apply()
+                        }
+                        isStoryGuideMode = true
+                        showWelcomeDialog = false
+                    }
+                ) {
+                    Text("Ir al Modo Guía")
+                }
+            },
+            dismissButton = {
+                TextButton(
+                    onClick = {
+                        if (dontShowWelcomeAgain) {
+                            uxPrefs.edit().putBoolean("hide_first_run_welcome", true).apply()
+                        }
+                        showWelcomeDialog = false
+                    }
+                ) {
+                    Text("Modo Completo")
+                }
             }
         )
     }
