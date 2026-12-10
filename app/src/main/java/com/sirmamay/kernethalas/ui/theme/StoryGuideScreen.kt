@@ -139,6 +139,12 @@ fun StoryGuideScreen(
     combatViewModel: CombatViewModel = viewModel()
 ) {
     val scrollState = rememberScrollState()
+    var hudExpanded by remember { mutableStateOf(false) }
+    var showQuickDiceDialog by remember { mutableStateOf(false) }
+
+    if (showQuickDiceDialog) {
+        GuidedQuickDiceDialog(onDismiss = { showQuickDiceDialog = false })
+    }
     val combatState by combatViewModel.uiState.collectAsState()
 
     LaunchedEffect(state.level) {
@@ -170,34 +176,48 @@ fun StoryGuideScreen(
                     color = MaterialTheme.colorScheme.secondary
                 )
             }
-            OutlinedButton(
-                onClick = onExitGuideMode,
-                contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp)
-            ) {
-                Text("Modo Completo", style = MaterialTheme.typography.labelMedium)
-            }
-        }
-
-        // Franja mínima de 5 datos esenciales
-        Card(
-            colors = CardDefaults.cardColors(containerColor = CryptVariant),
-            modifier = Modifier.fillMaxWidth()
-        ) {
             Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 10.dp, vertical = 8.dp),
-                horizontalArrangement = Arrangement.SpaceBetween
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(2.dp)
             ) {
-                MiniStat("Salud", "${state.health}/${state.maxHealth}", CrimsonAccent)
-                MiniStat("Aguante", "${state.toughness}/${state.maxToughness}", AmberToughness)
-                MiniStat("Luz", "${state.lightsource}/${state.maxLightsource}", CyanSanity)
-                MiniStat("Tensión", state.tensionDie.label, VioletAether)
-                MiniStat("Dominio", state.domainDie.label, MaterialTheme.colorScheme.onSurface)
+                IconButton(
+                    onClick = { showQuickDiceDialog = true },
+                    modifier = Modifier.size(34.dp)
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.Casino,
+                        contentDescription = "Dados rápidos",
+                        tint = AmberToughness,
+                        modifier = Modifier.size(20.dp)
+                    )
+                }
+                IconButton(
+                    onClick = onOpenManualAi,
+                    modifier = Modifier.size(34.dp)
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.AutoAwesome,
+                        contentDescription = "Preguntar al Manual (IA)",
+                        tint = CyanSanity,
+                        modifier = Modifier.size(20.dp)
+                    )
+                }
+                OutlinedButton(
+                    onClick = onExitGuideMode,
+                    contentPadding = PaddingValues(horizontal = 8.dp, vertical = 2.dp)
+                ) {
+                    Text("Completo", style = MaterialTheme.typography.labelSmall)
+                }
             }
         }
 
-        GuidedQuickDiceBar()
+        GuidedCollapsibleHud(
+            state = state,
+            expanded = hudExpanded,
+            onToggle = { hudExpanded = !hudExpanded },
+            onAdjustHealth = { vm.adjustHealth(it) },
+            onAdjustToughness = { vm.adjustToughness(it) }
+        )
 
         // Alerta de Oscuridad Creciente si se disparó
         if (state.growingDarknessAlert) {
@@ -365,10 +385,10 @@ fun StoryGuideScreen(
                                 style = MaterialTheme.typography.bodySmall
                             )
                         }
-                        GuidedDoorChestCard(
+                        GuidedDoorCheckCard(
                             state = state,
-                            defaultTitle = "¿La puerta está cerrada o con trampa?",
-                            onGoToLoot = { onSessionChange(session.copy(stage = StoryStage.POST_COMBAT)) },
+                            roomNumber = session.roomNumber,
+                            onAddXp = { vm.addXp(it) },
                             onGoToTrap = { onSessionChange(session.copy(detailRoll = "", stage = StoryStage.TRAP)) }
                         )
                         Button(
@@ -719,17 +739,10 @@ fun StoryGuideScreen(
                         title = "Detectar o evitar la trampa",
                         pageHint = pageRefFor(db, "traps", "Manual p. 105")
                     ) {
-                        Text(
-                            text = "Paso 1: Intenta detectar la trampa antes de pisarla.",
-                            style = MaterialTheme.typography.bodySmall
+                        GuidedTrapStepper(
+                            state = state,
+                            onAddXp = { vm.addXp(it) }
                         )
-                        GuidedSkillCheckBox(title = "1) Detectar trampa (Percepción)", targetPercent = perc)
-                        Text(
-                            text = "Paso 2: Si la detectaste, intenta desactivarla o esquivarla:",
-                            style = MaterialTheme.typography.bodySmall
-                        )
-                        GuidedSkillCheckBox(title = "2A) Desactivar (Latrocinio)", targetPercent = thiev)
-                        GuidedSkillCheckBox(title = "2B) Esquivar (Acrobacias)", targetPercent = acro)
                         HorizontalDivider()
                         Text(
                             text = "Paso 3: Si se activó la trampa, tira 1D10 para saber qué efecto sufres:",
@@ -1481,14 +1494,7 @@ fun StoryGuideScreen(
                 }
             }
 
-            OutlinedButton(
-                onClick = onOpenManualAi,
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Icon(Icons.Default.AutoAwesome, contentDescription = null, modifier = Modifier.size(16.dp))
-                Spacer(Modifier.width(6.dp))
-                Text("¿Duda de reglas? Preguntar al Manual (IA)")
-            }
+
             Spacer(Modifier.height(8.dp))
         }
 
