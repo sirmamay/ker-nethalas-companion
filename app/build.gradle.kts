@@ -15,8 +15,8 @@ android {
         applicationId = "com.sirmamay.kernethalas"
         minSdk = 26
         targetSdk = 37
-        versionCode = 24
-        versionName = "1.18.4"
+        versionCode = 25
+        versionName = "1.18.5"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

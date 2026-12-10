@@ -237,6 +237,22 @@ fun StoryGuideScreen(
                             entry = gdEntry,
                             onApplyAction = { vm.applyQuickAction(it) }
                         )
+                        StoryResolutionAssistant(
+                            entry = gdEntry,
+                            state = state,
+                            db = db,
+                            vm = vm,
+                            onNavigateStage = { nextStage, note ->
+                                onSessionChange(
+                                    session.copy(
+                                        detailRoll = "",
+                                        combatTableNote = note,
+                                        stage = nextStage
+                                    )
+                                )
+                            },
+                            onOpenManualAi = onOpenManualAi
+                        )
                     }
                 }
             }
@@ -550,6 +566,14 @@ fun StoryGuideScreen(
                         title = "Rebuscar suministros (Scavenging)",
                         pageHint = pageRefFor(db, "scavenging", "Manual p. 103")
                     ) {
+                        if (session.combatTableNote.isNotBlank()) {
+                            Text(
+                                text = session.combatTableNote,
+                                style = MaterialTheme.typography.labelMedium,
+                                color = AmberToughness,
+                                fontWeight = FontWeight.SemiBold
+                            )
+                        }
                         Text(
                             text = "No hay enemigos a la vista. Puedes intentar Rebuscar tirando 1D100 físico y sacando ≤ $scavSkill% (tu habilidad actual de Rebuscar). Si aciertas, tira 1D20 aquí:",
                             style = MaterialTheme.typography.bodyMedium
@@ -611,6 +635,22 @@ fun StoryGuideScreen(
                                 entry = eventEntry,
                                 onApplyAction = { vm.applyQuickAction(it) }
                             )
+                            StoryResolutionAssistant(
+                                entry = eventEntry,
+                                state = state,
+                                db = db,
+                                vm = vm,
+                                onNavigateStage = { nextStage, note ->
+                                    onSessionChange(
+                                        session.copy(
+                                            detailRoll = "",
+                                            combatTableNote = note,
+                                            stage = nextStage
+                                        )
+                                    )
+                                },
+                                onOpenManualAi = onOpenManualAi
+                            )
                         }
                         FilledTonalButton(
                             onClick = {
@@ -661,6 +701,22 @@ fun StoryGuideScreen(
                             StoryTableResultBox(
                                 entry = trapEntry,
                                 onApplyAction = { vm.applyQuickAction(it) }
+                            )
+                            StoryResolutionAssistant(
+                                entry = trapEntry,
+                                state = state,
+                                db = db,
+                                vm = vm,
+                                onNavigateStage = { nextStage, note ->
+                                    onSessionChange(
+                                        session.copy(
+                                            detailRoll = "",
+                                            combatTableNote = note,
+                                            stage = nextStage
+                                        )
+                                    )
+                                },
+                                onOpenManualAi = onOpenManualAi
                             )
                         }
                         FilledTonalButton(
@@ -1347,6 +1403,22 @@ fun StoryGuideScreen(
                             StoryTableResultBox(
                                 entry = campEntry,
                                 onApplyAction = { vm.applyQuickAction(it) }
+                            )
+                            StoryResolutionAssistant(
+                                entry = campEntry,
+                                state = state,
+                                db = db,
+                                vm = vm,
+                                onNavigateStage = { nextStage, note ->
+                                    onSessionChange(
+                                        session.copy(
+                                            detailRoll = "",
+                                            combatTableNote = note,
+                                            stage = nextStage
+                                        )
+                                    )
+                                },
+                                onOpenManualAi = onOpenManualAi
                             )
                         }
                         Button(
