@@ -245,7 +245,7 @@ class KerNethalasViewModel(application: Application) : AndroidViewModel(applicat
             else -> current
         }
 
-        updated.copy(xp = nextXp, abilityPoints = nextPoints)
+        updated.copy(level = current.level + 1, xp = nextXp, abilityPoints = nextPoints)
     }
 
     fun rollSkillImprovement(skillName: String): String {
@@ -405,12 +405,7 @@ class KerNethalasViewModel(application: Application) : AndroidViewModel(applicat
     }
 
     fun addXp(amount: Int) = updateAndSave {
-        val total = it.xp + amount
-        if (total >= 1000) {
-            it.copy(level = it.level + 1, xp = total - 1000)
-        } else {
-            it.copy(xp = total.coerceAtLeast(0))
-        }
+        it.copy(xp = (it.xp + amount).coerceAtLeast(0))
     }
 
     fun enterNewRoom() = updateAndSave {
@@ -482,10 +477,37 @@ class KerNethalasViewModel(application: Application) : AndroidViewModel(applicat
         val updatedCells = if (tileType == null) {
             map.cells - key
         } else {
-            val existingNote = map.cells[key]?.note ?: ""
-            map.cells + (key to MapCell(type = tileType, note = existingNote))
+            val existing = map.cells[key]
+            map.cells + (key to MapCell(
+                type = tileType,
+                note = existing?.note ?: "",
+                tileId = existing?.tileId,
+                rotation = existing?.rotation ?: 0
+            ))
         }
         current.copy(dungeonMap = map.copy(cells = updatedCells))
+    }
+
+    fun placeMapTile(row: Int, col: Int, tileType: TileType, tileId: Int, rotation: Int) = updateAndSave { current ->
+        val map = current.dungeonMap
+        val key = DungeonMapState.key(row, col)
+        val existingNote = map.cells[key]?.note ?: ""
+        val nextCell = MapCell(
+            type = tileType,
+            note = existingNote,
+            tileId = tileId,
+            rotation = ((rotation % 360) + 360) % 360
+        )
+        current.copy(dungeonMap = map.copy(cells = map.cells + (key to nextCell)))
+    }
+
+    fun rotateMapCell(row: Int, col: Int) = updateAndSave { current ->
+        val map = current.dungeonMap
+        val key = DungeonMapState.key(row, col)
+        val existing = map.cells[key] ?: return@updateAndSave current
+        if (existing.tileId == null) return@updateAndSave current
+        val nextCell = existing.copy(rotation = (existing.rotation + 90) % 360)
+        current.copy(dungeonMap = map.copy(cells = map.cells + (key to nextCell)))
     }
 
     fun movePlayerOnMap(row: Int, col: Int) = updateAndSave { current ->

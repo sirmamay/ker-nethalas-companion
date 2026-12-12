@@ -120,13 +120,6 @@ fun DungeonMapPane(map: DungeonMapState, vm: KerNethalasViewModel) {
 
     var selectedTileId by remember { mutableIntStateOf(26) }
     var brushRotation by remember { mutableIntStateOf(0) }
-    var placedTiles by remember { mutableStateOf(MapTileVisualStore.load(context)) }
-
-    fun updatePlacedTiles(transform: (Map<String, PlacedTileVisual>) -> Map<String, PlacedTileVisual>) {
-        val next = transform(placedTiles)
-        placedTiles = next
-        MapTileVisualStore.save(context, next)
-    }
 
     val currentKey = DungeonMapState.key(map.playerRow, map.playerCol)
     val currentCellNote = map.cells[currentKey]?.note.orEmpty()
@@ -317,9 +310,10 @@ fun DungeonMapPane(map: DungeonMapState, vm: KerNethalasViewModel) {
                             for (c in 0 until map.gridSize) {
                                 val cellKey = DungeonMapState.key(r, c)
                                 val cell = map.cells[cellKey]
-                                val visual = placedTiles[cellKey]
-                                val tileBitmap = remember(visual?.tileId) {
-                                    visual?.let { MapTileAssetCache.get(context, it.tileId) }
+                                val tileId = cell?.tileId
+                                val tileRotation = cell?.rotation ?: 0
+                                val tileBitmap = remember(tileId) {
+                                    tileId?.let { MapTileAssetCache.get(context, it) }
                                 }
                                 val isPlayerHere = (r == map.playerRow && c == map.playerCol)
 
@@ -356,24 +350,11 @@ fun DungeonMapPane(map: DungeonMapState, vm: KerNethalasViewModel) {
                                                 when (activeTool) {
                                                     MapTool.TILE -> {
                                                         val autoType = if (selectedTileId <= 25) TileType.CORRIDOR else TileType.ROOM
-                                                        vm.paintMapCell(r, c, autoType)
-                                                        updatePlacedTiles {
-                                                            it + (cellKey to PlacedTileVisual(selectedTileId, brushRotation))
-                                                        }
+                                                        vm.placeMapTile(r, c, autoType, selectedTileId, brushRotation)
                                                     }
-                                                    MapTool.ROTATE -> {
-                                                        val existing = placedTiles[cellKey]
-                                                        if (existing != null) {
-                                                            updatePlacedTiles {
-                                                                it + (cellKey to existing.copy(rotation = (existing.rotation + 90) % 360))
-                                                            }
-                                                        }
-                                                    }
+                                                    MapTool.ROTATE -> vm.rotateMapCell(r, c)
                                                     MapTool.MOVE -> vm.movePlayerOnMap(r, c)
-                                                    MapTool.ERASE -> {
-                                                        vm.paintMapCell(r, c, null)
-                                                        updatePlacedTiles { it - cellKey }
-                                                    }
+                                                    MapTool.ERASE -> vm.paintMapCell(r, c, null)
                                                     else -> vm.paintMapCell(r, c, activeTool.tileType)
                                                 }
                                             },
@@ -382,14 +363,14 @@ fun DungeonMapPane(map: DungeonMapState, vm: KerNethalasViewModel) {
                                     contentAlignment = Alignment.Center
                                 ) {
                                     // Imagen PNG del cuarto/pasillo
-                                    if (tileBitmap != null && visual != null) {
+                                    if (tileBitmap != null && tileId != null) {
                                         Image(
                                             bitmap = tileBitmap,
-                                            contentDescription = "Loseta #${visual.tileId}",
+                                            contentDescription = "Loseta #$tileId",
                                             contentScale = ContentScale.FillBounds,
                                             modifier = Modifier
                                                 .fillMaxSize()
-                                                .rotate(visual.rotation.toFloat())
+                                                .rotate(tileRotation.toFloat())
                                         )
                                         if (markerTint != Color.Transparent) {
                                             Box(
@@ -472,8 +453,10 @@ fun DungeonMapPane(map: DungeonMapState, vm: KerNethalasViewModel) {
     // Diálogo de nota y rotación rápida por pulsación larga
     noteTarget?.let { (row, col) ->
         val cellKey = DungeonMapState.key(row, col)
-        val existingNote = map.cells[cellKey]?.note.orEmpty()
-        val existingVisual = placedTiles[cellKey]
+        val existingCell = map.cells[cellKey]
+        val existingNote = existingCell?.note.orEmpty()
+        val existingTileId = existingCell?.tileId
+        val existingRotation = existingCell?.rotation ?: 0
         var text by remember(row, col) { mutableStateOf(existingNote) }
 
         AlertDialog(
@@ -481,23 +464,19 @@ fun DungeonMapPane(map: DungeonMapState, vm: KerNethalasViewModel) {
             title = { Text(stringResource(R.string.map_note_title, row, col)) },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    if (existingVisual != null) {
+                    if (existingTileId != null) {
                         Row(
                             modifier = Modifier.fillMaxWidth(),
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.SpaceBetween
                         ) {
                             Text(
-                                text = "Loseta #${existingVisual.tileId} (${existingVisual.rotation}°)",
+                                text = "Loseta #$existingTileId (${existingRotation}°)",
                                 style = MaterialTheme.typography.labelMedium,
                                 color = AmberToughness
                             )
                             OutlinedButton(
-                                onClick = {
-                                    updatePlacedTiles {
-                                        it + (cellKey to existingVisual.copy(rotation = (existingVisual.rotation + 90) % 360))
-                                    }
-                                },
+                                onClick = { vm.rotateMapCell(row, col) },
                                 contentPadding = PaddingValues(horizontal = 10.dp, vertical = 2.dp)
                             ) {
                                 Icon(Icons.Default.RotateRight, null, modifier = Modifier.size(16.dp))
@@ -538,7 +517,6 @@ fun DungeonMapPane(map: DungeonMapState, vm: KerNethalasViewModel) {
                     colors = ButtonDefaults.buttonColors(containerColor = CrimsonAccent),
                     onClick = {
                         vm.clearDungeonMap()
-                        updatePlacedTiles { emptyMap() }
                         showClearDialog = false
                     }
                 ) { Text(stringResource(R.string.clear)) }

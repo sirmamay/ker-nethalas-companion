@@ -30,7 +30,9 @@ enum class TileType {
 @Serializable
 data class MapCell(
     val type: TileType = TileType.ROOM,
-    val note: String = ""
+    val note: String = "",
+    val tileId: Int? = null,
+    val rotation: Int = 0
 )
 
 @Serializable

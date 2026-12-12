@@ -70,11 +70,115 @@ object ManualAssistant {
         "the", "and", "for", "with", "that", "this", "from", "what", "how", "when", "does", "are"
     )
 
+    private val esToEnTerms: Map<String, List<String>> = mapOf(
+        "sangrado" to listOf("bleeding"),
+        "veneno" to listOf("poison", "poisoned"),
+        "envenenado" to listOf("poisoned", "poison"),
+        "cegado" to listOf("blinded"),
+        "ciego" to listOf("blinded"),
+        "ardiendo" to listOf("burning"),
+        "fuego" to listOf("fire", "burning"),
+        "aturdido" to listOf("dazed", "stunned"),
+        "asustado" to listOf("frightened", "fear"),
+        "miedo" to listOf("frightened", "fear"),
+        "derribado" to listOf("prone"),
+        "inmovilizado" to listOf("entangled", "restrained"),
+        "enredado" to listOf("entangled"),
+        "paralizado" to listOf("paralyzed"),
+        "puerta" to listOf("door", "doors"),
+        "puertas" to listOf("doors", "door"),
+        "cerrada" to listOf("locked", "lock"),
+        "cerradura" to listOf("lock", "lockpick", "thievery"),
+        "ganzua" to listOf("lockpick", "thievery"),
+        "ganzuas" to listOf("lockpick", "thievery"),
+        "cofre" to listOf("container", "containers"),
+        "cofres" to listOf("containers", "container"),
+        "contenedor" to listOf("container", "containers"),
+        "trampa" to listOf("trap", "traps"),
+        "trampas" to listOf("traps", "trap"),
+        "desactivar" to listOf("disarm", "dismantle"),
+        "campamento" to listOf("camp", "resting"),
+        "acampar" to listOf("camp", "resting"),
+        "descansar" to listOf("rest", "resting", "camp"),
+        "respiro" to listOf("breather"),
+        "racion" to listOf("ration", "rations"),
+        "raciones" to listOf("rations", "ration"),
+        "barricada" to listOf("barricade"),
+        "cocinar" to listOf("cooking"),
+        "venda" to listOf("bandage", "bandages"),
+        "vendas" to listOf("bandages", "bandage"),
+        "antorcha" to listOf("torch", "lightsource"),
+        "antorchas" to listOf("torches", "lightsource"),
+        "luz" to listOf("lightsource", "torch", "lamp"),
+        "lampara" to listOf("lamp", "lightsource"),
+        "aceite" to listOf("oil", "lamp"),
+        "rebuscar" to listOf("scavenge", "scavenging"),
+        "botin" to listOf("spoils", "loot"),
+        "tesoro" to listOf("spoils", "loot", "precious"),
+        "pocion" to listOf("potion", "potions", "aging"),
+        "pociones" to listOf("potions", "potion", "aging"),
+        "agotamiento" to listOf("exhaustion"),
+        "cordura" to listOf("sanity", "resolve"),
+        "locura" to listOf("madness", "sanity"),
+        "aguante" to listOf("toughness", "endurance"),
+        "salud" to listOf("health", "healing", "wounds"),
+        "muerte" to listOf("death", "forgiving"),
+        "morir" to listOf("death", "health"),
+        "eter" to listOf("aether", "sustained"),
+        "armadura" to listOf("armor", "integrity"),
+        "integridad" to listOf("integrity", "armor"),
+        "escudo" to listOf("shield", "parry"),
+        "arma" to listOf("weapon", "weapons"),
+        "armas" to listOf("weapons", "weapon"),
+        "dano" to listOf("damage"),
+        "critico" to listOf("critical", "doubles"),
+        "dobles" to listOf("doubles", "improvement"),
+        "pifia" to listOf("fumble", "fumbles"),
+        "iniciativa" to listOf("initiative", "surprise"),
+        "sorpresa" to listOf("surprise", "stealth"),
+        "sigilo" to listOf("stealth"),
+        "esquivar" to listOf("dodge"),
+        "parar" to listOf("parry", "defensive"),
+        "reaccion" to listOf("reaction", "reactions"),
+        "defensivo" to listOf("defensive"),
+        "impacto" to listOf("hit", "location"),
+        "debil" to listOf("weak", "spot"),
+        "tension" to listOf("tension", "darkness"),
+        "oscuridad" to listOf("darkness", "growing"),
+        "guarida" to listOf("lair", "overseer"),
+        "salida" to listOf("exit", "domain"),
+        "dominio" to listOf("domain", "overseer"),
+        "jefe" to listOf("overseer", "overseers"),
+        "maestria" to listOf("mastery", "masteries"),
+        "maestrias" to listOf("masteries", "mastery"),
+        "amuleto" to listOf("amulet", "mastery"),
+        "habilidad" to listOf("skill", "skills"),
+        "habilidades" to listOf("skills", "improvement"),
+        "nivel" to listOf("level", "leveling"),
+        "experiencia" to listOf("experience", "leveling"),
+        "comerciante" to listOf("trader", "traders"),
+        "monedas" to listOf("coins", "currency"),
+        "oro" to listOf("coins", "currency"),
+        "mochila" to listOf("backpack", "encumbrance"),
+        "carga" to listOf("encumbrance", "slots"),
+        "cinturon" to listOf("belt", "quickslots"),
+        "podredumbre" to listOf("rot"),
+        "companero" to listOf("companion", "companions", "minion"),
+        "cooperativo" to listOf("coop", "co-op")
+    )
+
     private fun findRelevantChunks(chunks: List<ManualChunk>, query: String, limit: Int = 6): List<ManualChunk> {
-        val terms = normalize(query)
+        val baseTerms = normalize(query)
             .split(Regex("[^a-z0-9]+"))
             .filter { it.length >= 3 && it !in stopWords }
             .distinct()
+
+        val terms = buildList {
+            for (t in baseTerms) {
+                add(t)
+                esToEnTerms[t]?.let { addAll(it) }
+            }
+        }.distinct()
 
         if (terms.isEmpty()) return emptyList()
 

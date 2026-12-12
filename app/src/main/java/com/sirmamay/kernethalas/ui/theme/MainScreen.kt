@@ -790,9 +790,7 @@ fun MainScreen(viewModel: KerNethalasViewModel) {
                         Column(modifier = Modifier.heightIn(max = 260.dp).verticalScroll(rememberScrollState())) {
                         Text(
                             text = updateInfo.notes,
-                            style = MaterialTheme.typography.bodySmall,
-                            maxLines = 8,
-                            overflow = TextOverflow.Ellipsis
+                            style = MaterialTheme.typography.bodySmall
                         )
                         }
                     }
