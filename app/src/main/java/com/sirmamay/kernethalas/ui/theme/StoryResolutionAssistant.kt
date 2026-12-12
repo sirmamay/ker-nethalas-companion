@@ -302,7 +302,7 @@ fun StoryResolutionAssistant(
                 if (mentionsDomain) {
                     AssistChip(
                         onClick = { vm.stepDownDomainDie() },
-                        label = { Text("Bajar Dominio (${state.domainDie.label})") }
+                        label = { Text("Bajar Guarida (${state.domainDie.label})") }
                     )
                 }
             }

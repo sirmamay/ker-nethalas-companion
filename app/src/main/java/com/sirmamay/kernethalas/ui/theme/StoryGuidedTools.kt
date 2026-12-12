@@ -104,7 +104,7 @@ fun GuidedCollapsibleHud(
                         fontWeight = FontWeight.SemiBold
                     )
                     Text(
-                        text = "Dominio: ${state.domainDie.label}",
+                        text = "Guarida: ${state.domainDie.label}",
                         style = MaterialTheme.typography.labelSmall,
                         fontWeight = FontWeight.SemiBold
                     )

@@ -477,23 +477,39 @@ fun StoryGuideScreen(
                                 Text("Abrir Mapa (colocar Loseta #$shapeNum)")
                             }
 
-                            HorizontalDivider()
-                            Text(
-                                text = "Ambientación opcional ($descPage):",
-                                style = MaterialTheme.typography.labelMedium,
-                                color = MaterialTheme.colorScheme.secondary
-                            )
-                            StoryDiceInput(
-                                label = if (isCorridor) "D20 Descripción de Pasillo" else "D100 Descripción de Sala",
-                                value = session.descRoll,
-                                max = descMax,
-                                onValueChange = { onSessionChange(session.copy(descRoll = it)) }
-                            )
-                            if (descEntry != null) {
-                                StoryTableResultBox(
-                                    entry = descEntry,
-                                    onApplyAction = { vm.applyQuickAction(it) }
+                            if (!isCorridor) {
+                                HorizontalDivider()
+                                GuidedUsageDieCard(
+                                    title = "Dado de Guarida / Salida",
+                                    die = state.domainDie,
+                                    description = "Se tira cada vez que descubres una nueva sala (empieza en D10). Con 1–2 baja de nivel hasta revelar la Guarida del Jefe / Salida.",
+                                    onStepDown = { vm.stepDownDomainDie() }
                                 )
+                            }
+
+                            var showFlavor by remember(session.roomNumber) { mutableStateOf(session.descRoll.isNotBlank()) }
+                            TextButton(
+                                onClick = { showFlavor = !showFlavor },
+                                contentPadding = PaddingValues(horizontal = 4.dp, vertical = 0.dp)
+                            ) {
+                                Text(
+                                    text = if (showFlavor) "Ocultar ambientación opcional" else "+ Ambientación opcional ($descPage)",
+                                    style = MaterialTheme.typography.labelMedium
+                                )
+                            }
+                            if (showFlavor) {
+                                StoryDiceInput(
+                                    label = if (isCorridor) "D20 Descripción de Pasillo" else "D100 Descripción de Sala",
+                                    value = session.descRoll,
+                                    max = descMax,
+                                    onValueChange = { onSessionChange(session.copy(descRoll = it)) }
+                                )
+                                if (descEntry != null) {
+                                    StoryTableResultBox(
+                                        entry = descEntry,
+                                        onApplyAction = { vm.applyQuickAction(it) }
+                                    )
+                                }
                             }
 
                             Button(
@@ -527,7 +543,7 @@ fun StoryGuideScreen(
                         pageHint = "Tirada D10 de Contenido"
                     ) {
                         Text(
-                            text = "Primero revisa tu Dado de Dominio (${state.domainDie.label}): si ya se agotó, esta sala es la Guarida del Jefe (Overseer).\n\nSi aún no se agota, tira tu D10 físico:\n• 1–2: Sala vacía (puedes Rebuscar)\n• 3–5: Evento (p. 95)\n• 6–7: Trampa (p. 105)\n• 8–10: ¡Enemigos! (p. 120-121)",
+                            text = "Primero revisa tu Dado de Guarida / Salida (${state.domainDie.label}): si ya se agotó, esta sala es la Guarida del Jefe (Overseer).\n\nSi aún no se agota, tira tu D10 físico:\n• 1–2: Sala vacía (puedes Rebuscar)\n• 3–5: Evento (p. 95)\n• 6–7: Trampa (p. 105)\n• 8–10: ¡Enemigos! (p. 120-121)",
                             style = MaterialTheme.typography.bodyMedium
                         )
                         StoryDiceInput(
@@ -1383,11 +1399,11 @@ fun StoryGuideScreen(
                 StoryStage.END_ROOM -> {
                     StoryCard(
                         badge = "PASO 4 DE 4",
-                        title = "Cierre de sala y Dados de Dominio",
+                        title = "Cierre de sala y Dados de Tensión y Guarida",
                         pageHint = "Tensión y Dominio"
                     ) {
                         Text(
-                            text = "Cuando una regla o evento lo indique, degrada el Dado de Tensión (al agotarse dispara Oscuridad Creciente, p. 106) o el Dado de Dominio (te acerca al Overseer).",
+                            text = "El Dado de Tensión (empieza en D8) solo se tira cuando una regla o evento del manual te lo pida. El Dado de Guarida / Salida (D10) se tira al descubrir cada sala nueva (Paso 2).",
                             style = MaterialTheme.typography.bodyMedium
                         )
                         GuidedUsageDieCard(
@@ -1397,7 +1413,7 @@ fun StoryGuideScreen(
                             onStepDown = { vm.stepDownTensionDie() }
                         )
                         GuidedUsageDieCard(
-                            title = "Dado de Dominio",
+                            title = "Dado de Guarida / Salida",
                             die = state.domainDie,
                             description = "Tíralo al despejar salas clave. Con 1–2 baja de nivel hasta revelar la Guarida del Overseer.",
                             onStepDown = { vm.stepDownDomainDie() }

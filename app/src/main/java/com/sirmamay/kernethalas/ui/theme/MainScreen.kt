@@ -1063,6 +1063,10 @@ fun MainScreen(viewModel: KerNethalasViewModel) {
             },
             onNavigate = { target ->
                 viewModel.closeGuide(keepReturnBanner = true)
+                if (isStoryGuideMode) {
+                    isStoryGuideMode = false
+                    returnToStoryGuideBanner = true
+                }
                 when (target) {
                     "EDIT_CHAR" -> showEditCharDialog = true
                     "STATUS" -> selectedTab = SectionTab.STATUS

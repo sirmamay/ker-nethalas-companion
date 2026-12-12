@@ -1131,7 +1131,7 @@ fun GuidedPlayDialog(
                                         style = MaterialTheme.typography.bodySmall
                                     )
                                     Text(
-                                        text = "Dado de Tensión: ${state.tensionDie.label} · Dado de Dominio: ${state.domainDie.label}",
+                                        text = "Dado de Tensión: ${state.tensionDie.label} · Dado de Guarida / Salida: ${state.domainDie.label}",
                                         style = MaterialTheme.typography.labelMedium,
                                         color = MaterialTheme.colorScheme.primary
                                     )
@@ -1149,7 +1149,7 @@ fun GuidedPlayDialog(
                                             onClick = onStepDownDomain,
                                             modifier = Modifier.weight(1f)
                                         ) {
-                                            Text("Bajar Dominio", maxLines = 1)
+                                            Text("Bajar Guarida", maxLines = 1)
                                         }
                                     }
                                     Row(

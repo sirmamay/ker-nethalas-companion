@@ -108,12 +108,28 @@ fun GearPane(
                         }
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Text("Oro: ${gear.gold}", fontWeight = FontWeight.Bold)
-                            IconButton(onClick = { vm.adjustGold(-10) }, modifier = Modifier.size(30.dp)) {
-                                Icon(Icons.Default.Remove, null, modifier = Modifier.size(16.dp))
-                            }
-                            IconButton(onClick = { vm.adjustGold(10) }, modifier = Modifier.size(30.dp)) {
-                                Icon(Icons.Default.Add, null, modifier = Modifier.size(16.dp))
-                            }
+                    Row(horizontalArrangement = Arrangement.spacedBy(2.dp), verticalAlignment = Alignment.CenterVertically) {
+                        TextButton(
+                            onClick = { vm.adjustGold(-10) },
+                            contentPadding = PaddingValues(horizontal = 6.dp, vertical = 0.dp),
+                            modifier = Modifier.height(30.dp)
+                        ) { Text("-10", style = MaterialTheme.typography.labelSmall) }
+                        TextButton(
+                            onClick = { vm.adjustGold(-1) },
+                            contentPadding = PaddingValues(horizontal = 6.dp, vertical = 0.dp),
+                            modifier = Modifier.height(30.dp)
+                        ) { Text("-1", style = MaterialTheme.typography.labelSmall) }
+                        TextButton(
+                            onClick = { vm.adjustGold(1) },
+                            contentPadding = PaddingValues(horizontal = 6.dp, vertical = 0.dp),
+                            modifier = Modifier.height(30.dp)
+                        ) { Text("+1", style = MaterialTheme.typography.labelSmall) }
+                        TextButton(
+                            onClick = { vm.adjustGold(10) },
+                            contentPadding = PaddingValues(horizontal = 6.dp, vertical = 0.dp),
+                            modifier = Modifier.height(30.dp)
+                        ) { Text("+10", style = MaterialTheme.typography.labelSmall) }
+                    }
                         }
                     }
 
@@ -149,6 +165,152 @@ fun GearPane(
                 }
             }
         }
+
+        // Consumibles y suministros sincronizados con Campamento
+        item {
+            Card(
+                colors = CardDefaults.cardColors(containerColor = CryptSurface),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Column(
+                    modifier = Modifier.padding(12.dp),
+                    verticalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    Text(
+                        text = "Consumibles y Suministros",
+                        style = MaterialTheme.typography.titleSmall,
+                        fontWeight = FontWeight.Bold,
+                        color = AmberToughness
+                    )
+                    Text(
+                        text = "Se sincronizan automáticamente con la pestaña Campamento.",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.secondary
+                    )
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween
+                    ) {
+                        Text("Raciones", style = MaterialTheme.typography.bodySmall, modifier = Modifier.weight(1f))
+                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                            OutlinedButton(
+                                onClick = { vm.adjustSupplies(rations = -1) },
+                                contentPadding = PaddingValues(0.dp),
+                                modifier = Modifier.size(28.dp)
+                            ) { Text("-") }
+                            Text("${state.supplies.rations}", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
+                            OutlinedButton(
+                                onClick = { vm.adjustSupplies(rations = 1) },
+                                contentPadding = PaddingValues(0.dp),
+                                modifier = Modifier.size(28.dp)
+                            ) { Text("+") }
+                        }
+                    }
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween
+                    ) {
+                        Text("Suministros de artesano", style = MaterialTheme.typography.bodySmall, modifier = Modifier.weight(1f))
+                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                            OutlinedButton(
+                                onClick = { vm.adjustSupplies(crafting = -1) },
+                                contentPadding = PaddingValues(0.dp),
+                                modifier = Modifier.size(28.dp)
+                            ) { Text("-") }
+                            Text("${state.supplies.craftingSupplies}", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
+                            OutlinedButton(
+                                onClick = { vm.adjustSupplies(crafting = 1) },
+                                contentPadding = PaddingValues(0.dp),
+                                modifier = Modifier.size(28.dp)
+                            ) { Text("+") }
+                        }
+                    }
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween
+                    ) {
+                        Text("Ingredientes de cocina", style = MaterialTheme.typography.bodySmall, modifier = Modifier.weight(1f))
+                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                            OutlinedButton(
+                                onClick = { vm.adjustSupplies(cooking = -1) },
+                                contentPadding = PaddingValues(0.dp),
+                                modifier = Modifier.size(28.dp)
+                            ) { Text("-") }
+                            Text("${state.supplies.cookingIngredients}", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
+                            OutlinedButton(
+                                onClick = { vm.adjustSupplies(cooking = 1) },
+                                contentPadding = PaddingValues(0.dp),
+                                modifier = Modifier.size(28.dp)
+                            ) { Text("+") }
+                        }
+                    }
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween
+                    ) {
+                        Text("Vendas", style = MaterialTheme.typography.bodySmall, modifier = Modifier.weight(1f))
+                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                            OutlinedButton(
+                                onClick = { vm.adjustSupplies(bandages = -1) },
+                                contentPadding = PaddingValues(0.dp),
+                                modifier = Modifier.size(28.dp)
+                            ) { Text("-") }
+                            Text("${state.supplies.bandages}", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
+                            OutlinedButton(
+                                onClick = { vm.adjustSupplies(bandages = 1) },
+                                contentPadding = PaddingValues(0.dp),
+                                modifier = Modifier.size(28.dp)
+                            ) { Text("+") }
+                        }
+                    }
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween
+                    ) {
+                        Text("Antorchas", style = MaterialTheme.typography.bodySmall, modifier = Modifier.weight(1f))
+                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                            OutlinedButton(
+                                onClick = { vm.adjustSupplies(torches = -1) },
+                                contentPadding = PaddingValues(0.dp),
+                                modifier = Modifier.size(28.dp)
+                            ) { Text("-") }
+                            Text("${state.supplies.torches}", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
+                            OutlinedButton(
+                                onClick = { vm.adjustSupplies(torches = 1) },
+                                contentPadding = PaddingValues(0.dp),
+                                modifier = Modifier.size(28.dp)
+                            ) { Text("+") }
+                        }
+                    }
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween
+                    ) {
+                        Text("Aceite de lámpara", style = MaterialTheme.typography.bodySmall, modifier = Modifier.weight(1f))
+                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                            OutlinedButton(
+                                onClick = { vm.adjustSupplies(lampOil = -1) },
+                                contentPadding = PaddingValues(0.dp),
+                                modifier = Modifier.size(28.dp)
+                            ) { Text("-") }
+                            Text("${state.supplies.lampOil}", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
+                            OutlinedButton(
+                                onClick = { vm.adjustSupplies(lampOil = 1) },
+                                contentPadding = PaddingValues(0.dp),
+                                modifier = Modifier.size(28.dp)
+                            ) { Text("+") }
+                        }
+                    }
+                }
+            }
+        }
+
 
         // 2. Arma principal y Escudo
         item {
