@@ -18,6 +18,7 @@ import com.sirmamay.kernethalas.model.MasteryEntry
 import com.sirmamay.kernethalas.model.ReferenceDatabase
 import com.sirmamay.kernethalas.model.TileType
 import com.sirmamay.kernethalas.model.ActivePersonalGoal
+import com.sirmamay.kernethalas.model.GameRules
 import com.sirmamay.kernethalas.model.UsageDie
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -405,8 +406,8 @@ class KerNethalasViewModel(application: Application) : AndroidViewModel(applicat
         it.copy(thickDarknessActive = enabled)
     }
 
-    fun addXp(amount: Int) = updateAndSave {
-        it.copy(xp = (it.xp + amount).coerceAtLeast(0))
+    fun addXp(amount: Int) = updateAndSave { current ->
+        GameRules.addXp(current, amount)
     }
 
     fun enterNewRoom() = updateAndSave {
@@ -421,13 +422,8 @@ class KerNethalasViewModel(application: Application) : AndroidViewModel(applicat
         it.copy(toughness = (it.toughness + d4PhysicalRoll.coerceIn(1, 4)).coerceAtMost(it.maxToughness))
     }
 
-    fun stepDownTensionDie() = updateAndSave {
-        val next = it.tensionDie.stepDown()
-        if (next == null) {
-            it.copy(tensionDie = it.defaultTensionDie, growingDarknessAlert = true)
-        } else {
-            it.copy(tensionDie = next, growingDarknessAlert = false)
-        }
+    fun stepDownTensionDie() = updateAndSave { current ->
+        GameRules.stepDownTensionDie(current)
     }
 
     fun resetTensionDie() = updateAndSave {
