@@ -8,6 +8,7 @@ import android.provider.Settings
 import androidx.core.content.FileProvider
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
 import java.io.FileOutputStream
@@ -23,28 +24,56 @@ data class ReleaseUpdateInfo(
 object UpdateChecker {
     private const val OWNER = "sirmamay"
     private const val REPO = "ker-nethalas-companion"
-    private const val LATEST_RELEASE_URL =
-        "https://api.github.com/repos/$OWNER/$REPO/releases/latest"
+    private const val RELEASES_URL =
+        "https://api.github.com/repos/$OWNER/$REPO/releases?per_page=20"
 
     fun normalizeVersion(raw: String): String =
         raw.trim().removePrefix("v").removePrefix("V")
 
-    fun isNewerVersion(remoteTag: String, currentVersion: String): Boolean {
-        val rParts = normalizeVersion(remoteTag).split(".").mapNotNull { it.toIntOrNull() }
-        val cParts = normalizeVersion(currentVersion).split(".").mapNotNull { it.toIntOrNull() }
-        val maxLen = maxOf(rParts.size, cParts.size)
+    fun compareVersions(a: String, b: String): Int {
+        val aParts = normalizeVersion(a).split(".").mapNotNull { it.toIntOrNull() }
+        val bParts = normalizeVersion(b).split(".").mapNotNull { it.toIntOrNull() }
+        val maxLen = maxOf(aParts.size, bParts.size)
         for (i in 0 until maxLen) {
-            val r = rParts.getOrElse(i) { 0 }
-            val c = cParts.getOrElse(i) { 0 }
-            if (r > c) return true
-            if (r < c) return false
+            val av = aParts.getOrElse(i) { 0 }
+            val bv = bParts.getOrElse(i) { 0 }
+            if (av != bv) return av.compareTo(bv)
         }
-        return false
+        return 0
+    }
+
+    fun isNewerVersion(remoteTag: String, currentVersion: String): Boolean =
+        compareVersions(remoteTag, currentVersion) > 0
+
+    private fun extractApkUrl(releaseJson: JSONObject): String {
+        val assets = releaseJson.optJSONArray("assets") ?: return ""
+        for (i in 0 until assets.length()) {
+            val asset = assets.optJSONObject(i) ?: continue
+            val name = asset.optString("name", "")
+            if (name.endsWith(".apk", ignoreCase = true)) {
+                return asset.optString("browser_download_url", "")
+            }
+        }
+        return ""
+    }
+
+    private fun cleanReleaseNotes(rawBody: String): String {
+        val cleanedLines = rawBody
+            .replace("\r\n", "\n")
+            .lines()
+            .map { it.trim() }
+            .filter { line ->
+                line.isNotEmpty() &&
+                        !line.startsWith("**Full Changelog**", ignoreCase = true) &&
+                        !line.startsWith("<!--") &&
+                        !line.startsWith("## What's Changed", ignoreCase = true)
+            }
+        return cleanedLines.joinToString("\n")
     }
 
     suspend fun checkForUpdate(currentVersion: String): ReleaseUpdateInfo? =
         withContext(Dispatchers.IO) {
-            val conn = (URL(LATEST_RELEASE_URL).openConnection() as HttpURLConnection).apply {
+            val conn = (URL(RELEASES_URL).openConnection() as HttpURLConnection).apply {
                 requestMethod = "GET"
                 setRequestProperty("Accept", "application/vnd.github+json")
                 setRequestProperty("User-Agent", "KerNethalasCompanion-Updater")
@@ -54,25 +83,55 @@ object UpdateChecker {
             try {
                 if (conn.responseCode !in 200..299) return@withContext null
                 val body = conn.inputStream.bufferedReader().use { it.readText() }
-                val json = JSONObject(body)
-                val tagName = json.optString("tag_name", "").trim()
-                if (tagName.isEmpty() || !isNewerVersion(tagName, currentVersion)) {
-                    return@withContext null
-                }
-                val assets = json.optJSONArray("assets") ?: return@withContext null
-                var apkUrl = ""
-                for (i in 0 until assets.length()) {
-                    val asset = assets.optJSONObject(i) ?: continue
-                    val name = asset.optString("name", "")
-                    if (name.endsWith(".apk", ignoreCase = true)) {
-                        apkUrl = asset.optString("browser_download_url", "")
-                        break
+                val releasesArray = JSONArray(body)
+
+                val newerReleases = mutableListOf<JSONObject>()
+                for (i in 0 until releasesArray.length()) {
+                    val rel = releasesArray.optJSONObject(i) ?: continue
+                    if (rel.optBoolean("draft", false) || rel.optBoolean("prerelease", false)) continue
+                    val tag = rel.optString("tag_name", "").trim()
+                    if (tag.isNotEmpty() && isNewerVersion(tag, currentVersion)) {
+                        newerReleases.add(rel)
                     }
                 }
-                if (apkUrl.isEmpty()) return@withContext null
+
+                if (newerReleases.isEmpty()) return@withContext null
+
+                // Ordenar de la versión más reciente a la más antigua
+                newerReleases.sortWith { r1, r2 ->
+                    compareVersions(
+                        r2.optString("tag_name", ""),
+                        r1.optString("tag_name", "")
+                    )
+                }
+
+                // Buscar el release más reciente que ya tenga su APK compilado
+                val targetRelease = newerReleases.firstOrNull { extractApkUrl(it).isNotEmpty() }
+                    ?: return@withContext null
+                val targetTag = targetRelease.optString("tag_name", "").trim()
+                val apkUrl = extractApkUrl(targetRelease)
+
+                // Incluir solo cambios hasta la versión que realmente tiene APK
+                val relevantReleases = newerReleases.filter { rel ->
+                    compareVersions(rel.optString("tag_name", ""), targetTag) <= 0
+                }
+
+                val notesBuilder = StringBuilder()
+                if (relevantReleases.size > 1) {
+                    notesBuilder.append("Cambios acumulados (${relevantReleases.size} versiones):\n\n")
+                }
+
+                relevantReleases.forEachIndexed { idx, rel ->
+                    val tag = rel.optString("tag_name", "").trim()
+                    val cleaned = cleanReleaseNotes(rel.optString("body", ""))
+                    if (idx > 0) notesBuilder.append("\n\n")
+                    notesBuilder.append("▸ $tag\n")
+                    notesBuilder.append(cleaned.ifBlank { "• Mejoras y correcciones generales." })
+                }
+
                 ReleaseUpdateInfo(
-                    tagName = tagName,
-                    notes = json.optString("body", "").take(500),
+                    tagName = targetTag,
+                    notes = notesBuilder.toString().take(4000),
                     apkUrl = apkUrl
                 )
             } catch (_: Exception) {

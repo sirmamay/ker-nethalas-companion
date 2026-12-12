@@ -3,7 +3,9 @@ package com.sirmamay.kernethalas.ui.theme
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
@@ -194,6 +196,114 @@ fun GuidedQuickDiceDialog(
 }
 
 /**
+ * Diálogo de referencia rápida de Condiciones comunes.
+ */
+@Composable
+fun GuidedConditionsDialog(
+    onDismiss: () -> Unit
+) {
+    val conditions = remember {
+        listOf(
+            "Sangrado (Bleeding X)" to "Recibes X daño cada ronda. Fuera de combate: -1 Salud por sala. Se quita con 1 Venda + Medicina.",
+            "Cegado (Blinded)" to "Desventaja en pruebas (salvo Razón). Solo ataques cuerpo a cuerpo básicos; sin apuntar zonas ni Maestrías.",
+            "Ardiendo (Burning)" to "Recibes 1 daño de Fuego por ronda. Quitarlo cuesta 1 Acción Estándar en combate (+2 Agotamiento fuera).",
+            "Aturdido (Dazed X)" to "No puedes iniciar ataques durante X rondas.",
+            "Asustado (Frightened XX)" to "Reduce ataques físicos contra la fuente en XX; baja 10 al final de cada turno.",
+            "Envenenado (Poisoned X)" to "Recibes X daño cada ronda (chequeo de Resistencia/Cuerpo). Fuera de combate: -1 Salud por sala.",
+            "Derribado (Prone)" to "Levantarte es Acción Gratuita; ataques contra ti tienen Ventaja y tus ataques tienen Desventaja.",
+            "Inmovilizado (Restrained)" to "No puedes moverte; -20 a Acrobacias, armas, Esquivar y Atletismo. Se quita con Atletismo.",
+            "Conmocionado (Stunned X)" to "No puedes actuar ni defenderte activamente durante X turnos.",
+            "Paralizado (Paralyzed)" to "Incapacitado por completo; todos los ataques contra ti impactan automáticamente."
+        )
+    }
+
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        icon = { Icon(Icons.Default.Info, contentDescription = null, tint = CyanSanity) },
+        title = { Text("Condiciones rápidas", fontWeight = FontWeight.Bold) },
+        text = {
+            Column(
+                modifier = Modifier
+                    .heightIn(max = 420.dp)
+                    .verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                conditions.forEach { (name, desc) ->
+                    Surface(
+                        shape = MaterialTheme.shapes.small,
+                        color = CryptVariant,
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Column(modifier = Modifier.padding(8.dp)) {
+                            Text(
+                                text = name,
+                                style = MaterialTheme.typography.labelLarge,
+                                fontWeight = FontWeight.Bold,
+                                color = AmberToughness
+                            )
+                            Text(text = desc, style = MaterialTheme.typography.bodySmall)
+                        }
+                    }
+                }
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = onDismiss) { Text("Cerrar") }
+        }
+    )
+}
+
+/**
+ * Flujo rápido de Backtracking (volver a una sala o pasillo ya explorado).
+ */
+@Composable
+fun GuidedBacktrackDialog(
+    state: CharacterState,
+    onApplyLightCost: () -> Unit,
+    onStepDownTension: () -> Unit,
+    onDismiss: () -> Unit
+) {
+    var lightApplied by remember { mutableStateOf(false) }
+    val lightCost = if (state.thickDarknessActive) 2 else 1
+
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        icon = { Icon(Icons.Default.Undo, contentDescription = null, tint = AmberToughness) },
+        title = { Text("Regresar a sala explorada", fontWeight = FontWeight.Bold) },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Text(
+                    text = "Al volver por una sala o pasillo ya despejado NO tiras forma, descripción, evento ni encuentro; solo gastas Luz y tiras el Dado de Tensión.",
+                    style = MaterialTheme.typography.bodySmall
+                )
+                Button(
+                    enabled = !lightApplied,
+                    onClick = {
+                        onApplyLightCost()
+                        lightApplied = true
+                    },
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Text(
+                        if (lightApplied) "Luz descontada (-$lightCost) y Éter restaurado ✓"
+                        else "1) Descontar -$lightCost Luz (entrar)"
+                    )
+                }
+                GuidedUsageDieCard(
+                    title = "2) Dado de Tensión",
+                    die = state.tensionDie,
+                    description = "Tíralo al retroceder. Con 1–2 baja un nivel (al agotarse en D4 dispara Oscuridad Creciente).",
+                    onStepDown = onStepDownTension
+                )
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = onDismiss) { Text("Listo") }
+        }
+    )
+}
+
+/**
  * Comprobador D100 reutilizable (permite anotar dado físico o tirar en la app).
  */
 @Composable
@@ -274,19 +384,26 @@ fun GuidedSkillCheckBox(
 }
 
 /**
- * Paso 1 real de Puerta: determina si está cerrada (D20 >= 12) y si tiene trampa (D10 >= 7).
+ * Paso 1 real de Puerta (PDF original):
+ * - Cerradura: D20 >= 12
+ * - Trampa en cerradura: D10 >= 7 (Percepción -> Desactivar / Activar -30 + Tensión / Ignorar)
+ * - Abrir: Ganzúas (fallo rompe ganzúa) o Derribar (Atletismo + Tensión; fallo da +20 en el siguiente intento).
  */
 @Composable
 fun GuidedDoorCheckCard(
     state: CharacterState,
     roomNumber: Int,
     onAddXp: (Int) -> Unit,
-    onGoToTrap: () -> Unit
+    onGoToTrap: () -> Unit,
+    onStepDownTension: () -> Unit = {}
 ) {
     var lockD20 by remember(roomNumber) { mutableStateOf("") }
     var trapD10 by remember(roomNumber) { mutableStateOf("") }
+    var trapAction by remember(roomNumber) { mutableStateOf("PERC") }
     var unlockMethod by remember(roomNumber) { mutableStateOf("THIEVERY") }
-    var xpAwarded by remember(roomNumber) { mutableStateOf(false) }
+    var bruteRetryBonus by remember(roomNumber) { mutableStateOf(false) }
+    var xpLockAwarded by remember(roomNumber) { mutableStateOf(false) }
+    var xpTrapAwarded by remember(roomNumber) { mutableStateOf(false) }
 
     val d20 = lockD20.toIntOrNull()?.coerceIn(1, 20)
     val d10 = trapD10.toIntOrNull()?.coerceIn(1, 10)
@@ -294,7 +411,9 @@ fun GuidedDoorCheckCard(
     val isTrapped = d10 != null && d10 >= 7
     val bothChecked = d20 != null && d10 != null
 
+    val perc = guidedSkillValue(state, "perception")
     val thiev = guidedSkillValue(state, "thievery")
+    val dodge = guidedSkillValue(state, "dodge")
     val athl = guidedSkillValue(state, "athletics")
 
     Surface(
@@ -321,7 +440,7 @@ fun GuidedDoorCheckCard(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = "Revisar la puerta antes de abrir",
+                    text = "Revisar puerta antes de abrir",
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.Bold,
                     color = AmberToughness
@@ -340,7 +459,7 @@ fun GuidedDoorCheckCard(
             }
 
             Text(
-                text = "• Cerradura (1D20): 12+ está cerrada.\n• Trampa (1D10): 7+ tiene trampa.",
+                text = "• Cerradura (1D20): 12+ está cerrada (usa Dificultad Aleatoria).\n• Trampa en cerradura (1D10): 7+ está trampeada.",
                 style = MaterialTheme.typography.bodySmall
             )
 
@@ -378,7 +497,7 @@ fun GuidedDoorCheckCard(
             if (isTrapped) {
                 Surface(
                     shape = MaterialTheme.shapes.extraSmall,
-                    color = CrimsonAccent.copy(alpha = 0.22f),
+                    color = CrimsonAccent.copy(alpha = 0.2f),
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Column(
@@ -386,16 +505,83 @@ fun GuidedDoorCheckCard(
                         verticalArrangement = Arrangement.spacedBy(6.dp)
                     ) {
                         Text(
-                            text = "⚠ ¡TRAMPA EN LA PUERTA! (D10 = $d10 ≥ 7). Resuélvela antes de entrar.",
+                            text = "⚠ ¡TRAMPA EN CERRADURA! (D10 = $d10 ≥ 7)",
                             style = MaterialTheme.typography.labelMedium,
                             fontWeight = FontWeight.Bold,
                             color = CrimsonAccent
                         )
-                        Button(
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(4.dp)
+                        ) {
+                            FilterChip(
+                                selected = trapAction == "PERC",
+                                onClick = { trapAction = "PERC" },
+                                label = { Text("1. Perc", style = MaterialTheme.typography.labelSmall) },
+                                modifier = Modifier.weight(1f)
+                            )
+                            FilterChip(
+                                selected = trapAction == "DISARM",
+                                onClick = { trapAction = "DISARM" },
+                                label = { Text("2. Desact", style = MaterialTheme.typography.labelSmall) },
+                                modifier = Modifier.weight(1f)
+                            )
+                            FilterChip(
+                                selected = trapAction == "TRIGGER",
+                                onClick = { trapAction = "TRIGGER" },
+                                label = { Text("2. Activar", style = MaterialTheme.typography.labelSmall) },
+                                modifier = Modifier.weight(1f)
+                            )
+                        }
+                        when (trapAction) {
+                            "PERC" -> {
+                                Text(
+                                    text = "Si fallas Percepción, la trampa se activa y tiras Evasión.",
+                                    style = MaterialTheme.typography.bodySmall
+                                )
+                                GuidedSkillCheckBox(title = "Detectar (Percepción)", targetPercent = perc, resetKey = roomNumber)
+                            }
+                            "DISARM" -> {
+                                Text(
+                                    text = "Latrocinio + Herramientas (fallo activa trampa; éxito +10 XP).",
+                                    style = MaterialTheme.typography.bodySmall
+                                )
+                                GuidedSkillCheckBox(title = "Desactivar (Latrocinio)", targetPercent = thiev, resetKey = roomNumber)
+                                FilledTonalButton(
+                                    enabled = !xpTrapAwarded,
+                                    onClick = {
+                                        onAddXp(10)
+                                        xpTrapAwarded = true
+                                    },
+                                    modifier = Modifier.fillMaxWidth()
+                                ) {
+                                    Text(if (xpTrapAwarded) "Trampa desactivada (+10 XP ✓)" else "Desactivada → +10 XP")
+                                }
+                            }
+                            else -> {
+                                Text(
+                                    text = "Activar deliberadamente: -30 a Esquivar + tirar Dado de Tensión.",
+                                    style = MaterialTheme.typography.bodySmall
+                                )
+                                GuidedSkillCheckBox(
+                                    title = "Esquivar trampa (-30)",
+                                    targetPercent = (dodge - 30).coerceAtLeast(1),
+                                    modifierNote = "-30 por activar",
+                                    resetKey = roomNumber
+                                )
+                                OutlinedButton(
+                                    onClick = onStepDownTension,
+                                    modifier = Modifier.fillMaxWidth()
+                                ) {
+                                    Text("Bajar Tensión si salió 1–2 (${state.tensionDie.label})")
+                                }
+                            }
+                        }
+                        OutlinedButton(
                             onClick = onGoToTrap,
                             modifier = Modifier.fillMaxWidth()
                         ) {
-                            Text("Resolver Trampa paso a paso →")
+                            Text("Se activó → Ir a tabla D10 de Trampas")
                         }
                     }
                 }
@@ -412,7 +598,7 @@ fun GuidedDoorCheckCard(
                         verticalArrangement = Arrangement.spacedBy(6.dp)
                     ) {
                         Text(
-                            text = "🔒 PUERTA CERRADA (D20 = $d20 ≥ 12). Elige cómo abrirla:",
+                            text = "🔒 PUERTA CERRADA (D20 = $d20 ≥ 12)",
                             style = MaterialTheme.typography.labelMedium,
                             fontWeight = FontWeight.Bold,
                             color = AmberToughness
@@ -430,24 +616,55 @@ fun GuidedDoorCheckCard(
                             FilterChip(
                                 selected = unlockMethod == "ATHLETICS",
                                 onClick = { unlockMethod = "ATHLETICS" },
-                                label = { Text("Forzar ($athl%)") },
+                                label = { Text("Derribar ($athl%)") },
                                 modifier = Modifier.weight(1f)
                             )
                         }
                         if (unlockMethod == "THIEVERY") {
-                            GuidedSkillCheckBox(title = "Abrir cerradura (Latrocinio)", targetPercent = thiev, resetKey = roomNumber)
+                            Text(
+                                text = "Latrocinio: si fallas se consume la ganzúa. Éxito: +10 XP.",
+                                style = MaterialTheme.typography.bodySmall
+                            )
+                            GuidedSkillCheckBox(title = "Forzar cerradura (Latrocinio)", targetPercent = thiev, resetKey = roomNumber)
                         } else {
-                            GuidedSkillCheckBox(title = "Forzar puerta (Atletismo)", targetPercent = athl, resetKey = roomNumber)
+                            val targetAthl = if (bruteRetryBonus) athl + 20 else athl
+                            Text(
+                                text = "Atletismo + Dado de Tensión (si hay trampa se activa). Si fallas, el siguiente intento gana +20.",
+                                style = MaterialTheme.typography.bodySmall
+                            )
+                            GuidedSkillCheckBox(
+                                title = "Derribar puerta (Atletismo)",
+                                targetPercent = targetAthl,
+                                modifierNote = if (bruteRetryBonus) "+20 por intento previo" else "",
+                                resetKey = "$roomNumber-$bruteRetryBonus"
+                            )
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.spacedBy(6.dp)
+                            ) {
+                                OutlinedButton(
+                                    onClick = { bruteRetryBonus = !bruteRetryBonus },
+                                    modifier = Modifier.weight(1f)
+                                ) {
+                                    Text(if (bruteRetryBonus) "Quitar +20" else "Fallé (+20)", style = MaterialTheme.typography.labelSmall)
+                                }
+                                OutlinedButton(
+                                    onClick = onStepDownTension,
+                                    modifier = Modifier.weight(1f)
+                                ) {
+                                    Text("Tensión (${state.tensionDie.label})", style = MaterialTheme.typography.labelSmall)
+                                }
+                            }
                         }
                         FilledTonalButton(
-                            enabled = !xpAwarded,
+                            enabled = !xpLockAwarded,
                             onClick = {
                                 onAddXp(10)
-                                xpAwarded = true
+                                xpLockAwarded = true
                             },
                             modifier = Modifier.fillMaxWidth()
                         ) {
-                            Text(if (xpAwarded) "Puerta abierta (+10 XP sumados ✓)" else "La abrí → Sumar +10 XP")
+                            Text(if (xpLockAwarded) "Puerta abierta (+10 XP sumados ✓)" else "La abrí → Sumar +10 XP")
                         }
                     }
                 }
@@ -457,21 +674,28 @@ fun GuidedDoorCheckCard(
 }
 
 /**
- * Guía paso a paso compacta para Cofres cerrados.
+ * Guía paso a paso compacta para Contenedores / Cofres (cerrado con D20 >= 10, trampa con D10 >= 7).
  */
 @Composable
 fun GuidedDoorChestCard(
     state: CharacterState,
-    defaultTitle: String = "¿Encontraste un Cofre cerrado?",
+    defaultTitle: String = "¿Encontraste un Cofre / Contenedor?",
     onGoToLoot: () -> Unit,
-    onGoToTrap: () -> Unit
+    onGoToTrap: () -> Unit,
+    onAddXp: (Int) -> Unit = {},
+    onStepDownTension: () -> Unit = {}
 ) {
     var expanded by remember { mutableStateOf(false) }
-    var tab by remember { mutableStateOf("PERC") }
+    var tab by remember { mutableStateOf("CHECK") }
+    var lockD20 by remember { mutableStateOf("") }
+    var trapD10 by remember { mutableStateOf("") }
+    var xpAwarded by remember { mutableStateOf(false) }
 
     val perc = guidedSkillValue(state, "perception")
     val thiev = guidedSkillValue(state, "thievery")
     val athl = guidedSkillValue(state, "athletics")
+    val d20 = lockD20.toIntOrNull()?.coerceIn(1, 20)
+    val d10 = trapD10.toIntOrNull()?.coerceIn(1, 10)
 
     Surface(
         shape = MaterialTheme.shapes.small,
@@ -506,32 +730,83 @@ fun GuidedDoorChestCard(
             if (expanded) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                    horizontalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
+                    FilterChip(
+                        selected = tab == "CHECK",
+                        onClick = { tab = "CHECK" },
+                        label = { Text("1. Verif", style = MaterialTheme.typography.labelSmall) },
+                        modifier = Modifier.weight(1f)
+                    )
                     FilterChip(
                         selected = tab == "PERC",
                         onClick = { tab = "PERC" },
-                        label = { Text("1. Trampa") },
+                        label = { Text("2. Trampa", style = MaterialTheme.typography.labelSmall) },
                         modifier = Modifier.weight(1f)
                     )
                     FilterChip(
-                        selected = tab == "THIEV",
-                        onClick = { tab = "THIEV" },
-                        label = { Text("2. Ganzúa") },
-                        modifier = Modifier.weight(1f)
-                    )
-                    FilterChip(
-                        selected = tab == "ATHL",
-                        onClick = { tab = "ATHL" },
-                        label = { Text("2. Forzar") },
+                        selected = tab == "OPEN",
+                        onClick = { tab = "OPEN" },
+                        label = { Text("3. Abrir", style = MaterialTheme.typography.labelSmall) },
                         modifier = Modifier.weight(1f)
                     )
                 }
+
                 when (tab) {
-                    "PERC" -> GuidedSkillCheckBox(title = "Buscar trampa (Percepción)", targetPercent = perc)
-                    "THIEV" -> GuidedSkillCheckBox(title = "Abrir cerradura (Latrocinio)", targetPercent = thiev)
-                    else -> GuidedSkillCheckBox(title = "Forzar (Atletismo)", targetPercent = athl)
+                    "CHECK" -> {
+                        Text(
+                            text = "Contenedor cerrado: 10+ en 1D20. Trampa en cerradura: 7+ en 1D10.",
+                            style = MaterialTheme.typography.bodySmall
+                        )
+                        FilledTonalButton(
+                            onClick = {
+                                lockD20 = Random.nextInt(1, 21).toString()
+                                trapD10 = Random.nextInt(1, 11).toString()
+                            },
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Icon(Icons.Default.Casino, contentDescription = null, modifier = Modifier.size(16.dp))
+                            Spacer(Modifier.width(4.dp))
+                            Text("Verificar Contenedor (D20 + D10)")
+                        }
+                        if (d20 != null && d10 != null) {
+                            val lockedTxt = if (d20 >= 10) "🔒 Cerrado (D20=$d20)" else "✓ Abierto (D20=$d20)"
+                            val trapTxt = if (d10 >= 7) "⚠ Con trampa (D10=$d10)" else "✓ Sin trampa (D10=$d10)"
+                            Text(
+                                text = "$lockedTxt · $trapTxt",
+                                style = MaterialTheme.typography.labelMedium,
+                                fontWeight = FontWeight.Bold,
+                                color = if (d10 >= 7) CrimsonAccent else AmberToughness
+                            )
+                        }
+                    }
+                    "PERC" -> {
+                        GuidedSkillCheckBox(title = "Detectar trampa (Percepción)", targetPercent = perc)
+                    }
+                    else -> {
+                        GuidedSkillCheckBox(title = "Ganzúas (Latrocinio) — fallo rompe ganzúa", targetPercent = thiev)
+                        GuidedSkillCheckBox(title = "Derribar (Atletismo + Tensión)", targetPercent = athl)
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(6.dp)
+                        ) {
+                            OutlinedButton(onClick = onStepDownTension, modifier = Modifier.weight(1f)) {
+                                Text("Tensión (${state.tensionDie.label})", style = MaterialTheme.typography.labelSmall)
+                            }
+                            FilledTonalButton(
+                                enabled = !xpAwarded,
+                                onClick = {
+                                    onAddXp(10)
+                                    xpAwarded = true
+                                },
+                                modifier = Modifier.weight(1f)
+                            ) {
+                                Text(if (xpAwarded) "+10 XP ✓" else "+10 XP", style = MaterialTheme.typography.labelSmall)
+                            }
+                        }
+                    }
                 }
+
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -549,47 +824,65 @@ fun GuidedDoorChestCard(
 }
 
 /**
- * Stepper compacto de 1 paso a la vez para Trampas (sin apilar 3 cajas).
+ * Stepper compacto de 1 paso a la vez para Trampas (fiel al PDF original).
  */
 @Composable
 fun GuidedTrapStepper(
     state: CharacterState,
-    onAddXp: (Int) -> Unit
+    onAddXp: (Int) -> Unit,
+    onStepDownTension: () -> Unit = {}
 ) {
     var step by remember { mutableStateOf("DETECT") }
     var disarmedXp by remember { mutableStateOf(false) }
 
     val perc = guidedSkillValue(state, "perception")
     val thiev = guidedSkillValue(state, "thievery")
+    val dodge = guidedSkillValue(state, "dodge")
     val acro = guidedSkillValue(state, "acrobatics")
 
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Row(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(6.dp)
+            horizontalArrangement = Arrangement.spacedBy(4.dp)
         ) {
             FilterChip(
                 selected = step == "DETECT",
                 onClick = { step = "DETECT" },
-                label = { Text("1. Detectar") },
+                label = { Text("1. Perc", style = MaterialTheme.typography.labelSmall) },
                 modifier = Modifier.weight(1f)
             )
             FilterChip(
                 selected = step == "DISARM",
                 onClick = { step = "DISARM" },
-                label = { Text("2. Desactivar") },
+                label = { Text("2. Desact", style = MaterialTheme.typography.labelSmall) },
                 modifier = Modifier.weight(1f)
             )
             FilterChip(
-                selected = step == "DODGE",
-                onClick = { step = "DODGE" },
-                label = { Text("2. Esquivar") },
+                selected = step == "AVOID",
+                onClick = { step = "AVOID" },
+                label = { Text("2. Evitar", style = MaterialTheme.typography.labelSmall) },
+                modifier = Modifier.weight(1f)
+            )
+            FilterChip(
+                selected = step == "TRIGGER",
+                onClick = { step = "TRIGGER" },
+                label = { Text("2. Activar", style = MaterialTheme.typography.labelSmall) },
                 modifier = Modifier.weight(1f)
             )
         }
         when (step) {
-            "DETECT" -> GuidedSkillCheckBox(title = "Detectar trampa (Percepción)", targetPercent = perc)
+            "DETECT" -> {
+                Text(
+                    text = "Si fallas Percepción, la trampa se activa y debes tirar Evasión.",
+                    style = MaterialTheme.typography.bodySmall
+                )
+                GuidedSkillCheckBox(title = "Detectar trampa (Percepción)", targetPercent = perc)
+            }
             "DISARM" -> {
+                Text(
+                    text = "Latrocinio + Herramientas. Fallo: se activa. Éxito: +10 XP.",
+                    style = MaterialTheme.typography.bodySmall
+                )
                 GuidedSkillCheckBox(title = "Desactivar trampa (Latrocinio)", targetPercent = thiev)
                 FilledTonalButton(
                     enabled = !disarmedXp,
@@ -602,7 +895,116 @@ fun GuidedTrapStepper(
                     Text(if (disarmedXp) "Trampa desactivada (+10 XP ✓)" else "Desactivada → Sumar +10 XP")
                 }
             }
-            else -> GuidedSkillCheckBox(title = "Esquivar trampa (Acrobacias)", targetPercent = acro)
+            "AVOID" -> {
+                Text(
+                    text = "Evitar: si aciertas sales sin Rebuscar y ganas +10 al próximo intento de Evasión.",
+                    style = MaterialTheme.typography.bodySmall
+                )
+                GuidedSkillCheckBox(title = "Evitar / Evasión (Acrobacias)", targetPercent = acro)
+            }
+            else -> {
+                Text(
+                    text = "Activar deliberadamente: -30 a Esquivar + Dado de Tensión.",
+                    style = MaterialTheme.typography.bodySmall
+                )
+                GuidedSkillCheckBox(
+                    title = "Activar y esquivar (-30)",
+                    targetPercent = (dodge - 30).coerceAtLeast(1),
+                    modifierNote = "-30"
+                )
+                OutlinedButton(
+                    onClick = onStepDownTension,
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Text("Bajar Tensión si salió 1–2 (${state.tensionDie.label})")
+                }
+            }
+        }
+    }
+}
+
+/**
+ * Bloque de Mejora de Habilidades en Campamento (solo habilidades marcadas con dobles).
+ */
+@Composable
+fun GuidedCampSkillImprovementCard(
+    state: CharacterState,
+    onOpenSkillsTab: () -> Unit
+) {
+    val marked = remember(state.skills) { state.skills.filter { it.markedForImprovement } }
+    var lastResult by remember { mutableStateOf("") }
+
+    Surface(
+        shape = MaterialTheme.shapes.small,
+        color = CryptVariant,
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        Column(
+            modifier = Modifier.padding(10.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp)
+        ) {
+            Text(
+                text = "Mejorar habilidades marcadas (solo en Campamento)",
+                style = MaterialTheme.typography.labelLarge,
+                fontWeight = FontWeight.Bold,
+                color = AmberToughness
+            )
+            if (marked.isEmpty()) {
+                Text(
+                    text = "No tienes habilidades marcadas con dobles todavía.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.secondary
+                )
+            } else {
+                Text(
+                    text = "Tira 1D100 por encima de tu valor actual: si superas el valor subes +1D4; si no, subes +1 (tope natural 80).",
+                    style = MaterialTheme.typography.bodySmall
+                )
+                marked.forEach { sk ->
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween
+                    ) {
+                        Text(
+                            text = "${sk.name} (${sk.value}%)",
+                            style = MaterialTheme.typography.bodySmall,
+                            fontWeight = FontWeight.SemiBold,
+                            modifier = Modifier.weight(1f)
+                        )
+                        FilledTonalButton(
+                            onClick = {
+                                val d100 = Random.nextInt(1, 101)
+                                if (d100 > sk.value) {
+                                    val gain = Random.nextInt(1, 5)
+                                    val nextVal = (sk.value + gain).coerceAtMost(80)
+                                    lastResult = "${sk.name}: D100=$d100 (> ${sk.value}) → +$gain (D4) → $nextVal%"
+                                } else {
+                                    val nextVal = (sk.value + 1).coerceAtMost(80)
+                                    lastResult = "${sk.name}: D100=$d100 (≤ ${sk.value}) → +1 → $nextVal%"
+                                }
+                            },
+                            contentPadding = PaddingValues(horizontal = 8.dp, vertical = 2.dp)
+                        ) {
+                            Text("Tirar", style = MaterialTheme.typography.labelSmall)
+                        }
+                    }
+                }
+                if (lastResult.isNotBlank()) {
+                    Text(
+                        text = "✓ $lastResult",
+                        style = MaterialTheme.typography.labelMedium,
+                        fontWeight = FontWeight.Bold,
+                        color = CyanSanity
+                    )
+                }
+                OutlinedButton(
+                    onClick = onOpenSkillsTab,
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Text("Abrir Habilidades para anotar subidas")
+                }
+            }
         }
     }
 }
@@ -671,6 +1073,11 @@ fun GuidedCombatDefenseHelper(
     val parryTarget = (weaponSkill + parryBonus).coerceIn(1, 95)
 
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Text(
+            text = "Nota: cada Reacción extra en la misma ronda lleva -20 acumulativo. Si atacante y defensor fallan, el defensor recibe 1 de daño inevitable.",
+            style = MaterialTheme.typography.labelSmall,
+            color = MaterialTheme.colorScheme.secondary
+        )
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -707,7 +1114,7 @@ fun GuidedCombatDefenseHelper(
 }
 
 /**
- * Tirador real de Dados de Uso (Tensión / Dominio): tira el dado actual y avisa si sale 1-2.
+ * Tirador real de Dados de Uso (Tensión / Guarida): tira el dado actual y avisa si sale 1-2.
  */
 @Composable
 fun GuidedUsageDieCard(

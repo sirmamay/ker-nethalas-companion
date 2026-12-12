@@ -14,6 +14,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Detect Gradle Daemon JVM version
         id: jvm
@@ -63,8 +65,19 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           TAG="${GITHUB_REF_NAME}"
+          PREV_TAG=$(git describe --tags --abbrev=0 "${TAG}^" 2>/dev/null || true)
+          if [ -n "$PREV_TAG" ]; then
+            git log "${PREV_TAG}..${TAG}" --pretty=format:"• %s" > release_notes.txt
+          else
+            git log -n 5 --pretty=format:"• %s" > release_notes.txt
+          fi
+          if [ ! -s release_notes.txt ]; then
+            echo "• Mejoras y correcciones en ${TAG}." > release_notes.txt
+          fi
+
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" app/build/outputs/apk/release/app-release.apk --clobber
+            gh release edit "$TAG" --notes-file release_notes.txt
           else
-            gh release create "$TAG" app/build/outputs/apk/release/app-release.apk --title "$TAG" --generate-notes --latest
+            gh release create "$TAG" app/build/outputs/apk/release/app-release.apk --title "$TAG" --notes-file release_notes.txt --latest
           fi

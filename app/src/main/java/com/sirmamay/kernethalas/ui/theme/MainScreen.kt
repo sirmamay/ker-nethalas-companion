@@ -787,12 +787,14 @@ fun MainScreen(viewModel: KerNethalasViewModel) {
                         color = MaterialTheme.colorScheme.secondary
                     )
                     if (updateInfo.notes.isNotBlank()) {
+                        Column(modifier = Modifier.heightIn(max = 260.dp).verticalScroll(rememberScrollState())) {
                         Text(
                             text = updateInfo.notes,
                             style = MaterialTheme.typography.bodySmall,
                             maxLines = 8,
                             overflow = TextOverflow.Ellipsis
                         )
+                        }
                     }
                     if (isDownloadingUpdate) {
                         LinearProgressIndicator(modifier = Modifier.fillMaxWidth())

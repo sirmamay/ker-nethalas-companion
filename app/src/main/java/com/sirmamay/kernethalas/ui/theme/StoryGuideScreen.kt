@@ -142,8 +142,22 @@ fun StoryGuideScreen(
     var hudExpanded by remember { mutableStateOf(false) }
     var showQuickDiceDialog by remember { mutableStateOf(false) }
 
+    var showConditionsDialog by remember { mutableStateOf(false) }
+    var showBacktrackDialog by remember { mutableStateOf(false) }
+
     if (showQuickDiceDialog) {
         GuidedQuickDiceDialog(onDismiss = { showQuickDiceDialog = false })
+    }
+    if (showConditionsDialog) {
+        GuidedConditionsDialog(onDismiss = { showConditionsDialog = false })
+    }
+    if (showBacktrackDialog) {
+        GuidedBacktrackDialog(
+            state = state,
+            onApplyLightCost = { vm.enterNewRoom() },
+            onStepDownTension = { vm.stepDownTensionDie() },
+            onDismiss = { showBacktrackDialog = false }
+        )
     }
     val combatState by combatViewModel.uiState.collectAsState()
 
@@ -180,6 +194,17 @@ fun StoryGuideScreen(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(2.dp)
             ) {
+                IconButton(
+                    onClick = { showConditionsDialog = true },
+                    modifier = Modifier.size(34.dp)
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.Info,
+                        contentDescription = "Condiciones rápidas",
+                        tint = CrimsonAccent,
+                        modifier = Modifier.size(20.dp)
+                    )
+                }
                 IconButton(
                     onClick = { showQuickDiceDialog = true },
                     modifier = Modifier.size(34.dp)
@@ -326,6 +351,14 @@ fun StoryGuideScreen(
                             Spacer(Modifier.width(8.dp))
                             Text("Abrir una puerta (Nueva Sala)")
                         }
+                        OutlinedButton(
+                            onClick = { showBacktrackDialog = true },
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Icon(Icons.Default.Undo, contentDescription = null, modifier = Modifier.size(16.dp))
+                            Spacer(Modifier.width(6.dp))
+                            Text("Regresar a sala explorada (Backtracking)")
+                        }
                         Row(
                             modifier = Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -389,7 +422,8 @@ fun StoryGuideScreen(
                             state = state,
                             roomNumber = session.roomNumber,
                             onAddXp = { vm.addXp(it) },
-                            onGoToTrap = { onSessionChange(session.copy(detailRoll = "", stage = StoryStage.TRAP)) }
+                            onGoToTrap = { onSessionChange(session.copy(detailRoll = "", stage = StoryStage.TRAP)) },
+                            onStepDownTension = { vm.stepDownTensionDie() }
                         )
                         Button(
                             onClick = {
@@ -757,7 +791,8 @@ fun StoryGuideScreen(
                     ) {
                         GuidedTrapStepper(
                             state = state,
-                            onAddXp = { vm.addXp(it) }
+                            onAddXp = { vm.addXp(it) },
+                            onStepDownTension = { vm.stepDownTensionDie() }
                         )
                         HorizontalDivider()
                         Text(
@@ -1289,6 +1324,11 @@ fun StoryGuideScreen(
                         }
 
                         Text(
+                            text = "Nota: Si recibiste impactos durante el combate, recuerda revisar la Integridad de tu Armadura.",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = AmberToughness
+                        )
+                        Text(
                             text = "1) Recupera 1D4 de Aguante (Toughness):",
                             style = MaterialTheme.typography.labelLarge,
                             fontWeight = FontWeight.Bold
@@ -1437,6 +1477,14 @@ fun StoryGuideScreen(
                             Text("Abrir siguiente puerta (Sala #${session.roomNumber + 1})")
                         }
 
+                        OutlinedButton(
+                            onClick = { showBacktrackDialog = true },
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Icon(Icons.Default.Undo, contentDescription = null, modifier = Modifier.size(16.dp))
+                            Spacer(Modifier.width(6.dp))
+                            Text("Regresar a sala explorada (Backtracking)")
+                        }
                         Row(
                             modifier = Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -1492,6 +1540,10 @@ fun StoryGuideScreen(
                                 onOpenManualAi = onOpenManualAi
                             )
                         }
+                        GuidedCampSkillImprovementCard(
+                            state = state,
+                            onOpenSkillsTab = { onJumpToTab("SKILLS") }
+                        )
                         Button(
                             onClick = { onJumpToTab("CAMP") },
                             modifier = Modifier.fillMaxWidth()
