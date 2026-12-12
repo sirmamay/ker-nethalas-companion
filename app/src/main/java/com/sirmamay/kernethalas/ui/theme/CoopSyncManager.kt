@@ -88,7 +88,7 @@ class CoopSyncManager(context: Context) {
 
     private var roomRef: DatabaseReference? = null
     private var roomListener: ValueEventListener? = null
-    private var lastSyncedPayloadJson: String? = null
+    private var lastSyncedNodes: Map<String, String> = emptyMap()
     private var lastPushedPlayerJson: String? = null
     private var lastNotifiedTurnSeq: Long = 0L
 
@@ -113,15 +113,15 @@ class CoopSyncManager(context: Context) {
                 turnSequence = 0L,
                 lastTurnMessage = ""
             )
-            val payloadJson = json.encodeToString(seededPayload)
+            val encodedNodes = CoopSyncDiff.encodeNodes(seededPayload, json)
             val playerJson = json.encodeToString(localChar.toPlayerStatus(localPlayerId))
-            val initialData = mapOf(
-                "createdAt" to System.currentTimeMillis(),
-                "payloadJson" to payloadJson,
-                "updatedBy" to localPlayerId,
-                "players" to mapOf(localPlayerId to playerJson)
-            )
-            lastSyncedPayloadJson = payloadJson
+            val initialData = buildMap<String, Any> {
+                put("createdAt", System.currentTimeMillis())
+                putAll(encodedNodes)
+                put("updatedBy", localPlayerId)
+                put("players", mapOf(localPlayerId to playerJson))
+            }
+            lastSyncedNodes = encodedNodes
             lastPushedPlayerJson = playerJson
             lastNotifiedTurnSeq = 0L
 
@@ -199,37 +199,76 @@ class CoopSyncManager(context: Context) {
             override fun onDataChange(snapshot: DataSnapshot) {
                 if (!snapshot.exists()) return
 
-                val remotePayloadJson = snapshot.child("payloadJson").getValue(String::class.java)
                 val updatedBy = snapshot.child("updatedBy").getValue(String::class.java)
+
+                val remoteMapJson = snapshot.child(CoopSyncDiff.NODE_MAP).getValue(String::class.java)
+                val remoteCombatJson = snapshot.child(CoopSyncDiff.NODE_COMBAT).getValue(String::class.java)
+                val remoteDomainJson = snapshot.child(CoopSyncDiff.NODE_DOMAIN).getValue(String::class.java)
+                val remoteGuideJson = snapshot.child(CoopSyncDiff.NODE_GUIDE).getValue(String::class.java)
+                val remoteTurnJson = snapshot.child(CoopSyncDiff.NODE_TURN).getValue(String::class.java)
+
+                val hasSubNodes = listOf(remoteMapJson, remoteCombatJson, remoteDomainJson, remoteGuideJson, remoteTurnJson)
+                    .any { !it.isNullOrBlank() }
 
                 var nextTurnPlayer = _uiState.value.activeTurnPlayerId
                 var nextTurnSeq = _uiState.value.turnSequence
                 var nextTurnMsg = _uiState.value.lastTurnMessage
 
-                if (!remotePayloadJson.isNullOrBlank()) {
-                    runCatching { json.decodeFromString<CoopSharedPayload>(remotePayloadJson) }
-                        .onSuccess { decoded ->
-                            nextTurnPlayer = decoded.activeTurnPlayerId
-                            nextTurnSeq = decoded.turnSequence
-                            nextTurnMsg = decoded.lastTurnMessage
+                val decodedRemote: CoopSharedPayload? = if (hasSubNodes) {
+                    runCatching {
+                        val map = remoteMapJson?.let { json.decodeFromString<DungeonMapState>(it) } ?: DungeonMapState()
+                        val combat = remoteCombatJson?.let { json.decodeFromString<CombatSavedState>(it) } ?: CombatSavedState()
+                        val domain = remoteDomainJson?.let { json.decodeFromString<CoopDomainSlice>(it) } ?: CoopDomainSlice()
+                        val guide = remoteGuideJson?.let { json.decodeFromString<StoryGuideSession>(it) } ?: StoryGuideSession()
+                        val turn = remoteTurnJson?.let { json.decodeFromString<CoopTurnSlice>(it) } ?: CoopTurnSlice()
+                        CoopSharedPayload(
+                            dungeonMap = map,
+                            tensionDie = domain.tensionDie,
+                            defaultTensionDie = domain.defaultTensionDie,
+                            domainDie = domain.domainDie,
+                            lairFound = domain.lairFound,
+                            domainOverseerName = domain.domainOverseerName,
+                            domainInfluence = domain.domainInfluence,
+                            overseerDefeated = domain.overseerDefeated,
+                            thickDarknessActive = domain.thickDarknessActive,
+                            growingDarknessAlert = domain.growingDarknessAlert,
+                            combat = combat,
+                            storyGuide = guide,
+                            activeTurnPlayerId = turn.activeTurnPlayerId,
+                            turnSequence = turn.turnSequence,
+                            lastTurnMessage = turn.lastTurnMessage
+                        )
+                    }.getOrNull()
+                } else {
+                    val legacyPayloadJson = snapshot.child("payloadJson").getValue(String::class.java)
+                    if (!legacyPayloadJson.isNullOrBlank()) {
+                        runCatching { json.decodeFromString<CoopSharedPayload>(legacyPayloadJson) }.getOrNull()
+                    } else null
+                }
 
-                            if (updatedBy != localPlayerId &&
-                                decoded.turnSequence > lastNotifiedTurnSeq &&
-                                decoded.activeTurnPlayerId == localPlayerId
-                            ) {
-                                lastNotifiedTurnSeq = decoded.turnSequence
-                                CoopTurnNotifier.notifyTurn(
-                                    context = appContext,
-                                    title = "¡Es tu turno en Ker Nethalas!",
-                                    message = decoded.lastTurnMessage.ifBlank { "Tu compañero terminó su parte." }
-                                )
-                            }
+                if (decodedRemote != null) {
+                    nextTurnPlayer = decodedRemote.activeTurnPlayerId
+                    nextTurnSeq = decodedRemote.turnSequence
+                    nextTurnMsg = decodedRemote.lastTurnMessage
 
-                            if (remotePayloadJson != lastSyncedPayloadJson && updatedBy != localPlayerId) {
-                                lastSyncedPayloadJson = remotePayloadJson
-                                _incomingPayload.value = decoded
-                            }
-                        }
+                    if (updatedBy != localPlayerId &&
+                        decodedRemote.turnSequence > lastNotifiedTurnSeq &&
+                        decodedRemote.activeTurnPlayerId == localPlayerId
+                    ) {
+                        lastNotifiedTurnSeq = decodedRemote.turnSequence
+                        CoopTurnNotifier.notifyTurn(
+                            context = appContext,
+                            title = "¡Es tu turno en Ker Nethalas!",
+                            message = decodedRemote.lastTurnMessage.ifBlank { "Tu compañero terminó su parte." }
+                        )
+                    }
+
+                    val remoteNodes = CoopSyncDiff.encodeNodes(decodedRemote, json)
+                    val changedFromRemote = CoopSyncDiff.computeChangedNodes(lastSyncedNodes, remoteNodes)
+                    if (changedFromRemote.isNotEmpty() && updatedBy != localPlayerId) {
+                        lastSyncedNodes = remoteNodes
+                        _incomingPayload.value = decodedRemote
+                    }
                 }
 
                 val parsedPlayers = mutableListOf<CoopPlayerStatus>()
@@ -297,16 +336,16 @@ class CoopSyncManager(context: Context) {
 
     fun pushSharedPayload(payload: CoopSharedPayload) {
         val ref = roomRef ?: return
-        val encoded = json.encodeToString(payload)
-        if (encoded == lastSyncedPayloadJson) return
-        lastSyncedPayloadJson = encoded
-        ref.updateChildren(
-            mapOf(
-                "payloadJson" to encoded,
-                "updatedBy" to localPlayerId,
-                "updatedAt" to System.currentTimeMillis()
-            )
-        )
+        val currentNodes = CoopSyncDiff.encodeNodes(payload, json)
+        val changed = CoopSyncDiff.computeChangedNodes(lastSyncedNodes, currentNodes)
+        if (changed.isEmpty()) return
+        lastSyncedNodes = currentNodes
+        val updates = buildMap<String, Any> {
+            putAll(changed)
+            put("updatedBy", localPlayerId)
+            put("updatedAt", System.currentTimeMillis())
+        }
+        ref.updateChildren(updates)
     }
 
     fun pushLocalPlayer(state: CharacterState, force: Boolean = false) {
@@ -331,7 +370,7 @@ class CoopSyncManager(context: Context) {
         }
         roomRef = null
         roomListener = null
-        lastSyncedPayloadJson = null
+        lastSyncedNodes = emptyMap()
         lastPushedPlayerJson = null
         lastNotifiedTurnSeq = 0L
         _incomingPayload.value = null
