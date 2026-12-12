@@ -106,7 +106,7 @@ fun GuidedCollapsibleHud(
                         fontWeight = FontWeight.SemiBold
                     )
                     Text(
-                        text = "Guarida: ${state.domainDie.label}",
+                        text = "${if (state.lairFound) "Salida" else "Guarida"}: ${state.domainDie.label}",
                         style = MaterialTheme.typography.labelSmall,
                         fontWeight = FontWeight.SemiBold
                     )
@@ -1018,41 +1018,75 @@ fun GuidedCombatAttackHelper(
     round: Int
 ) {
     val weapon = state.gear.mainHand
-    val weaponSkill = weapon?.let { w ->
+    val baseSkill = weapon?.let { w ->
         state.skills.firstOrNull { it.name.equals(w.skillName, ignoreCase = true) }?.value
     } ?: 35
+    val speed = weapon?.speed ?: 0
+    val attackTarget = (baseSkill + 10 + speed).coerceIn(1, 95)
+    val speedNote = when {
+        speed > 0 -> "+10 ataque, +$speed Vel"
+        speed < 0 -> "+10 ataque, $speed Vel"
+        else -> "+10 ataque"
+    }
     val damageExpr = weapon?.damageDie?.takeIf { it.isNotBlank() } ?: "1D6"
+    val dmgType = weapon?.damageType.orEmpty()
+    val typeBonusHint = when {
+        dmgType.equals("Bludgeoning", ignoreCase = true) -> "Contundente: ignora 1 Armadura."
+        dmgType.equals("Piercing", ignoreCase = true) -> "Perforante: +1 daño si actúas antes que tu objetivo."
+        dmgType.equals("Slashing", ignoreCase = true) -> "Cortante: +1 daño en zonas sin armadura."
+        else -> ""
+    }
+    var isCritical by remember(round) { mutableStateOf(false) }
     var lastDamageText by remember(round) { mutableStateOf("") }
 
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         GuidedSkillCheckBox(
             title = "Tirada de Ataque (${weapon?.name ?: "Arma base"})",
-            targetPercent = weaponSkill,
+            targetPercent = attackTarget,
+            modifierNote = speedNote,
             resetKey = round
         )
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
+            horizontalArrangement = Arrangement.spacedBy(6.dp)
         ) {
+            FilterChip(
+                selected = isCritical,
+                onClick = { isCritical = !isCritical },
+                label = { Text(if (isCritical) "Crítico x2 ✓" else "Crítico x2", style = MaterialTheme.typography.labelSmall) }
+            )
             FilledTonalButton(
                 onClick = {
-                    val (_, detail) = CombatDice.rollNumberExpression(damageExpr)
-                    lastDamageText = "Daño ($damageExpr ${weapon?.damageType.orEmpty()}): $detail"
-                }
+                    val (_, detail) = CombatDice.rollDamageTable(damageExpr, isCritical = isCritical)
+                    lastDamageText = detail
+                },
+                modifier = Modifier.weight(1f)
             ) {
                 Icon(Icons.Default.Casino, contentDescription = null, modifier = Modifier.size(16.dp))
                 Spacer(Modifier.width(4.dp))
-                Text("Tirar daño ($damageExpr)")
+                Text("Daño ($damageExpr)", maxLines = 1)
             }
-            if (lastDamageText.isNotBlank()) {
-                Text(
-                    text = lastDamageText,
-                    style = MaterialTheme.typography.labelMedium,
-                    fontWeight = FontWeight.Bold,
-                    color = AmberToughness,
-                    modifier = Modifier.weight(1f)
-                )
+        }
+        if (lastDamageText.isNotBlank()) {
+            Surface(
+                shape = MaterialTheme.shapes.small,
+                color = CryptVariant,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Column(modifier = Modifier.padding(8.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Text(
+                        text = "$lastDamageText ${if (dmgType.isNotBlank()) "($dmgType)" else ""}",
+                        style = MaterialTheme.typography.labelMedium,
+                        fontWeight = FontWeight.Bold,
+                        color = AmberToughness
+                    )
+                    Text(
+                        text = "Tabla p. 70 (1=0 · 2–4=1 · 5–7=2 · 8–9=3 · 10+=4). ${typeBonusHint}",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.secondary
+                    )
+                }
             }
         }
     }
@@ -1109,6 +1143,33 @@ fun GuidedCombatDefenseHelper(
                 modifierNote = shieldNote,
                 resetKey = round
             )
+        }
+        var defMoveText by remember(round) { mutableStateOf("") }
+        OutlinedButton(
+            onClick = {
+                val (r, txt) = CombatDice.rollDefensiveMove()
+                defMoveText = "D10 = $r → $txt"
+            },
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Icon(Icons.Default.Shield, contentDescription = null, modifier = Modifier.size(16.dp))
+            Spacer(Modifier.width(6.dp))
+            Text("¡Gané defensa! → Movimiento Defensivo (D10)")
+        }
+        if (defMoveText.isNotBlank()) {
+            Surface(
+                shape = MaterialTheme.shapes.small,
+                color = CryptVariant,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text(
+                    text = defMoveText,
+                    style = MaterialTheme.typography.labelMedium,
+                    fontWeight = FontWeight.Bold,
+                    color = CyanSanity,
+                    modifier = Modifier.padding(8.dp)
+                )
+            }
         }
     }
 }

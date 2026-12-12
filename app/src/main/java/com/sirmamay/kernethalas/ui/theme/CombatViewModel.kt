@@ -70,12 +70,17 @@ class CombatViewModel(application: Application) : AndroidViewModel(application) 
             }
     }
 
+    fun setCoopScaling(enabled: Boolean) {
+        _uiState.update { it.copy(coopScaling = enabled) }
+    }
+
     fun setHeroLevel(level: Int) {
         val clamped = level.coerceIn(1, 20)
         updateAndPersist { state ->
             if (state.heroLevel == clamped) return@updateAndPersist state
+            val hpMult = if (state.coopScaling) 2 else 1
             val updatedEnemies = state.activeEnemies.map { enemy ->
-                val newMax = enemy.creature.scaledBaseHp(clamped)
+                val newMax = enemy.creature.scaledBaseHp(clamped) * hpMult
                 val delta = newMax - enemy.maxHp
                 val newCurrent = if (enemy.isAlive) {
                     (enemy.currentHp + delta).coerceIn(1, newMax)
@@ -97,10 +102,12 @@ class CombatViewModel(application: Application) : AndroidViewModel(application) 
     }
 
     fun addCreature(creature: CreatureData, count: Int = 1, rollNote: String? = null) {
-        val safeCount = count.coerceIn(1, 12)
         updateAndPersist { state ->
+            val coop = state.coopScaling
+            val finalCount = if (coop && !creature.isOverseer) count * 2 else count
+            val safeCount = finalCount.coerceIn(1, 20)
             val existingSame = state.activeEnemies.count { it.creature.id == creature.id }
-            val hp = creature.scaledBaseHp(state.heroLevel)
+            val hp = creature.scaledBaseHp(state.heroLevel) * (if (coop) 2 else 1)
             val newOnes = (1..safeCount).map { idx ->
                 val num = existingSame + idx
                 val label = if (safeCount == 1 && existingSame == 0) {
@@ -115,10 +122,11 @@ class CombatViewModel(application: Application) : AndroidViewModel(application) 
                     currentHp = hp
                 )
             }
+            val coopTag = if (coop) " [Co-op x2]" else ""
             val msg = if (rollNote != null) {
-                "Entran ${creature.name} ($rollNote) con $hp HP c/u."
+                "Entran ${safeCount}x ${creature.name} ($rollNote)$coopTag con $hp HP c/u."
             } else {
-                "Entra ${if (safeCount > 1) "${safeCount}x " else ""}${creature.name} ($hp HP)."
+                "Entra ${if (safeCount > 1) "${safeCount}x " else ""}${creature.name}$coopTag ($hp HP)."
             }
             state.copy(
                 activeEnemies = state.activeEnemies + newOnes,

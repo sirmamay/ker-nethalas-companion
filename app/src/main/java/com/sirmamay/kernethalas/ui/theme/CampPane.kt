@@ -52,6 +52,36 @@ fun CampPane(
         verticalArrangement = Arrangement.spacedBy(10.dp),
         contentPadding = PaddingValues(vertical = 8.dp, horizontal = 4.dp)
     ) {
+        if (state.rotStage in 1..7) {
+            item {
+                Card(
+                    colors = CardDefaults.cardColors(containerColor = CrimsonAccent.copy(alpha = 0.2f)),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Column(
+                        modifier = Modifier.padding(12.dp),
+                        verticalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        Text(
+                            text = "⚠ La Podredumbre activa (Etapa ${state.rotStage}/8)",
+                            fontWeight = FontWeight.Bold,
+                            color = AmberToughness
+                        )
+                        Text(
+                            text = "Al descansar en Campamento debes superar una prueba de Endurance o La Podredumbre avanza +1 etapa.",
+                            style = MaterialTheme.typography.bodySmall
+                        )
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            OutlinedButton(
+                                onClick = { vm.setRotStage(state.rotStage + 1) },
+                                modifier = Modifier.weight(1f)
+                            ) { Text("Fallé Endurance (+1 Etapa)") }
+                        }
+                    }
+                }
+            }
+        }
+
         item {
             Card(modifier = Modifier.fillMaxWidth()) {
                 Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {

@@ -17,6 +17,7 @@ import com.sirmamay.kernethalas.model.MasteryAbility
 import com.sirmamay.kernethalas.model.MasteryEntry
 import com.sirmamay.kernethalas.model.ReferenceDatabase
 import com.sirmamay.kernethalas.model.TileType
+import com.sirmamay.kernethalas.model.ActivePersonalGoal
 import com.sirmamay.kernethalas.model.UsageDie
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -438,8 +439,38 @@ class KerNethalasViewModel(application: Application) : AndroidViewModel(applicat
     }
 
     fun stepDownDomainDie() = updateAndSave {
-        val next = it.domainDie.stepDown() ?: UsageDie.D10
-        it.copy(domainDie = next)
+        val next = it.domainDie.stepDown()
+        if (next != null) {
+            it.copy(domainDie = next, domainEventAlert = null)
+        } else if (!it.lairFound) {
+            it.copy(
+                domainDie = UsageDie.D8,
+                lairFound = true,
+                domainEventAlert = "¡Guarida del Overseer encontrada! El dado cambia ahora a Dado de Salida (D8) en cada sala o pasillo nuevo."
+            )
+        } else {
+            it.copy(
+                domainDie = UsageDie.D8,
+                domainEventAlert = "¡Salida del Dominio encontrada! Puedes pasar al siguiente Dominio (+50 XP) o seguir explorando."
+            )
+        }
+    }
+
+    fun dismissDomainEventAlert() = updateAndSave {
+        it.copy(domainEventAlert = null)
+    }
+
+    fun startNewDomain() = updateAndSave {
+        it.copy(
+            domainDie = UsageDie.D12,
+            lairFound = false,
+            domainEventAlert = null,
+            domainOverseerName = "",
+            domainInfluence = "",
+            overseerDefeated = false,
+            tensionDie = it.defaultTensionDie,
+            growingDarknessAlert = false
+        )
     }
 
     fun takeABreather(d10PhysicalRoll: Int) = updateAndSave {
@@ -833,6 +864,59 @@ class KerNethalasViewModel(application: Application) : AndroidViewModel(applicat
         current.copy(campaignNotes = notes)
     }
 
+    fun setDomainOverseer(overseerName: String, influence: String, defeated: Boolean = false) = updateAndSave { current ->
+        current.copy(
+            domainOverseerName = overseerName.trim(),
+            domainInfluence = influence.trim(),
+            overseerDefeated = defeated
+        )
+    }
+
+    fun toggleOverseerDefeated() = updateAndSave { current ->
+        current.copy(overseerDefeated = !current.overseerDefeated)
+    }
+
+    fun setRotStage(stage: Int) = updateAndSave { current ->
+        current.copy(rotStage = stage.coerceIn(0, 8))
+    }
+
+    fun recordMadness(
+        entryText: String,
+        restoreSanity: Boolean = true,
+        xpDelta: Int = 0,
+        maxToughnessDelta: Int = 0
+    ) = updateAndSave { current ->
+        val nextMaxTough = (current.maxToughness + maxToughnessDelta).coerceAtLeast(1)
+        current.copy(
+            sanity = if (restoreSanity) current.maxSanity else current.sanity,
+            xp = (current.xp + xpDelta).coerceAtLeast(0),
+            maxToughness = nextMaxTough,
+            toughness = current.toughness.coerceAtMost(nextMaxTough),
+            madnessHistory = listOf(entryText) + current.madnessHistory
+        )
+    }
+
+    fun addPersonalGoal(goal: ActivePersonalGoal) = updateAndSave { current ->
+        if (current.personalGoals.count { !it.completed } >= 2) return@updateAndSave current
+        if (current.personalGoals.any { it.id == goal.id }) return@updateAndSave current
+        current.copy(personalGoals = current.personalGoals + goal)
+    }
+
+    fun adjustPersonalGoalProgress(goalId: String, delta: Int) = updateAndSave { current ->
+        val updated = current.personalGoals.map { g ->
+            if (g.id != goalId) g
+            else {
+                val nextVal = (g.current + delta).coerceIn(0, g.target)
+                g.copy(current = nextVal, completed = nextVal >= g.target)
+            }
+        }
+        current.copy(personalGoals = updated)
+    }
+
+    fun removePersonalGoal(goalId: String) = updateAndSave { current ->
+        current.copy(personalGoals = current.personalGoals.filterNot { it.id == goalId })
+    }
+
     fun applyCharacterCreation(
         name: String,
         health: Int,
@@ -916,13 +1000,21 @@ class KerNethalasViewModel(application: Application) : AndroidViewModel(applicat
         defaultTensionDie: UsageDie,
         domainDie: UsageDie,
         thickDarknessActive: Boolean,
-        growingDarknessAlert: Boolean
+        growingDarknessAlert: Boolean,
+        lairFound: Boolean = false,
+        domainOverseerName: String = "",
+        domainInfluence: String = "",
+        overseerDefeated: Boolean = false
     ) = updateAndSave { current ->
         current.copy(
             dungeonMap = dungeonMap,
             tensionDie = tensionDie,
             defaultTensionDie = defaultTensionDie,
             domainDie = domainDie,
+            lairFound = lairFound,
+            domainOverseerName = domainOverseerName,
+            domainInfluence = domainInfluence,
+            overseerDefeated = overseerDefeated,
             thickDarknessActive = thickDarknessActive,
             growingDarknessAlert = growingDarknessAlert
         )

@@ -102,6 +102,7 @@ data class CombatUiState(
     val searchQuery: String = "",
     val selectedFilter: String = "Todos",
     val combatLog: List<CombatLogEntry> = emptyList(),
+    val coopScaling: Boolean = false,
     val loadError: String? = null
 ) {
     val filteredCatalog: List<CreatureData>
@@ -250,5 +251,61 @@ object CombatDice {
         }
 
         return 1 to "1"
+    }
+
+    fun damageTableValue(dieRoll: Int): Int = when {
+        dieRoll <= 1 -> 0
+        dieRoll <= 4 -> 1
+        dieRoll <= 7 -> 2
+        dieRoll <= 9 -> 3
+        else -> 4
+    }
+
+    fun rollDamageTable(expr: String, isCritical: Boolean = false): Pair<Int, String> {
+        val clean = expr.trim().ifBlank { "1D6" }
+        val m = diceRegex.matchEntire(clean)
+        val baseCount = m?.groupValues?.get(1)?.toIntOrNull() ?: 1
+        val sides = m?.groupValues?.get(2)?.toIntOrNull()?.coerceAtLeast(2) ?: 6
+        val sign = m?.groupValues?.get(3).orEmpty()
+        val baseMod = m?.groupValues?.get(4)?.toIntOrNull() ?: 0
+        val signedBaseMod = if (sign == "-") -baseMod else baseMod
+
+        val count = if (isCritical) baseCount * 2 else baseCount
+        val totalMod = if (isCritical) signedBaseMod * 2 else signedBaseMod
+
+        val rolls = MutableList(count) { Random.nextInt(1, sides + 1) }
+        val rawStr = rolls.joinToString(", ")
+        if (totalMod != 0 && rolls.isNotEmpty()) {
+            val minIdx = rolls.indices.minByOrNull { rolls[it] } ?: 0
+            rolls[minIdx] = (rolls[minIdx] + totalMod).coerceAtLeast(1)
+        }
+        val woundsPerDie = rolls.map { damageTableValue(it) }
+        val totalWounds = woundsPerDie.sum()
+        val critLabel = if (isCritical) " CRÍT" else ""
+        val modLabel = when {
+            totalMod > 0 -> " (+$totalMod al menor)"
+            totalMod < 0 -> " ($totalMod al menor)"
+            else -> ""
+        }
+        return totalWounds to "${count}D$sides$critLabel → [$rawStr]$modLabel ⇒ $totalWounds daño"
+    }
+
+    val defensiveMoves: List<Pair<Int, String>> = listOf(
+        1 to "Tu próximo ataque recibe +10 adicional.",
+        2 to "Reduces la Armadura del rival en 1 en una zona al azar hasta el fin del combate.",
+        3 to "Tu oponente sufre Sangrado (1) (Bleeding 1).",
+        4 to "Te recuperas de Derribado, Paralizado, Aturdido o similar; si no, +10 a tu próximo ataque.",
+        5 to "Tu oponente sufre inmediatamente 1D4 de daño que ignora armadura.",
+        6 to "Tu próximo ataque inflige +1D10 de daño.",
+        7 to "Ganas Ventaja en tu próximo ataque.",
+        8 to "El próximo chequeo defensivo de tu oponente recibe -20.",
+        9 to "Recuperas 2 de Aguante (o 2 de Salud si es un enemigo).",
+        10 to "Tu próximo ataque ignora el -30 al apuntar a una zona (los enemigos apuntan a Punto Débil)."
+    )
+
+    fun rollDefensiveMove(): Pair<Int, String> {
+        val roll = Random.nextInt(1, 11)
+        val effect = defensiveMoves.firstOrNull { it.first == roll }?.second.orEmpty()
+        return roll to effect
     }
 }

@@ -78,6 +78,8 @@ fun MainScreen(viewModel: KerNethalasViewModel) {
     var showCharactersDialog by remember { mutableStateOf(false) }
     var showNotesDialog by remember { mutableStateOf(false) }
     var showManualAiDialog by remember { mutableStateOf(false) }
+    var showCampaignDialog by remember { mutableStateOf(false) }
+    var campaignDialogTab by remember { mutableIntStateOf(0) }
     var pendingUpdate by remember { mutableStateOf<ReleaseUpdateInfo?>(null) }
     var isDownloadingUpdate by remember { mutableStateOf(false) }
     var updateStatusMessage by remember { mutableStateOf<String?>(null) }
@@ -128,6 +130,10 @@ fun MainScreen(viewModel: KerNethalasViewModel) {
             tensionDie = remote.tensionDie,
             defaultTensionDie = remote.defaultTensionDie,
             domainDie = remote.domainDie,
+            lairFound = remote.lairFound,
+            domainOverseerName = remote.domainOverseerName,
+            domainInfluence = remote.domainInfluence,
+            overseerDefeated = remote.overseerDefeated,
             thickDarknessActive = remote.thickDarknessActive,
             growingDarknessAlert = remote.growingDarknessAlert
         )
@@ -142,6 +148,10 @@ fun MainScreen(viewModel: KerNethalasViewModel) {
         state.tensionDie,
         state.defaultTensionDie,
         state.domainDie,
+        state.lairFound,
+        state.domainOverseerName,
+        state.domainInfluence,
+        state.overseerDefeated,
         state.thickDarknessActive,
         state.growingDarknessAlert,
         combatUiForCoop.activeEnemies,
@@ -157,6 +167,10 @@ fun MainScreen(viewModel: KerNethalasViewModel) {
                 tensionDie = state.tensionDie,
                 defaultTensionDie = state.defaultTensionDie,
                 domainDie = state.domainDie,
+                lairFound = state.lairFound,
+                domainOverseerName = state.domainOverseerName,
+                domainInfluence = state.domainInfluence,
+                overseerDefeated = state.overseerDefeated,
                 thickDarknessActive = state.thickDarknessActive,
                 growingDarknessAlert = state.growingDarknessAlert,
                 combat = CombatSavedState(
@@ -324,10 +338,20 @@ fun MainScreen(viewModel: KerNethalasViewModel) {
                                     }
                                 )
                                 DropdownMenuItem(
-                                    text = { Text("Juego guiado (Cómo empezar)") },
-                                    leadingIcon = { Icon(Icons.Default.Explore, contentDescription = null) },
+                                    text = { Text("Dominio, Locura y Metas") },
+                                    leadingIcon = { Icon(Icons.Default.Flag, contentDescription = null) },
                                     onClick = {
                                         showMoreMenu = false
+                                        campaignDialogTab = 0
+                                        showCampaignDialog = true
+                                    }
+                                )
+                                DropdownMenuItem(
+                                    text = { Text("Crear personaje (Asistente)") },
+                                    leadingIcon = { Icon(Icons.Default.PersonAdd, contentDescription = null) },
+                                    onClick = {
+                                        showMoreMenu = false
+                                        viewModel.setGuideMode(0)
                                         viewModel.openGuide()
                                     }
                                 )
@@ -505,6 +529,10 @@ fun MainScreen(viewModel: KerNethalasViewModel) {
                                             tensionDie = state.tensionDie,
                                             defaultTensionDie = state.defaultTensionDie,
                                             domainDie = state.domainDie,
+                                            lairFound = state.lairFound,
+                                            domainOverseerName = state.domainOverseerName,
+                                            domainInfluence = state.domainInfluence,
+                                            overseerDefeated = state.overseerDefeated,
                                             thickDarknessActive = state.thickDarknessActive,
                                             growingDarknessAlert = state.growingDarknessAlert,
                                             combat = CombatSavedState(
@@ -528,7 +556,40 @@ fun MainScreen(viewModel: KerNethalasViewModel) {
                         }
                     }
                 }
-                                /* TOP_GUIDE_RETURN_BANNER */
+                                if (state.sanity <= 0) {
+                    Surface(
+                        color = CrimsonAccent.copy(alpha = 0.28f),
+                        tonalElevation = 4.dp,
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clickable {
+                                    campaignDialogTab = 1
+                                    showCampaignDialog = true
+                                }
+                                .padding(horizontal = 12.dp, vertical = 6.dp)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.Warning,
+                                contentDescription = null,
+                                tint = AmberToughness,
+                                modifier = Modifier.size(18.dp)
+                            )
+                            Spacer(Modifier.width(8.dp))
+                            Text(
+                                text = "Cordura en 0 · Toca para tirar Locura (D10) y restaurar",
+                                style = MaterialTheme.typography.labelMedium,
+                                fontWeight = FontWeight.Bold,
+                                color = AmberToughness,
+                                modifier = Modifier.weight(1f)
+                            )
+                        }
+                    }
+                }
+                /* TOP_GUIDE_RETURN_BANNER */
                 if (guideProgress.returnBannerVisible && !guideProgress.isDialogOpen) {
                     Surface(
                         color = MaterialTheme.colorScheme.primaryContainer,
@@ -683,6 +744,7 @@ fun MainScreen(viewModel: KerNethalasViewModel) {
                             combatViewModel = combatViewModel,
                                 heroLevelExternal = state.level,
                                 activePenaltiesSummary = activePenaltiesSummary,
+                                domainInfluenceBanner = if (state.domainInfluence.isNotBlank() && !state.overseerDefeated) "${state.domainOverseerName.ifBlank { "Overseer" }} · ${state.domainInfluence}" else null,
                                 traitsReference = viewModel.referenceDb.creatureTraits,
                                 onOpenEndFight = { showEndFightDialog = true },
                                 onOpenSpoilsTable = openSpoilsTable,
@@ -733,6 +795,7 @@ fun MainScreen(viewModel: KerNethalasViewModel) {
                             combatViewModel = combatViewModel,
                             heroLevelExternal = state.level,
                             activePenaltiesSummary = activePenaltiesSummary,
+                            domainInfluenceBanner = if (state.domainInfluence.isNotBlank() && !state.overseerDefeated) "${state.domainOverseerName.ifBlank { "Overseer" }} · ${state.domainInfluence}" else null,
                             traitsReference = viewModel.referenceDb.creatureTraits,
                             onOpenEndFight = { showEndFightDialog = true },
                             onOpenSpoilsTable = openSpoilsTable,
@@ -916,6 +979,14 @@ fun MainScreen(viewModel: KerNethalasViewModel) {
     if (showManualAiDialog) {
         ManualAssistantDialog(onDismiss = { showManualAiDialog = false })
     }
+    if (showCampaignDialog) {
+        CampaignTrackerDialog(
+            state = state,
+            vm = viewModel,
+            initialTab = campaignDialogTab,
+            onDismiss = { showCampaignDialog = false }
+        )
+    }
     if (showCoopDialog) {
         CoopRoomDialog(
             coopState = coopState,
@@ -925,6 +996,10 @@ fun MainScreen(viewModel: KerNethalasViewModel) {
                     tensionDie = state.tensionDie,
                     defaultTensionDie = state.defaultTensionDie,
                     domainDie = state.domainDie,
+                    lairFound = state.lairFound,
+                    domainOverseerName = state.domainOverseerName,
+                    domainInfluence = state.domainInfluence,
+                    overseerDefeated = state.overseerDefeated,
                     thickDarknessActive = state.thickDarknessActive,
                     growingDarknessAlert = state.growingDarknessAlert,
                     combat = CombatSavedState(
@@ -1028,7 +1103,14 @@ fun MainScreen(viewModel: KerNethalasViewModel) {
             state = state,
             referenceDb = viewModel.referenceDb,
             mode = guideProgress.mode,
-            onModeChange = { viewModel.setGuideMode(it) },
+            onModeChange = { nextMode ->
+                if (nextMode == 1) {
+                    viewModel.closeGuide(keepReturnBanner = false)
+                    isStoryGuideMode = true
+                } else {
+                    viewModel.setGuideMode(0)
+                }
+            },
             wizardStep = guideProgress.creationStep,
             onWizardStepChange = { viewModel.setGuideCreationStep(it) },
             currentTurnStep = guideProgress.turnStep,

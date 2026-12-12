@@ -88,6 +88,7 @@ fun CombatPane(
     armorPieces: List<EquippedArmorPiece> = emptyList(),
     beltQuickslots: List<String> = emptyList(),
     activePenaltiesSummary: String? = null,
+    domainInfluenceBanner: String? = null,
     onAdjustShieldIntegrity: (Int) -> Unit = {},
     onAdjustArmorIntegrity: (ArmorZone, Int) -> Unit = { _, _ -> }
 ) {
@@ -153,6 +154,21 @@ fun CombatPane(
                     text = "⚠ $activePenaltiesSummary",
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onErrorContainer,
+                    fontWeight = FontWeight.SemiBold,
+                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
+                )
+            }
+        }
+        if (!domainInfluenceBanner.isNullOrBlank()) {
+            Surface(
+                modifier = Modifier.fillMaxWidth(),
+                shape = MaterialTheme.shapes.small,
+                color = VioletAether.copy(alpha = 0.22f)
+            ) {
+                Text(
+                    text = "👑 Influencia del Dominio: $domainInfluenceBanner",
+                    style = MaterialTheme.typography.labelMedium,
+                    color = AmberToughness,
                     fontWeight = FontWeight.SemiBold,
                     modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
                 )
@@ -225,6 +241,8 @@ fun CombatPane(
                 searchQuery = state.searchQuery,
                 selectedFilter = state.selectedFilter,
                 heroLevel = state.heroLevel,
+                coopScaling = state.coopScaling,
+                onToggleCoopScaling = combatViewModel::setCoopScaling,
                 onQueryChange = combatViewModel::updateSearchQuery,
                 onFilterChange = combatViewModel::updateTypeFilter,
                 onAddSingle = { creature ->
@@ -886,6 +904,8 @@ private fun BestiaryPickerSheet(
     searchQuery: String,
     selectedFilter: String,
     heroLevel: Int,
+    coopScaling: Boolean,
+    onToggleCoopScaling: (Boolean) -> Unit,
     onQueryChange: (String) -> Unit,
     onFilterChange: (String) -> Unit,
     onAddSingle: (CreatureData) -> Unit,
@@ -898,11 +918,29 @@ private fun BestiaryPickerSheet(
             .padding(bottom = 24.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
-        Text(
-            text = "Bestiario (${creatures.size})",
-            style = MaterialTheme.typography.titleLarge,
-            fontWeight = FontWeight.Bold
-        )
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(
+                text = "Bestiario (${creatures.size})",
+                style = MaterialTheme.typography.titleLarge,
+                fontWeight = FontWeight.Bold
+            )
+            FilterChip(
+                selected = coopScaling,
+                onClick = { onToggleCoopScaling(!coopScaling) },
+                label = { Text(if (coopScaling) "Co-op x2 ✓" else "Co-op x2", style = MaterialTheme.typography.labelSmall) }
+            )
+        }
+        if (coopScaling) {
+            Text(
+                text = "Regla Co-op (p. 81): duplica HP y cantidad de enemigos normales (los Overseers solo duplican HP) y ganan +1 activación por jugador.",
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.secondary
+            )
+        }
 
         OutlinedTextField(
             value = searchQuery,

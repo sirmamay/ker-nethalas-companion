@@ -4,12 +4,14 @@ import kotlinx.serialization.Serializable
 
 @Serializable
 enum class UsageDie(val label: String) {
+    D12("D12"),
     D10("D10"),
     D8("D8"),
     D6("D6"),
     D4("D4");
 
     fun stepDown(): UsageDie? = when (this) {
+        D12 -> D10
         D10 -> D8
         D8 -> D6
         D6 -> D4
@@ -56,6 +58,16 @@ data class SkillEntry(
 )
 
 @Serializable
+data class ActivePersonalGoal(
+    val id: String,
+    val name: String,
+    val target: Int,
+    val current: Int = 0,
+    val reward: String = "",
+    val completed: Boolean = false
+)
+
+@Serializable
 data class CampSupplies(
     val rations: Int = 3,
     val craftingSupplies: Int = 5,
@@ -95,7 +107,9 @@ data class CharacterState(
 
     val tensionDie: UsageDie = UsageDie.D8,
     val defaultTensionDie: UsageDie = UsageDie.D8,
-    val domainDie: UsageDie = UsageDie.D10,
+    val domainDie: UsageDie = UsageDie.D12,
+    val lairFound: Boolean = false,
+    val domainEventAlert: String? = null,
     val growingDarknessAlert: Boolean = false,
 
     val activeConditions: List<String> = emptyList(),
@@ -106,14 +120,21 @@ data class CharacterState(
     val masteries: List<CharacterMasteryState> = emptyList(),
     val abilityPoints: Int = 0,
     val perks: List<String> = emptyList(),
-    val campaignNotes: String = ""
+    val campaignNotes: String = "",
+    val domainOverseerName: String = "",
+    val domainInfluence: String = "",
+    val overseerDefeated: Boolean = false,
+    val rotStage: Int = 0,
+    val madnessHistory: List<String> = emptyList(),
+    val personalGoals: List<ActivePersonalGoal> = emptyList()
 ) {
     val effectiveMaxAether: Int
         get() = (maxAether - sustainedAether).coerceAtLeast(0)
 
     companion object {
         val standardConditions = listOf(
-            "Bleeding", "Poisoned", "Burning", "Blinded", "Stunned", "Prone", "Diseased"
+            "Bleeding", "Poisoned", "Burning", "Blinded", "Dazed",
+            "Entangled", "Frightened", "Paralyzed", "Prone", "Stunned", "Diseased"
         )
 
         fun defaultSkills(): List<SkillEntry> = listOf(

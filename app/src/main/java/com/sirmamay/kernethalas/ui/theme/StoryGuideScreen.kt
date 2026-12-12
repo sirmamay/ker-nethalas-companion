@@ -511,12 +511,51 @@ fun StoryGuideScreen(
                                 Text("Abrir Mapa (colocar Loseta #$shapeNum)")
                             }
 
-                            if (!isCorridor) {
+                            if (!isCorridor || state.lairFound) {
                                 HorizontalDivider()
+                                state.domainEventAlert?.let { alertMsg ->
+                                    Surface(
+                                        shape = MaterialTheme.shapes.small,
+                                        color = AmberToughness.copy(alpha = 0.22f),
+                                        modifier = Modifier.fillMaxWidth()
+                                    ) {
+                                        Column(
+                                            modifier = Modifier.padding(10.dp),
+                                            verticalArrangement = Arrangement.spacedBy(6.dp)
+                                        ) {
+                                            Text(
+                                                text = alertMsg,
+                                                style = MaterialTheme.typography.labelMedium,
+                                                fontWeight = FontWeight.Bold,
+                                                color = AmberToughness
+                                            )
+                                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                                if (state.lairFound) {
+                                                    FilledTonalButton(
+                                                        onClick = {
+                                                            vm.addXp(50)
+                                                            vm.startNewDomain()
+                                                        },
+                                                        contentPadding = PaddingValues(horizontal = 8.dp, vertical = 2.dp)
+                                                    ) {
+                                                        Text("Nuevo Dominio (+50 XP)", style = MaterialTheme.typography.labelSmall)
+                                                    }
+                                                }
+                                                TextButton(onClick = { vm.dismissDomainEventAlert() }) {
+                                                    Text("Entendido", style = MaterialTheme.typography.labelSmall)
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
                                 GuidedUsageDieCard(
-                                    title = "Dado de Guarida / Salida",
+                                    title = if (state.lairFound) "Dado de Salida del Dominio" else "Dado de Guarida (Overseer)",
                                     die = state.domainDie,
-                                    description = "Se tira cada vez que descubres una nueva sala (empieza en D10). Con 1–2 baja de nivel hasta revelar la Guarida del Jefe / Salida.",
+                                    description = if (state.lairFound) {
+                                        "Ya hallaste la Guarida. Tira este dado (empieza en D8) en cada sala o pasillo nuevo; al agotarse encuentras la Salida del Dominio."
+                                    } else {
+                                        "Se tira en cada sala nueva (empieza en D12). Al agotarse en D4 hallas la Guarida del Overseer y cambia al Dado de Salida (D8)."
+                                    },
                                     onStepDown = { vm.stepDownDomainDie() }
                                 )
                             }
