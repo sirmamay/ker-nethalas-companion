@@ -206,48 +206,13 @@ class KerNethalasViewModel(application: Application) : AndroidViewModel(applicat
     }
 
     fun applyLevelUpBenefit(benefitKey: String, selectedSkillName: String? = null) = updateAndSave { current ->
-        if (current.xp < 1000) return@updateAndSave current
-        val nextXp = current.xp - 1000
-        val nextPoints = current.abilityPoints + 1
-
-        val updated = when (benefitKey) {
-            "health_d4" -> {
-                val inc = Random.nextInt(1, 5)
-                current.copy(maxHealth = current.maxHealth + inc, health = current.health + inc)
-            }
-            "toughness_d6" -> {
-                val inc = Random.nextInt(1, 7)
-                current.copy(maxToughness = current.maxToughness + inc, toughness = current.toughness + inc)
-            }
-            "sanity_d4" -> {
-                val inc = Random.nextInt(1, 5)
-                current.copy(maxSanity = current.maxSanity + inc, sanity = current.sanity + inc)
-            }
-            "aether_d6" -> {
-                val inc = Random.nextInt(1, 7)
-                current.copy(maxAether = current.maxAether + inc, aether = current.aether + inc)
-            }
-            "exhaustion_res" -> {
-                current.copy(exhaustionResistance = current.exhaustionResistance + 1)
-            }
-            "magic_res_10" -> {
-                current.copy(magicResistance = current.magicResistance + 10)
-            }
-            "skill_plus_5" -> {
-                val target = selectedSkillName?.trim().orEmpty()
-                if (target.isBlank()) current
-                else current.copy(
-                    skills = current.skills.map { sk ->
-                        if (sk.name.equals(target, ignoreCase = true)) {
-                            sk.copy(value = (sk.value + 5).coerceAtMost(80))
-                        } else sk
-                    }
-                )
-            }
-            else -> current
-        }
-
-        updated.copy(level = current.level + 1, xp = nextXp, abilityPoints = nextPoints)
+        GameRules.applyLevelUpBenefit(
+            state = current,
+            benefitKey = benefitKey,
+            selectedSkillName = selectedSkillName,
+            d4Roll = Random.nextInt(1, 5),
+            d6Roll = Random.nextInt(1, 7)
+        )
     }
 
     fun rollSkillImprovement(skillName: String): String {
@@ -434,22 +399,8 @@ class KerNethalasViewModel(application: Application) : AndroidViewModel(applicat
         it.copy(growingDarknessAlert = false)
     }
 
-    fun stepDownDomainDie() = updateAndSave {
-        val next = it.domainDie.stepDown()
-        if (next != null) {
-            it.copy(domainDie = next, domainEventAlert = null)
-        } else if (!it.lairFound) {
-            it.copy(
-                domainDie = UsageDie.D8,
-                lairFound = true,
-                domainEventAlert = "¡Guarida del Overseer encontrada! El dado cambia ahora a Dado de Salida (D8) en cada sala o pasillo nuevo."
-            )
-        } else {
-            it.copy(
-                domainDie = UsageDie.D8,
-                domainEventAlert = "¡Salida del Dominio encontrada! Puedes pasar al siguiente Dominio (+50 XP) o seguir explorando."
-            )
-        }
+    fun stepDownDomainDie() = updateAndSave { current ->
+        GameRules.stepDownDomainDie(current)
     }
 
     fun dismissDomainEventAlert() = updateAndSave {
@@ -602,41 +553,7 @@ class KerNethalasViewModel(application: Application) : AndroidViewModel(applicat
     fun resolveCamp(checkPassed: Boolean, d4SanityPhysicalRoll: Int) {
         val plan = _campPlan.value
         updateAndSave { current ->
-            val hasRation = plan.spendRation && current.supplies.rations > 0
-            val divisor = (if (!checkPassed) 2 else 1) * (if (!hasRation) 2 else 1)
-
-            val missingToughness = (current.maxToughness - current.toughness).coerceAtLeast(0)
-            val regainedToughness = missingToughness / divisor
-            val baseHealthGain = 1 + if (plan.restOnly) 1 else 0
-            val regainedHealth = baseHealthGain / divisor
-            val regainedSanity = d4SanityPhysicalRoll.coerceIn(1, 4) / divisor
-            val baseExhaustionRecovery = 10 / divisor
-
-            val newExhaustion = (current.exhaustion + plan.exhaustionDelta - baseExhaustionRecovery)
-                .coerceAtLeast(0)
-
-            val s = current.supplies
-            val updatedSupplies = if (plan.restOnly) {
-                s.copy(rations = if (hasRation) s.rations - 1 else s.rations)
-            } else {
-                s.copy(
-                    rations = ((if (hasRation) s.rations - 1 else s.rations) + plan.cookCount).coerceAtLeast(0),
-                    craftingSupplies = (s.craftingSupplies - plan.requiredCraftingSupplies).coerceAtLeast(0),
-                    cookingIngredients = (s.cookingIngredients - plan.cookCount).coerceAtLeast(0),
-                    bandages = (s.bandages - plan.healConditionsCount + plan.craftBandagesCount).coerceAtLeast(0),
-                    lampOil = s.lampOil + plan.craftLampOilCount,
-                    torches = s.torches + plan.craftTorchesCount,
-                    ritualIngredients = s.ritualIngredients + plan.craftRitualCount
-                )
-            }
-
-            current.copy(
-                toughness = (current.toughness + regainedToughness).coerceAtMost(current.maxToughness),
-                health = (current.health + regainedHealth).coerceAtMost(current.maxHealth),
-                sanity = (current.sanity + regainedSanity).coerceAtMost(current.maxSanity),
-                exhaustion = newExhaustion,
-                supplies = updatedSupplies
-            )
+            GameRules.resolveCamp(current, plan, checkPassed, d4SanityPhysicalRoll)
         }
         _campPlan.value = CampPlan()
     }
