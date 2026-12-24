@@ -1,4 +1,5 @@
 package com.sirmamay.kernethalasv2.ui
+import com.sirmamay.kernethalasv2.engine.normalizeTileAssetPath
 import androidx.compose.runtime.produceState
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -44,6 +45,8 @@ import com.sirmamay.kernethalasv2.model.TileIndexFile
 import kotlinx.serialization.json.Json
 
 private object TileBitmapCache {
+    fun normalizePath(assetPath: String): String = normalizeTileAssetPath(assetPath)
+
     private const val MAX_CACHE_KB = 16 * 1024
     private val cache = object : LruCache<String, ImageBitmap>(MAX_CACHE_KB) {
         override fun sizeOf(key: String, value: ImageBitmap): Int {
@@ -51,9 +54,6 @@ private object TileBitmapCache {
             return kb.toInt().coerceAtLeast(1)
         }
     }
-
-    fun normalizePath(assetPath: String): String =
-        assetPath.removePrefix("assets/").replace('\\', '/')
 
     fun peek(assetPath: String, sampleSize: Int): ImageBitmap? =
         cache.get("$sampleSize:${normalizePath(assetPath)}")

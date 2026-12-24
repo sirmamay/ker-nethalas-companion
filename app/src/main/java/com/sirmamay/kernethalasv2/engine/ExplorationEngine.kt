@@ -60,3 +60,6 @@ object ExplorationEngine {
         pendingEncounterCount = count.coerceIn(1, 6)
     )
 }
+
+fun normalizeTileAssetPath(assetPath: String): String =
+    assetPath.replace("\\", "/").removePrefix("assets/")
