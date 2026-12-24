@@ -38,6 +38,11 @@ object ExplorationEngine {
             currentTileId = tileId,
             currentTileName = tileName,
             currentTileFile = tileFile ?: state.currentTileFile,
+            recentTileFiles = run {
+                val nextFile = tileFile ?: state.currentTileFile
+                if (nextFile.isNullOrBlank()) state.recentTileFiles
+                else (listOf(nextFile) + state.recentTileFiles.filterNot { it == nextFile }).take(8)
+            },
             phase = ExplorationPhase.ROOM_FEATURES,
             log = state.log + CombatLogItem(
                 round = nextRoom,

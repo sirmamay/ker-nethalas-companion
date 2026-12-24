@@ -284,6 +284,38 @@ private fun ExplorationCard(
                 }
 
 
+
+                if (exploration.recentTileFiles.isNotEmpty()) {
+                    Text(
+                        "Historial reciente",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    androidx.compose.foundation.lazy.LazyRow(
+                        horizontalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        items(exploration.recentTileFiles.size) { index ->
+                            val histPath = exploration.recentTileFiles[index]
+                            val thumb = rememberCachedTileBitmap(histPath, sampleSize = 4)
+                            Surface(
+                                shape = MaterialTheme.shapes.small,
+                                tonalElevation = 1.dp,
+                                modifier = Modifier
+                                    .size(40.dp)
+                                    .clickable { selectedTileFile = histPath }
+                            ) {
+                                if (thumb != null) {
+                                    Image(
+                                        bitmap = thumb,
+                                        contentDescription = histPath,
+                                        contentScale = ContentScale.Crop,
+                                        modifier = Modifier.fillMaxSize()
+                                    )
+                                }
+                            }
+                        }
+                    }
+                }
                 LaunchedEffect(exploration.currentTileFile) {
                     if (exploration.currentTileFile != null) {
                         selectedTileFile = exploration.currentTileFile

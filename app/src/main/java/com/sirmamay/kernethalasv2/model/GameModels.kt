@@ -627,6 +627,7 @@ data class ExplorationState(
     val currentTileId: String = "",
     val currentTileName: String = "Entrada / Tile inicial",
     val currentTileFile: String? = null,
+    val recentTileFiles: List<String> = emptyList(),
     val tensionDie: UsageDie = UsageDie.D8,
     val tensionSteps: Int = 0,
     val pendingEncounterCreatureId: String? = null,
