@@ -1,0 +1,597 @@
+{
+  "overseers": [
+    {
+      "roll": 1,
+      "id": "infernal_tormentor",
+      "name": "Infernal Tormentor"
+    },
+    {
+      "roll": 2,
+      "id": "zephyrous_shadow",
+      "name": "Zephyrous Shadow"
+    },
+    {
+      "roll": 3,
+      "id": "carnage_devourer",
+      "name": "Carnage Devourer"
+    },
+    {
+      "roll": 4,
+      "id": "venomcloud_siren",
+      "name": "Venomcloud Siren"
+    },
+    {
+      "roll": 5,
+      "id": "glacial_burrower",
+      "name": "Glacial Burrower"
+    },
+    {
+      "roll": 6,
+      "id": "gorehoof",
+      "name": "Gorehoof"
+    },
+    {
+      "roll": 7,
+      "id": "veilshifter",
+      "name": "Veilshifter"
+    },
+    {
+      "roll": 8,
+      "id": "infernal_archon",
+      "name": "Infernal Archon"
+    },
+    {
+      "roll": 9,
+      "id": "pyroclasmic_possessor",
+      "name": "Pyroclasmic Possessor"
+    },
+    {
+      "roll": 10,
+      "id": "dreadlord",
+      "name": "Dreadlord"
+    }
+  ],
+  "overseerInfluences": [
+    {
+      "roll": 1,
+      "id": "tough",
+      "name": "Tough",
+      "description": "Inmune a golpes críticos.",
+      "pageRef": "p. 87",
+      "hook": "IMMUNE_CRIT"
+    },
+    {
+      "roll": 2,
+      "id": "vital",
+      "name": "Vital",
+      "description": "+1D4 Salud por cada 5 niveles.",
+      "pageRef": "p. 87",
+      "hook": "HP_PER_5_LEVELS_D4"
+    },
+    {
+      "roll": 3,
+      "id": "frenzied",
+      "name": "Frenzied",
+      "description": "+2 de daño en sus ataques.",
+      "pageRef": "p. 87",
+      "hook": "DAMAGE_PLUS_2"
+    },
+    {
+      "roll": 4,
+      "id": "skilled",
+      "name": "Skilled",
+      "description": "+10 Habilidad de Combate (CS).",
+      "pageRef": "p. 87",
+      "hook": "CS_PLUS_10"
+    },
+    {
+      "roll": 5,
+      "id": "magebane",
+      "name": "Magebane",
+      "description": "+10 Resistencia Mágica (MR).",
+      "pageRef": "p. 87",
+      "hook": "MR_PLUS_10"
+    },
+    {
+      "roll": 6,
+      "id": "resistant",
+      "name": "Resistant",
+      "description": "Resistente a 1 tipo de daño al azar (tabla D20 Damage Type, p. 206).",
+      "pageRef": "p. 87",
+      "hook": "RESIST_RANDOM_DAMAGE"
+    },
+    {
+      "roll": 7,
+      "id": "corrupting",
+      "name": "Corrupting",
+      "description": "Si inflige 3+ daño en un ataque, chequeo de Voluntad (Resolve) o -1 Cordura.",
+      "pageRef": "p. 87",
+      "hook": "ON_HIT_3PLUS_RESOLVE_SANITY"
+    },
+    {
+      "roll": 8,
+      "id": "unstable",
+      "name": "Unstable",
+      "description": "Inflige 1D8 de daño Arcano al morir.",
+      "pageRef": "p. 87",
+      "hook": "ON_DEATH_ARCANE_D8"
+    },
+    {
+      "roll": 9,
+      "id": "alert",
+      "name": "Alert",
+      "description": "+20 Percepción (Awareness).",
+      "pageRef": "p. 87",
+      "hook": "AWARENESS_PLUS_20"
+    },
+    {
+      "roll": 10,
+      "id": "piercing",
+      "name": "Piercing",
+      "description": "Gana Penetrating (1) (acumulable).",
+      "pageRef": "p. 87",
+      "hook": "PENETRATING_PLUS_1"
+    }
+  ],
+  "madnessTable": [
+    {
+      "roll": 1,
+      "effect": "Tu mente se quiebra por completo. Tu personaje muere (perdido en la locura).",
+      "pageRef": "p. 79"
+    },
+    {
+      "roll": 2,
+      "effect": "Tu mente queda hecha trizas: -1 a todas las futuras tiradas de Locura (acumulable).",
+      "pageRef": "p. 79"
+    },
+    {
+      "roll": 3,
+      "effect": "Reacción física al trauma: reduce tu Aguante máximo en 1 (acumulable).",
+      "pageRef": "p. 79"
+    },
+    {
+      "roll": 4,
+      "effect": "La oscuridad te acecha: cada vez que pierdas Cordura, pierdes 1 extra (acumulable).",
+      "pageRef": "p. 79"
+    },
+    {
+      "roll": 5,
+      "effect": "Prisas por pánico: Rebuscar (Scavenging) es Exigente (-10) (acumulable).",
+      "pageRef": "p. 79"
+    },
+    {
+      "roll": 6,
+      "effect": "Menor resistencia mental: Voluntad (Resolve) es Exigente (-10) (acumulable).",
+      "pageRef": "p. 79"
+    },
+    {
+      "roll": 7,
+      "effect": "Bloqueo de recuerdos: ganas 10 XP menos cada vez que obtienes XP (acumulable).",
+      "pageRef": "p. 79"
+    },
+    {
+      "roll": 8,
+      "effect": "Trauma profundo: reduce una habilidad a tu elección en 10 (acumulable).",
+      "pageRef": "p. 79"
+    },
+    {
+      "roll": 9,
+      "effect": "Te abofeteas para volver en sí: sufres 2D6 daño Contundente, sin secuela permanente.",
+      "pageRef": "p. 79"
+    },
+    {
+      "roll": 10,
+      "effect": "El trauma te enseña a sobrevivir: ganas +100 XP.",
+      "pageRef": "p. 79"
+    }
+  ],
+  "rotStages": [
+    {
+      "stage": 0,
+      "effect": "Sano (no infectado).",
+      "pageRef": "p. 74-75"
+    },
+    {
+      "stage": 1,
+      "effect": "Etapa 1: Inmune a daño Necrótico, pero Vulnerable a daño Sagrado (Holy).",
+      "pageRef": "p. 74-75"
+    },
+    {
+      "stage": 2,
+      "effect": "Etapa 2: Tu Aguante máximo se reduce a la mitad.",
+      "pageRef": "p. 74-75"
+    },
+    {
+      "stage": 3,
+      "effect": "Etapa 3: Tu piel se vuelve negra como carbón y puedes ver en la oscuridad sin luz.",
+      "pageRef": "p. 74-75"
+    },
+    {
+      "stage": 4,
+      "effect": "Etapa 4: Siempre hambriento: requieres 2x Raciones para reducir 1 Agotamiento.",
+      "pageRef": "p. 74-75"
+    },
+    {
+      "stage": 5,
+      "effect": "Etapa 5: Tu carne se regenera: recuperas 1D4 Salud cada vez que descansas en Campamento.",
+      "pageRef": "p. 74-75"
+    },
+    {
+      "stage": 6,
+      "effect": "Etapa 6: Sistema nervioso deteriorado: Desventaja en todas las pruebas físicas.",
+      "pageRef": "p. 74-75"
+    },
+    {
+      "stage": 7,
+      "effect": "Etapa 7: Eres Inmune a los efectos del Agotamiento.",
+      "pageRef": "p. 74-75"
+    },
+    {
+      "stage": 8,
+      "effect": "Etapa 8: La Podredumbre consume tu mente. Te conviertes en una abominación (muerte).",
+      "pageRef": "p. 74-75"
+    }
+  ],
+  "personalGoals": [
+    {
+      "id": "overseer_overthrown",
+      "name": "Overseer Overthrown",
+      "objective": "Derrota 1 Overseer",
+      "target": 1,
+      "reward": "Obtienes un Amuleto (3ª Maestría)",
+      "trackType": "KILL_OVERSEER",
+      "pageRef": "p. 114"
+    },
+    {
+      "id": "acid_damage_expert",
+      "name": "Acid Damage Expert",
+      "objective": "Inflige 200 daño Acid",
+      "target": 200,
+      "reward": "Reducción de daño Acid +1",
+      "trackType": "DAMAGE_TYPE:Acid",
+      "pageRef": "p. 112"
+    },
+    {
+      "id": "air_damage_expert",
+      "name": "Air Damage Expert",
+      "objective": "Inflige 200 daño Air",
+      "target": 200,
+      "reward": "Reducción de daño Air +1",
+      "trackType": "DAMAGE_TYPE:Air",
+      "pageRef": "p. 112"
+    },
+    {
+      "id": "annihilator",
+      "name": "Annihilator",
+      "objective": "Derrota 1,000 oponentes",
+      "target": 1000,
+      "reward": "+1D4 daño Psychic a todos tus ataques",
+      "trackType": "KILL_ANY",
+      "pageRef": "p. 112"
+    },
+    {
+      "id": "arcane_damage_expert",
+      "name": "Arcane Damage Expert",
+      "objective": "Inflige 200 daño Arcane",
+      "target": 200,
+      "reward": "Reducción de daño Arcane +1",
+      "trackType": "DAMAGE_TYPE:Arcane",
+      "pageRef": "p. 112"
+    },
+    {
+      "id": "astral_bane",
+      "name": "Astral Bane",
+      "objective": "Derrota 100 enemigos Astral",
+      "target": 100,
+      "reward": "Críticos x3 contra Astral",
+      "trackType": "KILL_TYPE:Astral",
+      "pageRef": "p. 112"
+    },
+    {
+      "id": "beast_hunter",
+      "name": "Beast Hunter",
+      "objective": "Derrota 100 enemigos Animal",
+      "target": 100,
+      "reward": "Críticos x3 contra Animal",
+      "trackType": "KILL_TYPE:Animal",
+      "pageRef": "p. 112"
+    },
+    {
+      "id": "bladed_weapon_master",
+      "name": "Bladed Weapon Master",
+      "objective": "Derrota 50 enemigos con Armas de Filo",
+      "target": 50,
+      "reward": "+1 daño con armas de filo",
+      "trackType": "KILL_SKILL:Bladed Weapons",
+      "pageRef": "p. 112"
+    },
+    {
+      "id": "bludgeoning_damage_expert",
+      "name": "Bludgeoning Damage Expert",
+      "objective": "Inflige 200 daño Bludgeoning",
+      "target": 200,
+      "reward": "Reducción de daño Bludgeoning +1",
+      "trackType": "DAMAGE_TYPE:Bludgeoning",
+      "pageRef": "p. 112"
+    },
+    {
+      "id": "bludgeoning_weapon_master",
+      "name": "Bludgeoning Weapon Master",
+      "objective": "Derrota 50 enemigos con Contundentes",
+      "target": 50,
+      "reward": "+1 daño con armas contundentes",
+      "trackType": "KILL_SKILL:Bludgeoning Weapons",
+      "pageRef": "p. 113"
+    },
+    {
+      "id": "botanical_exterminator",
+      "name": "Botanical Exterminator",
+      "objective": "Derrota 100 enemigos Plant",
+      "target": 100,
+      "reward": "Críticos x3 contra Plant",
+      "trackType": "KILL_TYPE:Plant",
+      "pageRef": "p. 113"
+    },
+    {
+      "id": "brawler",
+      "name": "Brawler",
+      "objective": "Derrota 50 enemigos con Puño / Sin armas",
+      "target": 50,
+      "reward": "+1 daño sin armas o con armas de puño",
+      "trackType": "KILL_SKILL:Unarmed & Fist Weapons",
+      "pageRef": "p. 113"
+    },
+    {
+      "id": "cold_damage_expert",
+      "name": "Cold Damage Expert",
+      "objective": "Inflige 200 daño Cold",
+      "target": 200,
+      "reward": "Reducción de daño Cold +1",
+      "trackType": "DAMAGE_TYPE:Cold",
+      "pageRef": "p. 113"
+    },
+    {
+      "id": "decapitate_leadership",
+      "name": "Decapitate the Leadership",
+      "objective": "Derrota 20 Overseers",
+      "target": 20,
+      "reward": "Los Overseers empiezan Stunned en ronda 1",
+      "trackType": "KILL_OVERSEER",
+      "pageRef": "p. 113"
+    },
+    {
+      "id": "demon_bane",
+      "name": "Demon Bane",
+      "objective": "Derrota 100 enemigos Demon",
+      "target": 100,
+      "reward": "Críticos x3 contra Demon",
+      "trackType": "KILL_TYPE:Demon",
+      "pageRef": "p. 113"
+    },
+    {
+      "id": "earth_damage_expert",
+      "name": "Earth Damage Expert",
+      "objective": "Inflige 200 daño Earth",
+      "target": 200,
+      "reward": "Reducción de daño Earth +1",
+      "trackType": "DAMAGE_TYPE:Earth",
+      "pageRef": "p. 113"
+    },
+    {
+      "id": "elemental_vanquisher",
+      "name": "Elemental Vanquisher",
+      "objective": "Derrota 100 enemigos Elemental",
+      "target": 100,
+      "reward": "Críticos x3 contra Elemental",
+      "trackType": "KILL_TYPE:Elemental",
+      "pageRef": "p. 113"
+    },
+    {
+      "id": "fire_damage_expert",
+      "name": "Fire Damage Expert",
+      "objective": "Inflige 200 daño Fire",
+      "target": 200,
+      "reward": "Reducción de daño Fire +1",
+      "trackType": "DAMAGE_TYPE:Fire",
+      "pageRef": "p. 113"
+    },
+    {
+      "id": "hoarder",
+      "name": "Hoarder",
+      "objective": "Obtén 10,000₵ en total",
+      "target": 10000,
+      "reward": "Comerciantes compran hasta 5 ítems a precio completo",
+      "trackType": "GOLD_EARNED",
+      "pageRef": "p. 113"
+    },
+    {
+      "id": "holy_damage_expert",
+      "name": "Holy Damage Expert",
+      "objective": "Inflige 200 daño Holy",
+      "target": 200,
+      "reward": "Reducción de daño Holy +1",
+      "trackType": "DAMAGE_TYPE:Holy",
+      "pageRef": "p. 113"
+    },
+    {
+      "id": "infernal_damage_expert",
+      "name": "Infernal Damage Expert",
+      "objective": "Inflige 200 daño Infernal",
+      "target": 200,
+      "reward": "Reducción de daño Infernal +1",
+      "trackType": "DAMAGE_TYPE:Infernal",
+      "pageRef": "p. 113"
+    },
+    {
+      "id": "living_shadow",
+      "name": "Living Shadow",
+      "objective": "Sorprende a 50 oponentes",
+      "target": 50,
+      "reward": "Perk Living Shadow",
+      "trackType": "SURPRISE_ENEMY",
+      "pageRef": "p. 113"
+    },
+    {
+      "id": "marauder",
+      "name": "Marauder",
+      "objective": "Derrota 100 enemigos Humanoid",
+      "target": 100,
+      "reward": "Críticos x3 contra Humanoid",
+      "trackType": "KILL_TYPE:Humanoid",
+      "pageRef": "p. 113"
+    },
+    {
+      "id": "master_thief",
+      "name": "Master Thief",
+      "objective": "Abre 100 puertas o contenedores con Thievery",
+      "target": 100,
+      "reward": "Perk Lucky Find",
+      "trackType": "LOCKPICK_SUCCESS",
+      "pageRef": "p. 114"
+    },
+    {
+      "id": "necrotic_damage_expert",
+      "name": "Necrotic Damage Expert",
+      "objective": "Inflige 200 daño Necrotic",
+      "target": 200,
+      "reward": "Reducción de daño Necrotic +1",
+      "trackType": "DAMAGE_TYPE:Necrotic",
+      "pageRef": "p. 114"
+    },
+    {
+      "id": "piercing_damage_expert",
+      "name": "Piercing Damage Expert",
+      "objective": "Inflige 200 daño Piercing",
+      "target": 200,
+      "reward": "Reducción de daño Piercing +1",
+      "trackType": "DAMAGE_TYPE:Piercing",
+      "pageRef": "p. 114"
+    },
+    {
+      "id": "poison_damage_expert",
+      "name": "Poison Damage Expert",
+      "objective": "Inflige 200 daño Poison",
+      "target": 200,
+      "reward": "Reducción de daño Poison +1",
+      "trackType": "DAMAGE_TYPE:Poison",
+      "pageRef": "p. 114"
+    },
+    {
+      "id": "precision_striker",
+      "name": "Precision Striker",
+      "objective": "Inflige 50 golpes críticos en combate",
+      "target": 50,
+      "reward": "Perk Precision Striker",
+      "trackType": "CRITICAL_HIT",
+      "pageRef": "p. 114"
+    },
+    {
+      "id": "psychic_damage_expert",
+      "name": "Psychic Damage Expert",
+      "objective": "Inflige 200 daño Psychic",
+      "target": 200,
+      "reward": "Reducción de daño Psychic +1",
+      "trackType": "DAMAGE_TYPE:Psychic",
+      "pageRef": "p. 114"
+    },
+    {
+      "id": "relic_hunter",
+      "name": "Relic Hunter",
+      "objective": "Encuentra 1 Reliquia",
+      "target": 1,
+      "reward": "+100 XP",
+      "trackType": "FIND_RELIC",
+      "pageRef": "p. 114"
+    },
+    {
+      "id": "scavenger",
+      "name": "Scavenger",
+      "objective": "Rebusca con éxito 100 salas",
+      "target": 100,
+      "reward": "Perk Scavenger",
+      "trackType": "SCAVENGE_SUCCESS",
+      "pageRef": "p. 114"
+    },
+    {
+      "id": "scholar",
+      "name": "Scholar",
+      "objective": "Usa Reason con éxito 100 veces en Eventos",
+      "target": 100,
+      "reward": "Perk Scholar",
+      "trackType": "EVENT_REASON_SUCCESS",
+      "pageRef": "p. 114"
+    },
+    {
+      "id": "sentinel_smasher",
+      "name": "Sentinel Smasher",
+      "objective": "Derrota 100 enemigos Construct",
+      "target": 100,
+      "reward": "Críticos x3 contra Construct",
+      "trackType": "KILL_TYPE:Construct",
+      "pageRef": "p. 114"
+    },
+    {
+      "id": "shafted_weapon_master",
+      "name": "Shafted Weapon Master",
+      "objective": "Derrota 50 enemigos con Armas de Asta",
+      "target": 50,
+      "reward": "+1 daño con armas de asta",
+      "trackType": "KILL_SKILL:Shafted Weapons",
+      "pageRef": "p. 114"
+    },
+    {
+      "id": "slashing_damage_expert",
+      "name": "Slashing Damage Expert",
+      "objective": "Inflige 200 daño Slashing",
+      "target": 200,
+      "reward": "Reducción de daño Slashing +1",
+      "trackType": "DAMAGE_TYPE:Slashing",
+      "pageRef": "p. 114"
+    },
+    {
+      "id": "trap_buster",
+      "name": "Trap Buster",
+      "objective": "Desactiva 50 trampas con éxito",
+      "target": 50,
+      "reward": "Perk Trap Buster",
+      "trackType": "DISARM_TRAP_SUCCESS",
+      "pageRef": "p. 115"
+    },
+    {
+      "id": "thrill_seeker",
+      "name": "Thrill Seeker",
+      "objective": "Dispara 20 eventos de Growing Darkness",
+      "target": 20,
+      "reward": "Tira 2 veces en Growing Darkness y elige",
+      "trackType": "GROWING_DARKNESS",
+      "pageRef": "p. 115"
+    },
+    {
+      "id": "vaelorian_erudite",
+      "name": "Vaelorian Erudite",
+      "objective": "Encuentra 10 Libros de Lore",
+      "target": 10,
+      "reward": "+1D4 Éter máximo",
+      "trackType": "FIND_LORE_BOOK",
+      "pageRef": "p. 115"
+    },
+    {
+      "id": "water_damage_expert",
+      "name": "Water Damage Expert",
+      "objective": "Inflige 200 daño Water",
+      "target": 200,
+      "reward": "Reducción de daño Water +1",
+      "trackType": "DAMAGE_TYPE:Water",
+      "pageRef": "p. 115"
+    },
+    {
+      "id": "wraithstalker",
+      "name": "Wraithstalker",
+      "objective": "Derrota 100 enemigos Undead",
+      "target": 100,
+      "reward": "Críticos x3 contra Undead",
+      "trackType": "KILL_TYPE:Undead",
+      "pageRef": "p. 115"
+    }
+  ]
+}

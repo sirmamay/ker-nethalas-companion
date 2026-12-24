@@ -1,0 +1,504 @@
+{
+  "tiles": [
+    {
+      "roll": 1,
+      "file": "map_tiles/tile_001.png",
+      "category": "corridor"
+    },
+    {
+      "roll": 2,
+      "file": "map_tiles/tile_002.png",
+      "category": "corridor"
+    },
+    {
+      "roll": 3,
+      "file": "map_tiles/tile_003.png",
+      "category": "corridor"
+    },
+    {
+      "roll": 4,
+      "file": "map_tiles/tile_004.png",
+      "category": "corridor"
+    },
+    {
+      "roll": 5,
+      "file": "map_tiles/tile_005.png",
+      "category": "corridor"
+    },
+    {
+      "roll": 6,
+      "file": "map_tiles/tile_006.png",
+      "category": "corridor"
+    },
+    {
+      "roll": 7,
+      "file": "map_tiles/tile_007.png",
+      "category": "corridor"
+    },
+    {
+      "roll": 8,
+      "file": "map_tiles/tile_008.png",
+      "category": "corridor"
+    },
+    {
+      "roll": 9,
+      "file": "map_tiles/tile_009.png",
+      "category": "corridor"
+    },
+    {
+      "roll": 10,
+      "file": "map_tiles/tile_010.png",
+      "category": "corridor"
+    },
+    {
+      "roll": 11,
+      "file": "map_tiles/tile_011.png",
+      "category": "corridor"
+    },
+    {
+      "roll": 12,
+      "file": "map_tiles/tile_012.png",
+      "category": "corridor"
+    },
+    {
+      "roll": 13,
+      "file": "map_tiles/tile_013.png",
+      "category": "corridor"
+    },
+    {
+      "roll": 14,
+      "file": "map_tiles/tile_014.png",
+      "category": "corridor"
+    },
+    {
+      "roll": 15,
+      "file": "map_tiles/tile_015.png",
+      "category": "corridor"
+    },
+    {
+      "roll": 16,
+      "file": "map_tiles/tile_016.png",
+      "category": "corridor"
+    },
+    {
+      "roll": 17,
+      "file": "map_tiles/tile_017.png",
+      "category": "corridor"
+    },
+    {
+      "roll": 18,
+      "file": "map_tiles/tile_018.png",
+      "category": "corridor"
+    },
+    {
+      "roll": 19,
+      "file": "map_tiles/tile_019.png",
+      "category": "corridor"
+    },
+    {
+      "roll": 20,
+      "file": "map_tiles/tile_020.png",
+      "category": "corridor"
+    },
+    {
+      "roll": 21,
+      "file": "map_tiles/tile_021.png",
+      "category": "corridor"
+    },
+    {
+      "roll": 22,
+      "file": "map_tiles/tile_022.png",
+      "category": "corridor"
+    },
+    {
+      "roll": 23,
+      "file": "map_tiles/tile_023.png",
+      "category": "corridor"
+    },
+    {
+      "roll": 24,
+      "file": "map_tiles/tile_024.png",
+      "category": "corridor"
+    },
+    {
+      "roll": 25,
+      "file": "map_tiles/tile_025.png",
+      "category": "corridor"
+    },
+    {
+      "roll": 26,
+      "file": "map_tiles/tile_026.png",
+      "category": "room"
+    },
+    {
+      "roll": 27,
+      "file": "map_tiles/tile_027.png",
+      "category": "room"
+    },
+    {
+      "roll": 28,
+      "file": "map_tiles/tile_028.png",
+      "category": "room"
+    },
+    {
+      "roll": 29,
+      "file": "map_tiles/tile_029.png",
+      "category": "room"
+    },
+    {
+      "roll": 30,
+      "file": "map_tiles/tile_030.png",
+      "category": "room"
+    },
+    {
+      "roll": 31,
+      "file": "map_tiles/tile_031.png",
+      "category": "room"
+    },
+    {
+      "roll": 32,
+      "file": "map_tiles/tile_032.png",
+      "category": "room"
+    },
+    {
+      "roll": 33,
+      "file": "map_tiles/tile_033.png",
+      "category": "room"
+    },
+    {
+      "roll": 34,
+      "file": "map_tiles/tile_034.png",
+      "category": "room"
+    },
+    {
+      "roll": 35,
+      "file": "map_tiles/tile_035.png",
+      "category": "room"
+    },
+    {
+      "roll": 36,
+      "file": "map_tiles/tile_036.png",
+      "category": "room"
+    },
+    {
+      "roll": 37,
+      "file": "map_tiles/tile_037.png",
+      "category": "room"
+    },
+    {
+      "roll": 38,
+      "file": "map_tiles/tile_038.png",
+      "category": "room"
+    },
+    {
+      "roll": 39,
+      "file": "map_tiles/tile_039.png",
+      "category": "room"
+    },
+    {
+      "roll": 40,
+      "file": "map_tiles/tile_040.png",
+      "category": "room"
+    },
+    {
+      "roll": 41,
+      "file": "map_tiles/tile_041.png",
+      "category": "room"
+    },
+    {
+      "roll": 42,
+      "file": "map_tiles/tile_042.png",
+      "category": "room"
+    },
+    {
+      "roll": 43,
+      "file": "map_tiles/tile_043.png",
+      "category": "room"
+    },
+    {
+      "roll": 44,
+      "file": "map_tiles/tile_044.png",
+      "category": "room"
+    },
+    {
+      "roll": 45,
+      "file": "map_tiles/tile_045.png",
+      "category": "room"
+    },
+    {
+      "roll": 46,
+      "file": "map_tiles/tile_046.png",
+      "category": "room"
+    },
+    {
+      "roll": 47,
+      "file": "map_tiles/tile_047.png",
+      "category": "room"
+    },
+    {
+      "roll": 48,
+      "file": "map_tiles/tile_048.png",
+      "category": "room"
+    },
+    {
+      "roll": 49,
+      "file": "map_tiles/tile_049.png",
+      "category": "room"
+    },
+    {
+      "roll": 50,
+      "file": "map_tiles/tile_050.png",
+      "category": "room"
+    },
+    {
+      "roll": 51,
+      "file": "map_tiles/tile_051.png",
+      "category": "room"
+    },
+    {
+      "roll": 52,
+      "file": "map_tiles/tile_052.png",
+      "category": "room"
+    },
+    {
+      "roll": 53,
+      "file": "map_tiles/tile_053.png",
+      "category": "room"
+    },
+    {
+      "roll": 54,
+      "file": "map_tiles/tile_054.png",
+      "category": "room"
+    },
+    {
+      "roll": 55,
+      "file": "map_tiles/tile_055.png",
+      "category": "room"
+    },
+    {
+      "roll": 56,
+      "file": "map_tiles/tile_056.png",
+      "category": "room"
+    },
+    {
+      "roll": 57,
+      "file": "map_tiles/tile_057.png",
+      "category": "room"
+    },
+    {
+      "roll": 58,
+      "file": "map_tiles/tile_058.png",
+      "category": "room"
+    },
+    {
+      "roll": 59,
+      "file": "map_tiles/tile_059.png",
+      "category": "room"
+    },
+    {
+      "roll": 60,
+      "file": "map_tiles/tile_060.png",
+      "category": "room"
+    },
+    {
+      "roll": 61,
+      "file": "map_tiles/tile_061.png",
+      "category": "room"
+    },
+    {
+      "roll": 62,
+      "file": "map_tiles/tile_062.png",
+      "category": "room"
+    },
+    {
+      "roll": 63,
+      "file": "map_tiles/tile_063.png",
+      "category": "room"
+    },
+    {
+      "roll": 64,
+      "file": "map_tiles/tile_064.png",
+      "category": "room"
+    },
+    {
+      "roll": 65,
+      "file": "map_tiles/tile_065.png",
+      "category": "room"
+    },
+    {
+      "roll": 66,
+      "file": "map_tiles/tile_066.png",
+      "category": "room"
+    },
+    {
+      "roll": 67,
+      "file": "map_tiles/tile_067.png",
+      "category": "room"
+    },
+    {
+      "roll": 68,
+      "file": "map_tiles/tile_068.png",
+      "category": "room"
+    },
+    {
+      "roll": 69,
+      "file": "map_tiles/tile_069.png",
+      "category": "room"
+    },
+    {
+      "roll": 70,
+      "file": "map_tiles/tile_070.png",
+      "category": "room"
+    },
+    {
+      "roll": 71,
+      "file": "map_tiles/tile_071.png",
+      "category": "room"
+    },
+    {
+      "roll": 72,
+      "file": "map_tiles/tile_072.png",
+      "category": "room"
+    },
+    {
+      "roll": 73,
+      "file": "map_tiles/tile_073.png",
+      "category": "room"
+    },
+    {
+      "roll": 74,
+      "file": "map_tiles/tile_074.png",
+      "category": "room"
+    },
+    {
+      "roll": 75,
+      "file": "map_tiles/tile_075.png",
+      "category": "room"
+    },
+    {
+      "roll": 76,
+      "file": "map_tiles/tile_076.png",
+      "category": "room"
+    },
+    {
+      "roll": 77,
+      "file": "map_tiles/tile_077.png",
+      "category": "room"
+    },
+    {
+      "roll": 78,
+      "file": "map_tiles/tile_078.png",
+      "category": "room"
+    },
+    {
+      "roll": 79,
+      "file": "map_tiles/tile_079.png",
+      "category": "room"
+    },
+    {
+      "roll": 80,
+      "file": "map_tiles/tile_080.png",
+      "category": "room"
+    },
+    {
+      "roll": 81,
+      "file": "map_tiles/tile_081.png",
+      "category": "room"
+    },
+    {
+      "roll": 82,
+      "file": "map_tiles/tile_082.png",
+      "category": "room"
+    },
+    {
+      "roll": 83,
+      "file": "map_tiles/tile_083.png",
+      "category": "room"
+    },
+    {
+      "roll": 84,
+      "file": "map_tiles/tile_084.png",
+      "category": "room"
+    },
+    {
+      "roll": 85,
+      "file": "map_tiles/tile_085.png",
+      "category": "room"
+    },
+    {
+      "roll": 86,
+      "file": "map_tiles/tile_086.png",
+      "category": "room"
+    },
+    {
+      "roll": 87,
+      "file": "map_tiles/tile_087.png",
+      "category": "room"
+    },
+    {
+      "roll": 88,
+      "file": "map_tiles/tile_088.png",
+      "category": "room"
+    },
+    {
+      "roll": 89,
+      "file": "map_tiles/tile_089.png",
+      "category": "room"
+    },
+    {
+      "roll": 90,
+      "file": "map_tiles/tile_090.png",
+      "category": "room"
+    },
+    {
+      "roll": 91,
+      "file": "map_tiles/tile_091.png",
+      "category": "room"
+    },
+    {
+      "roll": 92,
+      "file": "map_tiles/tile_092.png",
+      "category": "room"
+    },
+    {
+      "roll": 93,
+      "file": "map_tiles/tile_093.png",
+      "category": "room"
+    },
+    {
+      "roll": 94,
+      "file": "map_tiles/tile_094.png",
+      "category": "room"
+    },
+    {
+      "roll": 95,
+      "file": "map_tiles/tile_095.png",
+      "category": "room"
+    },
+    {
+      "roll": 96,
+      "file": "map_tiles/tile_096.png",
+      "category": "room"
+    },
+    {
+      "roll": 97,
+      "file": "map_tiles/tile_097.png",
+      "category": "room"
+    },
+    {
+      "roll": 98,
+      "file": "map_tiles/tile_098.png",
+      "category": "room"
+    },
+    {
+      "roll": 99,
+      "file": "map_tiles/tile_099.png",
+      "category": "room"
+    },
+    {
+      "roll": 100,
+      "file": "map_tiles/tile_100.png",
+      "category": "room"
+    }
+  ]
+}

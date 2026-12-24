@@ -1,0 +1,4209 @@
+{
+  "creatures": [
+    {
+      "id": "abyssal_vexator_p122",
+      "name": "ABYSSAL VEXATOR",
+      "type": "Demon",
+      "types": [
+        "Demon"
+      ],
+      "health": 2,
+      "combatSkill": 40,
+      "awareness": 40,
+      "athletics": 40,
+      "endurance": 30,
+      "magicResistance": 60,
+      "number": "1",
+      "hitLocation": "Humanoid (Head)",
+      "hitLocationTable": "Humanoid",
+      "weakSpot": "Head",
+      "armorRaw": "1 (Pecho)",
+      "armorDefault": 0,
+      "armorByZone": {
+        "chest": 1
+      },
+      "traits": [
+        "Frightening"
+      ],
+      "vulnerabilities": [],
+      "resistances": [],
+      "immunities": [],
+      "restoredBy": [],
+      "penetrating": 0,
+      "ruthlessness": 0,
+      "isOverseer": false,
+      "isUndead": false,
+      "isAlert": false,
+      "isSwift": false,
+      "isPack": false,
+      "isSavage": false,
+      "isVenomous": false,
+      "isFrightening": true,
+      "isHorrifying": false,
+      "spoils": "Tabla de Botín (Spoils)",
+      "levelAdaptationRaw": "+1 Salud/nivel Desde nivel 5: +D4 daño Desde nivel 10: +D6 daño, +10 Combate (CS)",
+      "hpPerLevel": 1,
+      "actions": [
+        {
+          "roll": "1-2",
+          "min": 1,
+          "max": 2,
+          "name": "Azote de Cadenas",
+          "kind": "Physical",
+          "description": "El Abyssal Vexator extiende sus cadenas etéreas y lanza un ataque letal contra un objetivo. Si impacta, el objetivo recibe D6 de daño Piercing y debe superar una tirada de Athletics o quedar Prone."
+        },
+        {
+          "roll": "3-4",
+          "min": 3,
+          "max": 4,
+          "name": "Atadura Atormentadora",
+          "kind": "Physical",
+          "description": "El Abyssal Vexator elige una criatura que pueda ver e intenta envolver su cuerpo con sus cadenas. El objetivo debe superar una tirada de Dodge o quedar atrapado por las cadenas en estado Entangled. Al inicio del turno del objetivo, recibe D8 de daño Necrotic mientras las cadenas lo aprietan y atormentan."
+        },
+        {
+          "roll": "5-6",
+          "min": 5,
+          "max": 6,
+          "name": "Marchitar Abisal",
+          "kind": "Magical",
+          "description": "El Abyssal Vexator concentra su poder malévolo en un objetivo, que debe superar una tirada de Endurance o ver drenada su vitalidad. Si falla la tirada, el objetivo recibe D10 de daño Necrotic y su Health máximo se reduce en la misma cantidad de daño sufrido. Esta reducción dura hasta que el objetivo complete un descanso en Camp."
+        }
+      ],
+      "pageRef": "p. 122"
+    },
+    {
+      "id": "amalgam_p123",
+      "name": "AMALGAM",
+      "type": "Undead",
+      "types": [
+        "Undead"
+      ],
+      "health": 7,
+      "combatSkill": 40,
+      "awareness": 20,
+      "athletics": 60,
+      "endurance": 40,
+      "magicResistance": 30,
+      "number": "1",
+      "hitLocation": "Humanoid (Head)",
+      "hitLocationTable": "Humanoid",
+      "weakSpot": "Head",
+      "armorRaw": "1 (Pecho)",
+      "armorDefault": 0,
+      "armorByZone": {
+        "chest": 1
+      },
+      "traits": [
+        "Frightening",
+        "Undead"
+      ],
+      "vulnerabilities": [
+        "Holy"
+      ],
+      "resistances": [],
+      "immunities": [
+        "Charm",
+        "Disease",
+        "Poison"
+      ],
+      "restoredBy": [
+        "Necrotic"
+      ],
+      "penetrating": 0,
+      "ruthlessness": 0,
+      "isOverseer": false,
+      "isUndead": true,
+      "isAlert": false,
+      "isSwift": false,
+      "isPack": false,
+      "isSavage": false,
+      "isVenomous": false,
+      "isFrightening": true,
+      "isHorrifying": false,
+      "spoils": "Tabla de Botín (Spoils)",
+      "levelAdaptationRaw": "Desde nivel 5: +3 Salud, +D4 daño, +1 Armadura (todas las zonas excepto pecho) Desde nivel 10: +D6 daño, +10 Combate (CS)",
+      "hpPerLevel": 0,
+      "actions": [
+        {
+          "roll": "1-2",
+          "min": 1,
+          "max": 2,
+          "name": "Golpe Macabro",
+          "kind": "Physical",
+          "description": "El Amalgam balancea una de sus enormes extremidades contra un objetivo en un barrido brutal, infligiendo D8 de daño Bludgeoning."
+        },
+        {
+          "roll": "3-4",
+          "min": 3,
+          "max": 4,
+          "name": "Estallido Necrótico",
+          "kind": "Physical",
+          "description": "La carne putrefacta del Amalgam pulsa con energía necrótica al liberar una explosión de poder oscuro. Todas las criaturas en la sala deben superar una tirada de Endurance o recibir D6 de daño Necrotic."
+        },
+        {
+          "roll": "5-6",
+          "min": 5,
+          "max": 6,
+          "name": "Golpe Desmembrador",
+          "kind": "Physical",
+          "description": "El Amalgam concentra su asalto en un solo objetivo intentando despedazarlo. Realiza un ataque cuerpo a cuerpo que inflige D10 de daño Slashing. Si impacta, el objetivo debe superar una tirada de Athletics o quedar Prone y Entangled al ser atrapado por los retorcidos apéndices del Amalgam."
+        }
+      ],
+      "pageRef": "p. 123"
+    },
+    {
+      "id": "armor_construct_p124",
+      "name": "ARMOR CONSTRUCT",
+      "type": "Construct",
+      "types": [
+        "Construct"
+      ],
+      "health": 7,
+      "combatSkill": 30,
+      "awareness": 20,
+      "athletics": 60,
+      "endurance": 40,
+      "magicResistance": 30,
+      "number": "1",
+      "hitLocation": "Humanoid (Head)",
+      "hitLocationTable": "Humanoid",
+      "weakSpot": "Head",
+      "armorRaw": "1 (Pecho, Cabeza)",
+      "armorDefault": 0,
+      "armorByZone": {
+        "chest": 1,
+        "head": 1
+      },
+      "traits": [
+        "Penetrating (1)"
+      ],
+      "vulnerabilities": [],
+      "resistances": [],
+      "immunities": [],
+      "restoredBy": [],
+      "penetrating": 1,
+      "ruthlessness": 0,
+      "isOverseer": false,
+      "isUndead": false,
+      "isAlert": false,
+      "isSwift": false,
+      "isPack": false,
+      "isSavage": false,
+      "isVenomous": false,
+      "isFrightening": false,
+      "isHorrifying": false,
+      "spoils": "Tabla de Botín (Spoils)",
+      "levelAdaptationRaw": "Desde nivel 5: +D4 daño, +10 Combate (CS), +1 Armadura Desde nivel 10: +D6 Salud, +D6 daño, +10 Combate (CS)",
+      "hpPerLevel": 0,
+      "actions": [
+        {
+          "roll": "1-2",
+          "min": 1,
+          "max": 2,
+          "name": "Puño Aplastante",
+          "kind": "Physical",
+          "description": "El Armor Construct descarga uno de sus enormes puños contra un objetivo con una fuerza increíble, infligiendo D10 de daño Bludgeoning."
+        },
+        {
+          "roll": "3-4",
+          "min": 3,
+          "max": 4,
+          "name": "Escudo Arcano",
+          "kind": "Magical",
+          "description": "El Armor Construct alza sus brazos e invoca un escudo arcano resplandeciente que le otorga Health temporal igual a la mitad de su Health máximo. Este Health temporal dura hasta el inicio del siguiente turno del Armor Construct."
+        },
+        {
+          "roll": "5-6",
+          "min": 5,
+          "max": 6,
+          "name": "Golpe Rúnico",
+          "kind": "Magical",
+          "description": "El Armor Construct canaliza su oscura energía arcana en un ataque cuerpo a cuerpo devastador que inflige D12 de daño Slashing. Si impacta, el objetivo debe superar una tirada de Magic Resistance o quedar Paralyzed durante 1 ronda."
+        }
+      ],
+      "pageRef": "p. 124"
+    },
+    {
+      "id": "astral_beast_p125",
+      "name": "ASTRAL BEAST",
+      "type": "Animal, Astral",
+      "types": [
+        "Animal",
+        "Astral"
+      ],
+      "health": 6,
+      "combatSkill": 40,
+      "awareness": 20,
+      "athletics": 60,
+      "endurance": 40,
+      "magicResistance": 60,
+      "number": "1",
+      "hitLocation": "Quadruped (Head)",
+      "hitLocationTable": "Quadruped",
+      "weakSpot": "Head",
+      "armorRaw": "2 (Pecho)",
+      "armorDefault": 0,
+      "armorByZone": {
+        "chest": 2
+      },
+      "traits": [
+        "Penetrating (1)"
+      ],
+      "vulnerabilities": [],
+      "resistances": [],
+      "immunities": [],
+      "restoredBy": [],
+      "penetrating": 1,
+      "ruthlessness": 0,
+      "isOverseer": false,
+      "isUndead": false,
+      "isAlert": false,
+      "isSwift": false,
+      "isPack": false,
+      "isSavage": false,
+      "isVenomous": false,
+      "isFrightening": false,
+      "isHorrifying": false,
+      "spoils": "Tabla de Botín (Spoils)",
+      "levelAdaptationRaw": "Desde nivel 5: +D6 Salud, +2 daño, +10 Combate (CS) Desde nivel 10: +D4 Salud, +D4 daño, +10 Res. Mágica",
+      "hpPerLevel": 0,
+      "actions": [
+        {
+          "roll": "1-2",
+          "min": 1,
+          "max": 2,
+          "name": "Oleada Celestial",
+          "kind": "Magical",
+          "description": "La Astral Beast invoca una oleada de energía celestial y la dispara en una ráfaga dirigida, infligiendo D8 de daño Arcane si impacta."
+        },
+        {
+          "roll": "3-4",
+          "min": 3,
+          "max": 4,
+          "name": "Escudo de Nebulosa",
+          "kind": "Special",
+          "description": "La Astral Beast se envuelve en una nebulosa resplandeciente creando una barrera protectora. Hasta el inicio de su siguiente turno, la Astral Beast se vuelve Resistente (Resistant) a todo tipo de daño."
+        },
+        {
+          "roll": "5-6",
+          "min": 5,
+          "max": 6,
+          "name": "Tempestad Astral",
+          "kind": "Magical",
+          "description": "La Astral Beast canaliza su poder cósmico y desata una tormenta de energía astral a su alrededor. Todas las criaturas en la sala deben superar una tirada de Magic Resistance: si fallan reciben D10 de daño Force, o la mitad del daño si la superan."
+        }
+      ],
+      "pageRef": "p. 125"
+    },
+    {
+      "id": "bladewings_p126",
+      "name": "BLADEWINGS",
+      "type": "Animal",
+      "types": [
+        "Animal"
+      ],
+      "health": 3,
+      "combatSkill": 20,
+      "awareness": 70,
+      "athletics": 10,
+      "endurance": 30,
+      "magicResistance": 20,
+      "number": "D4+1",
+      "hitLocation": "Winged Biped (Head)",
+      "hitLocationTable": "Winged Biped",
+      "weakSpot": "Head",
+      "armorRaw": "–",
+      "armorDefault": 0,
+      "armorByZone": {},
+      "traits": [
+        "Swift"
+      ],
+      "vulnerabilities": [],
+      "resistances": [],
+      "immunities": [],
+      "restoredBy": [],
+      "penetrating": 0,
+      "ruthlessness": 0,
+      "isOverseer": false,
+      "isUndead": false,
+      "isAlert": false,
+      "isSwift": true,
+      "isPack": false,
+      "isSavage": false,
+      "isVenomous": false,
+      "isFrightening": false,
+      "isHorrifying": false,
+      "spoils": "Tabla de Recursos (Resources)",
+      "levelAdaptationRaw": "Desde nivel 5: +1 daño, +10 Combate (CS) Desde nivel 10: +D4 daño, +10 Combate (CS), +10 Res. Mágica",
+      "hpPerLevel": 0,
+      "actions": [
+        {
+          "roll": "1-2",
+          "min": 1,
+          "max": 2,
+          "name": "Tajo Guadaña",
+          "kind": "Physical",
+          "description": "El Bladewing se lanza en picada contra un objetivo y lo corta con sus alas afiladas como navajas. Realiza un ataque cuerpo a cuerpo que inflige D6 de daño Slashing si impacta. Si el objetivo lleva armadura ligera o no lleva armadura, queda Bleeding (1)."
+        },
+        {
+          "roll": "3-4",
+          "min": 3,
+          "max": 4,
+          "name": "Inmersión Sombría",
+          "kind": "Special",
+          "description": "El Bladewing se desvanece entre las sombras, aumentando su Combat Skill en +30 para cualquier tirada defensiva hasta su siguiente turno."
+        },
+        {
+          "roll": "5-6",
+          "min": 5,
+          "max": 6,
+          "name": "Asalto Chillón",
+          "kind": "Physical",
+          "description": "El Bladewing emite un chillido estridente que desconcierta y distrae a todas las criaturas. Las criaturas afectadas deben superar una tirada de Endurance o sufrir Desventaja (Disadvantage) en su siguiente tirada de ataque. Además, el Bladewing puede realizar de inmediato un ataque cuerpo a cuerpo contra una de las criaturas afectadas, infligiendo D6 de daño Slashing si impacta."
+        }
+      ],
+      "pageRef": "p. 126"
+    },
+    {
+      "id": "bloodstalker_p127",
+      "name": "BLOODSTALKER",
+      "type": "Humanoid",
+      "types": [
+        "Humanoid"
+      ],
+      "health": 1,
+      "combatSkill": 50,
+      "awareness": 60,
+      "athletics": 30,
+      "endurance": 60,
+      "magicResistance": 60,
+      "number": "1",
+      "hitLocation": "Humanoid (Head)",
+      "hitLocationTable": "Humanoid",
+      "weakSpot": "Head",
+      "armorRaw": "2 (Pecho)",
+      "armorDefault": 0,
+      "armorByZone": {
+        "chest": 2
+      },
+      "traits": [
+        "Penetrating (1)"
+      ],
+      "vulnerabilities": [],
+      "resistances": [],
+      "immunities": [],
+      "restoredBy": [],
+      "penetrating": 1,
+      "ruthlessness": 0,
+      "isOverseer": false,
+      "isUndead": false,
+      "isAlert": false,
+      "isSwift": false,
+      "isPack": false,
+      "isSavage": false,
+      "isVenomous": false,
+      "isFrightening": false,
+      "isHorrifying": false,
+      "spoils": "Tabla de Botín (Spoils)",
+      "levelAdaptationRaw": "+1 Salud/nivel Desde nivel 5: +D4 daño, +10 Combate (CS) Desde nivel 10: +D6 daño, +10 Res. Mágica",
+      "hpPerLevel": 1,
+      "actions": [
+        {
+          "roll": "1-2",
+          "min": 1,
+          "max": 2,
+          "name": "Mordida de Colmillos",
+          "kind": "Physical",
+          "description": "El Bloodstalker se abalanza sobre un objetivo intentando clavar sus largos colmillos en su carne. Realiza un ataque cuerpo a cuerpo que inflige D6 de daño Piercing si impacta. Si acierta, el objetivo debe superar una tirada de Endurance o recibir D4 de daño Necrotic adicional mientras la mordida debilita su vitalidad."
+        },
+        {
+          "roll": "3",
+          "min": 3,
+          "max": 3,
+          "name": "Frenesí de Sangre",
+          "kind": "Physical",
+          "description": "La próxima vez que el Bloodstalker reduzca a una criatura a 0 Health/Toughness con un ataque cuerpo a cuerpo, puede usar una Reaction para realizar otro ataque cuerpo a cuerpo contra un objetivo distinto a su alcance, con Ventaja (Advantage) en la tirada de ataque."
+        },
+        {
+          "roll": "4-6",
+          "min": 4,
+          "max": 6,
+          "name": "Drenaje Vampírico",
+          "kind": "Physical",
+          "description": "El Bloodstalker muerde a un objetivo infligiendo D8 de daño Piercing y gana Health temporal igual a la mitad del daño infligido."
+        }
+      ],
+      "pageRef": "p. 127"
+    },
+    {
+      "id": "blightfang_rats_p128",
+      "name": "BLIGHTFANG RATS",
+      "type": "Animal",
+      "types": [
+        "Animal"
+      ],
+      "health": 3,
+      "combatSkill": 30,
+      "awareness": 60,
+      "athletics": 5,
+      "endurance": 30,
+      "magicResistance": 20,
+      "number": "3",
+      "hitLocation": "Quadruped (Head)",
+      "hitLocationTable": "Quadruped",
+      "weakSpot": "Head",
+      "armorRaw": "–",
+      "armorDefault": 0,
+      "armorByZone": {},
+      "traits": [
+        "Pack"
+      ],
+      "vulnerabilities": [],
+      "resistances": [],
+      "immunities": [],
+      "restoredBy": [],
+      "penetrating": 0,
+      "ruthlessness": 0,
+      "isOverseer": false,
+      "isUndead": false,
+      "isAlert": false,
+      "isSwift": false,
+      "isPack": true,
+      "isSavage": false,
+      "isVenomous": false,
+      "isFrightening": false,
+      "isHorrifying": false,
+      "spoils": "Tabla de Recursos (Resources)",
+      "levelAdaptationRaw": "–",
+      "hpPerLevel": 0,
+      "actions": [
+        {
+          "roll": "1-2",
+          "min": 1,
+          "max": 2,
+          "name": "Mordisco",
+          "kind": "Physical",
+          "description": "La Blightfang Rat te muerde con sus dientes afilados como agujas, infligiendo D6 de daño Piercing."
+        },
+        {
+          "roll": "3-5",
+          "min": 3,
+          "max": 5,
+          "name": "Arañazo",
+          "kind": "Physical",
+          "description": "La Blightfang Rat te araña, infligiendo D4+1 de daño Slashing."
+        },
+        {
+          "roll": "6",
+          "min": 6,
+          "max": 6,
+          "name": "Arengar",
+          "kind": "Special",
+          "description": "La Blightfang Rat chilla con fuerza, enardeciendo a todas las Blightfang Rats de la sala y aumentando todo el daño que infligen en +1."
+        }
+      ],
+      "pageRef": "p. 128"
+    },
+    {
+      "id": "bone_golem_p129",
+      "name": "BONE GOLEM",
+      "type": "Construct, Undead",
+      "types": [
+        "Construct",
+        "Undead"
+      ],
+      "health": 6,
+      "combatSkill": 40,
+      "awareness": 30,
+      "athletics": 50,
+      "endurance": 60,
+      "magicResistance": 30,
+      "number": "1",
+      "hitLocation": "Humanoid (Head)",
+      "hitLocationTable": "Humanoid",
+      "weakSpot": "Head",
+      "armorRaw": "2 (Pecho)",
+      "armorDefault": 0,
+      "armorByZone": {
+        "chest": 2
+      },
+      "traits": [
+        "Penetrating (1)",
+        "Undead"
+      ],
+      "vulnerabilities": [
+        "Holy"
+      ],
+      "resistances": [],
+      "immunities": [
+        "Charm",
+        "Disease",
+        "Poison"
+      ],
+      "restoredBy": [
+        "Necrotic"
+      ],
+      "penetrating": 1,
+      "ruthlessness": 0,
+      "isOverseer": false,
+      "isUndead": true,
+      "isAlert": false,
+      "isSwift": false,
+      "isPack": false,
+      "isSavage": false,
+      "isVenomous": false,
+      "isFrightening": false,
+      "isHorrifying": false,
+      "spoils": "Tabla de Botín (Spoils)",
+      "levelAdaptationRaw": "Desde nivel 5: +4 Salud, +D4 daño, +10 Combate (CS) Desde nivel 10: +D6 daño, +10 Res. Mágica",
+      "hpPerLevel": 0,
+      "actions": [
+        {
+          "roll": "1-2",
+          "min": 1,
+          "max": 2,
+          "name": "Impacto Aplastante",
+          "kind": "Physical",
+          "description": "El Bone Golem alza uno de sus enormes brazos y lo estrella contra un objetivo, infligiendo D10 de daño Bludgeoning si impacta. El objetivo debe superar una tirada de Athletics o quedar Prone."
+        },
+        {
+          "roll": "3-4",
+          "min": 3,
+          "max": 4,
+          "name": "Agarre Necrótico",
+          "kind": "Magical",
+          "description": "El Bone Golem extiende su mano esquelética intentando drenar la fuerza vital de un objetivo. Inflige D8 de daño Necrotic si impacta y recupera Health igual a la mitad del daño infligido."
+        },
+        {
+          "roll": "5-6",
+          "min": 5,
+          "max": 6,
+          "name": "Golpe Desgarrador",
+          "kind": "Physical",
+          "description": "El Bone Golem golpea a un objetivo con los bordes dentados de sus huesos intentando rasgar carne y armadura. Realiza un ataque cuerpo a cuerpo que inflige D12 de daño Slashing si impacta. Si el objetivo lleva armadura (Armor), esta se reduce en -1 hasta el final de su siguiente turno."
+        }
+      ],
+      "pageRef": "p. 129"
+    },
+    {
+      "id": "bone_spiders_p130",
+      "name": "BONE SPIDERS",
+      "type": "Construct, Undead",
+      "types": [
+        "Construct",
+        "Undead"
+      ],
+      "health": 3,
+      "combatSkill": 30,
+      "awareness": 30,
+      "athletics": 60,
+      "endurance": 60,
+      "magicResistance": 30,
+      "number": "3",
+      "hitLocation": "Arachnid (Cephalothorax)",
+      "hitLocationTable": "Arachnid",
+      "weakSpot": "Cephalothorax",
+      "armorRaw": "1 (Abdomen)",
+      "armorDefault": 0,
+      "armorByZone": {
+        "abdomen": 1
+      },
+      "traits": [
+        "Undead"
+      ],
+      "vulnerabilities": [
+        "Holy"
+      ],
+      "resistances": [],
+      "immunities": [
+        "Charm",
+        "Disease",
+        "Poison"
+      ],
+      "restoredBy": [
+        "Necrotic"
+      ],
+      "penetrating": 0,
+      "ruthlessness": 0,
+      "isOverseer": false,
+      "isUndead": true,
+      "isAlert": false,
+      "isSwift": false,
+      "isPack": false,
+      "isSavage": false,
+      "isVenomous": false,
+      "isFrightening": false,
+      "isHorrifying": false,
+      "spoils": "Tabla de Recursos (Resources)",
+      "levelAdaptationRaw": "Desde nivel 5: +D4 daño, +1 Armadura (todas las zonas except abdomen) Desde nivel 10: +D4 Salud, +D6 daño, +10 Combate (CS)",
+      "hpPerLevel": 0,
+      "actions": [
+        {
+          "roll": "1-2",
+          "min": 1,
+          "max": 2,
+          "name": "Mordedura Venenosa",
+          "kind": "Physical",
+          "description": "La Bone Spider se abalanza sobre un objetivo intentando clavar sus colmillos afilados para infligir D6 de daño Piercing si impacta. Si acierta, el objetivo debe superar una tirada de Endurance o quedar Paralyzed durante 1 ronda."
+        },
+        {
+          "roll": "3-4",
+          "min": 3,
+          "max": 4,
+          "name": "Asalto Escurridizo",
+          "kind": "Physical",
+          "description": "La Bone Spider se desplaza velozmente por el campo de batalla escalando paredes y terreno con agilidad antinatural para atacar, infligiendo D4 de daño Slashing. Si impacta, el objetivo debe superar una tirada de Dodge o quedar Prone."
+        },
+        {
+          "roll": "5-6",
+          "min": 5,
+          "max": 6,
+          "name": "Atadura de Telaraña",
+          "kind": "Physical",
+          "description": "La Bone Spider dispara hebras de telaraña pegajosa a un objetivo a hasta 30 pies intentando inmovilizarlo. El objetivo debe superar una tirada de Dodge o quedar atrapado por la red en estado Entangled."
+        }
+      ],
+      "pageRef": "p. 130"
+    },
+    {
+      "id": "cavebound_leech_p131",
+      "name": "CAVEBOUND LEECH",
+      "type": "Animal",
+      "types": [
+        "Animal"
+      ],
+      "health": 5,
+      "combatSkill": 30,
+      "awareness": 60,
+      "athletics": 40,
+      "endurance": 60,
+      "magicResistance": 30,
+      "number": "1",
+      "hitLocation": "Serpentoid (Head)",
+      "hitLocationTable": "Serpentoid",
+      "weakSpot": "Head",
+      "armorRaw": "1 (Cuerpo completo)",
+      "armorDefault": 1,
+      "armorByZone": {},
+      "traits": [
+        "Penetrating (1)",
+        "Alert"
+      ],
+      "vulnerabilities": [],
+      "resistances": [],
+      "immunities": [],
+      "restoredBy": [],
+      "penetrating": 1,
+      "ruthlessness": 0,
+      "isOverseer": false,
+      "isUndead": false,
+      "isAlert": true,
+      "isSwift": false,
+      "isPack": false,
+      "isSavage": false,
+      "isVenomous": false,
+      "isFrightening": false,
+      "isHorrifying": false,
+      "spoils": "Tabla de Recursos (Resources)",
+      "levelAdaptationRaw": "Desde nivel 5: +2 Salud, +D4 daño, +10 Combate (CS) Desde nivel 10: +D4 Salud, +D6 daño, +10 Combate (CS)",
+      "hpPerLevel": 0,
+      "actions": [
+        {
+          "roll": "1-2",
+          "min": 1,
+          "max": 2,
+          "name": "Agarre Constrictor",
+          "kind": "Physical",
+          "description": "La Cavebound Leech se abalanza sobre un objetivo intentando envolverlo con su cuerpo viscoso y apretarlo. Realiza un ataque cuerpo a cuerpo que inflige D6 de daño Bludgeoning si impacta. Si acierta, el objetivo queda Entangled y sufre D6 de daño Bludgeoning al inicio de cada uno de sus turnos mientras siga Entangled."
+        },
+        {
+          "roll": "3-4",
+          "min": 3,
+          "max": 4,
+          "name": "Mordida Navaja",
+          "kind": "Physical",
+          "description": "La Cavebound Leech ataca con sus dientes afilados como navajas intentando perforar la carne del objetivo. Realiza un ataque cuerpo a cuerpo que inflige D8 de daño Piercing si impacta. Si el objetivo lleva armadura, la Cavebound Leech obtiene Ventaja (Advantage) en la tirada de ataque gracias a la capacidad de sus dientes para roer protecciones resistentes."
+        },
+        {
+          "roll": "5-6",
+          "min": 5,
+          "max": 6,
+          "name": "Devorar Envolvente",
+          "kind": "Physical",
+          "description": "La Cavebound Leech apunta a una criatura que tenga Entangled mediante su Agarre Constrictor. Abre ampliamente sus fauces e intenta engullirla, infligiendo 2D10 de daño Acid. Si ninguna criatura estaba atrapada por Agarre Constrictor, inflige D10 de daño Piercing y se cura la mitad del daño infligido."
+        }
+      ],
+      "pageRef": "p. 131"
+    },
+    {
+      "id": "corpse_ants_p132",
+      "name": "CORPSE ANTS",
+      "type": "Animal",
+      "types": [
+        "Animal"
+      ],
+      "health": 4,
+      "combatSkill": 20,
+      "awareness": 40,
+      "athletics": 40,
+      "endurance": 60,
+      "magicResistance": 30,
+      "number": "3",
+      "hitLocation": "Insectoid (Head)",
+      "hitLocationTable": "Insectoid",
+      "weakSpot": "Head",
+      "armorRaw": "1 (Cuerpo completo)",
+      "armorDefault": 1,
+      "armorByZone": {},
+      "traits": [
+        "Penetrating (1)",
+        "Pack"
+      ],
+      "vulnerabilities": [],
+      "resistances": [],
+      "immunities": [],
+      "restoredBy": [],
+      "penetrating": 1,
+      "ruthlessness": 0,
+      "isOverseer": false,
+      "isUndead": false,
+      "isAlert": false,
+      "isSwift": false,
+      "isPack": true,
+      "isSavage": false,
+      "isVenomous": false,
+      "isFrightening": false,
+      "isHorrifying": false,
+      "spoils": "Tabla de Recursos (Resources)",
+      "levelAdaptationRaw": "Desde nivel 5: +3 Salud, +D4 daño, +10 Combate (CS) Desde nivel 10: +D6 daño, +10 Combate (CS)",
+      "hpPerLevel": 0,
+      "actions": [
+        {
+          "roll": "1-2",
+          "min": 1,
+          "max": 2,
+          "name": "Mordida Quitinosa",
+          "kind": "Physical",
+          "description": "La Corpse Ant se lanza sobre un objetivo cerrando sus mandíbulas quitinosas con una fuerza increíble, infligiendo D6 de daño Piercing si impacta."
+        },
+        {
+          "roll": "3-4",
+          "min": 3,
+          "max": 4,
+          "name": "Rociada Ácida",
+          "kind": "Physical",
+          "description": "La Corpse Ant libera una rociada de ácido corrosivo que afecta a todos los personajes en la sala. Deben superar una tirada de Dodge o recibir D6 de daño Acid. Además, quien falle la tirada ve reducida su armadura (Armor) en -1 durante D4 rondas mientras el ácido la corroe."
+        },
+        {
+          "roll": "5-6",
+          "min": 5,
+          "max": 6,
+          "name": "Erupción Pútrida",
+          "kind": "Physical",
+          "description": "La Corpse Ant se hincha grotescamente de golpe y estalla en una nube de gas pestilente y energía necrótica. Todas las criaturas en la sala deben superar una tirada de Endurance o recibir D8 de daño Necrotic (si la superan, reciben la mitad del daño)."
+        }
+      ],
+      "pageRef": "p. 132"
+    },
+    {
+      "id": "death_sage_p133",
+      "name": "DEATH SAGE",
+      "type": "Undead",
+      "types": [
+        "Undead"
+      ],
+      "health": 5,
+      "combatSkill": 30,
+      "awareness": 60,
+      "athletics": 20,
+      "endurance": 40,
+      "magicResistance": 60,
+      "number": "1",
+      "hitLocation": "Humanoid (Head)",
+      "hitLocationTable": "Humanoid",
+      "weakSpot": "Head",
+      "armorRaw": "–",
+      "armorDefault": 0,
+      "armorByZone": {},
+      "traits": [
+        "Undead",
+        "Horrifying"
+      ],
+      "vulnerabilities": [
+        "Holy"
+      ],
+      "resistances": [],
+      "immunities": [
+        "Charm",
+        "Disease",
+        "Poison"
+      ],
+      "restoredBy": [
+        "Necrotic"
+      ],
+      "penetrating": 0,
+      "ruthlessness": 0,
+      "isOverseer": false,
+      "isUndead": true,
+      "isAlert": false,
+      "isSwift": false,
+      "isPack": false,
+      "isSavage": false,
+      "isVenomous": false,
+      "isFrightening": false,
+      "isHorrifying": true,
+      "spoils": "Tabla de Recursos (Resources)",
+      "levelAdaptationRaw": "Desde nivel 5: +3 Salud, +D4 daño, +10 Combate (CS) Desde nivel 10: +D6 daño, +10 Combate (CS)",
+      "hpPerLevel": 0,
+      "actions": [
+        {
+          "roll": "1-2",
+          "min": 1,
+          "max": 2,
+          "name": "Descarga Necrótica",
+          "kind": "Magical",
+          "description": "El Death Sage lanza un rayo de energía necrótica contra un objetivo, infligiendo D8 de daño Necrotic si impacta. Además, el objetivo debe superar una tirada de Endurance o ver reducido su Toughness máximo en una cantidad igual al daño sufrido hasta completar un descanso."
+        },
+        {
+          "roll": "3-4",
+          "min": 3,
+          "max": 4,
+          "name": "Maldición Incapacitante",
+          "kind": "Magical",
+          "description": "El Death Sage señala a un objetivo con un dedo huesudo y desata una maldición que debilita sus movimientos. El objetivo debe superar una tirada de Endurance o sufrir Desventaja (Disadvantage) en todas las tiradas relacionadas con el combate durante D4 rondas."
+        },
+        {
+          "roll": "5-6",
+          "min": 5,
+          "max": 6,
+          "name": "Drenar Vida",
+          "kind": "Magical",
+          "description": "El Death Sage elige a una criatura e intenta drenar su fuerza vital. El objetivo debe superar una tirada de Endurance o recibir D10 de daño Necrotic, mientras el Death Sage recupera Health igual a la mitad del daño infligido."
+        }
+      ],
+      "pageRef": "p. 133"
+    },
+    {
+      "id": "desiccated_cryptguards_p134",
+      "name": "DESICCATED CRYPTGUARDS",
+      "type": "Undead",
+      "types": [
+        "Undead"
+      ],
+      "health": 5,
+      "combatSkill": 40,
+      "awareness": 60,
+      "athletics": 20,
+      "endurance": 40,
+      "magicResistance": 30,
+      "number": "2",
+      "hitLocation": "Humanoid (Head)",
+      "hitLocationTable": "Humanoid",
+      "weakSpot": "Head",
+      "armorRaw": "1 (Pecho)",
+      "armorDefault": 0,
+      "armorByZone": {
+        "chest": 1
+      },
+      "traits": [
+        "Undead"
+      ],
+      "vulnerabilities": [
+        "Holy"
+      ],
+      "resistances": [],
+      "immunities": [
+        "Charm",
+        "Disease",
+        "Poison"
+      ],
+      "restoredBy": [
+        "Necrotic"
+      ],
+      "penetrating": 0,
+      "ruthlessness": 0,
+      "isOverseer": false,
+      "isUndead": true,
+      "isAlert": false,
+      "isSwift": false,
+      "isPack": false,
+      "isSavage": false,
+      "isVenomous": false,
+      "isFrightening": false,
+      "isHorrifying": false,
+      "spoils": "Tabla de Botín (Spoils)",
+      "levelAdaptationRaw": "Desde nivel 5: +D4 daño, +10 Combate (CS), +1 Armadura (todas las zonas excepto pecho) Desde nivel 10: +D6 Salud, +D6 daño",
+      "hpPerLevel": 0,
+      "actions": [
+        {
+          "roll": "1-2",
+          "min": 1,
+          "max": 2,
+          "name": "Tajo Oxidante",
+          "kind": "Physical",
+          "description": "El Desiccated Cryptguard blande su espada corroída contra un objetivo buscando debilitar su armadura. Realiza un ataque cuerpo a cuerpo que inflige D8 de daño Slashing si impacta. Si acierta, la armadura (Armor) del objetivo se reduce en -1 hasta el final de su siguiente turno al comenzar a oxidarse y deteriorarse."
+        },
+        {
+          "roll": "3-4",
+          "min": 3,
+          "max": 4,
+          "name": "Asalto Implacable",
+          "kind": "Physical",
+          "description": "El Desiccated Cryptguard avanza con paso decidido intentando abrumar a un objetivo con múltiples golpes. Realiza dos ataques cuerpo a cuerpo contra el mismo objetivo, infligiendo D6 de daño Slashing con cada impacto."
+        },
+        {
+          "roll": "5-6",
+          "min": 5,
+          "max": 6,
+          "name": "Ira del Guardián de la Tumba",
+          "kind": "Physical",
+          "description": "El Desiccated Cryptguard canaliza su espíritu guardián y descarga un poderoso golpe imbuido de energía impía. Realiza un ataque cuerpo a cuerpo que inflige D10 de daño Slashing. Si impacta, el objetivo debe superar una tirada de Resolve o quedar Frightened del Desiccated Cryptguard hasta el final de su siguiente turno."
+        }
+      ],
+      "pageRef": "p. 134"
+    },
+    {
+      "id": "dwerax_p135",
+      "name": "DWERAX",
+      "type": "Demon",
+      "types": [
+        "Demon"
+      ],
+      "health": 6,
+      "combatSkill": 40,
+      "awareness": 60,
+      "athletics": 60,
+      "endurance": 60,
+      "magicResistance": 30,
+      "number": "1",
+      "hitLocation": "Humanoid (Head)",
+      "hitLocationTable": "Humanoid",
+      "weakSpot": "Head",
+      "armorRaw": "1 (Pecho)",
+      "armorDefault": 0,
+      "armorByZone": {
+        "chest": 1
+      },
+      "traits": [
+        "Frightening",
+        "Alert"
+      ],
+      "vulnerabilities": [],
+      "resistances": [],
+      "immunities": [],
+      "restoredBy": [],
+      "penetrating": 0,
+      "ruthlessness": 0,
+      "isOverseer": false,
+      "isUndead": false,
+      "isAlert": true,
+      "isSwift": false,
+      "isPack": false,
+      "isSavage": false,
+      "isVenomous": false,
+      "isFrightening": true,
+      "isHorrifying": false,
+      "spoils": "Tabla de Botín (Spoils)",
+      "levelAdaptationRaw": "Desde nivel 5: +D4 daño, +10 Combate (CS) Desde nivel 10: + D4 Salud, +D6 daño, +10 Res. Mágica",
+      "hpPerLevel": 0,
+      "actions": [
+        {
+          "roll": "1-2",
+          "min": 1,
+          "max": 2,
+          "name": "Presa de Garras",
+          "kind": "Physical",
+          "description": "El Dwerax se abalanza sobre un objetivo intentando atraparlo con sus manos de garras crueles. Realiza un ataque cuerpo a cuerpo que inflige D8 de daño Slashing si impacta. Si acierta, el objetivo queda apresado y Entangled por el Dwerax, sufriendo D4 de daño Slashing al inicio de cada uno de sus turnos mientras siga apresado."
+        },
+        {
+          "roll": "3-4",
+          "min": 3,
+          "max": 4,
+          "name": "Mordida Abisal",
+          "kind": "Physical",
+          "description": "El Dwerax se lanza contra un objetivo con sus fauces abiertas intentando destrozar sus defensas. Realiza un ataque cuerpo a cuerpo que inflige D10 de daño Piercing si impacta e ignora toda la armadura (Armor)."
+        },
+        {
+          "roll": "5-6",
+          "min": 5,
+          "max": 6,
+          "name": "Golpe Sísmico",
+          "kind": "Physical",
+          "description": "El Dwerax golpea el suelo con sus enormes manos con garras generando una onda de choque que se expande por el entorno. Todas las criaturas en la sala deben superar una tirada de Acrobatics o caer Prone y sufrir D6 de daño Bludgeoning."
+        }
+      ],
+      "pageRef": "p. 135"
+    },
+    {
+      "id": "fangvine_p136",
+      "name": "FANGVINE",
+      "type": "Plant",
+      "types": [
+        "Plant"
+      ],
+      "health": 1,
+      "combatSkill": 30,
+      "awareness": 40,
+      "athletics": 30,
+      "endurance": 40,
+      "magicResistance": 30,
+      "number": "1",
+      "hitLocation": "Serpentoid (Head)",
+      "hitLocationTable": "Serpentoid",
+      "weakSpot": "Head",
+      "armorRaw": "1 (Pecho)",
+      "armorDefault": 0,
+      "armorByZone": {
+        "chest": 1
+      },
+      "traits": [],
+      "vulnerabilities": [],
+      "resistances": [],
+      "immunities": [],
+      "restoredBy": [],
+      "penetrating": 0,
+      "ruthlessness": 0,
+      "isOverseer": false,
+      "isUndead": false,
+      "isAlert": false,
+      "isSwift": false,
+      "isPack": false,
+      "isSavage": false,
+      "isVenomous": false,
+      "isFrightening": false,
+      "isHorrifying": false,
+      "spoils": "Tabla de Recursos (Resources)",
+      "levelAdaptationRaw": "+1 Salud/nivel Desde nivel 5: +D4 daño, +10 Combate (CS) Desde nivel 10: +D6 daño, +10 Res. Mágica",
+      "hpPerLevel": 1,
+      "actions": [
+        {
+          "roll": "1-2",
+          "min": 1,
+          "max": 2,
+          "name": "Agarre Enredador",
+          "kind": "Physical",
+          "description": "Los zarcillos de la Fangvine azotan a un objetivo a su alcance intentando atraparlo. Realiza un ataque cuerpo a cuerpo que inflige D6 de daño Bludgeoning si impacta. Si acierta, el objetivo queda apresado y Entangled por la Fangvine."
+        },
+        {
+          "roll": "3-4",
+          "min": 3,
+          "max": 4,
+          "name": "Asalto de Espinas",
+          "kind": "Physical",
+          "description": "La Fangvine hace brotar rápidamente hileras de espinas semejantes a obsidiana desde el suelo alrededor de un objetivo. Las espinas golpean e infligen D8 de daño Piercing si impactan. Si acierta, el objetivo debe superar una tirada de Endurance o quedar Paralyzed durante 1 ronda."
+        },
+        {
+          "roll": "5-6",
+          "min": 5,
+          "max": 6,
+          "name": "Emboscada Subterránea",
+          "kind": "Physical",
+          "description": "La Fangvine se oculta bajo el suelo con sus zarcillos extendidos justo bajo la superficie. En el turno de una criatura, gasta una Reaction para emerger de la tierra con un ataque sorpresa. El objetivo debe superar una tirada de Dodge o quedar Entangled por sus zarcillos, sufriendo D6 de daño Bludgeoning por ronda mientras permanezca Entangled."
+        }
+      ],
+      "pageRef": "p. 136"
+    },
+    {
+      "id": "flayed_knight_p137",
+      "name": "FLAYED KNIGHT",
+      "type": "Undead",
+      "types": [
+        "Undead"
+      ],
+      "health": 8,
+      "combatSkill": 40,
+      "awareness": 40,
+      "athletics": 50,
+      "endurance": 60,
+      "magicResistance": 30,
+      "number": "1",
+      "hitLocation": "Humanoid (Head)",
+      "hitLocationTable": "Humanoid",
+      "weakSpot": "Head",
+      "armorRaw": "1 (Todas las zonas)",
+      "armorDefault": 1,
+      "armorByZone": {},
+      "traits": [
+        "Undead"
+      ],
+      "vulnerabilities": [
+        "Holy"
+      ],
+      "resistances": [],
+      "immunities": [
+        "Charm",
+        "Disease",
+        "Poison"
+      ],
+      "restoredBy": [
+        "Necrotic"
+      ],
+      "penetrating": 0,
+      "ruthlessness": 0,
+      "isOverseer": false,
+      "isUndead": true,
+      "isAlert": false,
+      "isSwift": false,
+      "isPack": false,
+      "isSavage": false,
+      "isVenomous": false,
+      "isFrightening": false,
+      "isHorrifying": false,
+      "spoils": "Tabla de Botín (Spoils)",
+      "levelAdaptationRaw": "Desde nivel 5: +D4 Salud, +D4 daño, +10 Combate (CS) Desde nivel 10: +D6 daño, +10 Combate (CS)",
+      "hpPerLevel": 0,
+      "actions": [
+        {
+          "roll": "1-2",
+          "min": 1,
+          "max": 2,
+          "name": "Golpe Espectral",
+          "kind": "Magical",
+          "description": "El Flayed Knight blande su hoja espectral contra un objetivo, aprovechando su forma etérea para atravesar armaduras y defensas. Realiza un ataque cuerpo a cuerpo que inflige D8 de daño Slashing e ignora toda la armadura (Armor)."
+        },
+        {
+          "roll": "3-4",
+          "min": 3,
+          "max": 4,
+          "name": "Agarre Fantasmal",
+          "kind": "Magical",
+          "description": "El Flayed Knight extiende su mano espectral hacia un objetivo intentando drenar su fuerza vital. Inflige D6 de daño Necrotic si impacta y recupera Health igual a la mitad del daño infligido."
+        },
+        {
+          "roll": "5-6",
+          "min": 5,
+          "max": 6,
+          "name": "Tajo Vengativo",
+          "kind": "Physical",
+          "description": "El Flayed Knight traza un amplio arco con su espada intentando cortar a múltiples objetivos a su alcance. Realiza un ataque cuerpo a cuerpo contra dos criaturas, infligiendo D6 de daño Slashing a cada una. Si cualquiera de los golpes impacta y reduce a un objetivo a 0 Health, el Flayed Knight recupera Health igual a la mitad del daño infligido."
+        }
+      ],
+      "pageRef": "p. 137"
+    },
+    {
+      "id": "flesh_eater_p138",
+      "name": "FLESH EATER",
+      "type": "Humanoid, Undead",
+      "types": [
+        "Humanoid",
+        "Undead"
+      ],
+      "health": 4,
+      "combatSkill": 25,
+      "awareness": 30,
+      "athletics": 45,
+      "endurance": 30,
+      "magicResistance": 10,
+      "number": "1",
+      "hitLocation": "Humanoid (Head)",
+      "hitLocationTable": "Humanoid",
+      "weakSpot": "Head",
+      "armorRaw": "–",
+      "armorDefault": 0,
+      "armorByZone": {},
+      "traits": [
+        "Frightening"
+      ],
+      "vulnerabilities": [
+        "Holy"
+      ],
+      "resistances": [],
+      "immunities": [
+        "Charm",
+        "Disease",
+        "Poison"
+      ],
+      "restoredBy": [
+        "Necrotic"
+      ],
+      "penetrating": 0,
+      "ruthlessness": 0,
+      "isOverseer": false,
+      "isUndead": true,
+      "isAlert": false,
+      "isSwift": false,
+      "isPack": false,
+      "isSavage": false,
+      "isVenomous": false,
+      "isFrightening": true,
+      "isHorrifying": false,
+      "spoils": "Tabla de Botín (Spoils)",
+      "levelAdaptationRaw": "–",
+      "hpPerLevel": 0,
+      "actions": [
+        {
+          "roll": "1-2",
+          "min": 1,
+          "max": 2,
+          "name": "Garra Rancia",
+          "kind": "Physical",
+          "description": "El Flesh Eater araña a un objetivo con sus garras grotescas, infligiendo D6 de daño Slashing. Si el objetivo es una criatura, debe superar una tirada de Endurance o sufrir una herida infectada: al inicio de cada uno de sus turnos recibe D4 de daño Necrotic adicional hasta que reciba curación mágica o se trate la herida."
+        },
+        {
+          "roll": "3-4",
+          "min": 3,
+          "max": 4,
+          "name": "Abrazo Putrefacto",
+          "kind": "Physical",
+          "description": "El Flesh Eater se abalanza sobre un objetivo intentando envolverlo en su abrazo podrido. El objetivo debe superar una tirada enfrentada de Athletics; si falla, queda apresado e inmovilizado, sufriendo D8 de daño Bludgeoning al inicio de sus turnos. Puede repetir la tirada de Athletics al final de cada turno para liberarse."
+        },
+        {
+          "roll": "5-6",
+          "min": 5,
+          "max": 6,
+          "name": "Embestida Aplastante",
+          "kind": "Physical",
+          "description": "El Flesh Eater se alza sobre sus patas traseras y se deja caer con una fuerza descomunal sobre un objetivo, infligiendo D10 de daño Bludgeoning."
+        }
+      ],
+      "pageRef": "p. 138"
+    },
+    {
+      "id": "fleshmelt_slime_p139",
+      "name": "FLESHMELT SLIME",
+      "type": "Elemental, Undead",
+      "types": [
+        "Elemental",
+        "Undead"
+      ],
+      "health": 6,
+      "combatSkill": 30,
+      "awareness": 20,
+      "athletics": 40,
+      "endurance": 60,
+      "magicResistance": 40,
+      "number": "1",
+      "hitLocation": "–",
+      "hitLocationTable": "None",
+      "weakSpot": null,
+      "armorRaw": "–",
+      "armorDefault": 0,
+      "armorByZone": {},
+      "traits": [
+        "Undead"
+      ],
+      "vulnerabilities": [
+        "Holy"
+      ],
+      "resistances": [],
+      "immunities": [
+        "Charm",
+        "Disease",
+        "Poison"
+      ],
+      "restoredBy": [
+        "Necrotic"
+      ],
+      "penetrating": 0,
+      "ruthlessness": 0,
+      "isOverseer": false,
+      "isUndead": true,
+      "isAlert": false,
+      "isSwift": false,
+      "isPack": false,
+      "isSavage": false,
+      "isVenomous": false,
+      "isFrightening": false,
+      "isHorrifying": false,
+      "spoils": "Tabla de Recursos (Resources)",
+      "levelAdaptationRaw": "Desde nivel 5: +2 Salud, +D4 daño, +10 Combate (CS) Desde nivel 10: +2 Salud, +D6 daño, +10 Combate (CS)",
+      "hpPerLevel": 0,
+      "actions": [
+        {
+          "roll": "1-2",
+          "min": 1,
+          "max": 2,
+          "name": "Toque Corrosivo",
+          "kind": "Physical",
+          "description": "El Fleshmelt Slime extiende un pseudópodo hacia un objetivo intentando tocar y disolver su carne. Realiza un ataque cuerpo a cuerpo que inflige D6 de daño Acid si impacta."
+        },
+        {
+          "roll": "3-4",
+          "min": 3,
+          "max": 4,
+          "name": "Erupción Pútrida",
+          "kind": "Physical",
+          "description": "El Fleshmelt Slime estalla violentamente liberando vapores nocivos y fluidos corrosivos a su alrededor. Las criaturas en el área deben superar una tirada de Endurance o recibir D8 de daño Acid y ver reducido su Combat Skill en -5 hasta el final del combate."
+        },
+        {
+          "roll": "5-6",
+          "min": 5,
+          "max": 6,
+          "name": "Devorar Esencia",
+          "kind": "Magical",
+          "description": "El Fleshmelt Slime extiende un zarcillo hacia una criatura intentando drenar su fuerza vital. El objetivo debe superar una tirada de Endurance o recibir D8 de daño Necrotic y ver reducido su Toughness máximo en la misma cantidad hasta completar un descanso. El Fleshmelt Slime recupera Health igual al daño infligido."
+        }
+      ],
+      "pageRef": "p. 139"
+    },
+    {
+      "id": "giant_spider_p140",
+      "name": "GIANT SPIDER",
+      "type": "Animal",
+      "types": [
+        "Animal"
+      ],
+      "health": 5,
+      "combatSkill": 30,
+      "awareness": 60,
+      "athletics": 40,
+      "endurance": 40,
+      "magicResistance": 30,
+      "number": "1",
+      "hitLocation": "Arachnid (Cephalothorax)",
+      "hitLocationTable": "Arachnid",
+      "weakSpot": "Cephalothorax",
+      "armorRaw": "1 (Cuerpo completo)",
+      "armorDefault": 1,
+      "armorByZone": {},
+      "traits": [
+        "Penetrating (1)",
+        "Alert"
+      ],
+      "vulnerabilities": [],
+      "resistances": [],
+      "immunities": [],
+      "restoredBy": [],
+      "penetrating": 1,
+      "ruthlessness": 0,
+      "isOverseer": false,
+      "isUndead": false,
+      "isAlert": true,
+      "isSwift": false,
+      "isPack": false,
+      "isSavage": false,
+      "isVenomous": false,
+      "isFrightening": false,
+      "isHorrifying": false,
+      "spoils": "Tabla de Recursos (Resources)",
+      "levelAdaptationRaw": "Desde nivel 5: +4 Salud, +D4 daño, +10 Combate (CS) Desde nivel 10: +D6 daño, +10 Combate (CS)",
+      "hpPerLevel": 0,
+      "actions": [
+        {
+          "roll": "1-2",
+          "min": 1,
+          "max": 2,
+          "name": "Mordedura Venenosa",
+          "kind": "Physical",
+          "description": "La Giant Spider se abalanza sobre un objetivo intentando clavar sus colmillos aserrados en su carne. Realiza un ataque cuerpo a cuerpo que inflige D8 de daño Piercing si impacta. Si acierta, el objetivo debe superar una tirada de Endurance o quedar Poisoned (1)."
+        },
+        {
+          "roll": "3-4",
+          "min": 3,
+          "max": 4,
+          "name": "Trampa de Telaraña",
+          "kind": "Physical",
+          "description": "La Giant Spider dispara telaraña pegajosa contra un objetivo intentando inmovilizarlo. El objetivo debe superar una tirada de Dodge o quedar Entangled por la red."
+        },
+        {
+          "roll": "5-6",
+          "min": 5,
+          "max": 6,
+          "name": "Mirada Aterradora",
+          "kind": "Magical",
+          "description": "La Giant Spider fija su mirada en un objetivo, que debe superar una tirada de Resolve o quedar Frightened durante 2 rondas."
+        }
+      ],
+      "pageRef": "p. 140"
+    },
+    {
+      "id": "hive_larvae_p141",
+      "name": "HIVE LARVAE",
+      "type": "Animal",
+      "types": [
+        "Animal"
+      ],
+      "health": 8,
+      "combatSkill": 30,
+      "awareness": 20,
+      "athletics": 10,
+      "endurance": 20,
+      "magicResistance": 30,
+      "number": "1",
+      "hitLocation": "–",
+      "hitLocationTable": "None",
+      "weakSpot": null,
+      "armorRaw": "–",
+      "armorDefault": 0,
+      "armorByZone": {},
+      "traits": [
+        "Penetrating (1)"
+      ],
+      "vulnerabilities": [],
+      "resistances": [],
+      "immunities": [],
+      "restoredBy": [],
+      "penetrating": 1,
+      "ruthlessness": 0,
+      "isOverseer": false,
+      "isUndead": false,
+      "isAlert": false,
+      "isSwift": false,
+      "isPack": false,
+      "isSavage": false,
+      "isVenomous": false,
+      "isFrightening": false,
+      "isHorrifying": false,
+      "spoils": "Tabla de Recursos (Resources)",
+      "levelAdaptationRaw": "Desde nivel 5: +D4 daño, +10 Combate (CS) Desde nivel 10: +D6 daño, +20 Combate (CS)",
+      "hpPerLevel": 0,
+      "actions": [
+        {
+          "roll": "1-2",
+          "min": 1,
+          "max": 2,
+          "name": "Mordida de Enjambre",
+          "kind": "Physical",
+          "description": "Las Hive Larvae avanzan en una masa bulliciosa intentando morder a un objetivo a su alcance. Realizan un ataque cuerpo a cuerpo que inflige D4 de daño Piercing si impacta. Si aciertan, el objetivo debe superar una tirada de Endurance o sufrir D4 de daño Acid continuo al inicio de cada uno de sus turnos hasta recibir curación mágica o terminar el combate."
+        },
+        {
+          "roll": "3-4",
+          "min": 3,
+          "max": 4,
+          "name": "Distracción Luminiscente",
+          "kind": "Magical",
+          "description": "Las Hive Larvae emiten un destello luminiscente cegador para desorientar a las criaturas cercanas. Todas las criaturas en la sala deben superar una tirada de Endurance o quedar Blinded hasta el final de su siguiente turno por la intensidad de la luz."
+        },
+        {
+          "roll": "5-6",
+          "min": 5,
+          "max": 6,
+          "name": "Consumir Esencia",
+          "kind": "Magical",
+          "description": "Las Hive Larvae extienden sus probóscides hacia un objetivo intentando drenar su fuerza vital. El objetivo debe superar una tirada de Endurance o recibir D6 de daño Necrotic y ver reducido su Toughness máximo en la misma cantidad hasta completar un descanso. Las Hive Larvae ganan Health temporal igual a la mitad del daño infligido."
+        }
+      ],
+      "pageRef": "p. 141"
+    },
+    {
+      "id": "hive_warrior_p142",
+      "name": "HIVE WARRIOR",
+      "type": "Humanoid, Animal",
+      "types": [
+        "Humanoid",
+        "Animal"
+      ],
+      "health": 4,
+      "combatSkill": 40,
+      "awareness": 30,
+      "athletics": 45,
+      "endurance": 30,
+      "magicResistance": 30,
+      "number": "2",
+      "hitLocation": "Humanoid (Head)",
+      "hitLocationTable": "Humanoid",
+      "weakSpot": "Head",
+      "armorRaw": "–",
+      "armorDefault": 0,
+      "armorByZone": {},
+      "traits": [],
+      "vulnerabilities": [],
+      "resistances": [],
+      "immunities": [],
+      "restoredBy": [],
+      "penetrating": 0,
+      "ruthlessness": 0,
+      "isOverseer": false,
+      "isUndead": false,
+      "isAlert": false,
+      "isSwift": false,
+      "isPack": false,
+      "isSavage": false,
+      "isVenomous": false,
+      "isFrightening": false,
+      "isHorrifying": false,
+      "spoils": "Tabla de Botín (Spoils)",
+      "levelAdaptationRaw": "Desde nivel 5: +2 Salud, +D4 daño, +10 Combate (CS) Desde nivel 10: +D4 Salud, +D6 daño, +20 Combate (CS)",
+      "hpPerLevel": 0,
+      "actions": [
+        {
+          "roll": "1-2",
+          "min": 1,
+          "max": 2,
+          "name": "Golpe Desgarrador",
+          "kind": "Physical",
+          "description": "El Hive Warrior se abalanza sobre un objetivo cortándolo con sus largas garras. Realiza un ataque cuerpo a cuerpo que inflige D8 de daño Slashing si impacta."
+        },
+        {
+          "roll": "3-4",
+          "min": 3,
+          "max": 4,
+          "name": "Espinas Venenosas",
+          "kind": "Physical",
+          "description": "El Hive Warrior lanza una descarga de espinas venenosas contra un objetivo, infligiendo D6 de daño Piercing si impacta. Además, el objetivo debe superar una tirada de Endurance o quedar Poisoned (1)."
+        },
+        {
+          "roll": "5-6",
+          "min": 5,
+          "max": 6,
+          "name": "Carga Implacable",
+          "kind": "Physical",
+          "description": "El Hive Warrior embiste contra un objetivo acortando la distancia a una velocidad increíble. Realiza un ataque cuerpo a cuerpo que inflige D10 de daño Bludgeoning y derriba al objetivo dejándolo Prone."
+        }
+      ],
+      "pageRef": "p. 142"
+    },
+    {
+      "id": "hollow_shamblers_p143",
+      "name": "HOLLOW SHAMBLERS",
+      "type": "Undead",
+      "types": [
+        "Undead"
+      ],
+      "health": 6,
+      "combatSkill": 40,
+      "awareness": 30,
+      "athletics": 45,
+      "endurance": 30,
+      "magicResistance": 50,
+      "number": "1",
+      "hitLocation": "Humanoid (Chest)",
+      "hitLocationTable": "Humanoid",
+      "weakSpot": "Chest",
+      "armorRaw": "–",
+      "armorDefault": 0,
+      "armorByZone": {},
+      "traits": [
+        "Undead"
+      ],
+      "vulnerabilities": [
+        "Holy"
+      ],
+      "resistances": [],
+      "immunities": [
+        "Charm",
+        "Disease",
+        "Poison"
+      ],
+      "restoredBy": [
+        "Necrotic"
+      ],
+      "penetrating": 0,
+      "ruthlessness": 0,
+      "isOverseer": false,
+      "isUndead": true,
+      "isAlert": false,
+      "isSwift": false,
+      "isPack": false,
+      "isSavage": false,
+      "isVenomous": false,
+      "isFrightening": false,
+      "isHorrifying": false,
+      "spoils": "Tabla de Botín (Spoils)",
+      "levelAdaptationRaw": "Desde nivel 5: +D4 Salud, +D4 daño, +10 Combate (CS) Desde nivel 10: +D4 Salud, +D6 daño, +10 Combate (CS)",
+      "hpPerLevel": 0,
+      "actions": [
+        {
+          "roll": "1-2",
+          "min": 1,
+          "max": 2,
+          "name": "Devorar Alma",
+          "kind": "Physical",
+          "description": "El Hollow Shambler se lanza hacia adelante con las fauces abiertas de su pecho intentando engullir a una criatura. El objetivo debe superar una tirada de Athletics o ser arrastrado al interior de la cavidad torácica: sufre 2D6 de daño Piercing de inmediato y D6 de daño Necrotic al inicio de cada uno de sus turnos mientras siga adentro. Puede escapar gastando su acción para superar una tirada de Athletics o infligiendo un total de 3 de daño a las fauces del pecho."
+        },
+        {
+          "roll": "3-4",
+          "min": 3,
+          "max": 4,
+          "name": "Vaivén Distorsionado",
+          "kind": "Special",
+          "description": "Las extremidades dislocadas del Hollow Shambler le permiten moverse de forma impredecible e inquietante, aumentando su Combat Skill en +5 durante D4 rondas."
+        },
+        {
+          "roll": "5-6",
+          "min": 5,
+          "max": 6,
+          "name": "Lamento Atormentado",
+          "kind": "Magical",
+          "description": "El Hollow Shambler emite un lamento fantasmal que hiela el alma de quienes lo escuchan. Cada criatura debe hacer una tirada de Resolve: si falla, queda Frightened durante 2 rondas y sufre 2D6 de daño Psychic."
+        }
+      ],
+      "pageRef": "p. 143"
+    },
+    {
+      "id": "living_moss_p144",
+      "name": "LIVING MOSS",
+      "type": "Undead, Plant",
+      "types": [
+        "Undead",
+        "Plant"
+      ],
+      "health": 5,
+      "combatSkill": 40,
+      "awareness": 30,
+      "athletics": 45,
+      "endurance": 60,
+      "magicResistance": 60,
+      "number": "1",
+      "hitLocation": "Humanoid (Head)",
+      "hitLocationTable": "Humanoid",
+      "weakSpot": "Head",
+      "armorRaw": "–",
+      "armorDefault": 0,
+      "armorByZone": {},
+      "traits": [
+        "Undead"
+      ],
+      "vulnerabilities": [
+        "Holy"
+      ],
+      "resistances": [],
+      "immunities": [
+        "Charm",
+        "Disease",
+        "Poison"
+      ],
+      "restoredBy": [
+        "Necrotic"
+      ],
+      "penetrating": 0,
+      "ruthlessness": 0,
+      "isOverseer": false,
+      "isUndead": true,
+      "isAlert": false,
+      "isSwift": false,
+      "isPack": false,
+      "isSavage": false,
+      "isVenomous": false,
+      "isFrightening": false,
+      "isHorrifying": false,
+      "spoils": "Tabla de Recursos (Resources)",
+      "levelAdaptationRaw": "Desde nivel 5: +D4 Salud, +D4 daño, +10 Combate (CS) Desde nivel 10: +D4 Salud, +D6 daño, +20 Combate (CS)",
+      "hpPerLevel": 0,
+      "actions": [
+        {
+          "roll": "1-2",
+          "min": 1,
+          "max": 2,
+          "name": "Toque Necrótico",
+          "kind": "Physical",
+          "description": "El Living Moss extiende un zarcillo imbuido de energía necrótica contra un objetivo, infligiendo D6 de daño Necrotic si impacta."
+        },
+        {
+          "roll": "3-4",
+          "min": 3,
+          "max": 4,
+          "name": "Enredaderas Atrapadoras",
+          "kind": "Magical",
+          "description": "El Living Moss invoca del suelo enredaderas espinosas que se retuercen para atrapar a un objetivo. El objetivo debe superar una tirada de Dodge o quedar Entangled por las enredaderas."
+        },
+        {
+          "roll": "5-6",
+          "min": 5,
+          "max": 6,
+          "name": "Extinguir Vida",
+          "kind": "Magical",
+          "description": "El Living Moss lanza un racimo de zarcillos hacia una criatura, obligándola a superar una tirada de Endurance o recibir D6 de daño Necrotic directo a su Health, ignorando cualquier Toughness restante."
+        }
+      ],
+      "pageRef": "p. 144"
+    },
+    {
+      "id": "necropede_p145",
+      "name": "NECROPEDE",
+      "type": "Animal, Undead",
+      "types": [
+        "Animal",
+        "Undead"
+      ],
+      "health": 8,
+      "combatSkill": 30,
+      "awareness": 40,
+      "athletics": 25,
+      "endurance": 30,
+      "magicResistance": 40,
+      "number": "1",
+      "hitLocation": "Serpentoid (Head)",
+      "hitLocationTable": "Serpentoid",
+      "weakSpot": "Head",
+      "armorRaw": "1 (Cabeza)",
+      "armorDefault": 0,
+      "armorByZone": {
+        "head": 1
+      },
+      "traits": [
+        "Venomous",
+        "Undead"
+      ],
+      "vulnerabilities": [
+        "Holy"
+      ],
+      "resistances": [],
+      "immunities": [
+        "Charm",
+        "Disease",
+        "Poison"
+      ],
+      "restoredBy": [
+        "Necrotic"
+      ],
+      "penetrating": 0,
+      "ruthlessness": 0,
+      "isOverseer": false,
+      "isUndead": true,
+      "isAlert": false,
+      "isSwift": false,
+      "isPack": false,
+      "isSavage": false,
+      "isVenomous": true,
+      "isFrightening": false,
+      "isHorrifying": false,
+      "spoils": "Tabla de Recursos (Resources)",
+      "levelAdaptationRaw": "Desde nivel 5: +D4 daño, +10 Combate (CS) Desde nivel 10: +D6 daño, +10 Combate (CS)",
+      "hpPerLevel": 0,
+      "actions": [
+        {
+          "roll": "1-2",
+          "min": 1,
+          "max": 2,
+          "name": "Impacto Óseo",
+          "kind": "Physical",
+          "description": "El Necropede estrella su cuerpo esquelético contra un objetivo, infligiendo D6 de daño Bludgeoning."
+        },
+        {
+          "roll": "3-4",
+          "min": 3,
+          "max": 4,
+          "name": "Drenaje de Alma",
+          "kind": "Magical",
+          "description": "El Necropede emana un aura oscura intentando drenar la fuerza vital de un objetivo. El objetivo debe superar una tirada de Endurance o recibir D6 de daño Necrotic, mientras el Necropede gana Health temporal igual al daño infligido."
+        },
+        {
+          "roll": "5-6",
+          "min": 5,
+          "max": 6,
+          "name": "Látigo Espinal",
+          "kind": "Physical",
+          "description": "El Necropede azota con su inhumana cola espinosa a todas las criaturas en la sala. Cada objetivo debe hacer una tirada de Dodge: quienes fallen reciben D8 de daño Piercing y caen Prone; quienes la superen reciben la mitad del daño y no caen Prone."
+        }
+      ],
+      "pageRef": "p. 145"
+    },
+    {
+      "id": "netherfiend_p146",
+      "name": "NETHERFIEND",
+      "type": "Demon",
+      "types": [
+        "Demon"
+      ],
+      "health": 5,
+      "combatSkill": 30,
+      "awareness": 40,
+      "athletics": 40,
+      "endurance": 30,
+      "magicResistance": 60,
+      "number": "1",
+      "hitLocation": "Winged Biped (Head)",
+      "hitLocationTable": "Winged Biped",
+      "weakSpot": "Head",
+      "armorRaw": "1 (Cabeza)",
+      "armorDefault": 0,
+      "armorByZone": {
+        "head": 1
+      },
+      "traits": [
+        "Frightening"
+      ],
+      "vulnerabilities": [],
+      "resistances": [],
+      "immunities": [],
+      "restoredBy": [],
+      "penetrating": 0,
+      "ruthlessness": 0,
+      "isOverseer": false,
+      "isUndead": false,
+      "isAlert": false,
+      "isSwift": false,
+      "isPack": false,
+      "isSavage": false,
+      "isVenomous": false,
+      "isFrightening": true,
+      "isHorrifying": false,
+      "spoils": "Tabla de Botín (Spoils)",
+      "levelAdaptationRaw": "Desde nivel 5: +D4 Salud, +D4 daño, +20 Combate (CS) Desde nivel 10: +D4 Salud, +D6 daño, +10 Combate (CS)",
+      "hpPerLevel": 0,
+      "actions": [
+        {
+          "roll": "1-2",
+          "min": 1,
+          "max": 2,
+          "name": "Garra Infernal",
+          "kind": "Physical",
+          "description": "El Netherfiend desgarra a un objetivo con sus afiladas garras de obsidiana en un ataque cuerpo a cuerpo que inflige D6 de daño Slashing si impacta. Además, el objetivo debe superar una tirada de Magic Resistance o quedar afectado por la Marca Infernal (Infernal Mark) durante D4 rondas; los ataques del Netherfiend infligen D4 de daño Fire adicional a criaturas con esta marca."
+        },
+        {
+          "roll": "3-4",
+          "min": 3,
+          "max": 4,
+          "name": "Llamas Sobrenaturales",
+          "kind": "Magical",
+          "description": "El Netherfiend conjura llamas sobrenaturales que salen disparadas hacia un objetivo, infligiendo D8 de daño Fire si impactan. Además, el objetivo debe superar una tirada de Endurance o recibir la condición Burning."
+        },
+        {
+          "roll": "5-6",
+          "min": 5,
+          "max": 6,
+          "name": "Atadura Corruptora",
+          "kind": "Magical",
+          "description": "El Netherfiend teje zarcillos de magia corrupta que envuelven a un objetivo, quien debe superar una tirada de Athletics o quedar Entangled por los zarcillos."
+        }
+      ],
+      "pageRef": "p. 146"
+    },
+    {
+      "id": "plaguebringer_p147",
+      "name": "PLAGUEBRINGER",
+      "type": "Undead, Elemental",
+      "types": [
+        "Undead",
+        "Elemental"
+      ],
+      "health": 8,
+      "combatSkill": 40,
+      "awareness": 20,
+      "athletics": 40,
+      "endurance": 70,
+      "magicResistance": 30,
+      "number": "1",
+      "hitLocation": "Humanoid (Head)",
+      "hitLocationTable": "Humanoid",
+      "weakSpot": "Head",
+      "armorRaw": "1 (Cabeza)",
+      "armorDefault": 0,
+      "armorByZone": {
+        "head": 1
+      },
+      "traits": [
+        "Frightening",
+        "Undead",
+        "Venomous"
+      ],
+      "vulnerabilities": [
+        "Holy"
+      ],
+      "resistances": [],
+      "immunities": [
+        "Charm",
+        "Disease",
+        "Poison"
+      ],
+      "restoredBy": [
+        "Necrotic"
+      ],
+      "penetrating": 0,
+      "ruthlessness": 0,
+      "isOverseer": false,
+      "isUndead": true,
+      "isAlert": false,
+      "isSwift": false,
+      "isPack": false,
+      "isSavage": false,
+      "isVenomous": true,
+      "isFrightening": true,
+      "isHorrifying": false,
+      "spoils": "Tabla de Botín (Spoils)",
+      "levelAdaptationRaw": "Desde nivel 5: +3 Salud, +D4 daño, +1 Armadura (todas las zonas excepto pecho) Desde nivel 10: +D6 daño, +10 Combate (CS)",
+      "hpPerLevel": 0,
+      "actions": [
+        {
+          "roll": "1-2",
+          "min": 1,
+          "max": 2,
+          "name": "Garras Corrosivas",
+          "kind": "Physical",
+          "description": "El Plaguebringer golpea a un objetivo con sus afiladas garras cubiertas de veneno en un ataque cuerpo a cuerpo que inflige D6 de daño Slashing si impacta."
+        },
+        {
+          "roll": "3-4",
+          "min": 3,
+          "max": 4,
+          "name": "Nube Virulenta",
+          "kind": "Magical",
+          "description": "El Plaguebringer libera una nube de plaga virulenta que se extiende por la sala. Las criaturas atrapadas en ella deben superar una tirada de Endurance o recibir D8 de daño Poison y sufrir Desventaja (Disadvantage) en tiradas de ataque y habilidad durante D4 rondas por la enfermedad debilitante."
+        },
+        {
+          "roll": "5-6",
+          "min": 5,
+          "max": 6,
+          "name": "Vómito Pestilente",
+          "kind": "Magical",
+          "description": "El Plaguebringer regurgita una vil rociada de materia infecta que inflige D8 de daño Necrotic directamente al Health del objetivo, ignorando Toughness."
+        }
+      ],
+      "pageRef": "p. 147"
+    },
+    {
+      "id": "pyreborn_p148",
+      "name": "PYREBORN",
+      "type": "Elemental",
+      "types": [
+        "Elemental"
+      ],
+      "health": 4,
+      "combatSkill": 40,
+      "awareness": 40,
+      "athletics": 20,
+      "endurance": 40,
+      "magicResistance": 30,
+      "number": "1",
+      "hitLocation": "Humanoid (Head)",
+      "hitLocationTable": "Humanoid",
+      "weakSpot": "Head",
+      "armorRaw": "–",
+      "armorDefault": 0,
+      "armorByZone": {},
+      "traits": [
+        "Restored by Fire damage",
+        "Vulnerable to Water damage"
+      ],
+      "vulnerabilities": [
+        "Water"
+      ],
+      "resistances": [],
+      "immunities": [],
+      "restoredBy": [
+        "Fire"
+      ],
+      "penetrating": 0,
+      "ruthlessness": 0,
+      "isOverseer": false,
+      "isUndead": false,
+      "isAlert": false,
+      "isSwift": false,
+      "isPack": false,
+      "isSavage": false,
+      "isVenomous": false,
+      "isFrightening": false,
+      "isHorrifying": false,
+      "spoils": "Tabla de Botín (Spoils)",
+      "levelAdaptationRaw": "Desde nivel 5: +5 Salud, +D4 daño Desde nivel 10: +D6 daño, +10 Combate (CS)",
+      "hpPerLevel": 0,
+      "actions": [
+        {
+          "roll": "1-2",
+          "min": 1,
+          "max": 2,
+          "name": "Golpe de Brasas",
+          "kind": "Magical",
+          "description": "El Pyreborn extiende un zarcillo de llamas hacia un objetivo, infligiendo D6 de daño Fire si impacta. Además, el objetivo debe superar una tirada de Dodge para evitar recibir la condición Burning."
+        },
+        {
+          "roll": "3-4",
+          "min": 3,
+          "max": 4,
+          "name": "Estallido Infernal",
+          "kind": "Special",
+          "description": "El Pyreborn estalla en una oleada de llamas intensas, obligando a todas las criaturas a superar una tirada de Dodge o recibir D8 de daño Fire y la condición Burning."
+        },
+        {
+          "roll": "5-6",
+          "min": 5,
+          "max": 6,
+          "name": "Tormenta de Fuego",
+          "kind": "Magical",
+          "description": "El Pyreborn invoca una tormenta de fuego. Todas las criaturas en el área deben superar una tirada de Dodge; si fallan, reciben D10 de daño Fire y la condición Burning."
+        }
+      ],
+      "pageRef": "p. 148"
+    },
+    {
+      "id": "ratkin_marauders_p149",
+      "name": "RATKIN MARAUDERS",
+      "type": "Humanoid",
+      "types": [
+        "Humanoid"
+      ],
+      "health": 3,
+      "combatSkill": 40,
+      "awareness": 80,
+      "athletics": 40,
+      "endurance": 30,
+      "magicResistance": 30,
+      "number": "3",
+      "hitLocation": "Humanoid (Head)",
+      "hitLocationTable": "Humanoid",
+      "weakSpot": "Head",
+      "armorRaw": "1 (Cabeza)",
+      "armorDefault": 0,
+      "armorByZone": {
+        "head": 1
+      },
+      "traits": [],
+      "vulnerabilities": [],
+      "resistances": [],
+      "immunities": [],
+      "restoredBy": [],
+      "penetrating": 0,
+      "ruthlessness": 0,
+      "isOverseer": false,
+      "isUndead": false,
+      "isAlert": false,
+      "isSwift": false,
+      "isPack": false,
+      "isSavage": false,
+      "isVenomous": false,
+      "isFrightening": false,
+      "isHorrifying": false,
+      "spoils": "Tabla de Botín (Spoils)",
+      "levelAdaptationRaw": "Desde nivel 5: +D6 Salud, +D4 daño, +1 Armadura (todas las zonas excepto pecho) Desde nivel 10: +D6 daño, +20 Combate (CS)",
+      "hpPerLevel": 0,
+      "actions": [
+        {
+          "roll": "1-2",
+          "min": 1,
+          "max": 2,
+          "name": "Zarpazo Afilado",
+          "kind": "Physical",
+          "description": "El Ratkin Marauder se abalanza hacia adelante desgarrando a un objetivo con sus garras afiladas como navajas, infligiendo D6 de daño Slashing si impacta."
+        },
+        {
+          "roll": "3-4",
+          "min": 3,
+          "max": 4,
+          "name": "Truco Sucio",
+          "kind": "Physical",
+          "description": "El Ratkin Marauder usa su astucia para arrojar tierra, escombros o un arma improvisada a los ojos de un objetivo, quien debe superar una tirada de Dodge o quedar Blinded hasta el final de su siguiente turno mientras intenta despejarse la vista."
+        },
+        {
+          "roll": "5-6",
+          "min": 5,
+          "max": 6,
+          "name": "Alarma",
+          "kind": "Special",
+          "description": "El Ratkin Marauder saca un extraño cuerno preparándose para dar la alarma. Puedes intentar interrumpir la llamada superando una tirada de Thievery; si fallas, hace sonar la alarma y activa una tirada de Dado de Tensión (Tension Die)."
+        }
+      ],
+      "pageRef": "p. 149"
+    },
+    {
+      "id": "razorjaw_p150",
+      "name": "RAZORJAW",
+      "type": "Animal",
+      "types": [
+        "Animal"
+      ],
+      "health": 6,
+      "combatSkill": 40,
+      "awareness": 70,
+      "athletics": 60,
+      "endurance": 50,
+      "magicResistance": 30,
+      "number": "1",
+      "hitLocation": "Quadruped (Head)",
+      "hitLocationTable": "Quadruped",
+      "weakSpot": "Head",
+      "armorRaw": "1 (Pecho)",
+      "armorDefault": 0,
+      "armorByZone": {
+        "chest": 1
+      },
+      "traits": [
+        "Penetrating (2)"
+      ],
+      "vulnerabilities": [],
+      "resistances": [],
+      "immunities": [],
+      "restoredBy": [],
+      "penetrating": 2,
+      "ruthlessness": 0,
+      "isOverseer": false,
+      "isUndead": false,
+      "isAlert": false,
+      "isSwift": false,
+      "isPack": false,
+      "isSavage": false,
+      "isVenomous": false,
+      "isFrightening": false,
+      "isHorrifying": false,
+      "spoils": "Tabla de Botín (Spoils)",
+      "levelAdaptationRaw": "Desde nivel 5: +3 Salud, +D4 daño, +1 Armadura (todas las zonas excepto pecho) Desde nivel 10: +D6 daño, +10 Combate (CS)",
+      "hpPerLevel": 0,
+      "actions": [
+        {
+          "roll": "1-2",
+          "min": 1,
+          "max": 2,
+          "name": "Mordida Feroz",
+          "kind": "Physical",
+          "description": "El Razorjaw se lanza contra un objetivo con sus enormes fauces intentando morder con sus dientes letales, infligiendo D8 de daño Piercing si impacta."
+        },
+        {
+          "roll": "3-4",
+          "min": 3,
+          "max": 4,
+          "name": "Barrido de Garras",
+          "kind": "Physical",
+          "description": "El Razorjaw lanza un zarpazo con sus garras afiladas en un ataque cuerpo a cuerpo que inflige D6 de daño Slashing si impacta. Además, el objetivo debe superar una tirada de Dodge o sufrir daño continuo por Bleeding (1)."
+        },
+        {
+          "roll": "5-6",
+          "min": 5,
+          "max": 6,
+          "name": "Abalanzarse Salvaje",
+          "kind": "Physical",
+          "description": "El Razorjaw salta sobre un objetivo intentando derribarlo al suelo. El objetivo debe superar una tirada de Athletics o caer Prone. Si cae Prone, el Razorjaw realiza de inmediato un ataque de mordida gratuito que inflige D6 de daño Piercing si impacta."
+        }
+      ],
+      "pageRef": "p. 150"
+    },
+    {
+      "id": "reanimated_homunculus_p151",
+      "name": "REANIMATED HOMUNCULUS",
+      "type": "Undead, Construct",
+      "types": [
+        "Undead",
+        "Construct"
+      ],
+      "health": 6,
+      "combatSkill": 20,
+      "awareness": 40,
+      "athletics": 20,
+      "endurance": 50,
+      "magicResistance": 60,
+      "number": "1",
+      "hitLocation": "Humanoid (Head)",
+      "hitLocationTable": "Humanoid",
+      "weakSpot": "Head",
+      "armorRaw": "1 (Pecho)",
+      "armorDefault": 0,
+      "armorByZone": {
+        "chest": 1
+      },
+      "traits": [
+        "Undead"
+      ],
+      "vulnerabilities": [
+        "Holy"
+      ],
+      "resistances": [],
+      "immunities": [
+        "Charm",
+        "Disease",
+        "Poison"
+      ],
+      "restoredBy": [
+        "Necrotic"
+      ],
+      "penetrating": 0,
+      "ruthlessness": 0,
+      "isOverseer": false,
+      "isUndead": true,
+      "isAlert": false,
+      "isSwift": false,
+      "isPack": false,
+      "isSavage": false,
+      "isVenomous": false,
+      "isFrightening": false,
+      "isHorrifying": false,
+      "spoils": "Tabla de Botín (Spoils)",
+      "levelAdaptationRaw": "Desde nivel 5: +3 Salud, +D4 daño, +1 Armadura (todas las zonas excepto pecho) Desde nivel 10: +D6 daño, +10 Combate (CS)",
+      "hpPerLevel": 0,
+      "actions": [
+        {
+          "roll": "1-2",
+          "min": 1,
+          "max": 2,
+          "name": "Golpe Torpe",
+          "kind": "Physical",
+          "description": "El Reanimated Homunculus avanza tambaleándose e intenta golpear a un objetivo con sus extremidades cosidas entre sí. Realiza un ataque cuerpo a cuerpo que inflige D4 de daño Bludgeoning si impacta."
+        },
+        {
+          "roll": "3-4",
+          "min": 3,
+          "max": 4,
+          "name": "Aura Necrótica",
+          "kind": "Magical",
+          "description": "El Reanimated Homunculus emite a su alrededor un aura necrótica inestable. Las criaturas dentro del aura deben superar una tirada de Endurance o sufrir D6 de daño Necrotic al inicio de cada uno de sus turnos. El aura dura 2 rondas o hasta que el Reanimated Homunculus sea destruido."
+        },
+        {
+          "roll": "5-6",
+          "min": 5,
+          "max": 6,
+          "name": "Detonación Inestable",
+          "kind": "Magical",
+          "description": "El Reanimated Homunculus se queda inmóvil de golpe mientras su esencia nigromántica se vuelve cada vez más volátil. Al inicio de su siguiente turno estalla en una explosión de energía necrótica: todas las criaturas en la sala deben superar una tirada de Dodge o recibir 2D10 de daño Necrotic (mitad si la superan). El Reanimated Homunculus queda destruido en el proceso."
+        }
+      ],
+      "pageRef": "p. 151"
+    },
+    {
+      "id": "rotwalkers_p152",
+      "name": "ROTWALKERS",
+      "type": "Undead",
+      "types": [
+        "Undead"
+      ],
+      "health": 4,
+      "combatSkill": 30,
+      "awareness": 20,
+      "athletics": 20,
+      "endurance": 30,
+      "magicResistance": 40,
+      "number": "3",
+      "hitLocation": "Humanoid (Head)",
+      "hitLocationTable": "Humanoid",
+      "weakSpot": "Head",
+      "armorRaw": "–",
+      "armorDefault": 0,
+      "armorByZone": {},
+      "traits": [
+        "Undead",
+        "Frightening"
+      ],
+      "vulnerabilities": [
+        "Holy"
+      ],
+      "resistances": [],
+      "immunities": [
+        "Charm",
+        "Disease",
+        "Poison"
+      ],
+      "restoredBy": [
+        "Necrotic"
+      ],
+      "penetrating": 0,
+      "ruthlessness": 0,
+      "isOverseer": false,
+      "isUndead": true,
+      "isAlert": false,
+      "isSwift": false,
+      "isPack": false,
+      "isSavage": false,
+      "isVenomous": false,
+      "isFrightening": true,
+      "isHorrifying": false,
+      "spoils": "Tabla de Botín (Spoils)",
+      "levelAdaptationRaw": "Desde nivel 5: +3 Salud, +D4 daño Desde nivel 10: +D6 daño, +10 Combate (CS)",
+      "hpPerLevel": 0,
+      "actions": [
+        {
+          "roll": "1-2",
+          "min": 1,
+          "max": 2,
+          "name": "Garra Aferradora",
+          "kind": "Physical",
+          "description": "El Rotwalker extiende su brazo putrefacto intentando atrapar a un objetivo con su mano esquelética, infligiendo D4 de daño Necrotic si impacta. Además, el objetivo debe superar una tirada de Dodge o quedar Entangled mientras el agarre se cierra sobre él."
+        },
+        {
+          "roll": "3-4",
+          "min": 3,
+          "max": 4,
+          "name": "Aura Purulenta",
+          "kind": "Special",
+          "description": "El Rotwalker emana a su alrededor un aura fétida de podredumbre. Las criaturas dentro del aura deben superar una tirada de Endurance o sufrir D6 de daño Necrotic al inicio de cada uno de sus turnos. El aura dura 2 rondas o hasta que el Rotwalker sea destruido."
+        },
+        {
+          "roll": "5-6",
+          "min": 5,
+          "max": 6,
+          "name": "Abrazo Mortal",
+          "kind": "Physical",
+          "description": "El Rotwalker se abalanza sobre un objetivo intentando arrastrarlo a un abrazo macabro. El objetivo debe superar una tirada de Athletics o quedar apresado y Entangled; mientras siga apresado sufre D4 de daño Necrotic continuo al inicio de cada uno de sus turnos hasta liberarse o destruir al Rotwalker."
+        }
+      ],
+      "pageRef": "p. 152"
+    },
+    {
+      "id": "skeletal_horrors_p153",
+      "name": "SKELETAL HORRORS",
+      "type": "Undead",
+      "types": [
+        "Undead"
+      ],
+      "health": 3,
+      "combatSkill": 30,
+      "awareness": 20,
+      "athletics": 25,
+      "endurance": 20,
+      "magicResistance": 20,
+      "number": "2",
+      "hitLocation": "Humanoid (Head)",
+      "hitLocationTable": "Humanoid",
+      "weakSpot": "Head",
+      "armorRaw": "1 (Pecho)",
+      "armorDefault": 0,
+      "armorByZone": {
+        "chest": 1
+      },
+      "traits": [
+        "Undead",
+        "Frightening"
+      ],
+      "vulnerabilities": [
+        "Holy"
+      ],
+      "resistances": [],
+      "immunities": [
+        "Charm",
+        "Disease",
+        "Poison"
+      ],
+      "restoredBy": [
+        "Necrotic"
+      ],
+      "penetrating": 0,
+      "ruthlessness": 0,
+      "isOverseer": false,
+      "isUndead": true,
+      "isAlert": false,
+      "isSwift": false,
+      "isPack": false,
+      "isSavage": false,
+      "isVenomous": false,
+      "isFrightening": true,
+      "isHorrifying": false,
+      "spoils": "Tabla de Botín (Spoils)",
+      "levelAdaptationRaw": "–",
+      "hpPerLevel": 0,
+      "actions": [
+        {
+          "roll": "1-2",
+          "min": 1,
+          "max": 2,
+          "name": "Tajo Maldito",
+          "kind": "Physical",
+          "description": "El Skeletal Horror blande su arma con una precisión inquietante, infligiendo D8 de daño Slashing."
+        },
+        {
+          "roll": "3-4",
+          "min": 3,
+          "max": 4,
+          "name": "Agarre Etéreo",
+          "kind": "Magical",
+          "description": "El Skeletal Horror extiende su mano intentando tocar la esencia vital de un objetivo, quien debe hacer una tirada de Endurance. Si falla, recibe D6 de daño Necrotic y el Skeletal Horror recupera Health igual a la mitad del daño infligido (redondeando hacia arriba). Si la supera, el objetivo recibe la mitad del daño (redondeando hacia arriba) y el Skeletal Horror no recupera Health."
+        },
+        {
+          "roll": "5",
+          "min": 5,
+          "max": 5,
+          "name": "Lamento Fantasmal",
+          "kind": "Magical",
+          "description": "El Skeletal Horror emite un lamento escalofriante que resuena en el aire. Todas las criaturas deben superar una tirada de Resolve para evitar quedar Stunned durante 1 ronda."
+        },
+        {
+          "roll": "6",
+          "min": 6,
+          "max": 6,
+          "name": "Embestida Vengativa",
+          "kind": "Physical",
+          "description": "El Skeletal Horror carga hacia adelante con determinación implacable contra una criatura, realizando un ataque cuerpo a cuerpo que inflige D10 de daño Piercing si impacta. Si acierta, usa de inmediato su habilidad Agarre Etéreo (Ethereal Grasp) como Free Action."
+        }
+      ],
+      "pageRef": "p. 153"
+    },
+    {
+      "id": "stone_warden_p154",
+      "name": "STONE WARDEN",
+      "type": "Elemental",
+      "types": [
+        "Elemental"
+      ],
+      "health": 6,
+      "combatSkill": 40,
+      "awareness": 30,
+      "athletics": 80,
+      "endurance": 60,
+      "magicResistance": 30,
+      "number": "1",
+      "hitLocation": "Humanoid (Head)",
+      "hitLocationTable": "Humanoid",
+      "weakSpot": "Head",
+      "armorRaw": "–",
+      "armorDefault": 0,
+      "armorByZone": {},
+      "traits": [
+        "Restored by Earth damage",
+        "Vulnerable to Air damage"
+      ],
+      "vulnerabilities": [
+        "Air"
+      ],
+      "resistances": [],
+      "immunities": [],
+      "restoredBy": [
+        "Earth"
+      ],
+      "penetrating": 0,
+      "ruthlessness": 0,
+      "isOverseer": false,
+      "isUndead": false,
+      "isAlert": false,
+      "isSwift": false,
+      "isPack": false,
+      "isSavage": false,
+      "isVenomous": false,
+      "isFrightening": false,
+      "isHorrifying": false,
+      "spoils": "Tabla de Botín (Spoils)",
+      "levelAdaptationRaw": "Desde nivel 5: +5 Salud, +D4 daño Desde nivel 10: +D6 daño, +10 Combate (CS)",
+      "hpPerLevel": 0,
+      "actions": [
+        {
+          "roll": "1-2",
+          "min": 1,
+          "max": 2,
+          "name": "Púa de Piedra",
+          "kind": "Magical",
+          "description": "El Stone Warden alza el brazo haciendo brotar del suelo una púa de piedra bajo un objetivo, infligiendo D8 de daño Earth. Además, el objetivo debe superar una tirada de Dodge o quedar Entangled al quedar empalado en la púa."
+        },
+        {
+          "roll": "3-4",
+          "min": 3,
+          "max": 4,
+          "name": "Golpe Sísmico",
+          "kind": "Physical",
+          "description": "El Stone Warden da un pisotón brutal enviando ondas de choque por el suelo. Todas las criaturas en la sala deben superar una tirada de Acrobatics o sufrir D6 de daño Bludgeoning y caer Prone."
+        },
+        {
+          "roll": "5-6",
+          "min": 5,
+          "max": 6,
+          "name": "Deslizamiento de Tierra",
+          "kind": "Magical",
+          "description": "El Stone Warden levanta los brazos haciendo que el suelo se desplace y se agriete. Todas las criaturas en la sala deben superar una tirada de Athletics o caer Prone y sufrir D8 de daño Bludgeoning."
+        }
+      ],
+      "pageRef": "p. 154"
+    },
+    {
+      "id": "swarmer_p155",
+      "name": "SWARMER",
+      "type": "Animal, Construct",
+      "types": [
+        "Animal",
+        "Construct"
+      ],
+      "health": 6,
+      "combatSkill": 30,
+      "awareness": 50,
+      "athletics": 30,
+      "endurance": 40,
+      "magicResistance": 30,
+      "number": "1",
+      "hitLocation": "–",
+      "hitLocationTable": "None",
+      "weakSpot": null,
+      "armorRaw": "–",
+      "armorDefault": 0,
+      "armorByZone": {},
+      "traits": [
+        "Penetrating (1)",
+        "Venomous"
+      ],
+      "vulnerabilities": [],
+      "resistances": [],
+      "immunities": [],
+      "restoredBy": [],
+      "penetrating": 1,
+      "ruthlessness": 0,
+      "isOverseer": false,
+      "isUndead": false,
+      "isAlert": false,
+      "isSwift": false,
+      "isPack": false,
+      "isSavage": false,
+      "isVenomous": true,
+      "isFrightening": false,
+      "isHorrifying": false,
+      "spoils": "Tabla de Recursos (Resources)",
+      "levelAdaptationRaw": "Desde nivel 5: +D4 Salud, +D4 daño, +10 Combate (CS) Desde nivel 10: +D6 daño, +20 Combate (CS)",
+      "hpPerLevel": 0,
+      "actions": [
+        {
+          "roll": "1-2",
+          "min": 1,
+          "max": 2,
+          "name": "Mordida Venenosa",
+          "kind": "Physical",
+          "description": "El Swarmer se lanza hacia adelante intentando morder a un objetivo con su multitud de aguijones y colmillos. Realiza un ataque cuerpo a cuerpo que inflige D4 de daño Poison si impacta."
+        },
+        {
+          "roll": "3-4",
+          "min": 3,
+          "max": 4,
+          "name": "Rociada Ácida",
+          "kind": "Magical",
+          "description": "El Swarmer libera una rociada de ácido corrosivo frente a sí. Las criaturas en el cono deben superar una tirada de Dodge o recibir D6 de daño Acid y ver reducida su armadura (Armor) en -1 hasta que puedan repararla en Camp."
+        },
+        {
+          "roll": "5-6",
+          "min": 5,
+          "max": 6,
+          "name": "Asalto de Enjambre",
+          "kind": "Physical",
+          "description": "El Swarmer envuelve a un objetivo en su enjambre monstruoso atacando desde múltiples ángulos e infligiendo D8 de daño Piercing. El objetivo debe superar una tirada de Endurance o quedar Blinded hasta su siguiente turno mientras el enjambre le bloquea la visión."
+        }
+      ],
+      "pageRef": "p. 155"
+    },
+    {
+      "id": "tomb_crawler_p156",
+      "name": "TOMB CRAWLER",
+      "type": "Animal",
+      "types": [
+        "Animal"
+      ],
+      "health": 8,
+      "combatSkill": 30,
+      "awareness": 60,
+      "athletics": 25,
+      "endurance": 40,
+      "magicResistance": 30,
+      "number": "1",
+      "hitLocation": "Serpentoid (Head)",
+      "hitLocationTable": "Serpentoid",
+      "weakSpot": "Head",
+      "armorRaw": "2 (Cuerpo)",
+      "armorDefault": 2,
+      "armorByZone": {
+        "head": 0
+      },
+      "traits": [
+        "Venomous"
+      ],
+      "vulnerabilities": [],
+      "resistances": [],
+      "immunities": [],
+      "restoredBy": [],
+      "penetrating": 0,
+      "ruthlessness": 0,
+      "isOverseer": false,
+      "isUndead": false,
+      "isAlert": false,
+      "isSwift": false,
+      "isPack": false,
+      "isSavage": false,
+      "isVenomous": true,
+      "isFrightening": false,
+      "isHorrifying": false,
+      "spoils": "Tabla de Recursos (Resources)",
+      "levelAdaptationRaw": "Desde nivel 5: +D4 daño, +10 Combate (CS) Desde nivel 10: +D6 daño, +10 Combate (CS)",
+      "hpPerLevel": 0,
+      "actions": [
+        {
+          "roll": "1-2",
+          "min": 1,
+          "max": 2,
+          "name": "Golpe de Espinas",
+          "kind": "Physical",
+          "description": "El Tomb Crawler alza su cuerpo segmentado y azota con sus espinas dentadas, infligiendo D6 de daño Piercing si impacta. Además, el objetivo debe superar una tirada de Endurance o sufrir -10 en su siguiente acción de ataque."
+        },
+        {
+          "roll": "3-4",
+          "min": 3,
+          "max": 4,
+          "name": "Mordida Paralizante",
+          "kind": "Physical",
+          "description": "El Tomb Crawler se lanza hacia adelante intentando morder a un objetivo con sus colmillos venenosos. Realiza un ataque cuerpo a cuerpo que inflige D6 de daño Piercing si impacta; además, el objetivo debe superar una tirada de Endurance o quedar Paralyzed durante 1 ronda por efecto del veneno."
+        },
+        {
+          "roll": "5-6",
+          "min": 5,
+          "max": 6,
+          "name": "Tajo",
+          "kind": "Physical",
+          "description": "El Tomb Crawler lanza un golpe cortante que inflige D8 de daño Slashing. El objetivo queda Bleeding (1)."
+        }
+      ],
+      "pageRef": "p. 156"
+    },
+    {
+      "id": "umbra_fiend_p157",
+      "name": "UMBRA FIEND",
+      "type": "Astral",
+      "types": [
+        "Astral"
+      ],
+      "health": 6,
+      "combatSkill": 40,
+      "awareness": 50,
+      "athletics": 25,
+      "endurance": 40,
+      "magicResistance": 40,
+      "number": "1",
+      "hitLocation": "Humanoid (Head)",
+      "hitLocationTable": "Humanoid",
+      "weakSpot": "Head",
+      "armorRaw": "–",
+      "armorDefault": 0,
+      "armorByZone": {},
+      "traits": [
+        "Frightening",
+        "Resistant to all physical, non-magical damage"
+      ],
+      "vulnerabilities": [],
+      "resistances": [
+        "PhysicalNonMagical"
+      ],
+      "immunities": [],
+      "restoredBy": [],
+      "penetrating": 0,
+      "ruthlessness": 0,
+      "isOverseer": false,
+      "isUndead": false,
+      "isAlert": false,
+      "isSwift": false,
+      "isPack": false,
+      "isSavage": false,
+      "isVenomous": false,
+      "isFrightening": true,
+      "isHorrifying": false,
+      "spoils": "Tabla de Botín (Spoils)",
+      "levelAdaptationRaw": "Desde nivel 5: +2 Salud, +D4 daño, +10 Combate (CS) Desde nivel 10: +D6 daño, +10 Res. Mágica",
+      "hpPerLevel": 0,
+      "actions": [
+        {
+          "roll": "1-2",
+          "min": 1,
+          "max": 2,
+          "name": "Garra Sombría",
+          "kind": "Physical",
+          "description": "El Umbra Fiend materializa sus garras dentadas de obsidiana y ataca a un objetivo, infligiendo D6 de daño Slashing si impacta."
+        },
+        {
+          "roll": "3-4",
+          "min": 3,
+          "max": 4,
+          "name": "Pulso de Oscuridad",
+          "kind": "Magical",
+          "description": "El Umbra Fiend libera un pulso de energía sombría. Las criaturas en la sala reciben D8 de daño Necrotic y deben superar una tirada de Endurance o ver oscurecida su visión, sufriendo Desventaja (Disadvantage) en sus tiradas de ataque durante 1 ronda."
+        },
+        {
+          "roll": "5-6",
+          "min": 5,
+          "max": 6,
+          "name": "Sombras Evasivas",
+          "kind": "Physical",
+          "description": "El Umbra Fiend se funde con las sombras volviéndose incorpóreo y difícil de golpear. Hasta el inicio de su siguiente turno, los ataques contra el Umbra Fiend tienen Desventaja (Disadvantage)."
+        }
+      ],
+      "pageRef": "p. 157"
+    },
+    {
+      "id": "unfettered_familiar_p158",
+      "name": "UNFETTERED FAMILIAR",
+      "type": "Astral",
+      "types": [
+        "Astral"
+      ],
+      "health": 4,
+      "combatSkill": 30,
+      "awareness": 60,
+      "athletics": 20,
+      "endurance": 40,
+      "magicResistance": 40,
+      "number": "1",
+      "hitLocation": "Humanoid (Head)",
+      "hitLocationTable": "Humanoid",
+      "weakSpot": "Head",
+      "armorRaw": "–",
+      "armorDefault": 0,
+      "armorByZone": {},
+      "traits": [
+        "Resistant to all physical, non-magical damage"
+      ],
+      "vulnerabilities": [],
+      "resistances": [
+        "PhysicalNonMagical"
+      ],
+      "immunities": [],
+      "restoredBy": [],
+      "penetrating": 0,
+      "ruthlessness": 0,
+      "isOverseer": false,
+      "isUndead": false,
+      "isAlert": false,
+      "isSwift": false,
+      "isPack": false,
+      "isSavage": false,
+      "isVenomous": false,
+      "isFrightening": false,
+      "isHorrifying": false,
+      "spoils": "Tabla de Botín (Spoils)",
+      "levelAdaptationRaw": "Desde nivel 5: +2 Salud, +D4 daño, +10 Combate (CS) Desde nivel 10: +2 Salud, +D6 daño, +10 Res. Mágica",
+      "hpPerLevel": 0,
+      "actions": [
+        {
+          "roll": "1-2",
+          "min": 1,
+          "max": 2,
+          "name": "Estallido Arcano",
+          "kind": "Magical",
+          "description": "El Unfettered Familiar canaliza su energía arcana residual en una descarga concentrada que inflige D6 de daño Arcane si impacta."
+        },
+        {
+          "roll": "3-4",
+          "min": 3,
+          "max": 4,
+          "name": "Agarre Etéreo",
+          "kind": "Magical",
+          "description": "El Unfettered Familiar extiende su forma incorpórea para tocar a un objetivo, quien debe superar una tirada de Endurance o quedar Blinded durante 1 ronda."
+        },
+        {
+          "roll": "5-6",
+          "min": 5,
+          "max": 6,
+          "name": "Retroalimentación Arcana",
+          "kind": "Magical",
+          "description": "La próxima vez que el Unfettered Familiar sea atacado, puede desencadenar un contragolpe mágico como Reaction. La criatura atacante debe superar una tirada de Resolve o sufrir D6 de daño Astral y hacer que su siguiente habilidad mágica tenga un 50% de probabilidad de fallar al interrumpirse su concentración."
+        }
+      ],
+      "pageRef": "p. 158"
+    },
+    {
+      "id": "vaelorian_magus_p159",
+      "name": "VAELORIAN MAGUS",
+      "type": "Undead",
+      "types": [
+        "Undead"
+      ],
+      "health": 8,
+      "combatSkill": 30,
+      "awareness": 40,
+      "athletics": 20,
+      "endurance": 40,
+      "magicResistance": 60,
+      "number": "1",
+      "hitLocation": "Humanoid (Head)",
+      "hitLocationTable": "Humanoid",
+      "weakSpot": "Head",
+      "armorRaw": "1 (Todas las zonas)",
+      "armorDefault": 1,
+      "armorByZone": {},
+      "traits": [
+        "Undead"
+      ],
+      "vulnerabilities": [
+        "Holy"
+      ],
+      "resistances": [],
+      "immunities": [
+        "Charm",
+        "Disease",
+        "Poison"
+      ],
+      "restoredBy": [
+        "Necrotic"
+      ],
+      "penetrating": 0,
+      "ruthlessness": 0,
+      "isOverseer": false,
+      "isUndead": true,
+      "isAlert": false,
+      "isSwift": false,
+      "isPack": false,
+      "isSavage": false,
+      "isVenomous": false,
+      "isFrightening": false,
+      "isHorrifying": false,
+      "spoils": "Tabla de Botín (Spoils)",
+      "levelAdaptationRaw": "Desde nivel 5: +D4 Salud, +D4 daño, +10 Combate (CS) Desde nivel 10: +D6 daño, +10 Combate (CS)",
+      "hpPerLevel": 0,
+      "actions": [
+        {
+          "roll": "1-2",
+          "min": 1,
+          "max": 2,
+          "name": "Rayo de Muerte",
+          "kind": "Magical",
+          "description": "El Vaelorian Magus conjura un rayo de energía necrótica y lo lanza contra un objetivo, infligiendo D8 de daño Necrotic si impacta."
+        },
+        {
+          "roll": "3-4",
+          "min": 3,
+          "max": 4,
+          "name": "Invocar Aparición",
+          "kind": "Magical",
+          "description": "El Vaelorian Magus canaliza sus poderes oscuros para invocar una aparición macabra. Todos los personajes deben superar una tirada de Resolve o quedar Frightened durante D4 rondas."
+        },
+        {
+          "roll": "5-6",
+          "min": 5,
+          "max": 6,
+          "name": "Debilitamiento Sobrenatural",
+          "kind": "Magical",
+          "description": "El Vaelorian Magus señala a una criatura intentando mermar sus capacidades físicas y mágicas. El objetivo sufre Desventaja (Disadvantage) en su siguiente tirada de ataque o habilidad mientras la maldición drena su vitalidad."
+        }
+      ],
+      "pageRef": "p. 159"
+    },
+    {
+      "id": "vinekin_p160",
+      "name": "VINEKIN",
+      "type": "Plant, Humanoid",
+      "types": [
+        "Plant",
+        "Humanoid"
+      ],
+      "health": 5,
+      "combatSkill": 30,
+      "awareness": 40,
+      "athletics": 30,
+      "endurance": 40,
+      "magicResistance": 30,
+      "number": "1",
+      "hitLocation": "Humanoid (Head)",
+      "hitLocationTable": "Humanoid",
+      "weakSpot": "Head",
+      "armorRaw": "1 (Todas las zonas)",
+      "armorDefault": 1,
+      "armorByZone": {},
+      "traits": [],
+      "vulnerabilities": [],
+      "resistances": [],
+      "immunities": [],
+      "restoredBy": [],
+      "penetrating": 0,
+      "ruthlessness": 0,
+      "isOverseer": false,
+      "isUndead": false,
+      "isAlert": false,
+      "isSwift": false,
+      "isPack": false,
+      "isSavage": false,
+      "isVenomous": false,
+      "isFrightening": false,
+      "isHorrifying": false,
+      "spoils": "Tabla de Botín (Spoils)",
+      "levelAdaptationRaw": "Desde nivel 5: +D4 Salud, +D4 daño, +10 Combate (CS) Desde nivel 10: +D4 Salud, +D6 daño, +10 Res. Mágica",
+      "hpPerLevel": 0,
+      "actions": [
+        {
+          "roll": "1-2",
+          "min": 1,
+          "max": 2,
+          "name": "Látigo de Espinas",
+          "kind": "Physical",
+          "description": "El Vinekin extiende su brazo invocando afiladas enredaderas espinosas que azotan a un objetivo, infligiendo D6 de daño Piercing si impactan."
+        },
+        {
+          "roll": "3-4",
+          "min": 3,
+          "max": 4,
+          "name": "Raíces Enredadoras",
+          "kind": "Magical",
+          "description": "El Vinekin hace brotar del suelo raíces retorcidas para atrapar a todas las criaturas en la sala. Cada criatura en el área debe superar una tirada de Dodge (Endurance para súbditos/minions) o quedar Entangled."
+        },
+        {
+          "roll": "5-6",
+          "min": 5,
+          "max": 6,
+          "name": "Embestida Brutal",
+          "kind": "Physical",
+          "description": "El Vinekin carga contra un objetivo infligiendo D8 de daño Bludgeoning si impacta. Además, el objetivo debe superar una tirada de Athletics o caer Prone ante la fuerza bruta del Vinekin."
+        }
+      ],
+      "pageRef": "p. 160"
+    },
+    {
+      "id": "voidweaver_p161",
+      "name": "VOIDWEAVER",
+      "type": "Astral",
+      "types": [
+        "Astral"
+      ],
+      "health": 3,
+      "combatSkill": 30,
+      "awareness": 40,
+      "athletics": 20,
+      "endurance": 20,
+      "magicResistance": 50,
+      "number": "1",
+      "hitLocation": "Humanoid (Head)",
+      "hitLocationTable": "Humanoid",
+      "weakSpot": "Head",
+      "armorRaw": "–",
+      "armorDefault": 0,
+      "armorByZone": {},
+      "traits": [
+        "Resistant to all physical, non-magical damage"
+      ],
+      "vulnerabilities": [],
+      "resistances": [
+        "PhysicalNonMagical"
+      ],
+      "immunities": [],
+      "restoredBy": [],
+      "penetrating": 0,
+      "ruthlessness": 0,
+      "isOverseer": false,
+      "isUndead": false,
+      "isAlert": false,
+      "isSwift": false,
+      "isPack": false,
+      "isSavage": false,
+      "isVenomous": false,
+      "isFrightening": false,
+      "isHorrifying": false,
+      "spoils": "Tabla de Botín (Spoils)",
+      "levelAdaptationRaw": "Desde nivel 5: +2 Salud, +D4 daño, +10 Combate (CS) Desde nivel 10: +2 Salud, +D6 daño, +10 Res. Mágica",
+      "hpPerLevel": 0,
+      "actions": [
+        {
+          "roll": "1-2",
+          "min": 1,
+          "max": 2,
+          "name": "Rayo del Vacío",
+          "kind": "Magical",
+          "description": "El Voidweaver canaliza el poder del vacío a través de su cuerpo y dispara un haz de energía oscura que inflige D10 de daño Arcane si impacta."
+        },
+        {
+          "roll": "3-4",
+          "min": 3,
+          "max": 4,
+          "name": "Distorsión Cósmica",
+          "kind": "Magical",
+          "description": "El Voidweaver manipula el tejido de la realidad creando una zona de distorsión cósmica durante 2 rondas. Las criaturas en la sala sufren Desventaja (Disadvantage) en tiradas de ataque y de Dodge mientras las energías impredecibles del vacío alteran sus movimientos y percepción."
+        },
+        {
+          "roll": "5-6",
+          "min": 5,
+          "max": 6,
+          "name": "Nova del Vacío",
+          "kind": "Magical",
+          "description": "El Voidweaver concentra el poder caótico del vacío en su interior y libera una explosión violenta. Todas las criaturas en la sala reciben D8 de daño Arcane; además, quienes fallen una tirada de Athletics son derribados de rodillas y quedan Prone."
+        }
+      ],
+      "pageRef": "p. 161"
+    },
+    {
+      "id": "vorleg_p162",
+      "name": "VORLEG",
+      "type": "Animal",
+      "types": [
+        "Animal"
+      ],
+      "health": 5,
+      "combatSkill": 30,
+      "awareness": 60,
+      "athletics": 40,
+      "endurance": 40,
+      "magicResistance": 30,
+      "number": "1",
+      "hitLocation": "Quadruped (Head)",
+      "hitLocationTable": "Quadruped",
+      "weakSpot": "Head",
+      "armorRaw": "1 (Todas las zonas)",
+      "armorDefault": 1,
+      "armorByZone": {},
+      "traits": [
+        "Penetrating (1)",
+        "Alert",
+        "Venomous"
+      ],
+      "vulnerabilities": [],
+      "resistances": [],
+      "immunities": [],
+      "restoredBy": [],
+      "penetrating": 1,
+      "ruthlessness": 0,
+      "isOverseer": false,
+      "isUndead": false,
+      "isAlert": true,
+      "isSwift": false,
+      "isPack": false,
+      "isSavage": false,
+      "isVenomous": true,
+      "isFrightening": false,
+      "isHorrifying": false,
+      "spoils": "Tabla de Botín (Spoils)",
+      "levelAdaptationRaw": "Desde nivel 5: +5 Salud, +D4 daño, +10 Combate (CS) Desde nivel 10: +D6 daño, +10 Combate (CS)",
+      "hpPerLevel": 0,
+      "actions": [
+        {
+          "roll": "1-2",
+          "min": 1,
+          "max": 2,
+          "name": "Mordedura Venenosa",
+          "kind": "Physical",
+          "description": "El Vorleg se lanza hacia adelante intentando clavar sus afilados colmillos en un objetivo, infligiendo D6 de daño Piercing si impacta."
+        },
+        {
+          "roll": "3-4",
+          "min": 3,
+          "max": 4,
+          "name": "Tentáculos Atrapadores",
+          "kind": "Physical",
+          "description": "El Vorleg despliega sus tentáculos y azota a un objetivo, infligiendo D6 de daño Bludgeoning si impacta. Además, si acierta, el objetivo debe superar una tirada de Athletics o quedar apresado y Entangled por los tentáculos."
+        },
+        {
+          "roll": "5-6",
+          "min": 5,
+          "max": 6,
+          "name": "Agarre Paralizante",
+          "kind": "Physical",
+          "description": "Los tentáculos del Vorleg aprietan con fuerza a una criatura que ya tenga apresada: el objetivo debe superar una tirada de Endurance o recibir 2D10 de daño Bludgeoning. Si no había ningún objetivo apresado por los tentáculos, esta habilidad deja Entangled al objetivo en su lugar."
+        }
+      ],
+      "pageRef": "p. 162"
+    },
+    {
+      "id": "wraithskull_p163",
+      "name": "WRAITHSKULL",
+      "type": "Undead, Astral",
+      "types": [
+        "Undead",
+        "Astral"
+      ],
+      "health": 5,
+      "combatSkill": 30,
+      "awareness": 60,
+      "athletics": 10,
+      "endurance": 20,
+      "magicResistance": 50,
+      "number": "1",
+      "hitLocation": "Humanoid (Head)",
+      "hitLocationTable": "Humanoid",
+      "weakSpot": "Head",
+      "armorRaw": "–",
+      "armorDefault": 0,
+      "armorByZone": {},
+      "traits": [
+        "Undead",
+        "Frightening"
+      ],
+      "vulnerabilities": [
+        "Holy"
+      ],
+      "resistances": [],
+      "immunities": [
+        "Charm",
+        "Disease",
+        "Poison"
+      ],
+      "restoredBy": [
+        "Necrotic"
+      ],
+      "penetrating": 0,
+      "ruthlessness": 0,
+      "isOverseer": false,
+      "isUndead": true,
+      "isAlert": false,
+      "isSwift": false,
+      "isPack": false,
+      "isSavage": false,
+      "isVenomous": false,
+      "isFrightening": true,
+      "isHorrifying": false,
+      "spoils": "Tabla de Botín (Spoils)",
+      "levelAdaptationRaw": "Desde nivel 5: +5 Salud, +D4 daño, +10 Combate (CS) Desde nivel 10: +D6 daño, +10 Combate (CS)",
+      "hpPerLevel": 0,
+      "actions": [
+        {
+          "roll": "1-2",
+          "min": 1,
+          "max": 2,
+          "name": "Drenaje de Alma",
+          "kind": "Magical",
+          "description": "El Wraithskull elige a una criatura e intenta drenar su fuerza vital. El objetivo recibe D6 de daño Necrotic y el Wraithskull gana Health temporal igual a la mitad del daño infligido."
+        },
+        {
+          "roll": "3-4",
+          "min": 3,
+          "max": 4,
+          "name": "Fantasma Etéreo",
+          "kind": "Special",
+          "description": "El Wraithskull se desvanece momentáneamente hacia el plano etéreo, volviéndose incorpóreo hasta su siguiente turno. Mientras permanezca en este estado es Inmune (Immune) a todo daño y efecto no mágico."
+        },
+        {
+          "roll": "5-6",
+          "min": 5,
+          "max": 6,
+          "name": "Lamento de Tormento",
+          "kind": "Magical",
+          "description": "El Wraithskull lanza un alarido helador que resuena en el aire e infunde terror en sus enemigos. Cada criatura debe superar una tirada de Resolve o quedar Frightened durante 2 rondas."
+        }
+      ],
+      "pageRef": "p. 163"
+    },
+    {
+      "id": "wrath_elemental_p164",
+      "name": "WRATH ELEMENTAL",
+      "type": "Demon, Elemental",
+      "types": [
+        "Demon",
+        "Elemental"
+      ],
+      "health": 7,
+      "combatSkill": 40,
+      "awareness": 30,
+      "athletics": 40,
+      "endurance": 50,
+      "magicResistance": 40,
+      "number": "1",
+      "hitLocation": "Humanoid (Head)",
+      "hitLocationTable": "Humanoid",
+      "weakSpot": "Head",
+      "armorRaw": "1 (Pecho)",
+      "armorDefault": 0,
+      "armorByZone": {
+        "chest": 1
+      },
+      "traits": [
+        "Swift"
+      ],
+      "vulnerabilities": [],
+      "resistances": [],
+      "immunities": [],
+      "restoredBy": [],
+      "penetrating": 0,
+      "ruthlessness": 0,
+      "isOverseer": false,
+      "isUndead": false,
+      "isAlert": false,
+      "isSwift": true,
+      "isPack": false,
+      "isSavage": false,
+      "isVenomous": false,
+      "isFrightening": false,
+      "isHorrifying": false,
+      "spoils": "Tabla de Botín (Spoils)",
+      "levelAdaptationRaw": "Desde nivel 5: +3 Salud, +D4 daño, +10 Res. Mágica Desde nivel 10: +D6 daño, +10 Combate (CS)",
+      "hpPerLevel": 0,
+      "actions": [
+        {
+          "roll": "1-2",
+          "min": 1,
+          "max": 2,
+          "name": "Furia Elemental",
+          "kind": "Magical",
+          "description": "El Wrath Elemental canaliza su tormenta interna de elementos y desata uno sobre sus enemigos. Tira 1D6: cono de fuego (1–2, Fire), línea de relámpago (3–4, Air) o torrente de agua (5–6, Water). Cada criatura en la sala recibe D8 de daño del tipo elemental resultante."
+        },
+        {
+          "roll": "3-4",
+          "min": 3,
+          "max": 4,
+          "name": "Resiliencia Infernal",
+          "kind": "Special",
+          "description": "El Wrath Elemental recurre a su naturaleza demoníaca y gana Health temporal igual a la mitad de su Health actual."
+        },
+        {
+          "roll": "5-6",
+          "min": 5,
+          "max": 6,
+          "name": "Erupción Caótica",
+          "kind": "Magical",
+          "description": "El Wrath Elemental libera una explosión de energía inestable que sacude toda el área. Cada criatura en la sala queda Blinded durante 1 ronda y cae Prone."
+        }
+      ],
+      "pageRef": "p. 164"
+    },
+    {
+      "id": "infernal_tormentor_p166",
+      "name": "INFERNAL TORMENTOR",
+      "type": "Demon",
+      "types": [
+        "Demon"
+      ],
+      "health": 15,
+      "combatSkill": 60,
+      "awareness": 70,
+      "athletics": 60,
+      "endurance": 50,
+      "magicResistance": 50,
+      "number": "1",
+      "hitLocation": "Humanoid (Head)",
+      "hitLocationTable": "Humanoid",
+      "weakSpot": "Head",
+      "armorRaw": "1 (Todas las zonas)",
+      "armorDefault": 1,
+      "armorByZone": {},
+      "traits": [
+        "Penetrating (2)",
+        "Frightening",
+        "Ruthlessness (1)",
+        "Swift"
+      ],
+      "vulnerabilities": [],
+      "resistances": [],
+      "immunities": [],
+      "restoredBy": [],
+      "penetrating": 2,
+      "ruthlessness": 1,
+      "isOverseer": true,
+      "isUndead": false,
+      "isAlert": false,
+      "isSwift": true,
+      "isPack": false,
+      "isSavage": false,
+      "isVenomous": false,
+      "isFrightening": true,
+      "isHorrifying": false,
+      "spoils": "1 tirada en la tabla Valuable y 1 tirada en la tabla Precious",
+      "levelAdaptationRaw": "Desde nivel 5: +D6 daño, +1 Armadura (todas las zonas) Desde nivel 10: +D6 daño, +10 Combate (CS)",
+      "hpPerLevel": 0,
+      "actions": [
+        {
+          "roll": "1",
+          "min": 1,
+          "max": 1,
+          "name": "Lluvia Infernal",
+          "kind": "Magical",
+          "description": "El Infernal Tormentor conjura una tormenta de proyectiles fundidos que caen sobre todos los personajes. Cada criatura en la sala debe hacer una tirada de Dodge: recibe 2D10 de daño Infernal si falla, o la mitad si la supera."
+        },
+        {
+          "roll": "2",
+          "min": 2,
+          "max": 2,
+          "name": "Agarre Ardiente",
+          "kind": "Physical",
+          "description": "El Infernal Tormentor extiende sus garras en llamas en un ataque cuerpo a cuerpo que inflige D8 de daño Infernal. El objetivo debe superar una tirada de Athletics o quedar apresado y Entangled por el agarre ardiente, sufriendo D6 de daño Fire al inicio de cada uno de sus turnos mientras siga apresado."
+        },
+        {
+          "roll": "3",
+          "min": 3,
+          "max": 3,
+          "name": "Cambio de Forma Infernal",
+          "kind": "Special",
+          "description": "El Infernal Tormentor altera su forma, volviéndose Inmune (Immune) al daño Fire y Resistente (Resistant) al daño Bludgeoning, Piercing y Slashing durante 2 rondas."
+        },
+        {
+          "roll": "4",
+          "min": 4,
+          "max": 4,
+          "name": "Erupción Ígnea",
+          "kind": "Magical",
+          "description": "El Infernal Tormentor libera una explosión de energía ígnea en un cono de llamas abrasadoras frente a sí. Cada criatura en la sala debe hacer una tirada de Dodge: recibe 3D6 de daño Fire si falla, o la mitad si la supera."
+        },
+        {
+          "roll": "5",
+          "min": 5,
+          "max": 5,
+          "name": "Ira Infernal",
+          "kind": "Physical",
+          "description": "El Infernal Tormentor canaliza su furia en un único ataque devastador. Si impacta, el objetivo recibe 2D10 de daño Infernal y cae Prone."
+        },
+        {
+          "roll": "6",
+          "min": 6,
+          "max": 6,
+          "name": "Nova de Fuego Infernal",
+          "kind": "Magical",
+          "description": "El Infernal Tormentor desata una nova de fuego infernal que envuelve toda la sala. Cada criatura debe hacer una tirada de Dodge: recibe D8 de daño Fire y D8 de daño Infernal si falla, o la mitad si la supera."
+        }
+      ],
+      "pageRef": "p. 166-167"
+    },
+    {
+      "id": "zephyrous_shadow_p168",
+      "name": "ZEPHYROUS SHADOW",
+      "type": "Demon, Elemental",
+      "types": [
+        "Demon",
+        "Elemental"
+      ],
+      "health": 10,
+      "combatSkill": 50,
+      "awareness": 70,
+      "athletics": 40,
+      "endurance": 50,
+      "magicResistance": 50,
+      "number": "1",
+      "hitLocation": "Humanoid (Head)",
+      "hitLocationTable": "Humanoid",
+      "weakSpot": "Head",
+      "armorRaw": "–",
+      "armorDefault": 0,
+      "armorByZone": {},
+      "traits": [
+        "Penetrating (2)",
+        "Savage",
+        "Ruthlessness (1)",
+        "Swift"
+      ],
+      "vulnerabilities": [],
+      "resistances": [],
+      "immunities": [],
+      "restoredBy": [],
+      "penetrating": 2,
+      "ruthlessness": 1,
+      "isOverseer": true,
+      "isUndead": false,
+      "isAlert": false,
+      "isSwift": true,
+      "isPack": false,
+      "isSavage": true,
+      "isVenomous": false,
+      "isFrightening": false,
+      "isHorrifying": false,
+      "spoils": "1 tirada en la tabla Valuable y 1 tirada en la tabla Precious",
+      "levelAdaptationRaw": "Desde nivel 5: +D10 daño Desde nivel 10: +D10 Salud, +D6 daño, +10 Combate (CS)",
+      "hpPerLevel": 0,
+      "actions": [
+        {
+          "roll": "1",
+          "min": 1,
+          "max": 1,
+          "name": "Descarga de Relámpagos",
+          "kind": "Magical",
+          "description": "El Zephyrous Shadow invoca el poder del rayo para desatar una salva de descargas eléctricas. Cada criatura en la sala debe hacer una tirada de Dodge: recibe 2D8 de daño Air si falla, o la mitad si la supera."
+        },
+        {
+          "roll": "2",
+          "min": 2,
+          "max": 2,
+          "name": "Manto Sombrío",
+          "kind": "Physical",
+          "description": "El Zephyrous Shadow se funde con las sombras volviéndose casi invisible hasta el inicio de su siguiente turno. Los ataques contra él tienen Desventaja (Disadvantage) y obtiene Resistencia (Resistant) a todo daño excepto Arcane."
+        },
+        {
+          "roll": "3",
+          "min": 3,
+          "max": 3,
+          "name": "Paso de Tormenta",
+          "kind": "Special",
+          "description": "El Zephyrous Shadow se mueve con la velocidad de una tempestad y recibe +2 Standard Actions este turno."
+        },
+        {
+          "roll": "4",
+          "min": 4,
+          "max": 4,
+          "name": "Maldición Disruptiva",
+          "kind": "Magical",
+          "description": "El Zephyrous Shadow lanza una maldición perturbadora sobre un objetivo a hasta 60 pies. El objetivo debe superar una tirada de Magic Resistance o quedar envuelto en oscuridad desorientadora, sufriendo Desventaja (Disadvantage) en su siguiente tirada de ataque."
+        },
+        {
+          "roll": "5",
+          "min": 5,
+          "max": 5,
+          "name": "Asalto Tempestuoso",
+          "kind": "Physical",
+          "description": "El Zephyrous Shadow embiste con impulso electrificado realizando un ataque cuerpo a cuerpo que inflige D10+2 de daño Air si impacta."
+        },
+        {
+          "roll": "6",
+          "min": 6,
+          "max": 6,
+          "name": "Oleada Huracanada",
+          "kind": "Magical",
+          "description": "El Zephyrous Shadow canaliza el viento y el rayo en una oleada devastadora. Cada criatura en la sala debe hacer una tirada de Dodge: recibe 3D6 de daño Air si falla, o la mitad si la supera."
+        }
+      ],
+      "pageRef": "p. 168-169"
+    },
+    {
+      "id": "carnage_devourer_p170",
+      "name": "CARNAGE DEVOURER",
+      "type": "Demon",
+      "types": [
+        "Demon"
+      ],
+      "health": 15,
+      "combatSkill": 60,
+      "awareness": 40,
+      "athletics": 80,
+      "endurance": 60,
+      "magicResistance": 30,
+      "number": "1",
+      "hitLocation": "Quadruped (Head)",
+      "hitLocationTable": "Quadruped",
+      "weakSpot": "Head",
+      "armorRaw": "1 (Todas las zonas)",
+      "armorDefault": 1,
+      "armorByZone": {},
+      "traits": [
+        "Penetrating (2)",
+        "Savage",
+        "Ruthlessness (1)"
+      ],
+      "vulnerabilities": [],
+      "resistances": [],
+      "immunities": [],
+      "restoredBy": [],
+      "penetrating": 2,
+      "ruthlessness": 1,
+      "isOverseer": true,
+      "isUndead": false,
+      "isAlert": false,
+      "isSwift": false,
+      "isPack": false,
+      "isSavage": true,
+      "isVenomous": false,
+      "isFrightening": false,
+      "isHorrifying": false,
+      "spoils": "1 tirada en la tabla Valuable y 1 tirada en la tabla Precious",
+      "levelAdaptationRaw": "Desde nivel 5: +D10+2 daño Desde nivel 10: +D10 Salud, +D6 daño, +10 Combate (CS)",
+      "hpPerLevel": 0,
+      "actions": [
+        {
+          "roll": "1",
+          "min": 1,
+          "max": 1,
+          "name": "Carga Desenfrenada",
+          "kind": "Physical",
+          "description": "El Carnage Devourer carga hacia adelante en línea recta arrollando todo a su paso. Cada criatura trabada en combate con él debe superar una tirada de Dodge o recibir 2D10 de daño Bludgeoning y caer Prone."
+        },
+        {
+          "roll": "2",
+          "min": 2,
+          "max": 2,
+          "name": "Tajo de Filo Ardiente",
+          "kind": "Physical",
+          "description": "El Carnage Devourer descarga su enorme cuchilla en un amplio arco alcanzando a todas las criaturas en la sala e infligiendo D8 de daño Slashing. Los objetivos impactados también deben superar una tirada de Endurance o recibir la condición Burning."
+        },
+        {
+          "roll": "3",
+          "min": 3,
+          "max": 3,
+          "name": "Golpe Estremecedor",
+          "kind": "Physical",
+          "description": "El Carnage Devourer clava su cuchilla en el suelo con una fuerza descomunal creando una onda de choque de tierra astillada. Todas las criaturas deben superar una tirada de Acrobatics o caer Prone y recibir D8 de daño Bludgeoning."
+        },
+        {
+          "roll": "4",
+          "min": 4,
+          "max": 4,
+          "name": "Furia Desatada",
+          "kind": "Physical",
+          "description": "La furia del Carnage Devourer se intensifica, otorgándole Ventaja (Advantage) en todas sus tiradas de ataque y +D6 de daño adicional durante 2 rondas. Durante este tiempo no puede quedar Frightened ni Charmed."
+        },
+        {
+          "roll": "5",
+          "min": 5,
+          "max": 5,
+          "name": "Rugido de Aniquilación",
+          "kind": "Magical",
+          "description": "El Carnage Devourer lanza un rugido ensordecedor que hiela el corazón de sus enemigos. Todas las criaturas deben superar una tirada de Resolve o sufrir la condición Frightened durante D4 rondas."
+        },
+        {
+          "roll": "6",
+          "min": 6,
+          "max": 6,
+          "name": "Llamarada Devoradora",
+          "kind": "Magical",
+          "description": "El Carnage Devourer conjura un torrente de llamas en un cono desde su posición. Todas las criaturas deben superar una tirada de Dodge o recibir D10 de daño Fire y prenderse fuego, sufriendo la condición Burning."
+        }
+      ],
+      "pageRef": "p. 170-171"
+    },
+    {
+      "id": "venomcloud_siren_p172",
+      "name": "VENOMCLOUD SIREN",
+      "type": "Demon, Elemental",
+      "types": [
+        "Demon",
+        "Elemental"
+      ],
+      "health": 12,
+      "combatSkill": 40,
+      "awareness": 50,
+      "athletics": 40,
+      "endurance": 60,
+      "magicResistance": 50,
+      "number": "1",
+      "hitLocation": "Serpentoid (Head)",
+      "hitLocationTable": "Serpentoid",
+      "weakSpot": "Head",
+      "armorRaw": "1 (Todas las zonas)",
+      "armorDefault": 1,
+      "armorByZone": {},
+      "traits": [
+        "Penetrating (2)",
+        "Ruthlessness (1)",
+        "Immune to Poison damage"
+      ],
+      "vulnerabilities": [],
+      "resistances": [],
+      "immunities": [
+        "Poison"
+      ],
+      "restoredBy": [],
+      "penetrating": 2,
+      "ruthlessness": 1,
+      "isOverseer": true,
+      "isUndead": false,
+      "isAlert": false,
+      "isSwift": false,
+      "isPack": false,
+      "isSavage": false,
+      "isVenomous": false,
+      "isFrightening": false,
+      "isHorrifying": false,
+      "spoils": "1 tirada en la tabla Valuable y 1 tirada en la tabla Precious",
+      "levelAdaptationRaw": "Desde nivel 5: +D10 daño, +1 Armadura (todas las zonas) Desde nivel 10: +D10 Salud, +D6 daño, +10 Combate (CS)",
+      "hpPerLevel": 0,
+      "actions": [
+        {
+          "roll": "1",
+          "min": 1,
+          "max": 1,
+          "name": "Nube Tóxica",
+          "kind": "Physical",
+          "description": "La Venomcloud Siren libera una nube de gas tóxico, obligando a todas las criaturas en la sala a superar una tirada de Endurance o recibir 2D6 de daño Poison."
+        },
+        {
+          "roll": "2",
+          "min": 2,
+          "max": 2,
+          "name": "Golpe Serpentino",
+          "kind": "Physical",
+          "description": "El cuerpo serpentino de la Venomcloud Siren azota contra una sola criatura infligiendo D10 de daño Piercing. El objetivo debe superar una tirada de Endurance o quedar Poisoned (2)."
+        },
+        {
+          "roll": "3",
+          "min": 3,
+          "max": 3,
+          "name": "Proyectiles Venenosos",
+          "kind": "Magical",
+          "description": "La Venomcloud Siren conjura proyectiles venenosos y los lanza contra hasta tres objetivos. Cada objetivo impactado recibe 2D6 de daño Poison."
+        },
+        {
+          "roll": "4",
+          "min": 4,
+          "max": 4,
+          "name": "Espinas Atrapadoras",
+          "kind": "Magical",
+          "description": "La Venomcloud Siren hace un gesto que provoca el brote de enredaderas espinosas desde el suelo. Las criaturas en el área deben superar una tirada de Athletics o quedar apresadas por las espinas en estado Entangled."
+        },
+        {
+          "roll": "5",
+          "min": 5,
+          "max": 5,
+          "name": "Canto Aterrador de Sirena",
+          "kind": "Magical",
+          "description": "La Venomcloud Siren entona una melodía fantasmal que llena de pavor a sus enemigos. Todas las criaturas en la sala deben superar una tirada de Resolve o sufrir la condición Frightened durante 2 rondas."
+        },
+        {
+          "roll": "6",
+          "min": 6,
+          "max": 6,
+          "name": "Infusión Tóxica",
+          "kind": "Physical",
+          "description": "La Venomcloud Siren se potencia con magia tóxica. Su próximo ataque que impacte inflige 2D6 de daño Poison adicional."
+        }
+      ],
+      "pageRef": "p. 172-173"
+    },
+    {
+      "id": "glacial_burrower_p174",
+      "name": "GLACIAL BURROWER",
+      "type": "Animal, Elemental",
+      "types": [
+        "Animal",
+        "Elemental"
+      ],
+      "health": 15,
+      "combatSkill": 40,
+      "awareness": 40,
+      "athletics": 80,
+      "endurance": 70,
+      "magicResistance": 30,
+      "number": "1",
+      "hitLocation": "Quadruped (Head)",
+      "hitLocationTable": "Quadruped",
+      "weakSpot": "Head",
+      "armorRaw": "1 (Todas las zonas)",
+      "armorDefault": 1,
+      "armorByZone": {},
+      "traits": [
+        "Penetrating (2)",
+        "Ruthlessness (1)",
+        "Immune to Cold damage"
+      ],
+      "vulnerabilities": [],
+      "resistances": [],
+      "immunities": [
+        "Cold"
+      ],
+      "restoredBy": [],
+      "penetrating": 2,
+      "ruthlessness": 1,
+      "isOverseer": true,
+      "isUndead": false,
+      "isAlert": false,
+      "isSwift": false,
+      "isPack": false,
+      "isSavage": false,
+      "isVenomous": false,
+      "isFrightening": false,
+      "isHorrifying": false,
+      "spoils": "1 tirada en la tabla Valuable y 1 tirada en la tabla Precious",
+      "levelAdaptationRaw": "Desde nivel 5: +D10 daño, +1 Armadura (todas las zonas) Desde nivel 10: +D10 Salud, +D6 daño, +10 Combate (CS)",
+      "hpPerLevel": 0,
+      "actions": [
+        {
+          "roll": "1",
+          "min": 1,
+          "max": 1,
+          "name": "Ráfaga de Ventisca",
+          "kind": "Magical",
+          "description": "El Glacial Burrower libera una ráfaga de aire helado en cono, infligiendo 2D6 de daño Cold a todos los personajes."
+        },
+        {
+          "roll": "2",
+          "min": 2,
+          "max": 2,
+          "name": "Golpe Helador",
+          "kind": "Physical",
+          "description": "El Glacial Burrower golpea con sus enormes extremidades congeladas a una sola criatura, infligiendo D10+2 de daño Bludgeoning."
+        },
+        {
+          "roll": "3",
+          "min": 3,
+          "max": 3,
+          "name": "Asalto Subterráneo",
+          "kind": "Physical",
+          "description": "El Glacial Burrower desaparece bajo tierra y emerge violentamente. Las criaturas deben superar una tirada de Acrobatics o recibir 2D8 de daño Bludgeoning y caer Prone."
+        },
+        {
+          "roll": "4",
+          "min": 4,
+          "max": 4,
+          "name": "Granizo Helado",
+          "kind": "Magical",
+          "description": "El Glacial Burrower conjura piedras de granizo y las arroja contra hasta tres objetivos. Cada objetivo impactado recibe 2D6 de daño Cold y debe superar una tirada de Athletics o caer Prone."
+        },
+        {
+          "roll": "5",
+          "min": 5,
+          "max": 5,
+          "name": "Arremetida Congelada",
+          "kind": "Physical",
+          "description": "El Glacial Burrower carga hacia adelante en línea recta. Las criaturas deben superar una tirada de Dodge o recibir 2D6 de daño Bludgeoning y caer Prone."
+        },
+        {
+          "roll": "6",
+          "min": 6,
+          "max": 6,
+          "name": "Furia Glacial",
+          "kind": "Special",
+          "description": "El Glacial Burrower canaliza su ira helada haciendo emanar un aura gélida a su alrededor. Los enemigos dentro del aura reciben 2D4 de daño Cold al inicio de su turno durante las próximas 2 rondas."
+        }
+      ],
+      "pageRef": "p. 174-175"
+    },
+    {
+      "id": "gorehoof_p176",
+      "name": "GOREHOOF",
+      "type": "Humanoid",
+      "types": [
+        "Humanoid"
+      ],
+      "health": 15,
+      "combatSkill": 45,
+      "awareness": 30,
+      "athletics": 80,
+      "endurance": 70,
+      "magicResistance": 50,
+      "number": "1",
+      "hitLocation": "Humanoid (Head)",
+      "hitLocationTable": "Humanoid",
+      "weakSpot": "Head",
+      "armorRaw": "1 (Todas las zonas)",
+      "armorDefault": 1,
+      "armorByZone": {},
+      "traits": [
+        "Penetrating (2)",
+        "Ruthlessness (2)",
+        "Frightening"
+      ],
+      "vulnerabilities": [],
+      "resistances": [],
+      "immunities": [],
+      "restoredBy": [],
+      "penetrating": 2,
+      "ruthlessness": 2,
+      "isOverseer": true,
+      "isUndead": false,
+      "isAlert": false,
+      "isSwift": false,
+      "isPack": false,
+      "isSavage": false,
+      "isVenomous": false,
+      "isFrightening": true,
+      "isHorrifying": false,
+      "spoils": "1 tirada en la tabla Valuable y 1 tirada en la tabla Precious",
+      "levelAdaptationRaw": "Desde nivel 5: +D10 daño, +1 Armadura (todas las zonas) Desde nivel 10: +D10 Salud, +D6 daño, +10 Combate (CS)",
+      "hpPerLevel": 0,
+      "actions": [
+        {
+          "roll": "1",
+          "min": 1,
+          "max": 1,
+          "name": "Tajo de Carnicero",
+          "kind": "Physical",
+          "description": "Gorehoof blande su enorme cuchilla en un amplio arco alcanzando a todas las criaturas en la sala. Cada objetivo debe superar una tirada de Dodge o recibir D10 de daño Slashing."
+        },
+        {
+          "roll": "2",
+          "min": 2,
+          "max": 2,
+          "name": "Carga Salvaje",
+          "kind": "Physical",
+          "description": "Gorehoof carga en línea recta arrollando cualquier obstáculo y remata con un ataque cuerpo a cuerpo contra un único objetivo, infligiendo 3D6 de daño Bludgeoning."
+        },
+        {
+          "roll": "3",
+          "min": 3,
+          "max": 3,
+          "name": "Frenesí Sanguinario",
+          "kind": "Physical",
+          "description": "Gorehoof entra en estado de frenesí, obteniendo Ventaja (Advantage) en sus tiradas de ataque cuerpo a cuerpo y +D6 de daño adicional, pero se vuelve Vulnerable a todo tipo de daño hasta el inicio de su siguiente turno."
+        },
+        {
+          "roll": "4",
+          "min": 4,
+          "max": 4,
+          "name": "Rugido Revitalizante",
+          "kind": "Special",
+          "description": "Gorehoof lanza un rugido atronador que alimenta su furia y le hace ignorar sus heridas, recuperando 2D4 Health."
+        },
+        {
+          "roll": "5",
+          "min": 5,
+          "max": 5,
+          "name": "Oleada de Aguante",
+          "kind": "Special",
+          "description": "La resistencia inquebrantable de Gorehoof le permite soportar el dolor y las heridas. Obtiene Resistencia (Resistant) al daño Bludgeoning, Piercing y Slashing durante 2 rondas."
+        },
+        {
+          "roll": "6",
+          "min": 6,
+          "max": 6,
+          "name": "Presencia Dominante",
+          "kind": "Magical",
+          "description": "Gorehoof irradia un aura de dominio absoluto. Todos los personajes en la sala deben superar una tirada de Resolve o quedar Frightened durante D4 rondas."
+        }
+      ],
+      "pageRef": "p. 176-177"
+    },
+    {
+      "id": "veilshifter_p178",
+      "name": "VEILSHIFTER",
+      "type": "Astral",
+      "types": [
+        "Astral"
+      ],
+      "health": 12,
+      "combatSkill": 40,
+      "awareness": 70,
+      "athletics": 30,
+      "endurance": 40,
+      "magicResistance": 50,
+      "number": "1",
+      "hitLocation": "Humanoid (Head)",
+      "hitLocationTable": "Humanoid",
+      "weakSpot": "Head",
+      "armorRaw": "1 (Todas las zonas)",
+      "armorDefault": 1,
+      "armorByZone": {},
+      "traits": [
+        "Ruthlessness (2)",
+        "Swift"
+      ],
+      "vulnerabilities": [],
+      "resistances": [],
+      "immunities": [],
+      "restoredBy": [],
+      "penetrating": 0,
+      "ruthlessness": 2,
+      "isOverseer": true,
+      "isUndead": false,
+      "isAlert": false,
+      "isSwift": true,
+      "isPack": false,
+      "isSavage": false,
+      "isVenomous": false,
+      "isFrightening": false,
+      "isHorrifying": false,
+      "spoils": "1 tirada en la tabla Valuable y 1 tirada en la tabla Precious",
+      "levelAdaptationRaw": "Desde nivel 5: +D4 Salud, +D6 daño Desde nivel 10: +D4 Salud, +D6 daño, +10 Combate (CS)",
+      "hpPerLevel": 0,
+      "actions": [
+        {
+          "roll": "1",
+          "min": 1,
+          "max": 1,
+          "name": "Espejismo Ilusorio",
+          "kind": "Physical",
+          "description": "Veilshifter crea duplicados ilusorios de sí mismo y del entorno. Queda fuertemente oculto y todos los ataques dirigidos contra él tienen Desventaja (Disadvantage) hasta el final de su siguiente turno."
+        },
+        {
+          "roll": "2",
+          "min": 2,
+          "max": 2,
+          "name": "Distorsión Etérea",
+          "kind": "Magical",
+          "description": "Veilshifter distorsiona la realidad a su alrededor creando un paisaje cambiante de ilusiones. Las criaturas en el área deben superar una tirada de Magic Resistance o quedar Blinded y Entangled durante 2 rondas."
+        },
+        {
+          "roll": "3",
+          "min": 3,
+          "max": 3,
+          "name": "Flujo de Realidad",
+          "kind": "Magical",
+          "description": "Veilshifter manipula la realidad haciendo estrellarse un torrente de ilusiones contra un objetivo, infligiendo 2D6 de daño Arcane."
+        },
+        {
+          "roll": "4",
+          "min": 4,
+          "max": 4,
+          "name": "Oleada de Dobles",
+          "kind": "Magical",
+          "description": "Veilshifter invoca dos dobles ilusorios (doppelgangers) que reflejan sus habilidades; aparecen cerca de él y usan de inmediato Espejismo Ilusorio (Illusory Mirage). Los dobles duran hasta recibir 1 impacto."
+        },
+        {
+          "roll": "5",
+          "min": 5,
+          "max": 5,
+          "name": "Cambio Onírico",
+          "kind": "Magical",
+          "description": "Veilshifter deforma el campo de batalla en un paisaje onírico ilusorio que altera el terreno. Todas las criaturas en el área deben superar una tirada de Athletics o caer Prone."
+        },
+        {
+          "roll": "6",
+          "min": 6,
+          "max": 6,
+          "name": "Mirada Mística",
+          "kind": "Magical",
+          "description": "Veilshifter clava su mirada en un objetivo haciéndole percibir amenazas ilusorias muy dañinas. El objetivo debe superar una tirada de Magic Resistance o sufrir 4D4 de daño Arcane."
+        }
+      ],
+      "pageRef": "p. 178-179"
+    },
+    {
+      "id": "infernal_archon_p180",
+      "name": "INFERNAL ARCHON",
+      "type": "Demon",
+      "types": [
+        "Demon"
+      ],
+      "health": 10,
+      "combatSkill": 40,
+      "awareness": 50,
+      "athletics": 50,
+      "endurance": 40,
+      "magicResistance": 50,
+      "number": "1",
+      "hitLocation": "Humanoid (Head)",
+      "hitLocationTable": "Humanoid",
+      "weakSpot": "Head",
+      "armorRaw": "1 (Todas las zonas)",
+      "armorDefault": 1,
+      "armorByZone": {},
+      "traits": [
+        "Ruthlessness (2)"
+      ],
+      "vulnerabilities": [],
+      "resistances": [],
+      "immunities": [],
+      "restoredBy": [],
+      "penetrating": 0,
+      "ruthlessness": 2,
+      "isOverseer": true,
+      "isUndead": false,
+      "isAlert": false,
+      "isSwift": false,
+      "isPack": false,
+      "isSavage": false,
+      "isVenomous": false,
+      "isFrightening": false,
+      "isHorrifying": false,
+      "spoils": "1 tirada en la tabla Valuable y 1 tirada en la tabla Precious",
+      "levelAdaptationRaw": "Desde nivel 5: +D4 Salud, +D6 daño, +10 Combate (CS) Desde nivel 10: +D4 Salud, +D6 daño, +10 Combate (CS)",
+      "hpPerLevel": 0,
+      "actions": [
+        {
+          "roll": "1",
+          "min": 1,
+          "max": 1,
+          "name": "Erupción Infernal",
+          "kind": "Magical",
+          "description": "El Infernal Archon invoca su dominio del fuego haciendo brotar llamaradas. Las criaturas deben hacer una tirada de Dodge: reciben 2D8 de daño Fire si fallan, o la mitad si la superan."
+        },
+        {
+          "roll": "2",
+          "min": 2,
+          "max": 2,
+          "name": "Velo Sombrío",
+          "kind": "Special",
+          "description": "El Infernal Archon se envuelve en sombras cambiantes quedando fuertemente oculto y obteniendo Ventaja (Advantage) en cualquier tirada defensiva hasta el final de su siguiente turno."
+        },
+        {
+          "roll": "3",
+          "min": 3,
+          "max": 3,
+          "name": "Conjuración Demoníaca",
+          "kind": "Magical",
+          "description": "El Infernal Archon invoca D4 Lesser Demons para ayudarle en combate. Actúan justo después de él en el orden de iniciativa. Solo puede haber un máximo de 4 Lesser Demons activos a la vez."
+        },
+        {
+          "roll": "4",
+          "min": 4,
+          "max": 4,
+          "name": "Descarga Infernal",
+          "kind": "Magical",
+          "description": "El Infernal Archon conjura proyectiles fundidos y los lanza contra un objetivo, quien debe superar una tirada de Dodge o recibir D10+2 de daño Fire."
+        },
+        {
+          "roll": "5",
+          "min": 5,
+          "max": 5,
+          "name": "Grieta Sombría",
+          "kind": "Magical",
+          "description": "El Infernal Archon abre una grieta hacia un reino de sombra y fuego, extendiendo llamas oscuras por el área. Todos los personajes deben superar una tirada de Dodge o recibir 3D4 de daño Fire."
+        },
+        {
+          "roll": "6",
+          "min": 6,
+          "max": 6,
+          "name": "Vórtice de Aniquilación",
+          "kind": "Magical",
+          "description": "El Infernal Archon combina fuego y sombra creando un vórtice arremolinado de destrucción. Aparece una esfera de energía caótica que obliga a todos los personajes a superar una tirada de Magic Resistance o sufrir 2D8 de daño Fire."
+        }
+      ],
+      "pageRef": "p. 180-181"
+    },
+    {
+      "id": "lesser_demon_p181",
+      "name": "LESSER DEMON",
+      "type": "Demon",
+      "types": [
+        "Demon"
+      ],
+      "health": 1,
+      "combatSkill": 40,
+      "awareness": 40,
+      "athletics": 20,
+      "endurance": 40,
+      "magicResistance": 30,
+      "number": "1",
+      "hitLocation": "Humanoid (Head)",
+      "hitLocationTable": "Humanoid",
+      "weakSpot": "Head",
+      "armorRaw": "–",
+      "armorDefault": 0,
+      "armorByZone": {},
+      "traits": [
+        "Restored by Fire damage"
+      ],
+      "vulnerabilities": [],
+      "resistances": [],
+      "immunities": [],
+      "restoredBy": [
+        "Fire"
+      ],
+      "penetrating": 0,
+      "ruthlessness": 0,
+      "isOverseer": false,
+      "isUndead": false,
+      "isAlert": false,
+      "isSwift": false,
+      "isPack": false,
+      "isSavage": false,
+      "isVenomous": false,
+      "isFrightening": false,
+      "isHorrifying": false,
+      "spoils": "–",
+      "levelAdaptationRaw": "Desde nivel 5: +5 Salud, +D4 daño Desde nivel 10: +D6 daño, +10 Combate (CS)",
+      "hpPerLevel": 0,
+      "actions": [
+        {
+          "roll": "1-6",
+          "min": 1,
+          "max": 6,
+          "name": "Ataque básico de esbirro (Sin tabla D6 en p. 181)",
+          "kind": "Physical",
+          "description": "Esbirro invocado por Infernal Archon (p. 181). El manual no lista tabla D6 propia; usa su Combat Skill (40) para ataques básicos."
+        }
+      ],
+      "pageRef": "p. 181"
+    },
+    {
+      "id": "pyroclasmic_possessor_p182",
+      "name": "PYROCLASMIC POSSESSOR",
+      "type": "Demon",
+      "types": [
+        "Demon"
+      ],
+      "health": 10,
+      "combatSkill": 30,
+      "awareness": 40,
+      "athletics": 40,
+      "endurance": 40,
+      "magicResistance": 60,
+      "number": "1",
+      "hitLocation": "Humanoid (Head)",
+      "hitLocationTable": "Humanoid",
+      "weakSpot": "Head",
+      "armorRaw": "1 (Todas las zonas)",
+      "armorDefault": 1,
+      "armorByZone": {},
+      "traits": [
+        "Ruthlessness (2)"
+      ],
+      "vulnerabilities": [],
+      "resistances": [],
+      "immunities": [],
+      "restoredBy": [],
+      "penetrating": 0,
+      "ruthlessness": 2,
+      "isOverseer": true,
+      "isUndead": false,
+      "isAlert": false,
+      "isSwift": false,
+      "isPack": false,
+      "isSavage": false,
+      "isVenomous": false,
+      "isFrightening": false,
+      "isHorrifying": false,
+      "spoils": "1 tirada en la tabla Valuable y 1 tirada en la tabla Precious",
+      "levelAdaptationRaw": "Desde nivel 5: +D4 Salud, +D6 daño, +10 Combate (CS) Desde nivel 10: +D4 Salud, +D6 daño, +10 Combate (CS)",
+      "hpPerLevel": 0,
+      "actions": [
+        {
+          "roll": "1",
+          "min": 1,
+          "max": 1,
+          "name": "Posesión Infernal",
+          "kind": "Magical",
+          "description": "El Pyroclasmic Possessor señala a una criatura, quien debe superar una tirada de Resolve o quedar poseída durante 2 rondas. Mientras esté poseída, sus acciones son controladas por el Pyroclasmic Possessor, que la obligará a atacar a sus aliados (o a sí misma si no hay aliados). Puede repetir la tirada de Resolve al final de cada turno para liberarse."
+        },
+        {
+          "roll": "2",
+          "min": 2,
+          "max": 2,
+          "name": "Erupción de Llamas",
+          "kind": "Magical",
+          "description": "El Pyroclasmic Possessor conjura una explosión de fuego. Las criaturas en el área deben hacer una tirada de Dodge: reciben D10 de daño Fire si fallan, o la mitad si la superan."
+        },
+        {
+          "roll": "3",
+          "min": 3,
+          "max": 3,
+          "name": "Proyectiles Fundidos",
+          "kind": "Magical",
+          "description": "El Pyroclasmic Possessor lanza proyectiles fundidos contra hasta tres objetivos. Cada objetivo debe superar una tirada de Dodge o sufrir 2D6 de daño Fire."
+        },
+        {
+          "roll": "4",
+          "min": 4,
+          "max": 4,
+          "name": "Llamarada Poseída",
+          "kind": "Magical",
+          "description": "El Pyroclasmic Possessor se envuelve en un aura arremolinada de fuego durante 2 rondas. Las criaturas trabadas en combate con él reciben la condición Burning."
+        },
+        {
+          "roll": "5",
+          "min": 5,
+          "max": 5,
+          "name": "Impulso Ardiente",
+          "kind": "Special",
+          "description": "El Pyroclasmic Possessor emite una orden ígnea que retumba por toda la necrópolis. Realiza una tirada de Dado de Tensión (Tension Die)."
+        },
+        {
+          "roll": "6",
+          "min": 6,
+          "max": 6,
+          "name": "Agarre del Infierno",
+          "kind": "Physical",
+          "description": "El Pyroclasmic Possessor extiende su forma espectral ardiente para atrapar a un objetivo. El objetivo debe superar una tirada de Athletics o recibir 2D10 de daño Fire y quedar Entangled hasta el final de su siguiente turno."
+        }
+      ],
+      "pageRef": "p. 182-183"
+    },
+    {
+      "id": "dreadlord_p184",
+      "name": "DREADLORD",
+      "type": "Demon, Undead",
+      "types": [
+        "Demon",
+        "Undead"
+      ],
+      "health": 10,
+      "combatSkill": 40,
+      "awareness": 40,
+      "athletics": 30,
+      "endurance": 40,
+      "magicResistance": 50,
+      "number": "1",
+      "hitLocation": "Humanoid (Head)",
+      "hitLocationTable": "Humanoid",
+      "weakSpot": "Head",
+      "armorRaw": "1 (Todas las zonas)",
+      "armorDefault": 1,
+      "armorByZone": {},
+      "traits": [
+        "Ruthlessness (2)"
+      ],
+      "vulnerabilities": [
+        "Holy"
+      ],
+      "resistances": [],
+      "immunities": [
+        "Charm",
+        "Disease",
+        "Poison"
+      ],
+      "restoredBy": [
+        "Necrotic"
+      ],
+      "penetrating": 0,
+      "ruthlessness": 2,
+      "isOverseer": true,
+      "isUndead": true,
+      "isAlert": false,
+      "isSwift": false,
+      "isPack": false,
+      "isSavage": false,
+      "isVenomous": false,
+      "isFrightening": false,
+      "isHorrifying": false,
+      "spoils": "1 tirada en la tabla Valuable y 1 tirada en la tabla Precious",
+      "levelAdaptationRaw": "Desde nivel 5: +D4 Salud, +D6 daño, +10 Combate (CS) Desde nivel 10: +D4 Salud, +D6 daño, +10 Combate (CS)",
+      "hpPerLevel": 0,
+      "actions": [
+        {
+          "roll": "1",
+          "min": 1,
+          "max": 1,
+          "name": "Segadores Sombríos",
+          "kind": "Magical",
+          "description": "El Dreadlord invoca D4 Shadow Reapers para luchar por él. Estos súbditos sombríos atacan inmediatamente después del turno del Dreadlord: cada uno realiza un ataque con guadaña (Combat Skill 40, D6 de daño Cold) contra una criatura y desaparece justo después."
+        },
+        {
+          "roll": "2",
+          "min": 2,
+          "max": 2,
+          "name": "Aura de Desesperación",
+          "kind": "Magical",
+          "description": "El Dreadlord irradia un aura de desesperación durante D4 rondas. Las criaturas que inicien su turno cerca del Dreadlord deben superar una tirada de Resolve o quedar Frightened durante 2 rondas."
+        },
+        {
+          "roll": "3",
+          "min": 3,
+          "max": 3,
+          "name": "Guadaña Etérea",
+          "kind": "Physical",
+          "description": "El Dreadlord blande su guadaña espectral contra un objetivo infligiendo D10 de daño Slashing si impacta. Si el objetivo es un personaje jugador (PJ), debe superar una tirada de Endurance o ver reducido su Toughness máximo en la cantidad de daño recibido hasta completar un descanso."
+        },
+        {
+          "roll": "4",
+          "min": 4,
+          "max": 4,
+          "name": "Sudario de Oscuridad",
+          "kind": "Magical",
+          "description": "El Dreadlord se envuelve en un manto de oscuridad, quedando fuertemente oculto y volviéndose Resistente (Resistant) a todo daño excepto Holy hasta el inicio de su siguiente turno."
+        },
+        {
+          "roll": "5",
+          "min": 5,
+          "max": 5,
+          "name": "Mirada Debilitadora",
+          "kind": "Magical",
+          "description": "El Dreadlord fija su mirada en una criatura consumiendo su vigor físico. El objetivo debe superar una tirada de Endurance o quedar infectado con la Putrefacción (The Rot; p. 74)."
+        },
+        {
+          "roll": "6",
+          "min": 6,
+          "max": 6,
+          "name": "Proyectiles Abisales",
+          "kind": "Magical",
+          "description": "El Dreadlord lanza proyectiles abisales contra hasta tres objetivos. Cada objetivo debe superar una tirada de Magic Resistance o recibir D10+2 de daño Necrotic."
+        }
+      ],
+      "pageRef": "p. 184-185"
+    }
+  ]
+}

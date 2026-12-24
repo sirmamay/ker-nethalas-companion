@@ -1,0 +1,896 @@
+{
+  "weapons": [
+    {
+      "name": "Bardiche",
+      "enName": "Bardiche",
+      "cost": 15,
+      "damageDie": "D6",
+      "damageType": "Slashing",
+      "skillName": "Shafted Weapons",
+      "speed": 0,
+      "twoHanded": true,
+      "notes": "Dos manos"
+    },
+    {
+      "name": "Espada Bastarda",
+      "enName": "Bastard Sword",
+      "cost": 30,
+      "damageDie": "D6",
+      "damageType": "Slashing",
+      "skillName": "Bladed Weapons",
+      "speed": 5,
+      "twoHanded": false,
+      "notes": "Versátil, Parada"
+    },
+    {
+      "name": "Guja de Gancho",
+      "enName": "Billhook",
+      "cost": 10,
+      "damageDie": "D6",
+      "damageType": "Slashing",
+      "skillName": "Shafted Weapons",
+      "speed": 0,
+      "twoHanded": true,
+      "notes": "Dos manos"
+    },
+    {
+      "name": "Garra",
+      "enName": "Claw",
+      "cost": 20,
+      "damageDie": "D6",
+      "damageType": "Slashing",
+      "skillName": "Unarmed & Fist Weapons",
+      "speed": 10,
+      "twoHanded": false,
+      "notes": "Parada, Rápida"
+    },
+    {
+      "name": "Garrote",
+      "enName": "Club",
+      "cost": 5,
+      "damageDie": "D6",
+      "damageType": "Bludgeoning",
+      "skillName": "Bludgeoning Weapons",
+      "speed": 5,
+      "twoHanded": false,
+      "notes": "Simple"
+    },
+    {
+      "name": "Daga",
+      "enName": "Dagger",
+      "cost": 5,
+      "damageDie": "D6",
+      "damageType": "Piercing",
+      "skillName": "Bladed Weapons",
+      "speed": 10,
+      "twoHanded": false,
+      "notes": "Rápida"
+    },
+    {
+      "name": "Mangual",
+      "enName": "Flail",
+      "cost": 30,
+      "damageDie": "D6",
+      "damageType": "Bludgeoning",
+      "skillName": "Bludgeoning Weapons",
+      "speed": 5,
+      "twoHanded": false,
+      "notes": "–"
+    },
+    {
+      "name": "Guja",
+      "enName": "Glaive",
+      "cost": 15,
+      "damageDie": "D6",
+      "damageType": "Slashing",
+      "skillName": "Shafted Weapons",
+      "speed": 0,
+      "twoHanded": true,
+      "notes": "Dos manos"
+    },
+    {
+      "name": "Gran Hacha",
+      "enName": "Great Axe",
+      "cost": 50,
+      "damageDie": "D6",
+      "damageType": "Slashing",
+      "skillName": "Bladed Weapons",
+      "speed": -10,
+      "twoHanded": true,
+      "notes": "Dos manos"
+    },
+    {
+      "name": "Gran Garrote",
+      "enName": "Greatclub",
+      "cost": 20,
+      "damageDie": "D6",
+      "damageType": "Bludgeoning",
+      "skillName": "Bludgeoning Weapons",
+      "speed": -10,
+      "twoHanded": true,
+      "notes": "Dos manos, Poderosa"
+    },
+    {
+      "name": "Mandoble",
+      "enName": "Great Sword",
+      "cost": 80,
+      "damageDie": "D6",
+      "damageType": "Slashing",
+      "skillName": "Bladed Weapons",
+      "speed": -5,
+      "twoHanded": true,
+      "notes": "Dos manos, Poderosa"
+    },
+    {
+      "name": "Alabarda",
+      "enName": "Halberd",
+      "cost": 15,
+      "damageDie": "D6",
+      "damageType": "Slashing",
+      "skillName": "Shafted Weapons",
+      "speed": 0,
+      "twoHanded": true,
+      "notes": "Dos manos"
+    },
+    {
+      "name": "Hacha de Mano",
+      "enName": "Hatchet",
+      "cost": 5,
+      "damageDie": "D6",
+      "damageType": "Slashing",
+      "skillName": "Bladed Weapons",
+      "speed": 5,
+      "twoHanded": false,
+      "notes": "Simple"
+    },
+    {
+      "name": "Arpón",
+      "enName": "Harpoon",
+      "cost": 10,
+      "damageDie": "D6",
+      "damageType": "Piercing",
+      "skillName": "Shafted Weapons",
+      "speed": 5,
+      "twoHanded": false,
+      "notes": "–"
+    },
+    {
+      "name": "Arma Improvisada",
+      "enName": "Improvised Weapon",
+      "cost": 1,
+      "damageDie": "D6",
+      "damageType": "Bludgeoning",
+      "skillName": "Shafted Weapons",
+      "speed": -10,
+      "twoHanded": true,
+      "notes": "Dos manos"
+    },
+    {
+      "name": "Puño Americano",
+      "enName": "Knuckles",
+      "cost": 5,
+      "damageDie": "D6",
+      "damageType": "Bludgeoning",
+      "skillName": "Unarmed & Fist Weapons",
+      "speed": 10,
+      "twoHanded": false,
+      "notes": "Simple, Rápida"
+    },
+    {
+      "name": "Martillo Ligero",
+      "enName": "Light Hammer",
+      "cost": 5,
+      "damageDie": "D6",
+      "damageType": "Bludgeoning",
+      "skillName": "Bludgeoning Weapons",
+      "speed": 5,
+      "twoHanded": false,
+      "notes": "Rápida"
+    },
+    {
+      "name": "Espada Larga",
+      "enName": "Longsword",
+      "cost": 20,
+      "damageDie": "D6",
+      "damageType": "Slashing",
+      "skillName": "Bladed Weapons",
+      "speed": 0,
+      "twoHanded": false,
+      "notes": "Parada, Versátil"
+    },
+    {
+      "name": "Mazo Pesado",
+      "enName": "Maul",
+      "cost": 20,
+      "damageDie": "D6",
+      "damageType": "Bludgeoning",
+      "skillName": "Bludgeoning Weapons",
+      "speed": 0,
+      "twoHanded": true,
+      "notes": "Dos manos"
+    },
+    {
+      "name": "Maza",
+      "enName": "Mace",
+      "cost": 15,
+      "damageDie": "D6",
+      "damageType": "Bludgeoning",
+      "skillName": "Bludgeoning Weapons",
+      "speed": 0,
+      "twoHanded": false,
+      "notes": "–"
+    },
+    {
+      "name": "Lucero del Alba",
+      "enName": "Morningstar",
+      "cost": 15,
+      "damageDie": "D6",
+      "damageType": "Bludgeoning",
+      "skillName": "Bludgeoning Weapons",
+      "speed": 0,
+      "twoHanded": false,
+      "notes": "Poderosa"
+    },
+    {
+      "name": "Pica",
+      "enName": "Pike",
+      "cost": 10,
+      "damageDie": "D6",
+      "damageType": "Piercing",
+      "skillName": "Shafted Weapons",
+      "speed": 0,
+      "twoHanded": true,
+      "notes": "Dos manos"
+    },
+    {
+      "name": "Pilum",
+      "enName": "Pilum",
+      "cost": 10,
+      "damageDie": "D6",
+      "damageType": "Piercing",
+      "skillName": "Shafted Weapons",
+      "speed": 0,
+      "twoHanded": false,
+      "notes": "Defensiva"
+    },
+    {
+      "name": "Bastón",
+      "enName": "Quarterstaff",
+      "cost": 5,
+      "damageDie": "D6",
+      "damageType": "Bludgeoning",
+      "skillName": "Shafted Weapons",
+      "speed": 5,
+      "twoHanded": true,
+      "notes": "Dos manos"
+    },
+    {
+      "name": "Estoque",
+      "enName": "Rapier",
+      "cost": 30,
+      "damageDie": "D6",
+      "damageType": "Piercing",
+      "skillName": "Bladed Weapons",
+      "speed": 10,
+      "twoHanded": false,
+      "notes": "Rápida"
+    },
+    {
+      "name": "Sable",
+      "enName": "Saber",
+      "cost": 20,
+      "damageDie": "D6",
+      "damageType": "Slashing",
+      "skillName": "Bladed Weapons",
+      "speed": 5,
+      "twoHanded": false,
+      "notes": "Parada"
+    },
+    {
+      "name": "Cimitarra",
+      "enName": "Scimitar",
+      "cost": 15,
+      "damageDie": "D6",
+      "damageType": "Slashing",
+      "skillName": "Bladed Weapons",
+      "speed": 5,
+      "twoHanded": false,
+      "notes": "Parada"
+    },
+    {
+      "name": "Puñal Improvisado",
+      "enName": "Shiv",
+      "cost": 5,
+      "damageDie": "D6",
+      "damageType": "Piercing",
+      "skillName": "Bladed Weapons",
+      "speed": 10,
+      "twoHanded": false,
+      "notes": "Simple, Rápida"
+    },
+    {
+      "name": "Espada Corta",
+      "enName": "Shortsword",
+      "cost": 15,
+      "damageDie": "D6",
+      "damageType": "Slashing",
+      "skillName": "Bladed Weapons",
+      "speed": 5,
+      "twoHanded": false,
+      "notes": "Defensiva"
+    },
+    {
+      "name": "Lanza",
+      "enName": "Spear",
+      "cost": 10,
+      "damageDie": "D6",
+      "damageType": "Piercing",
+      "skillName": "Shafted Weapons",
+      "speed": 5,
+      "twoHanded": false,
+      "notes": "Defensiva, Versátil"
+    },
+    {
+      "name": "Martillo de Guerra",
+      "enName": "Warhammer",
+      "cost": 25,
+      "damageDie": "D6",
+      "damageType": "Bludgeoning",
+      "skillName": "Bludgeoning Weapons",
+      "speed": -10,
+      "twoHanded": true,
+      "notes": "Dos manos, Poderosa"
+    },
+    {
+      "name": "Pico de Guerra",
+      "enName": "War Pick",
+      "cost": 15,
+      "damageDie": "D6",
+      "damageType": "Bludgeoning",
+      "skillName": "Bludgeoning Weapons",
+      "speed": 0,
+      "twoHanded": false,
+      "notes": "Poderosa"
+    }
+  ],
+  "shields": [
+    {
+      "name": "Rodela (Target)",
+      "cost": 20,
+      "parryBonus": 5,
+      "integrityDie": "D6",
+      "maxIntegrity": 6,
+      "weight": "NORMAL"
+    },
+    {
+      "name": "Escudo Normal",
+      "cost": 40,
+      "parryBonus": 10,
+      "integrityDie": "D8",
+      "maxIntegrity": 8,
+      "weight": "NORMAL"
+    },
+    {
+      "name": "Escudo Completo (Full)",
+      "cost": 60,
+      "parryBonus": 15,
+      "integrityDie": "D8",
+      "maxIntegrity": 8,
+      "weight": "NORMAL"
+    },
+    {
+      "name": "Escudo Torre (Wall)",
+      "cost": 100,
+      "parryBonus": 20,
+      "integrityDie": "D8",
+      "maxIntegrity": 8,
+      "weight": "HEAVY"
+    }
+  ],
+  "helmets": [
+    {
+      "name": "Yelmo Ligero",
+      "cost": 20,
+      "protection": 1,
+      "integrityDie": "D6",
+      "maxIntegrity": 6,
+      "perceptionPenalty": 5,
+      "zones": [
+        "HEAD"
+      ],
+      "weight": "NORMAL"
+    },
+    {
+      "name": "Yelmo Mediano",
+      "cost": 40,
+      "protection": 2,
+      "integrityDie": "D8",
+      "maxIntegrity": 8,
+      "perceptionPenalty": 10,
+      "zones": [
+        "HEAD"
+      ],
+      "weight": "NORMAL"
+    },
+    {
+      "name": "Yelmo Pesado",
+      "cost": 60,
+      "protection": 3,
+      "integrityDie": "D10",
+      "maxIntegrity": 10,
+      "perceptionPenalty": 15,
+      "zones": [
+        "HEAD"
+      ],
+      "weight": "NORMAL"
+    }
+  ],
+  "fullSuits": [
+    {
+      "name": "Heavy Cloth (Completa)",
+      "cost": 80,
+      "protection": 1,
+      "integrityDie": "D6",
+      "maxIntegrity": 6,
+      "maneuverabilityPenalty": 10,
+      "zones": [
+        "TORSO",
+        "ARMS",
+        "LEGS"
+      ],
+      "isFullSuit": true,
+      "weight": "HEAVY"
+    },
+    {
+      "name": "Soft Leather (Completa)",
+      "cost": 120,
+      "protection": 1,
+      "integrityDie": "D8",
+      "maxIntegrity": 8,
+      "maneuverabilityPenalty": 15,
+      "zones": [
+        "TORSO",
+        "ARMS",
+        "LEGS"
+      ],
+      "isFullSuit": true,
+      "weight": "HEAVY"
+    },
+    {
+      "name": "Hide Scale (Completa)",
+      "cost": 150,
+      "protection": 2,
+      "integrityDie": "D8",
+      "maxIntegrity": 8,
+      "maneuverabilityPenalty": 15,
+      "zones": [
+        "TORSO",
+        "ARMS",
+        "LEGS"
+      ],
+      "isFullSuit": true,
+      "weight": "HEAVY"
+    },
+    {
+      "name": "Laminar (Completa)",
+      "cost": 200,
+      "protection": 2,
+      "integrityDie": "D8",
+      "maxIntegrity": 8,
+      "maneuverabilityPenalty": 20,
+      "zones": [
+        "TORSO",
+        "ARMS",
+        "LEGS"
+      ],
+      "isFullSuit": true,
+      "weight": "HEAVY"
+    },
+    {
+      "name": "Rigid Leather (Completa)",
+      "cost": 250,
+      "protection": 2,
+      "integrityDie": "D8",
+      "maxIntegrity": 8,
+      "maneuverabilityPenalty": 20,
+      "zones": [
+        "TORSO",
+        "ARMS",
+        "LEGS"
+      ],
+      "isFullSuit": true,
+      "weight": "HEAVY"
+    },
+    {
+      "name": "Metal Scale (Completa)",
+      "cost": 300,
+      "protection": 2,
+      "integrityDie": "D10",
+      "maxIntegrity": 10,
+      "maneuverabilityPenalty": 25,
+      "zones": [
+        "TORSO",
+        "ARMS",
+        "LEGS"
+      ],
+      "isFullSuit": true,
+      "weight": "HEAVY"
+    },
+    {
+      "name": "Mail (Completa)",
+      "cost": 300,
+      "protection": 2,
+      "integrityDie": "D8",
+      "maxIntegrity": 8,
+      "maneuverabilityPenalty": 20,
+      "zones": [
+        "TORSO",
+        "ARMS",
+        "LEGS"
+      ],
+      "isFullSuit": true,
+      "weight": "HEAVY"
+    },
+    {
+      "name": "Brigandine (Completa)",
+      "cost": 350,
+      "protection": 3,
+      "integrityDie": "D10",
+      "maxIntegrity": 10,
+      "maneuverabilityPenalty": 25,
+      "zones": [
+        "TORSO",
+        "ARMS",
+        "LEGS"
+      ],
+      "isFullSuit": true,
+      "weight": "HEAVY"
+    },
+    {
+      "name": "Plate (Completa)",
+      "cost": 400,
+      "protection": 3,
+      "integrityDie": "D12",
+      "maxIntegrity": 12,
+      "maneuverabilityPenalty": 30,
+      "zones": [
+        "TORSO",
+        "ARMS",
+        "LEGS"
+      ],
+      "isFullSuit": true,
+      "weight": "HEAVY"
+    }
+  ],
+  "torsoArmors": [
+    {
+      "name": "Peto Heavy Cloth",
+      "cost": 40,
+      "protection": 1,
+      "integrityDie": "D6",
+      "maxIntegrity": 6,
+      "maneuverabilityPenalty": 5,
+      "zones": [
+        "TORSO"
+      ],
+      "weight": "NORMAL"
+    },
+    {
+      "name": "Peto Soft Leather",
+      "cost": 60,
+      "protection": 1,
+      "integrityDie": "D8",
+      "maxIntegrity": 8,
+      "maneuverabilityPenalty": 5,
+      "zones": [
+        "TORSO"
+      ],
+      "weight": "NORMAL"
+    },
+    {
+      "name": "Peto Hide Scale",
+      "cost": 75,
+      "protection": 2,
+      "integrityDie": "D8",
+      "maxIntegrity": 8,
+      "maneuverabilityPenalty": 10,
+      "zones": [
+        "TORSO"
+      ],
+      "weight": "NORMAL"
+    },
+    {
+      "name": "Peto Laminar",
+      "cost": 100,
+      "protection": 2,
+      "integrityDie": "D8",
+      "maxIntegrity": 8,
+      "maneuverabilityPenalty": 15,
+      "zones": [
+        "TORSO"
+      ],
+      "weight": "NORMAL"
+    },
+    {
+      "name": "Peto Rigid Leather",
+      "cost": 125,
+      "protection": 2,
+      "integrityDie": "D8",
+      "maxIntegrity": 8,
+      "maneuverabilityPenalty": 15,
+      "zones": [
+        "TORSO"
+      ],
+      "weight": "NORMAL"
+    },
+    {
+      "name": "Peto Metal Scale",
+      "cost": 150,
+      "protection": 2,
+      "integrityDie": "D10",
+      "maxIntegrity": 10,
+      "maneuverabilityPenalty": 20,
+      "zones": [
+        "TORSO"
+      ],
+      "weight": "NORMAL"
+    },
+    {
+      "name": "Peto Mail",
+      "cost": 150,
+      "protection": 2,
+      "integrityDie": "D8",
+      "maxIntegrity": 8,
+      "maneuverabilityPenalty": 15,
+      "zones": [
+        "TORSO"
+      ],
+      "weight": "NORMAL"
+    },
+    {
+      "name": "Peto Brigandine",
+      "cost": 175,
+      "protection": 3,
+      "integrityDie": "D10",
+      "maxIntegrity": 10,
+      "maneuverabilityPenalty": 20,
+      "zones": [
+        "TORSO"
+      ],
+      "weight": "NORMAL"
+    },
+    {
+      "name": "Coraza Plate",
+      "cost": 200,
+      "protection": 3,
+      "integrityDie": "D12",
+      "maxIntegrity": 12,
+      "maneuverabilityPenalty": 20,
+      "zones": [
+        "TORSO"
+      ],
+      "weight": "NORMAL"
+    }
+  ],
+  "vambraces": [
+    {
+      "name": "Brazales Ligeros",
+      "cost": 20,
+      "protection": 1,
+      "integrityDie": "D6",
+      "maxIntegrity": 6,
+      "maneuverabilityPenalty": 5,
+      "zones": [
+        "ARMS"
+      ],
+      "weight": "NORMAL"
+    },
+    {
+      "name": "Brazales Medianos",
+      "cost": 40,
+      "protection": 2,
+      "integrityDie": "D8",
+      "maxIntegrity": 8,
+      "maneuverabilityPenalty": 5,
+      "zones": [
+        "ARMS"
+      ],
+      "weight": "NORMAL"
+    },
+    {
+      "name": "Brazales Pesados",
+      "cost": 60,
+      "protection": 3,
+      "integrityDie": "D10",
+      "maxIntegrity": 10,
+      "maneuverabilityPenalty": 5,
+      "zones": [
+        "ARMS"
+      ],
+      "weight": "NORMAL"
+    }
+  ],
+  "greaves": [
+    {
+      "name": "Grebas Ligeras",
+      "cost": 20,
+      "protection": 1,
+      "integrityDie": "D6",
+      "maxIntegrity": 6,
+      "maneuverabilityPenalty": 5,
+      "zones": [
+        "LEGS"
+      ],
+      "weight": "NORMAL"
+    },
+    {
+      "name": "Grebas Medianas",
+      "cost": 40,
+      "protection": 2,
+      "integrityDie": "D8",
+      "maxIntegrity": 8,
+      "maneuverabilityPenalty": 5,
+      "zones": [
+        "LEGS"
+      ],
+      "weight": "NORMAL"
+    },
+    {
+      "name": "Grebas Pesadas",
+      "cost": 60,
+      "protection": 3,
+      "integrityDie": "D10",
+      "maxIntegrity": 10,
+      "maneuverabilityPenalty": 5,
+      "zones": [
+        "LEGS"
+      ],
+      "weight": "NORMAL"
+    }
+  ],
+  "commonGear": [
+    {
+      "name": "Backpack",
+      "cost": 500,
+      "weight": "NORMAL",
+      "description": "+20 slots de capacidad de carga. Máx. 1.",
+      "pageRef": "p. 195"
+    },
+    {
+      "name": "Bandage",
+      "cost": 10,
+      "weight": "LIGHT",
+      "description": "Cura 1D4 Toughness 1 vez por sala. Consumible.",
+      "pageRef": "p. 195"
+    },
+    {
+      "name": "Bedroll",
+      "cost": 200,
+      "weight": "HEAVY",
+      "description": "+1 al Camp Check.",
+      "pageRef": "p. 195"
+    },
+    {
+      "name": "Belt",
+      "cost": 1000,
+      "weight": "NORMAL",
+      "description": "4 quickslots de cinturón (usar objeto = Free Action). Sujeto a Belt Check (1D4).",
+      "pageRef": "p. 195"
+    },
+    {
+      "name": "Belt Lamp",
+      "cost": 1500,
+      "weight": "NORMAL",
+      "description": "Se acopla al cinturón (ocupa 1 slot). Requiere Lamp Oil.",
+      "pageRef": "p. 195"
+    },
+    {
+      "name": "Candle",
+      "cost": 2,
+      "weight": "LIGHT",
+      "description": "Fuente de luz por 10 salas. Consumible.",
+      "pageRef": "p. 195"
+    },
+    {
+      "name": "Crowbar",
+      "cost": 50,
+      "weight": "NORMAL",
+      "description": "+10 Athletics al forzar puertas o contenedores.",
+      "pageRef": "p. 195"
+    },
+    {
+      "name": "Flare",
+      "cost": 20,
+      "weight": "LIGHT",
+      "description": "Ilumina una sala o pasillo al lanzarla. Consumible.",
+      "pageRef": "p. 195"
+    },
+    {
+      "name": "Lamp",
+      "cost": 200,
+      "weight": "NORMAL",
+      "description": "Fuente de luz (20 salas por aceite). Requiere Lamp Oil.",
+      "pageRef": "p. 195"
+    },
+    {
+      "name": "Lamp Oil",
+      "cost": 5,
+      "weight": "LIGHT",
+      "description": "Combustible para lámpara. Consumible.",
+      "pageRef": "p. 195"
+    },
+    {
+      "name": "Lockpick",
+      "cost": 5,
+      "weight": "LIGHT",
+      "description": "Necesaria para cerraduras con Thievery. Se rompe al fallar.",
+      "pageRef": "p. 195"
+    },
+    {
+      "name": "Pouch",
+      "cost": 100,
+      "weight": "NORMAL",
+      "description": "+5 slots de capacidad de carga. Máx. 3.",
+      "pageRef": "p. 195"
+    },
+    {
+      "name": "Ration",
+      "cost": 5,
+      "weight": "LIGHT",
+      "description": "Reduce 1 Exhaustion fuera de combate; se consume 1 al acampar.",
+      "pageRef": "p. 195"
+    },
+    {
+      "name": "Ritual Ingredient",
+      "cost": 10,
+      "weight": "LIGHT",
+      "description": "Requerido por Ritualist. Consumible.",
+      "pageRef": "p. 195"
+    },
+    {
+      "name": "Thieves' Toolkit",
+      "cost": 200,
+      "weight": "NORMAL",
+      "description": "Requerido para desactivar trampas. +5 a Thievery.",
+      "pageRef": "p. 195"
+    },
+    {
+      "name": "Torch",
+      "cost": 10,
+      "weight": "LIGHT",
+      "description": "Fuente de luz por 20 salas. Requiere mano libre. Consumible.",
+      "pageRef": "p. 195"
+    },
+    {
+      "name": "Attunement Crystal",
+      "cost": 50,
+      "weight": "LIGHT",
+      "description": "Sintoniza e identifica un objeto mágico en Campamento (p. 197, 221).",
+      "pageRef": "p. 197"
+    },
+    {
+      "name": "Cooking Supplies",
+      "cost": 5,
+      "weight": "LIGHT",
+      "description": "Se cocinan en Campamento (1x -> 1 Ration) (p. 110, 221).",
+      "pageRef": "p. 221"
+    },
+    {
+      "name": "Crafting Supplies",
+      "cost": 5,
+      "weight": "LIGHT",
+      "description": "Se usan en Campamento para barricadas, reparar y fabricar (p. 110, 221).",
+      "pageRef": "p. 221"
+    }
+  ],
+  "traderRules": {
+    "sellNormalPct": 50,
+    "sellMagicPrices": {
+      "Uncommon": 200,
+      "Rare": 400,
+      "Epic": 600,
+      "Relic": 1000
+    },
+    "pageRef": "p. 206, 221"
+  }
+}

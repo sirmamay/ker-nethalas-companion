@@ -1,0 +1,558 @@
+{
+  "rules": [
+    {
+      "id": "opposed_checks",
+      "title": "Chequeos Enfrentados (Opposed Checks)",
+      "pages": [
+        64,
+        65
+      ],
+      "category": "Combate",
+      "keywords": [
+        "enfrentado",
+        "opposed",
+        "empate",
+        "menor",
+        "gana",
+        "ataque",
+        "defensa",
+        "parar",
+        "esquivar",
+        "parry",
+        "dodge"
+      ],
+      "summary": "Ambos tiran D100 <= habilidad. Si ambos pasan, GANA quien saque el número MÁS ALTO sin pasarse (blackjack, pp. 64, 67, 73). En empate gana la habilidad más alta. Si gana el defensor, tira D10 Defensive Move (p. 67)."
+    },
+    {
+      "id": "crit_fumble",
+      "title": "Críticos, Pifias y Subir Habilidad",
+      "pages": [
+        60,
+        64,
+        72,
+        73
+      ],
+      "category": "Núcleo",
+      "keywords": [
+        "critico",
+        "critical",
+        "pifia",
+        "fumble",
+        "dobles",
+        "11",
+        "22",
+        "96",
+        "100",
+        "mejora",
+        "improvement"
+      ],
+      "summary": "Solo cuentan dobles (11, 22, 33... y 00=100): dobles <= habilidad es Crítico (en combate: doble dados de daño y modificadores; marca habilidad para mejorar en campamento). Dobles > habilidad es Pifia (tira D10 Fumbles, p. 73)."
+    },
+    {
+      "id": "initiative_lead",
+      "title": "Iniciativa, Sorpresa y Lead (+10)",
+      "pages": [
+        65,
+        66,
+        68
+      ],
+      "category": "Combate",
+      "keywords": [
+        "iniciativa",
+        "initiative",
+        "sorpresa",
+        "surprise",
+        "lead",
+        "+10",
+        "percepcion",
+        "awareness",
+        "velocidad",
+        "speed"
+      ],
+      "summary": "Chequeo enfrentado de Percepción vs Awareness enemiga (p. 66). Quien gana actúa primero todo el combate. El +10 al ataque lo recibe siempre quien ataca en su turno (p. 67); Weapon Speed suma a todos los chequeos de combate (p. 68)."
+    },
+    {
+      "id": "reactions",
+      "title": "Reacciones Defensivas y Penalización (-20)",
+      "pages": [
+        65,
+        67
+      ],
+      "category": "Combate",
+      "keywords": [
+        "reaccion",
+        "reaction",
+        "-20",
+        "parar",
+        "parry",
+        "esquivar",
+        "dodge",
+        "defensa",
+        "escudo",
+        "shield"
+      ],
+      "summary": "Puedes reaccionar con Parar (habilidad de arma + bono escudo) o Esquivar (Dodge menos Maneuverability). Cada reacción adicional en la misma ronda acumula -20 (criaturas Swift ignoran este penalizador)."
+    },
+    {
+      "id": "defensive_moves",
+      "title": "Movimientos Defensivos (D10)",
+      "pages": [
+        67
+      ],
+      "category": "Combate",
+      "tableId": "defensive_moves",
+      "keywords": [
+        "defensive move",
+        "movimiento defensivo",
+        "d10",
+        "contraataque",
+        "armadura",
+        "toughness",
+        "aguante"
+      ],
+      "summary": "Aplica igual a PCs y enemigos cuando el defensor gana un enfrentado exitoso. El resultado 9 cura 2 Toughness (PC) o 2 Health (NPC). El 2 reduce Armadura en 1 en 1 zona aleatoria (D20 Hit Location)."
+    },
+    {
+      "id": "hit_location",
+      "title": "Zonas de Impacto y Apuntar (-30)",
+      "pages": [
+        68,
+        69
+      ],
+      "category": "Combate",
+      "keywords": [
+        "zona",
+        "impacto",
+        "hit location",
+        "d20",
+        "punto debil",
+        "weak spot",
+        "cabeza",
+        "pecho",
+        "abdomen",
+        "apuntar",
+        "-30"
+      ],
+      "summary": "Tira D20 en la tabla de la criatura (Humanoid: 1-3 Pierna D, 4-6 Pierna I, 7-9 Abdomen, 10-12 Pecho, 13-15 Brazo I, 16-18 Brazo D, 19-20 Cabeza). Punto Débil duplica daño tras armadura. Apuntar cuesta -30."
+    },
+    {
+      "id": "damage_armor_vuln",
+      "title": "Orden de Daño, Armadura y Vulnerabilidad",
+      "pages": [
+        70,
+        71
+      ],
+      "category": "Combate",
+      "tableId": "damage_dealt",
+      "keywords": [
+        "daño",
+        "damage",
+        "armadura",
+        "armor",
+        "vulnerable",
+        "resistente",
+        "resistant",
+        "holy",
+        "sagrado",
+        "undead",
+        "orden",
+        "tabla"
+      ],
+      "summary": "Orden literal (pp. 70-71): 1) Modificadores fijos al dado más bajo (+1 Slashing si zona sin armadura; +1 Piercing si actúas antes). 2) Convierte cada dado con Damage Dealt (1=0, 2-4=1, 5-7=2, 8-9=3, 10+=4). 3) Resta Armadura de la zona (Bludgeoning ignora 1; Full Suit no cubre cabeza). 4) DESPUÉS aplica Vulnerable (x2) o Resistant (÷2)."
+    },
+    {
+      "id": "toughness_health",
+      "title": "Aguante (Toughness), Salud y Muerte",
+      "pages": [
+        74
+      ],
+      "category": "Combate",
+      "keywords": [
+        "toughness",
+        "aguante",
+        "health",
+        "salud",
+        "hp",
+        "muerte",
+        "curar",
+        "healing",
+        "rot",
+        "podredumbre"
+      ],
+      "summary": "El daño en combate entra primero a Toughness; el sobrante pasa a Health. A 0 Health mueres (salvo regla opcional Forgiving Death, p. 74)."
+    },
+    {
+      "id": "conditions",
+      "title": "Condiciones de Estado (Conditions)",
+      "pages": [
+        76,
+        77
+      ],
+      "category": "Combate",
+      "keywords": [
+        "condicion",
+        "condition",
+        "bleeding",
+        "sangrado",
+        "poisoned",
+        "veneno",
+        "burning",
+        "ardiendo",
+        "frightened",
+        "miedo",
+        "stunned",
+        "dazed",
+        "prone",
+        "derribado",
+        "entangled",
+        "blinded",
+        "cegado",
+        "paralyzed"
+      ],
+      "summary": "15 condiciones estándar. El daño persistente (Bleeding, Burning, Poison) fuera de combate inflige 1 daño directo por sala hasta curarse."
+    },
+    {
+      "id": "exhaustion",
+      "title": "Agotamiento (Exhaustion)",
+      "pages": [
+        78
+      ],
+      "category": "Supervivencia",
+      "tableId": "exhaustion_effects",
+      "keywords": [
+        "agotamiento",
+        "exhaustion",
+        "racion",
+        "ration",
+        "respiro",
+        "breather",
+        "fatiga"
+      ],
+      "summary": "Resta tu Exhaustion Resistance antes de mirar la tabla: 0-10 nada, 11-15 curas mitad Toughness, 16-20 Desventaja física/combate, 21+ muerte. Ración -1, Breather -2, Camp Rest -10."
+    },
+    {
+      "id": "sanity_madness",
+      "title": "Cordura y Locura (Sanity & Madness)",
+      "pages": [
+        79
+      ],
+      "category": "Supervivencia",
+      "keywords": [
+        "cordura",
+        "sanity",
+        "locura",
+        "madness",
+        "d10",
+        "trauma",
+        "voluntad",
+        "resolve"
+      ],
+      "summary": "Al llegar a 0 Cordura tiras 1D10 en la tabla Madness (p. 79) y sufres secuela permanente (1 = muerte)."
+    },
+    {
+      "id": "lightsource",
+      "title": "Fuentes de Luz y Oscuridad",
+      "pages": [
+        84
+      ],
+      "category": "Exploración",
+      "keywords": [
+        "luz",
+        "lightsource",
+        "antorcha",
+        "torch",
+        "lampara",
+        "lamp",
+        "vela",
+        "candle",
+        "oscuridad",
+        "blinded"
+      ],
+      "summary": "Antorcha/Lámpara duran 20 salas (requieren mano libre; Belt Lamp evita esto). Vela dura 10 salas. Sin luz quedas Blinded (-40) y tiras Resolve al entrar a cada sala nueva o -1 Cordura."
+    },
+    {
+      "id": "domain_mapping_loop",
+      "title": "Ciclo de Exploración de Sala (Mapping Domains)",
+      "pages": [
+        84,
+        86,
+        87
+      ],
+      "category": "Exploración",
+      "keywords": [
+        "explorar",
+        "sala",
+        "pasillo",
+        "corridor",
+        "room",
+        "mapa",
+        "lair",
+        "guarida",
+        "exit",
+        "salida",
+        "dominio",
+        "overseer",
+        "influencia",
+        "retrace"
+      ],
+      "summary": "1) Luz -1. 2) D100 Forma (1-25 pasillo, 26-100 sala). 3) Dado de Guarida (D12→D4; en 1-2 del D4 hallas Overseer y cambias a Dado de Salida D8). 4) Tension Die. 5) Encuentro D20 (Sala 10+, Pasillo 15+; no en Lair). 6) Si no hay combate en sala, tira Evento D100."
+    },
+    {
+      "id": "unstable_influence",
+      "title": "Influencias del Overseer (incl. Unstable)",
+      "pages": [
+        87
+      ],
+      "category": "Exploración",
+      "keywords": [
+        "overseer",
+        "influencia",
+        "influence",
+        "unstable",
+        "inestable",
+        "arcano",
+        "d8",
+        "tough",
+        "frenzied",
+        "skilled",
+        "corrupting"
+      ],
+      "summary": "Se tira 1D10 una sola vez al iniciar el Dominio y aplica a todas las criaturas hasta derrotar al Overseer. Unstable (8): inflige 1D8 de daño Arcano al morir."
+    },
+    {
+      "id": "scavenging",
+      "title": "Rebuscar (Scavenging)",
+      "pages": [
+        103
+      ],
+      "category": "Exploración",
+      "tableId": "scavenging",
+      "keywords": [
+        "rebuscar",
+        "scavenge",
+        "scavenging",
+        "buscar",
+        "saquear",
+        "d20"
+      ],
+      "summary": "Tras despejar una sala puedes intentar Scavenging y tirar D20 en la tabla de p. 103."
+    },
+    {
+      "id": "doors_containers_traps",
+      "title": "Puertas, Contenedores y Trampas",
+      "pages": [
+        104,
+        105
+      ],
+      "category": "Exploración",
+      "tableId": "traps",
+      "keywords": [
+        "puerta",
+        "door",
+        "cofre",
+        "contenedor",
+        "container",
+        "cerradura",
+        "lock",
+        "ganzua",
+        "lockpick",
+        "trampa",
+        "trap",
+        "forzar",
+        "crowbar"
+      ],
+      "summary": "Cerrada: D20 (Puerta 12+, Contenedor 10+). Dificultad: D8 (p. 63), abrir requiere Lockpick + Thievery (o forzar con Athletics + Tension Die, +20 por fallo previo). Trampa al abrir: D10 (7+); detectar con Percepción, desactivar con Thieves' Toolkit + Thievery; fallo dispara D10 Traps (p. 105)."
+    },
+    {
+      "id": "tension_die",
+      "title": "Dado de Tensión y Oscuridad Creciente",
+      "pages": [
+        106,
+        107,
+        108
+      ],
+      "category": "Exploración",
+      "tableId": "growing_darkness",
+      "keywords": [
+        "tension",
+        "growing darkness",
+        "oscuridad creciente",
+        "d100",
+        "usage die",
+        "dado de uso"
+      ],
+      "summary": "Tira el Tension Die en cada sala/pasillo (incluso retrocediendo). En 1-2 baja un paso (D8→D6→D4). En 1-2 del D4 dispara D100 Growing Darkness (p. 106-108) y reinicia el dado."
+    },
+    {
+      "id": "breather_camp",
+      "title": "Tomar un Respiro y Campamento",
+      "pages": [
+        109,
+        110
+      ],
+      "category": "Campamento",
+      "tableId": "camp_check",
+      "keywords": [
+        "respiro",
+        "breather",
+        "campamento",
+        "camp",
+        "descansar",
+        "rest",
+        "barricada",
+        "cocinar",
+        "reparar",
+        "sintonizar",
+        "attune",
+        "racion"
+      ],
+      "summary": "Breather: +1D10 Toughness, +1 Health, -2 Exhaustion (cuesta -5 Luz y baja 1 paso Tension Die). Campamento: consume 1 Ration, haces actividades (+Exhaustion/mods), luego Camp Check D20 (10+ éxito; fallo = Encuentro + mitad beneficios). Éxito: full Toughness, +1 Health, +1D4 Sanity, -10 Exhaustion."
+    },
+    {
+      "id": "potions_aging",
+      "title": "Pociones y Envejecimiento",
+      "pages": [
+        111,
+        203
+      ],
+      "category": "Equipo",
+      "tableId": "potion_aging",
+      "keywords": [
+        "pocion",
+        "potion",
+        "envejecimiento",
+        "aging",
+        "d20",
+        "beber"
+      ],
+      "summary": "Las pociones halladas pueden estar deterioradas según Potion Aging (D20, p. 111). Lista completa de 17 pociones en p. 203."
+    },
+    {
+      "id": "personal_goals",
+      "title": "Objetivos Personales (Personal Goals)",
+      "pages": [
+        112,
+        113,
+        114,
+        115
+      ],
+      "category": "Progresión",
+      "keywords": [
+        "objetivo",
+        "personal goal",
+        "meta",
+        "bladed",
+        "holy",
+        "overseer overthrown",
+        "amuleto"
+      ],
+      "summary": "Máximo 2 activos simultáneamente; no se pueden cambiar hasta completar uno. Recompensa recomendada inicial: Overseer Overthrown (3ª Maestría)."
+    },
+    {
+      "id": "creature_traits_scaling",
+      "title": "Rasgos de Criaturas y Escalado por Nivel",
+      "pages": [
+        117,
+        118,
+        119
+      ],
+      "category": "Combate",
+      "keywords": [
+        "rasgo",
+        "trait",
+        "swift",
+        "undead",
+        "pack",
+        "penetrating",
+        "ruthlessness",
+        "savage",
+        "alert",
+        "venomous",
+        "frightening",
+        "horrifying",
+        "nivel",
+        "scaling"
+      ],
+      "summary": "Level Adaptation es acumulativa (Nivel 5 y Nivel 10). Ojo: Swift ignora penalizaciones negativas por Reacciones (NO cambia iniciativa). Undead: inmune a Charm/Poison/Disease, curado por Necrotic, vulnerable a Holy."
+    },
+    {
+      "id": "encumbrance_belt",
+      "title": "Carga (Encumbrance), Cinturón y Armaduras",
+      "pages": [
+        188,
+        192,
+        195
+      ],
+      "category": "Equipo",
+      "keywords": [
+        "carga",
+        "encumbrance",
+        "slots",
+        "peso",
+        "mochila",
+        "backpack",
+        "pouch",
+        "belt",
+        "cinturon",
+        "full suit",
+        "casco",
+        "helmet",
+        "maneuverability"
+      ],
+      "summary": "Base 10 slots (+20 Backpack, +5 por Pouch máx 3). Light: 10 = 1 slot; Normal = 1; Heavy = 2; 100₵ = 1. Full Suit cubre hombros a pies (NO cabeza; compatible con Helmet y Shield). Maneuverability resta a Dodge, Acrobatics y Stealth."
+    },
+    {
+      "id": "spoils_magic_items",
+      "title": "Botín, Objetos Mágicos, Reliquias y Comerciantes",
+      "pages": [
+        196,
+        197,
+        205,
+        206,
+        215,
+        221
+      ],
+      "category": "Equipo",
+      "tableId": "spoils",
+      "keywords": [
+        "botin",
+        "spoils",
+        "loot",
+        "magico",
+        "magic item",
+        "attunement",
+        "cristal",
+        "reliquia",
+        "relic",
+        "fragment",
+        "trader",
+        "comerciante",
+        "vender"
+      ],
+      "summary": "D6 Spoils -> Mundane / Valuable / Precious. Objetos mágicos requieren 1 Attunement Crystal en campamento para revelar propiedades (D8 Item + D10 Rarity + D20 Properties). Venta: normales 50%, Uncommon 200₵, Rare 400₵, Epic 600₵, Relic 1,000₵."
+    },
+    {
+      "id": "leveling_progression",
+      "title": "Experiencia (XP), Subir de Nivel y Maestrías",
+      "pages": [
+        60,
+        61
+      ],
+      "category": "Progresión",
+      "keywords": [
+        "xp",
+        "experiencia",
+        "nivel",
+        "level up",
+        "1000",
+        "habilidad",
+        "skill",
+        "maestria",
+        "mastery",
+        "amuleto",
+        "perk"
+      ],
+      "summary": "Cada 1,000 XP subes de nivel (+1 Ability Point y eliges 1 beneficio: +D4 Health, +D6 Toughness, +D4 Sanity, +D6 Aether, +1 Exh. Res., +10 MR o +5 Skill hasta 80)."
+    }
+  ]
+}
